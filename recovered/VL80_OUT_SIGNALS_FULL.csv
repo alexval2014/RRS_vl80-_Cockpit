@@ -1,0 +1,70 @@
+﻿ID;Name;Type;Unit;Range;Description
+400;OUT_VL80_SPEED_MPS_SIGNED;float;m/s;signed;Скорость кузова со знаком
+401;OUT_VL80_SPEED_KMH;float;km/h;0+;Абсолютная скорость
+410;OUT_VL80_PRESSURE_FL_MPA;float;MPa;0+;Главные резервуары / питательная магистраль
+411;OUT_VL80_PRESSURE_BP_MPA;float;MPa;0+;Тормозная магистраль
+412;OUT_VL80_PRESSURE_ER_MPA;float;MPa;0+;Уравнительный резервуар
+413;OUT_VL80_PRESSURE_BC_FWD_MPA;float;MPa;0+;ТЦ передней тележки
+414;OUT_VL80_PRESSURE_BC_BWD_MPA;float;MPa;0+;ТЦ задней тележки
+415;OUT_VL80_PRESSURE_SUPPLY_MPA;float;MPa;0+;Запасный резервуар
+416;OUT_VL80_PRESSURE_IMPULSE_MPA;float;MPa;0+;Импульсная магистраль
+417;OUT_VL80_PRESSURE_PANT_RES_MPA;float;MPa;0+;Резервуар токоприёмника
+418;OUT_VL80_PRESSURE_GV_RES_MPA;float;MPa;0+;Резервуар ГВ
+419;OUT_VL80_PRESSURE_BC_LINE_MPA;float;MPa;0+;Магистраль тормозных цилиндров
+420;OUT_VL80_KM_REVERS_HANDLE_INSERTED;bool-as-float;-;0/1;km revers handle inserted
+421;OUT_VL80_KM_REVERS_POSITION;enum-as-float;-;0..5;Реверсивный вал: ППН,0,ППВ,ОП1,ОП2,ОП3
+422;OUT_VL80_KM_MAIN_POSITION;enum-as-float;-;0..7;Главный вал: БВ,0,АВ,РВ,ФВ,ФП,РП,АП
+423;OUT_VL80_KM_BRAKE_POSITION;enum-as-float;-;0..3;Тормозной вал: 0,П,ПТ,Т
+424;OUT_VL80_KM_BRAKE_T_LEVEL;float;relative;0..1;km brake t level
+425;OUT_VL80_KM_BRAKE_SHAFT_ANGLE_DEG;float;deg;0+;km brake shaft angle deg
+426;OUT_VL80_BRAKE_LOCK_HANDLE_INSERTED;bool-as-float;-;0/1;brake lock handle inserted
+427;OUT_VL80_BRAKE_LOCK_STATE_ON;bool-as-float;-;0/1;brake lock state on
+428;OUT_VL80_COMBINE_CRANE_POSITION;enum-as-float;-;-1/0/1;Комбинированный кран: двойная тяга/поездное/экстренное
+429;OUT_VL80_KRM395_POSITION;enum-as-float;-;0..6;Кран машиниста 395: I,II,III,IV,Va,V,VI
+430;OUT_VL80_KVT254_POSITION;float;relative;0..1;kvt254 position
+431;OUT_VL80_KVT254_HANDLE_SHIFT;float;relative;device;kvt254 handle shift
+440;OUT_VL80_S223_PANTS;bool-as-float;-;0/1;s223 pants
+441;OUT_VL80_S223_PANT_FWD;bool-as-float;-;0/1;s223 pant fwd
+442;OUT_VL80_S223_PANT_BWD;bool-as-float;-;0/1;s223 pant bwd
+443;OUT_VL80_S223_GV_OFF;bool-as-float;-;0/1;s223 gv off
+444;OUT_VL80_S223_GV_ON_RETURN;bool-as-float;-;0/1;s223 gv on return
+445;OUT_VL80_S223_CONTROL_CIRCUIT;bool-as-float;-;0/1;s223 control circuit
+446;OUT_VL80_S223_SPOTLIGHT_LOW;bool-as-float;-;0/1;s223 spotlight low
+447;OUT_VL80_S223_SPOTLIGHT_HIGH;bool-as-float;-;0/1;s223 spotlight high
+450;OUT_VL80_S224_AUX_MACHINES;bool-as-float;-;0/1;s224 aux machines
+451;OUT_VL80_S224_PHASE_SPLITTER;bool-as-float;-;0/1;s224 phase splitter
+452;OUT_VL80_S224_COMPRESSORS;bool-as-float;-;0/1;s224 compressors
+453;OUT_VL80_S224_FAN1;bool-as-float;-;0/1;s224 fan1
+454;OUT_VL80_S224_FAN2;bool-as-float;-;0/1;s224 fan2
+455;OUT_VL80_S224_FAN3;bool-as-float;-;0/1;s224 fan3
+456;OUT_VL80_S224_FAN4;bool-as-float;-;0/1;s224 fan4
+457;OUT_VL80_S224_SIGNAL_LIGHTS;bool-as-float;-;0/1;s224 signal lights
+458;OUT_VL80_S224_AUTOSAND;bool-as-float;-;0/1;s224 autosand
+460;OUT_VL80_S225_LOCO_SIGNALING;bool-as-float;-;0/1;s225 loco signaling
+461;OUT_VL80_S225_ALSN_CHECK;bool-as-float;-;0/1;s225 alsn check
+462;OUT_VL80_S225_TAILLIGHT_RIGHT;bool-as-float;-;0/1;s225 taillight right
+463;OUT_VL80_S225_TAILLIGHT_LEFT;bool-as-float;-;0/1;s225 taillight left
+464;OUT_VL80_S225_GAUGES_LIGHT;bool-as-float;-;0/1;s225 gauges light
+465;OUT_VL80_S225_BOGIE_LIGHT;bool-as-float;-;0/1;s225 bogie light
+466;OUT_VL80_S225_CAB_LIGHT_HIGH;bool-as-float;-;0/1;s225 cab light high
+467;OUT_VL80_S225_CAB_LIGHT_LOW;bool-as-float;-;0/1;s225 cab light low
+468;OUT_VL80_S225_CAB_HEAT_2;bool-as-float;-;0/1;s225 cab heat 2
+469;OUT_VL80_S225_CAB_HEAT_3;bool-as-float;-;0/1;s225 cab heat 3
+470;OUT_VL80_S225_WHISTLE;bool-as-float;-;0/1;s225 whistle
+471;OUT_VL80_S225_TIFON;bool-as-float;-;0/1;s225 tifon
+472;OUT_VL80_S225_DOCS_LIGHT1;bool-as-float;-;0/1;s225 docs light1
+473;OUT_VL80_S225_DOCS_LIGHT2;bool-as-float;-;0/1;s225 docs light2
+474;OUT_VL80_S225_GREEN_LIGHT;bool-as-float;-;0/1;s225 green light
+480;OUT_VL80_S227_WITHOUT_PHASE_SPLITTER;bool-as-float;-;0/1;s227 without phase splitter
+481;OUT_VL80_S227_PHASE_SPLITTER;bool-as-float;-;0/1;s227 phase splitter
+482;OUT_VL80_S227_FAN1;bool-as-float;-;0/1;s227 fan1
+483;OUT_VL80_S227_FAN3;bool-as-float;-;0/1;s227 fan3
+484;OUT_VL80_S227_OILPUMP;bool-as-float;-;0/1;s227 oilpump
+485;OUT_VL80_S227_LOW_OIL_TEMPERATURE;bool-as-float;-;0/1;s227 low oil temperature
+486;OUT_VL80_S227_AUX_COMPRESSOR;bool-as-float;-;0/1;s227 aux compressor
+490;OUT_VL80_PANT_RELATIVE_HEIGHT;float;relative;0..1;pant relative height
+491;OUT_VL80_PANT_HEIGHT_M;float;m;physical;pant height m
+492;OUT_VL80_PANT_CONTACT;bool-as-float;-;0/1;Фактический контакт полоза с контактным проводом
+493;OUT_VL80_PANT_LINE_VOLTAGE_V;float;V;0+;Напряжение на токоприёмнике
+494;OUT_VL80_PANT_LINE_FREQUENCY_HZ;float;Hz;0+;Частота на токоприёмнике
+495;OUT_VL80_PANT_DRIVE_PRESSURE_MPA;float;MPa;0+;pant drive pressure mpa
