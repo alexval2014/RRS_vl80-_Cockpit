@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+
+	<!-- Вспомогательные машины -->
+	<Tumbler>
+		<Number>0</Number>
+		<InitState>0</InitState>
+	</Tumbler>
+
+	<!-- Фазоращепитель -->
+	<Tumbler>
+		<Number>1</Number>
+		<InitState>0</InitState>
+	</Tumbler>
+
+	<!-- Компрессоры -->
+	<Tumbler>
+		<Number>2</Number>
+		<InitState>0</InitState>
+	</Tumbler>
+
+	<!-- Вентилятор 1 -->
+	<Tumbler>
+		<Number>3</Number>
+		<InitState>0</InitState>
+	</Tumbler>
+
+	<!-- Вентилятор 2 -->
+	<Tumbler>
+		<Number>4</Number>
+		<InitState>0</InitState>
+	</Tumbler>
+
+	<!-- Вентилятор 3 -->
+	<Tumbler>
+		<Number>5</Number>
+		<InitState>0</InitState>
+	</Tumbler>
+
+	<!-- Вентилятор 4 -->
+	<Tumbler>
+		<Number>6</Number>
+		<InitState>0</InitState>
+	</Tumbler>
+
+	<!-- Сигнализация -->
+	<Tumbler>
+		<Number>7</Number>
+		<InitState>0</InitState>
+	</Tumbler>
+
+	<!-- Автоматическая подсыпка песка -->
+	<Tumbler>
+		<Number>8</Number>
+		<InitState>0</InitState>
+	</Tumbler>	
+
+</Config>
