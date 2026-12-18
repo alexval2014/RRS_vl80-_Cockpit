@@ -30,3 +30,6 @@
 - Не скрывать реальные измерения; устаревшие данные маркировать, диагностику отделять от допуска к управлению.
 - До 2026-12-22 включительно работать в Instant по распоряжению владельца от 2026-12-18; не повышать effort самостоятельно. Невыполнимые задачи фиксировать в docs/KNOWLEDGE_CORE/DEFERRED_TASKS.md с входами, блокером, критериями и рекомендуемой моделью. Даты уточнять у владельца при необходимости.
 - После рабочих коммитов актуализировать CURRENT_CONTEXT, AGENT_HANDOFF, AGENT_STATE и действующие реестры. Не считать импорт сборкой или приемкой. Не переносить статусы ZDS.
+
+## KC-01 / TRACK-01 — инженерная память RRS
+Читать DEVELOPMENT_STATUS.md, NEXT_TASK.md, CURRENT_CONTEXT.md и docs/KNOWLEDGE_CORE/INDEX.md при старте. После каждого технического коммита актуализировать трекеры, CHANGELOG.md, AGENT_HANDOFF.md, AGENT_STATE.json и затронутые реестры. См. docs/standards/ENGINEERING_MEMORY.md, BRANCHING_STRATEGY.md и ISSUE_DRIVEN_DEVELOPMENT.md. Не дублировать историю и не повышать статусы без доказательств. Документационные коммиты не требуют рекурсивных обновлений. PDF/DOCX по запросу, HUMAN_REFERENCE/INDEX.md. VALIDATION_CORE/INDEX.md — навигация испытаний.

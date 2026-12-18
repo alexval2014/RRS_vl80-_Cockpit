@@ -1,0 +1,3 @@
+id	claim	status	source
+RRS-C001	R5 исторически не прошел полноценную сборку	REPORTED	CURRENT_CONTEXT.md
+RRS-C002	Официальный TCP выбран целевой архитектурой	DECISION	AGENTS.md
