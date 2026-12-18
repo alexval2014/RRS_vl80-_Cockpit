@@ -1,0 +1,19 @@
+{
+  "repository": "alexval2014/RRS_vl80-_Cockpit",
+  "branch": "RRS_vl80_Cockpit",
+  "base_sha": "ac9c62e7cc5cd663a814fdc45cdc136416753564",
+  "date": "2026-12-19",
+  "task": "R5 archive restoration",
+  "status": "IN_PROGRESS",
+  "archive_branch": "archive/vl80s-r3-r5",
+  "inventory": {
+    "present": 164,
+    "total": 252,
+    "verified_complete": false
+  },
+  "build": "NOT_RUN",
+  "acceptance": "NOT_RUN",
+  "next": "Restore remaining files and audit manifest",
+  "recommended_effort": "Instant",
+  "deferred": "docs/KNOWLEDGE_CORE/DEFERRED_TASKS.md"
+}
