@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <!-- Electrical approximation retained from stage 6 donor model. -->
+        <Coeff>0.90</Coeff>
+        <InternalResistance>0.086</InternalResistance>
+
+        <!-- Documented efficiency used only for thermal loss calculation. -->
+        <Efficiency>0.99</Efficiency>
+    </Device>
+</Config>
