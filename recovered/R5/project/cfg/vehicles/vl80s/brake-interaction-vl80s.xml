@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <!-- ВУП1: 2.7–2.9 кгс/см² в ТМ.
+             Trip/Reset разделены как небольшой численный гистерезис. -->
+        <VUP1TripPressure>0.275</VUP1TripPressure>
+        <VUP1ResetPressure>0.290</VUP1ResetPressure>
+
+        <!-- ВУП2: отключение РТ при 1.3–1.5 кгс/см²,
+             повторное разрешение ниже 0.5 кгс/см². -->
+        <VUP2TripPressure>0.140</VUP2TripPressure>
+        <VUP2ResetPressure>0.050</VUP2ResetPressure>
+
+        <!-- ЭПВ1: замещение 1.5–1.8 кгс/см². -->
+        <SubstitutionTargetPressure>0.165</SubstitutionTargetPressure>
+
+        <!-- Численные коэффициенты потока, НЕ паспортные величины. -->
+        <SubstitutionFillCoeff>0.004</SubstitutionFillCoeff>
+        <KEBVentCoeff>0.003</KEBVentCoeff>
+    </Device>
+</Config>
