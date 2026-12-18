@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <InitialTemperatureC>20.0</InitialTemperatureC>
+        <AmbientTemperatureC>20.0</AmbientTemperatureC>
+
+        <!-- MODEL/CALIBRATION based on ~450 kg complete installation. -->
+        <HeatCapacityJPerK>180000.0</HeatCapacityJPerK>
+        <NaturalConductanceWPerK>30.0</NaturalConductanceWPerK>
+        <ForcedConductanceWPerK>650.0</ForcedConductanceWPerK>
+
+        <!-- Technical data gives 2 x 170 m3/min. -->
+        <NominalAirflowM3Min>340.0</NominalAirflowM3Min>
+
+        <AirDensityKgM3>1.20</AirDensityKgM3>
+        <AirCpJkgK>1005.0</AirCpJkgK>
+
+        <!-- Source diagnostic: outlet-air rise should not exceed ~10 C. -->
+        <OutletAirRiseLimitC>10.0</OutletAirRiseLimitC>
+
+        <WarningTemperatureC>120.0</WarningTemperatureC>
+        <CriticalTemperatureC>140.0</CriticalTemperatureC>
+        <ResetTemperatureC>100.0</ResetTemperatureC>
+
+        <CoolingRequiredLossW>5000.0</CoolingRequiredLossW>
+    </Device>
+</Config>
