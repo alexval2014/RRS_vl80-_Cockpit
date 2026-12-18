@@ -1,0 +1,55 @@
+{
+  "status": "BLOCKED_MISSING_CMAKE",
+  "first_blocker": "The launcher could not execute cmake; executable was not found in PATH.",
+  "resolved_cmake": null,
+  "configure_attempts": 1,
+  "build_attempts": 0,
+  "environment_repair_attempts": 0,
+  "dependencies_installed": false,
+  "stages": [
+    {
+      "stage": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/workspace/scratch/b257d0a640ca/r5_work/RRS_VL80S_R5_BUILD_CHECKPOINT/project",
+        "-B",
+        "/workspace/scratch/b257d0a640ca/r5_work/RRS_VL80S_R5_BUILD_CHECKPOINT/logs/build_attempt_01/build",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "launcher": [
+        "/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "exec \"$@\"",
+        "r5-launcher",
+        "cmake",
+        "-S",
+        "/workspace/scratch/b257d0a640ca/r5_work/RRS_VL80S_R5_BUILD_CHECKPOINT/project",
+        "-B",
+        "/workspace/scratch/b257d0a640ca/r5_work/RRS_VL80S_R5_BUILD_CHECKPOINT/logs/build_attempt_01/build",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "/workspace/scratch/b257d0a640ca/r5_work/RRS_VL80S_R5_BUILD_CHECKPOINT/project",
+      "started_utc": "2026-10-11T22:24:00.034313+00:00",
+      "ended_utc": "2026-10-11T22:24:00.043940+00:00",
+      "timeout_seconds": 60,
+      "timed_out": false,
+      "process_exit_code": 127,
+      "output_log": "configure.output.log"
+    },
+    {
+      "stage": "build",
+      "status": "NOT RUN",
+      "process_exit_code": null,
+      "reason": "configure did not succeed"
+    }
+  ],
+  "ctest": "NOT RUN: not invoked by this build runner",
+  "exit_code_note": "127 with missing executable is the Bash launcher code, not a CMake code"
+}
