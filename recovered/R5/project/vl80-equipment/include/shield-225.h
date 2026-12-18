@@ -96,6 +96,7 @@ public:
         {
             return 0.0f;
         }
+
         return static_cast<float>(tumbler[idx].getState());
     }
 
