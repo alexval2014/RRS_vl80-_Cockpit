@@ -1,0 +1,24 @@
+﻿ID;Name;Type;Unit;Range;Description
+500;OUT_VL80_ALSN_COIL_CODE;enum-as-float;-;0..3;Сырой код от приёмной катушки АЛСН
+501;OUT_VL80_ALSN_DECODED_CODE;enum-as-float;-;0..3;Код после дешифратора АЛСН
+502;OUT_VL80_ALSN_CARRIER_HZ;float;Hz;0+;Несущая частота сигнала АЛСН
+503;OUT_VL80_ALSN_NEXT_SIGNAL_DISTANCE_M;float;m;0+;Расстояние до следующего светофора
+504;OUT_VL80_LS_WHITE;bool-as-float;-;0/1;Белая лампа локомотивного светофора
+505;OUT_VL80_LS_RED;bool-as-float;-;0/1;Красная лампа локомотивного светофора
+506;OUT_VL80_LS_RED_YELLOW;bool-as-float;-;0/1;Красно-жёлтая лампа
+507;OUT_VL80_LS_YELLOW;bool-as-float;-;0/1;Жёлтая лампа
+508;OUT_VL80_LS_GREEN;bool-as-float;-;0/1;Зелёная лампа
+509;OUT_VL80_PSS;bool-as-float;-;0/1;Предварительная световая сигнализация
+510;OUT_VL80_EPK_KEY_INSERTED;bool-as-float;-;0/1;Ключ ЭПК физически вставлен
+511;OUT_VL80_EPK_KEY_ON;bool-as-float;-;0/1;Ключ ЭПК во включённом положении
+512;OUT_VL80_EPK_POWERED;bool-as-float;-;0/1;Удерживающая катушка ЭПК запитана
+513;OUT_VL80_EPK_WHISTLE;bool-as-float;-;0/1;Предупреждающий свисток ЭПК
+514;OUT_VL80_EPK_EMERGENCY_BRAKE;bool-as-float;-;0/1;Контакт автостопного экстренного торможения
+515;OUT_VL80_EPK_FL_FLOW_M3S;float;m3/s;signed;Поток ЭПК в питательную магистраль
+516;OUT_VL80_EPK_BP_FLOW_M3S;float;m3/s;signed;Поток ЭПК в тормозную магистраль
+517;OUT_VL80_RB;bool-as-float;-;0/1;РБ
+518;OUT_VL80_RBP;bool-as-float;-;0/1;РБП
+519;OUT_VL80_RBS;bool-as-float;-;0/1;РБС
+520;OUT_VL80_SPEEDOMETER_KMH;float;km/h;0+;Скорость, зарегистрированная 3СЛ-2М
+521;OUT_VL80_SPEEDOMETER_SHAFT_TURNS;float;turns;0+;Положение приводного вала скоростемера
+522;OUT_VL80_SPEEDOMETER_ARROW_REL;float;relative;0..1;Положение стрелки 3СЛ-2М
