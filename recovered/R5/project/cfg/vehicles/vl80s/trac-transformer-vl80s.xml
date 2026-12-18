@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <!-- ============================================================ -->
+        <!-- SOURCE: ОДЦЭ-5000/25Б, паспортные/ремонтные данные          -->
+        <!-- ============================================================ -->
+        <NominalPrimaryVoltage>25000.0</NominalPrimaryVoltage>
+        <RatedPrimaryPowerKVA>4485.0</RatedPrimaryPowerKVA>
+        <RatedPrimaryCurrent>179.4</RatedPrimaryCurrent>
+
+        <TractionFullVoltage>1218.0</TractionFullVoltage>
+        <TractionBaseVoltage>638.0</TractionBaseVoltage>
+        <RegulationSectionVoltage>145.0</RegulationSectionVoltage>
+        <RatedTractionCurrent>1750.0</RatedTractionCurrent>
+        <HourlyTractionCurrent>1840.0</HourlyTractionCurrent>
+
+        <!-- ОСН: нормальная ступень а4-х -->
+        <OwnNeedsVoltage>406.0</OwnNeedsVoltage>
+        <RatedOwnNeedsCurrent>550.0</RatedOwnNeedsCurrent>
+        <ReserveOwnNeedsCurrent>1000.0</ReserveOwnNeedsCurrent>
+
+        <!-- Средние измеренные сопротивления постоянному току, 15 C -->
+        <PrimaryResistanceOhm>0.73000</PrimaryResistanceOhm>
+        <TractionBaseResistanceOhm>0.00175</TractionBaseResistanceOhm>
+        <RegulationResistance1Ohm>0.00075</RegulationResistance1Ohm>
+        <RegulationResistance2Ohm>0.00140</RegulationResistance2Ohm>
+        <RegulationResistance3Ohm>0.00205</RegulationResistance3Ohm>
+        <RegulationResistance4Ohm>0.00260</RegulationResistance4Ohm>
+        <OwnNeedsResistanceOhm>0.00340</OwnNeedsResistanceOhm>
+
+        <!-- uк: контрольные точки из ремонтного руководства -->
+        <TractionUk203Percent>49.3</TractionUk203Percent>
+        <TractionUk348Percent>22.4</TractionUk348Percent>
+        <TractionUk493Percent>12.6</TractionUk493Percent>
+        <TractionUk638Percent>8.3</TractionUk638Percent>
+        <TractionUk783Percent>6.9</TractionUk783Percent>
+        <TractionUk928Percent>7.2</TractionUk928Percent>
+        <TractionUk1073Percent>7.8</TractionUk1073Percent>
+        <TractionUk1218Percent>8.7</TractionUk1218Percent>
+        <OwnNeedsUkPercent>2.7</OwnNeedsUkPercent>
+
+        <!-- Холостой ход / общие потери -->
+        <CoreLossNominalW>7000.0</CoreLossNominalW>
+        <CoreLoss29kVW>11000.0</CoreLoss29kVW>
+        <NoLoadCurrentPercent25kV>2.6</NoLoadCurrentPercent25kV>
+        <NoLoadCurrentPercent29kV>4.0</NoLoadCurrentPercent29kV>
+        <TotalLossNominalW>83000.0</TotalLossNominalW>
+
+        <!-- ============================================================ -->
+        <!-- MODEL / CALIBRATION: не заводские константы                  -->
+        <!-- ============================================================ -->
+        <!-- Эквивалентный cos(phi) тяговой ветви ВУ + ТЭД.              -->
+        <!-- Уточняется после runtime-проверки токов/напряжений.         -->
+        <TractionPowerFactor>0.90</TractionPowerFactor>
+
+        <!-- Приближение для агрегированной нагрузки собственных нужд.   -->
+        <OwnNeedsPowerFactor>0.79</OwnNeedsPowerFactor>
+
+        <!-- Ниже этого напряжения считаем ГВ/первичную сторону снятой. -->
+        <MinLivePrimaryVoltage>1000.0</MinLivePrimaryVoltage>
+
+
+        <!-- ============================================================ -->
+        <!-- STAGE 6.9B — SOURCE / PHYSICAL                              -->
+        <!-- ============================================================ -->
+        <!-- ОДЦЭ-5000/25Б: масса выемной части 5100 кг, масла 1300 кг, -->
+        <!-- общая масса 8000 кг.                                         -->
+        <OilMassKg>1300.0</OilMassKg>
+        <ActivePartMassKg>5100.0</ActivePartMassKg>
+        <TotalTransformerMassKg>8000.0</TotalTransformerMassKg>
+
+        <!-- 4ТТ-63/10: номинальная подача 63 м3/ч. -->
+        <NominalOilFlowM3h>63.0</NominalOilFlowM3h>
+
+        <!-- Номинальный расход воздуха через радиаторы трансформатора. -->
+        <NominalRadiatorAirflowM3Min>330.0</NominalRadiatorAirflowM3Min>
+
+        <!-- Сопротивления 6.9A относятся к контрольной температуре 15 C. -->
+        <WindingResistanceReferenceC>15.0</WindingResistanceReferenceC>
+        <!-- Физическая температурная поправка меди, 1/K. -->
+        <CopperAlphaPerK>0.00393</CopperAlphaPerK>
+
+        <!-- Эксплуатационные пределы температуры верхнего масла. -->
+        <OilContinuousLimitC>85.0</OilContinuousLimitC>
+        <OilShorttimeLimitC>95.0</OilShorttimeLimitC>
+
+        <!-- ============================================================ -->
+        <!-- STAGE 6.9B — MODEL / CALIBRATION                            -->
+        <!-- ============================================================ -->
+        <!-- Эти величины НЕ выдаются за заводские характеристики.       -->
+        <!-- Они задают lumped thermal network и подлежат runtime tuning. -->
+        <InitialTransformerTemperatureC>20.0</InitialTransformerTemperatureC>
+        <AmbientTemperatureC>20.0</AmbientTemperatureC>
+
+        <!-- Engineering defaults for mineral transformer oil. -->
+        <OilDensityKgM3>850.0</OilDensityKgM3>
+        <OilCpJkgK>1900.0</OilCpJkgK>
+
+        <!-- Эквивалентные тепловые ёмкости узлов, J/K. -->
+        <PrimaryWindingHeatCapacityJPerK>420000.0</PrimaryWindingHeatCapacityJPerK>
+        <TractionLeftHeatCapacityJPerK>360000.0</TractionLeftHeatCapacityJPerK>
+        <TractionRightHeatCapacityJPerK>360000.0</TractionRightHeatCapacityJPerK>
+        <OwnNeedsHeatCapacityJPerK>120000.0</OwnNeedsHeatCapacityJPerK>
+        <CoreHeatCapacityJPerK>1450000.0</CoreHeatCapacityJPerK>
+
+        <!-- Доли 1300 кг масла по lumped-узлам. Сумма должна быть 1.0. -->
+        <OilBulkFraction>0.65</OilBulkFraction>
+        <OilTopFraction>0.20</OilTopFraction>
+        <OilRadiatorFraction>0.15</OilRadiatorFraction>
+
+        <!-- Теплопроводности внутренних путей W/K. -->
+        <PrimaryToOilConductanceWPerK>950.0</PrimaryToOilConductanceWPerK>
+        <TractionToOilConductanceWPerK>800.0</TractionToOilConductanceWPerK>
+        <OwnNeedsToOilConductanceWPerK>240.0</OwnNeedsToOilConductanceWPerK>
+        <CoreToOilConductanceWPerK>520.0</CoreToOilConductanceWPerK>
+        <BulkTopNaturalConductanceWPerK>450.0</BulkTopNaturalConductanceWPerK>
+
+        <!-- Теплоотдача бака/радиаторов в окружающий воздух. -->
+        <TankNaturalUAWPerK>120.0</TankNaturalUAWPerK>
+        <RadiatorNaturalUAWPerK>70.0</RadiatorNaturalUAWPerK>
+        <RadiatorForcedUAWPerK>1750.0</RadiatorForcedUAWPerK>
+
+        <!-- Доля добавочных потерь, распределяемая по обмоткам. -->
+        <StrayToWindingsFraction>0.50</StrayToWindingsFraction>
+
+        <!-- Для устойчивости явного интегрирования тепловой сети. -->
+        <ThermalMaxSubstepS>0.50</ThermalMaxSubstepS>
+    </Device>
+</Config>
