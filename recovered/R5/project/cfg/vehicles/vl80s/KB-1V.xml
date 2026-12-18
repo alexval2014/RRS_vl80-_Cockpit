@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+	<Device>
+		<Order>2</Order>
+		<SubStepNum>1</SubStepNum>
+		<Solver>euler</Solver>
+
+		<eps>10.0</eps>
+		<S>2.5e-4</S>
+		<h>0.045</h>
+		<J>0.5</J>
+		<Mxx>32.5</Mxx>
+		<ip>6.2</ip>
+		<K_flow>30e-4</K_flow>
+	</Device>
+</Config>
