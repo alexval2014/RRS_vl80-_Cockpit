@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+	<Device>
+		<!-- Интервал времени переключения позиций -->
+		<SwitchTimeout>0.3</SwitchTimeout>
+		<!-- Скорость поворота тормозного вала -->
+		<BrakeShaftOmega>33.3</BrakeShaftOmega>
+		<!-- Максимальный угол поворота тормозного вала -->
+		<BrakeShaftMaxAngle>270.0</BrakeShaftMaxAngle>
+	</Device>
+
+	<!-- "0" -->
+	<BrakePos>
+		<Pos>0</Pos>
+		<Angle>0</Angle>
+	</BrakePos>
+
+	<!-- "П" -->
+	<BrakePos>
+		<Pos>1</Pos>
+		<Angle>20</Angle>
+	</BrakePos>
+
+	<!-- "ПТ" -->
+	<BrakePos>
+		<Pos>2</Pos>
+		<Angle>40</Angle>
+	</BrakePos>
+
+	<!-- "Т" -->
+	<BrakePos>
+		<Pos>3</Pos>
+		<Angle>60</Angle>
+	</BrakePos>
+
+</Config>
