@@ -126,6 +126,5 @@ void VL80s::stepBrakeInteractionOutput()
     analogSignal[OUT_VL80_COORD_RESERVED_837] = 0.0f;
 
     analogSignal[OUT_VL80_COORD_RESERVED_838] = 0.0f;
-
     analogSignal[OUT_VL80_COORD_RESERVED_839] = 0.0f;
 }
