@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <!-- 39 mechanical states over roughly 25..28 seconds full travel -->
+        <StepTime>0.70</StepTime>
+    </Device>
+</Config>
