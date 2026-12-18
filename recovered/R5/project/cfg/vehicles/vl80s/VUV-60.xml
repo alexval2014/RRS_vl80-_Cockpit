@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <Order>1</Order>
+        <SubStepNum>4</SubStepNum>
+        <Solver>rk4</Solver>
+
+        <!-- Номинальное действующее напряжение питания ВУВ -->
+        <InputVoltageRMS>175.0</InputVoltageRMS>
+
+        <!-- 8 x 0.0079 Ом: упрощённая последовательная цепь
+             главных полюсов восьми НБ-418К6. -->
+        <FieldResistance>0.0632</FieldResistance>
+
+        <!-- 8 x (Tf * Rf) при Tf=0.2 с, Rf=0.0079 Ом.
+             Это параметр модели, не отдельная паспортная L ВУВ. -->
+        <FieldInductance>0.01264</FieldInductance>
+
+        <!-- 20-минутный допустимый ток блока порядка 1300 А;
+             штатный БУРТ ограничивает ток возбуждения 1100 А. -->
+        <CurrentLimit>1300.0</CurrentLimit>
+    </Device>
+</Config>
