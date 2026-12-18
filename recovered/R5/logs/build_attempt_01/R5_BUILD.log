@@ -1,0 +1,20 @@
+R5 CONTROLLED BUILD: one configure attempt; one build only after success
+NO INSTALLS, NO RETRIES, NO ENVIRONMENT REPAIR
+CMAKE_RESOLVED: None
+
+STAGE: configure
+START_UTC: 2026-10-11T22:24:00.034313+00:00
+CWD: /workspace/scratch/b257d0a640ca/r5_work/RRS_VL80S_R5_BUILD_CHECKPOINT/project
+COMMAND: cmake -S /workspace/scratch/b257d0a640ca/r5_work/RRS_VL80S_R5_BUILD_CHECKPOINT/project -B /workspace/scratch/b257d0a640ca/r5_work/RRS_VL80S_R5_BUILD_CHECKPOINT/logs/build_attempt_01/build -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+LAUNCHER: /bin/bash --noprofile --norc -c 'exec "$@"' r5-launcher cmake -S /workspace/scratch/b257d0a640ca/r5_work/RRS_VL80S_R5_BUILD_CHECKPOINT/project -B /workspace/scratch/b257d0a640ca/r5_work/RRS_VL80S_R5_BUILD_CHECKPOINT/logs/build_attempt_01/build -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+TIMEOUT_SECONDS: 60
+----- BEGIN COMPLETE COMBINED OUTPUT -----
+r5-launcher: line 1: exec: cmake: not found
+
+----- END COMPLETE COMBINED OUTPUT -----
+PROCESS_EXIT_CODE: 127
+TIMED_OUT: False
+END_UTC: 2026-10-11T22:24:00.043923+00:00
+
+FINAL_STATUS: BLOCKED_MISSING_CMAKE
+FIRST_BLOCKER: The launcher could not execute cmake; executable was not found in PATH.
