@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <Order>2</Order>
+        <SubStepNum>8</SubStepNum>
+        <Solver>rk4</Solver>
+
+        <!-- SOURCE, NB-418K6 at +20 C:
+             armature 0.011 Ohm + additional poles/compensation 0.0119 Ohm. -->
+        <ArmatureCircuitResistance20>0.0229</ArmatureCircuitResistance20>
+        <ArmatureWindingResistance20>0.0110</ArmatureWindingResistance20>
+        <CommutationCompResistance20>0.0119</CommutationCompResistance20>
+        <Ra>0.0229</Ra>
+
+        <!-- SOURCE: six main-pole coils, without shunt, +20 C. -->
+        <MainFieldResistance20>0.0079</MainFieldResistance20>
+        <Rf>0.0079</Rf>
+
+        <!-- MODEL/CALIBRATION. Earlier stage Ta/Tf=0.20 was equivalent to
+             roughly these inductances around the 20 C resistance point. -->
+        <ArmatureInductanceH>0.00458</ArmatureInductanceH>
+        <FieldInductanceH>0.00158</FieldInductanceH>
+
+        <ResistanceReferenceTemperatureC>20.0</ResistanceReferenceTemperatureC>
+        <CopperTemperatureCoeff>0.00393</CopperTemperatureCoeff>
+
+        <!-- SOURCE/DERIVED: p=3 pole pairs, N=696 conductors,
+             a=3 parallel branch pairs => Ce = 696/(2*pi) ~= 110.727
+             for E = Ce * omega(rad/s) * Phi. -->
+        <EMFConstantPerFlux>110.727</EMFConstantPerFlux>
+
+        <!-- DERIVED calibration from 950 V / 820 A / 915 rpm and source hot
+             winding resistances. It is an effective electromechanical flux,
+             not a claim that the source's rounded Phi=0.08 Wb is wrong. -->
+        <FluxReferenceCurrentA>785.0</FluxReferenceCurrentA>
+        <FluxReferenceWb>0.08625</FluxReferenceWb>
+        <FluxCurveCurrentLimitA>1500.0</FluxCurveCurrentLimitA>
+        <TorqueCalibration>0.9867</TorqueCalibration>
+
+        <Unom>950.0</Unom>
+        <Inom>820.0</Inom>
+
+        <!-- SOURCE: normal and three VL80S field-weakening stages. -->
+        <NormalFieldCommand>0.96</NormalFieldCommand>
+        <OP1FieldCommand>0.70</OP1FieldCommand>
+        <OP2FieldCommand>0.52</OP2FieldCommand>
+        <OP3FieldCommand>0.43</OP3FieldCommand>
+
+        <!-- SOURCE: permanent field-shunt resistance of ROV/OPS family.
+             The 2021 NB-418K6 simulation used rsh=0.24 Ohm at nominal mode;
+             the VL80S resistor documentation gives R0-R3 ~0.294 Ohm at 20 C.
+             We use the actual VL80S resistor value here. -->
+        <PermanentFieldShuntOhm>0.294</PermanentFieldShuntOhm>
+
+        <!-- OP equivalent total shunts. OP1 is close to the source-backed
+             ~0.021 Ohm weakening branch. OP2/OP3 are MODEL equivalents that
+             reproduce 52/43 % around the hot field-resistance point. -->
+        <OP1EquivalentFieldShuntOhm>0.0253154</OP1EquivalentFieldShuntOhm>
+        <OP2EquivalentFieldShuntOhm>0.0117536</OP2EquivalentFieldShuntOhm>
+        <OP3EquivalentFieldShuntOhm>0.00818468</OP3EquivalentFieldShuntOhm>
+
+        <!-- SOURCE, ISh-95: >=2.2 mH to 100 A; about 1.5 mH at 520 A. -->
+        <IShInductanceLowCurrentH>0.0022</IShInductanceLowCurrentH>
+        <IShInductance520AH>0.0015</IShInductance520AH>
+
+        <!-- SOURCE. -->
+        <NominalSpeedRPM>915.0</NominalSpeedRPM>
+        <MaximumSpeedRPM>2040.0</MaximumSpeedRPM>
+
+        <!-- SOURCE: paper model gives ~7.8 kW average magnetic losses at
+             rated current/speed. Residual 3 kW is DERIVED from continuous
+             efficiency balance after hot copper and magnetic losses. -->
+        <MagneticLossNominalW>7800.0</MagneticLossNominalW>
+        <MechanicalStrayLossNominalW>3000.0</MechanicalStrayLossNominalW>
+
+        <!-- MODEL/CALIBRATION diagnostics only. No automatic trip. -->
+        <CommutationWarningLevel>0.85</CommutationWarningLevel>
+        <CurrentDerivativeScaleAperS>8000.0</CurrentDerivativeScaleAperS>
+        <FieldDerivativeScaleAperS>4000.0</FieldDerivativeScaleAperS>
+
+
+        <!-- Stage 6.10B: detailed NB-418K6 thermal + brush/collector model.
+             SOURCE anchors: 105 m3/min motor airflow, 165 mm H2O static pressure,
+             six brush holders x three split EG-61 brushes, 57 mm new brush height,
+             23 mm service threshold / 20 mm reject, 14.7 N per elementary brush,
+             ~3 V total brush-contact drop, collector diameter ~520 mm.
+             Thermal capacities/UA and wear multipliers are MODEL/CALIBRATION. -->
+        <ArmatureHeatCapacityJPerK>650000</ArmatureHeatCapacityJPerK>
+        <FieldHeatCapacityJPerK>350000</FieldHeatCapacityJPerK>
+        <CommutationHeatCapacityJPerK>220000</CommutationHeatCapacityJPerK>
+        <CollectorHeatCapacityJPerK>120000</CollectorHeatCapacityJPerK>
+        <BrushHeatCapacityJPerK>20000</BrushHeatCapacityJPerK>
+
+        <ArmatureForcedUAWPerK>140</ArmatureForcedUAWPerK>
+        <FieldForcedUAWPerK>90</FieldForcedUAWPerK>
+        <CommutationForcedUAWPerK>85</CommutationForcedUAWPerK>
+        <CollectorForcedUAWPerK>70</CollectorForcedUAWPerK>
+        <BrushForcedUAWPerK>35</BrushForcedUAWPerK>
+        <NominalMotorAirflowM3Min>105</NominalMotorAirflowM3Min>
+        <NominalStaticPressureMmH2O>165</NominalStaticPressureMmH2O>
+        <ThermalWarningTemperatureC>140</ThermalWarningTemperatureC>
+        <ThermalCriticalTemperatureC>170</ThermalCriticalTemperatureC>
+        <ThermalSubstepMaxS>0.25</ThermalSubstepMaxS>
+
+        <BrushNewHeightMm>57</BrushNewHeightMm>
+        <BrushServiceHeightMm>23</BrushServiceHeightMm>
+        <BrushRejectHeightMm>20</BrushRejectHeightMm>
+        <BrushPressureN>14.7</BrushPressureN>
+        <CollectorDiameterM>0.520</CollectorDiameterM>
+        <CollectorWearLimitMm>0.20</CollectorWearLimitMm>
+        <BrushContactDropNominalV>3.0</BrushContactDropNominalV>
+        <BrushWearMmPer10000Km>3.0</BrushWearMmPer10000Km>
+        <CollectorWearPerBrushWear>0.005</CollectorWearPerBrushWear>
+        <GearRatioForWear>4.19</GearRatioForWear>
+        <WheelRadiusForWearM>0.625</WheelRadiusForWearM>
+        <CommutationExtraLossAtRisk1W>6000</CommutationExtraLossAtRisk1W>
+
+        <!-- DCMotor::SERIES -->
+        <FieldMode>0</FieldMode>
+    </Device>
+</Config>
