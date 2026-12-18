@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+
+	<Common>
+		<!-- Зарядное давление, МПа -->
+		<ChargingPressure>0.52</ChargingPressure>
+		<!-- Начальное давление в ГР, МПа -->
+		<InitMainResPressure>0.0</InitMainResPressure>
+		<!-- Поезд без воздуха (1 - без воздуха, 0 - полностью заряженный) -->
+		<NoAir>1</NoAir>
+
+		<Title>ВЛ80с (резервом)</Title>
+		<Description>Грузовой электровоз переменного тока</Description>
+	</Common>
+
+	<Vehicle>
+		<ModuleDir>vl80</ModuleDir>
+		<Module>vl80s</Module>
+		<ModuleConfigDir>vl80s</ModuleConfigDir>
+		<ModuleConfig>vl80s</ModuleConfig>
+		<IsOrientationForward>1</IsOrientationForward>
+		<Count>1</Count>
+		<PayloadCoeff>1</PayloadCoeff>
+	</Vehicle>
+
+	<Vehicle>
+		<ModuleDir>vl80</ModuleDir>
+		<Module>vl80s</Module>
+		<ModuleConfigDir>vl80s</ModuleConfigDir>
+		<ModuleConfig>vl80s-inactive</ModuleConfig>
+		<IsOrientationForward>0</IsOrientationForward>
+		<Count>1</Count>
+		<PayloadCoeff>1</PayloadCoeff>
+	</Vehicle>
+
+</Config>
