@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <Order>1</Order>
+        <SubStepNum>4</SubStepNum>
+        <Solver>rk4</Solver>
+
+        <!-- Donor dynamics from RRS VL60 PhaseSplitter.
+             Same real machine family: NB-455A. -->
+        <Mmax>48.96</Mmax>
+        <s_kr>0.022</s_kr>
+        <U_nom>380.0</U_nom>
+        <omega0>157.08</omega0>
+        <Mxx>1.5</Mxx>
+        <J>0.02</J>
+        <omega_ready>141.4</omega_ready>
+        <k_eds>2.389</k_eds>
+
+        <!-- Minimum usable auxiliary supply. -->
+        <U_min_start>280.0</U_min_start>
+    </Device>
+</Config>
