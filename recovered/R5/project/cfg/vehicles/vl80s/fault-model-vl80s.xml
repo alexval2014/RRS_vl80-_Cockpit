@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <!-- Реальное реле 204 отключает ГВ при длительном нахождении
+             ЭКГ между позициями. Документированный диапазон 2–3 с. -->
+        <EKG204TripTimeS>2.5</EKG204TripTimeS>
+
+        <!-- Функциональный ток аварии ВУ, подаваемый в уже существующий БРД.
+             Он намеренно выше порога БРД=500 А. Это модельный ток КЗ. -->
+        <BRDShortFaultCurrentA>700.0</BRDShortFaultCurrentA>
+
+        <!-- Функциональный ток КЗ обмотки собственных нужд.
+             Он намеренно выше реле 113 = 3500 А. -->
+        <AuxWindingShortCurrentA>3700.0</AuxWindingShortCurrentA>
+
+        <!-- Функциональный ток тяжёлого КЗ первичной цепи.
+             Он намеренно выше РМТ=250 А. -->
+        <TransformerPrimaryShortCurrentA>300.0</TransformerPrimaryShortCurrentA>
+
+        <!-- По 16 fault bits в каждом слове. По умолчанию все исправно. -->
+        <StartupFaultWord0>0</StartupFaultWord0>
+        <StartupFaultWord1>0</StartupFaultWord1>
+        <StartupFaultWord2>0</StartupFaultWord2>
+        <StartupFaultWord3>0</StartupFaultWord3>
+    </Device>
+</Config>
