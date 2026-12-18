@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <MaxSpeedSetpointKmh>110.0</MaxSpeedSetpointKmh>
+        <PreliminaryForceTf>12.0</PreliminaryForceTf>
+
+        <LowSpeedOnKmh>35.0</LowSpeedOnKmh>
+        <LowSpeedOffKmh>40.0</LowSpeedOffKmh>
+        <LowSpeedDelay>1.0</LowSpeedDelay>
+        <LowSpeedDerate>0.65</LowSpeedDerate>
+
+        <ArmatureLimitNormal>830.0</ArmatureLimitNormal>
+        <ArmatureLimitHighSpeed>300.0</ArmatureLimitHighSpeed>
+        <HighSpeedBeginKmh>85.0</HighSpeedBeginKmh>
+        <HighSpeedFullKmh>95.0</HighSpeedFullKmh>
+
+        <FieldLimit>1100.0</FieldLimit>
+        <PTRampTime>1.5</PTRampTime>
+
+        <!-- Параметры функциональной PI-аппроксимации БУРТ.
+             Это не номиналы электронных кассет реального БУРТ-125. -->
+        <SpeedKp>14000.0</SpeedKp>
+        <SpeedKi>1800.0</SpeedKi>
+        <ForceControlRate>0.000006</ForceControlRate>
+        <ArmatureLimitRate>0.006</ArmatureLimitRate>
+        <FieldLimitRate>0.004</FieldLimitRate>
+    </Device>
+</Config>
