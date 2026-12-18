@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>RA3 BLOK Web Prototype</title>
+<style>
+    html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+    }
+
+    #stage {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1024px;
+        height: 768px;
+        transform-origin: center center;
+        background: #000;
+        user-select: none;
+    }
+
+    svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: #000;
+    }
+
+    .infoText { fill: #ffffff; font-weight: 700; font-size: 22px; }
+    .infoSmall { fill: #ffffff; font-weight: 700; font-size: 18px; }
+    .label { fill: #ffff00; font-size: 14px; font-weight: 700; }
+    .speedText { fill: #ffffff; font-size: 54px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+    .limitText { fill: #ff0000; font-size: 42px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+    .scaleText { fill: #ffffff; font-size: 19px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+    .pressureText { fill: #ffffff; font-size: 18px; font-weight: 700; text-anchor: middle; }
+    .pressureName { fill: #ffff00; font-size: 18px; font-weight: 700; text-anchor: middle; }
+    .border { fill: none; stroke: #353535; stroke-width: 1; }
+
+    #noSignalOverlay {
+        display: none;
+    }
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="blokSvg" viewBox="0 0 1024 768" aria-label="RA3 BLOK prototype">
+    <rect x="0" y="0" width="1024" height="768" fill="#000"/>
+
+    <!-- Верхняя информационная строка -->
+    <text class="label" x="50" y="32">КООРДИНАТА</text>
+    <text id="coord" class="infoText" x="32" y="64">125км 3пк 40м</text>
+
+    <text class="label" x="260" y="32">СТАНЦИЯ</text>
+    <text id="station" class="infoText" x="230" y="64">СТАНЦИЯ</text>
+
+    <text class="label" x="420" y="32">ВРЕМЯ</text>
+    <text id="clock" class="infoText" x="408" y="64">00:00:00</text>
+
+    <text class="label" x="30" y="112">КАНАЛ</text>
+    <text id="alsnFreq" class="infoText" x="30" y="143">25 Гц</text>
+
+    <text class="label" x="125" y="112">АЛСН</text>
+    <text id="alsnCode" class="infoText" x="122" y="143">З</text>
+
+    <text class="label" x="30" y="195">УСКОРЕНИЕ</text>
+    <text id="accel" class="infoText" x="45" y="226">+0.00</text>
+
+    <text class="label" x="28" y="285">ДО СВЕТОФОРА</text>
+    <text id="signalDistance" class="infoText" x="40" y="317">1250 м</text>
+
+    <text class="label" x="28" y="370">ЛИТЕР</text>
+    <text id="signalLiter" class="infoText" x="42" y="402">Н1</text>
+
+    <text class="label" x="28" y="455">ДО ОГР. СКОР.</text>
+    <text id="limitDistance" class="infoText" x="40" y="487">830 м</text>
+
+    <!-- Предупреждающие треугольники -->
+    <g id="vigTriangle" transform="translate(746 20)">
+        <polygon points="0,0 108,0 54,82" fill="none" stroke="#ffff00" stroke-width="5"/>
+        <circle cx="54" cy="31" r="8" fill="#ffff00"/>
+    </g>
+
+    <g id="tskbmTriangle" transform="translate(868 20)" opacity="0.20">
+        <polygon points="0,0 108,0 54,82" fill="none" stroke="#ff0000" stroke-width="5"/>
+        <text x="54" y="31" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">ТСКБМ</text>
+    </g>
+
+    <!-- Спидометр -->
+    <g id="speedometer"></g>
+
+    <!-- Направление -->
+    <g id="direction" transform="translate(235 520)">
+        <polygon id="dirTriangle" points="0,25 42,0 42,50" fill="#ffff00"/>
+    </g>
+
+    <!-- Давления -->
+    <g id="pressures"></g>
+
+    <!-- Нижняя информация -->
+    <text class="label" x="28" y="690">СЛЕДУЮЩАЯ ЦЕЛЬ</text>
+    <text id="targetType" class="infoSmall" x="30" y="722">СВЕТОФОР</text>
+
+    <text class="label" x="245" y="690">НАЗВАНИЕ</text>
+    <text id="targetName" class="infoSmall" x="247" y="722">Н1</text>
+
+    <text class="label" x="455" y="690">РАССТОЯНИЕ</text>
+    <text id="targetDistance" class="infoSmall" x="457" y="722">1250 м</text>
+
+    <!-- Экран отключён -->
+    <g id="powerOffOverlay" style="display:none">
+        <rect x="0" y="0" width="1024" height="768" fill="#000"/>
+    </g>
+
+    <!-- Потеря связи -->
+    <g id="noSignalOverlay">
+        <rect x="0" y="0" width="1024" height="768" fill="#000" opacity="0.94"/>
+        <rect x="265" y="260" width="494" height="225" fill="none" stroke="#ff0000" stroke-width="7"/>
+        <text x="512" y="350" text-anchor="middle" fill="#ff0000" font-size="38" font-weight="700">НЕТ СВЯЗИ</text>
+        <text x="512" y="404" text-anchor="middle" fill="#ffffff" font-size="22">RA3 / BLOK TELEMETRY</text>
+    </g>
+</svg>
+</div>
+
+<script>
+"use strict";
+
+// -----------------------------------------------------------------------------
+// Масштабирование 1024x768 под экран планшета с сохранением пропорций 4:3.
+// -----------------------------------------------------------------------------
+function fitStage() {
+    const stage = document.getElementById("stage");
+    const k = Math.min(window.innerWidth / 1024, window.innerHeight / 768);
+    stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+}
+window.addEventListener("resize", fitStage);
+fitStage();
+
+// -----------------------------------------------------------------------------
+// Геометрия спидометра.
+// 0 км/ч начинается снизу слева, 300 км/ч заканчивается снизу справа.
+// Рабочая дуга = 270°, разрыв снизу = 90°.
+// -----------------------------------------------------------------------------
+const svgNS = "http://www.w3.org/2000/svg";
+const speedGroup = document.getElementById("speedometer");
+
+const cx = 500;
+const cy = 365;
+const radius = 215;
+const maxSpeed = 300;
+const startAngle = 135;
+const sweepAngle = 270;
+
+function polar(cx, cy, r, deg) {
+    const a = deg * Math.PI / 180;
+    return {
+        x: cx + r * Math.cos(a),
+        y: cy + r * Math.sin(a)
+    };
+}
+
+function speedToAngle(v) {
+    v = Math.max(0, Math.min(maxSpeed, Number(v) || 0));
+    return startAngle + sweepAngle * (v / maxSpeed);
+}
+
+function makeLine(x1, y1, x2, y2, stroke, width) {
+    const el = document.createElementNS(svgNS, "line");
+    el.setAttribute("x1", x1);
+    el.setAttribute("y1", y1);
+    el.setAttribute("x2", x2);
+    el.setAttribute("y2", y2);
+    el.setAttribute("stroke", stroke);
+    el.setAttribute("stroke-width", width);
+    el.setAttribute("stroke-linecap", "round");
+    return el;
+}
+
+// Базовая белая дуга шкалы.
+function describeArc(cx, cy, r, startDeg, endDeg) {
+    const start = polar(cx, cy, r, startDeg);
+    const end = polar(cx, cy, r, endDeg);
+    const delta = ((endDeg - startDeg) % 360 + 360) % 360;
+    const large = delta > 180 ? 1 : 0;
+    return `M ${start.x} ${start.y} A ${r} ${r} 0 ${large} 1 ${end.x} ${end.y}`;
+}
+
+const baseArc = document.createElementNS(svgNS, "path");
+baseArc.setAttribute("d", describeArc(cx, cy, radius, startAngle, startAngle + sweepAngle));
+baseArc.setAttribute("fill", "none");
+baseArc.setAttribute("stroke", "#ffffff");
+baseArc.setAttribute("stroke-width", "2");
+speedGroup.appendChild(baseArc);
+
+// Деления и подписи через 20 км/ч.
+for (let speed = 0; speed <= 300; speed += 20) {
+    const angle = speedToAngle(speed);
+    const p1 = polar(cx, cy, radius - 28, angle);
+    const p2 = polar(cx, cy, radius + 2, angle);
+    speedGroup.appendChild(makeLine(p1.x, p1.y, p2.x, p2.y, "#ffffff", 2));
+
+    const pt = polar(cx, cy, radius - 60, angle);
+    const txt = document.createElementNS(svgNS, "text");
+    txt.setAttribute("x", pt.x);
+    txt.setAttribute("y", pt.y);
+    txt.setAttribute("class", "scaleText");
+    txt.textContent = speed;
+    speedGroup.appendChild(txt);
+}
+
+// Дуги ограничений.
+const nextLimitArc = document.createElementNS(svgNS, "path");
+nextLimitArc.setAttribute("fill", "none");
+nextLimitArc.setAttribute("stroke", "#ffff00");
+nextLimitArc.setAttribute("stroke-width", "12");
+nextLimitArc.setAttribute("stroke-linecap", "butt");
+speedGroup.appendChild(nextLimitArc);
+
+const currentLimitArc = document.createElementNS(svgNS, "path");
+currentLimitArc.setAttribute("fill", "none");
+currentLimitArc.setAttribute("stroke", "#ff0000");
+currentLimitArc.setAttribute("stroke-width", "12");
+currentLimitArc.setAttribute("stroke-linecap", "butt");
+speedGroup.appendChild(currentLimitArc);
+
+// Стрелка.
+const needle = makeLine(cx, cy, cx, cy - 196, "#0096ff", 17);
+needle.setAttribute("id", "needle");
+speedGroup.appendChild(needle);
+
+// Центральный круг.
+const hub = document.createElementNS(svgNS, "circle");
+hub.setAttribute("cx", cx);
+hub.setAttribute("cy", cy);
+hub.setAttribute("r", 55);
+hub.setAttribute("fill", "#0096ff");
+speedGroup.appendChild(hub);
+
+// Центральная скорость.
+const speedText = document.createElementNS(svgNS, "text");
+speedText.setAttribute("id", "speedValue");
+speedText.setAttribute("x", cx);
+speedText.setAttribute("y", cy - 2);
+speedText.setAttribute("class", "speedText");
+speedText.textContent = "0";
+speedGroup.appendChild(speedText);
+
+// Ограничение скорости.
+const limitText = document.createElementNS(svgNS, "text");
+limitText.setAttribute("id", "limitValue");
+limitText.setAttribute("x", cx);
+limitText.setAttribute("y", cy + 105);
+limitText.setAttribute("class", "limitText");
+limitText.textContent = "120";
+speedGroup.appendChild(limitText);
+
+// -----------------------------------------------------------------------------
+// Давления: три вертикальных индикатора 0.00...1.00 МПа.
+// -----------------------------------------------------------------------------
+const pressureGroup = document.getElementById("pressures");
+const pressureDefs = [
+    { key: "tc", name: "ТЦ", x: 770 },
+    { key: "tm", name: "ТМ", x: 850 },
+    { key: "ur", name: "УР", x: 930 }
+];
+
+for (const p of pressureDefs) {
+    const g = document.createElementNS(svgNS, "g");
+
+    const frame = document.createElementNS(svgNS, "rect");
+    frame.setAttribute("x", p.x);
+    frame.setAttribute("y", 185);
+    frame.setAttribute("width", 18);
+    frame.setAttribute("height", 365);
+    frame.setAttribute("fill", "none");
+    frame.setAttribute("stroke", "#ffffff");
+    frame.setAttribute("stroke-width", "2");
+    g.appendChild(frame);
+
+    const bar = document.createElementNS(svgNS, "rect");
+    bar.setAttribute("id", `bar_${p.key}`);
+    bar.setAttribute("x", p.x + 3);
+    bar.setAttribute("y", 547);
+    bar.setAttribute("width", 12);
+    bar.setAttribute("height", 0);
+    bar.setAttribute("fill", "#0096ff");
+    g.appendChild(bar);
+
+    const name = document.createElementNS(svgNS, "text");
+    name.setAttribute("x", p.x + 9);
+    name.setAttribute("y", 584);
+    name.setAttribute("class", "pressureName");
+    name.textContent = p.name;
+    g.appendChild(name);
+
+    const val = document.createElementNS(svgNS, "text");
+    val.setAttribute("id", `val_${p.key}`);
+    val.setAttribute("x", p.x + 9);
+    val.setAttribute("y", 611);
+    val.setAttribute("class", "pressureText");
+    val.textContent = "0,00";
+    g.appendChild(val);
+
+    pressureGroup.appendChild(g);
+}
+
+// -----------------------------------------------------------------------------
+// Состояние прибора.
+// Это уже соответствует будущему BLOK Telemetry v1.
+// -----------------------------------------------------------------------------
+let telemetry = {
+    displayOn: true,
+    speed: 87.4,
+    acceleration: 0.18,
+    currentLimit: 90,
+    nextLimit: 60,
+
+    pressureTM: 0.51,
+    pressureUR: 0.49,
+    pressureTC: 0.14,
+
+    reverser: 1,
+    vigilance: false,
+    tskbm: false,
+
+    railwayCoordinate: 125.340,
+    stationName: "ТЕМРЮК",
+
+    alsnCode: 3,
+    alsnFrequency: 25,
+
+    nextSignalLiter: "Н1",
+    nextSignalDistance: 1250,
+    nextLimitDistance: 830,
+
+    connected: true
+};
+
+let lastPacketTime = performance.now();
+
+function formatCoord(kmValue) {
+    if (!Number.isFinite(kmValue) || kmValue <= 0)
+        return "0км 0пк 0м";
+
+    const km = Math.trunc(kmValue);
+    const metres = Math.round((kmValue - km) * 1000);
+    const pk = Math.trunc(metres / 100);
+    const m = Math.trunc((metres - pk * 100) / 10) * 10;
+    return `${km}км ${pk}пк ${m}м`;
+}
+
+function alsnCodeText(code) {
+    switch (Number(code)) {
+        case 1: return "КЖ";
+        case 2: return "Ж";
+        case 3: return "З";
+        default: return "Б";
+    }
+}
+
+function setPressure(key, value) {
+    const v = Math.max(0, Math.min(1, Number(value) || 0));
+    const maxHeight = 359;
+    const h = maxHeight * v;
+    const bar = document.getElementById(`bar_${key}`);
+    bar.setAttribute("y", 547 - h);
+    bar.setAttribute("height", h);
+    document.getElementById(`val_${key}`).textContent = v.toFixed(2).replace(".", ",");
+}
+
+function updateLimitArcs(cur, next) {
+    cur = Math.max(0, Math.min(300, Number(cur) || 0));
+    next = Math.max(0, Math.min(300, Number(next) || 0));
+
+    // Красная дуга показывает область от текущего ограничения к верхнему краю шкалы.
+    currentLimitArc.setAttribute("d",
+        describeArc(cx, cy, radius - 9, speedToAngle(cur), startAngle + sweepAngle));
+
+    // Желтая дуга показывает переход от следующего ограничения к текущему,
+    // если следующее ограничение ниже текущего.
+    if (next < cur) {
+        nextLimitArc.style.display = "";
+        nextLimitArc.setAttribute("d",
+            describeArc(cx, cy, radius - 9, speedToAngle(next), speedToAngle(cur)));
+    } else {
+        nextLimitArc.style.display = "none";
+    }
+}
+
+function render() {
+    document.getElementById("coord").textContent =
+        formatCoord(Number(telemetry.railwayCoordinate));
+
+    document.getElementById("station").textContent =
+        telemetry.stationName || "—";
+
+    document.getElementById("accel").textContent =
+        `${Number(telemetry.acceleration) >= 0 ? "+" : ""}${Number(telemetry.acceleration || 0).toFixed(2)}`;
+
+    document.getElementById("alsnFreq").textContent =
+        `${Math.round(Number(telemetry.alsnFrequency) || 0)} Гц`;
+
+    document.getElementById("alsnCode").textContent =
+        alsnCodeText(telemetry.alsnCode);
+
+    document.getElementById("signalDistance").textContent =
+        `${Math.max(0, Math.round(Number(telemetry.nextSignalDistance) || 0))} м`;
+
+    document.getElementById("signalLiter").textContent =
+        telemetry.nextSignalLiter || "—";
+
+    document.getElementById("limitDistance").textContent =
+        `${Math.max(0, Math.round(Number(telemetry.nextLimitDistance) || 0))} м`;
+
+    document.getElementById("targetType").textContent = "СВЕТОФОР";
+    document.getElementById("targetName").textContent =
+        telemetry.nextSignalLiter || "—";
+    document.getElementById("targetDistance").textContent =
+        `${Math.max(0, Math.round(Number(telemetry.nextSignalDistance) || 0))} м`;
+
+    const speed = Math.max(0, Math.min(300, Number(telemetry.speed) || 0));
+    document.getElementById("speedValue").textContent = String(Math.round(speed));
+    document.getElementById("limitValue").textContent =
+        String(Math.round(Number(telemetry.currentLimit) || 0));
+
+    const angle = speedToAngle(speed);
+    needle.setAttribute("transform", `rotate(${angle + 90} ${cx} ${cy})`);
+
+    updateLimitArcs(telemetry.currentLimit, telemetry.nextLimit);
+
+    setPressure("tm", telemetry.pressureTM);
+    setPressure("ur", telemetry.pressureUR);
+    setPressure("tc", telemetry.pressureTC);
+
+    document.getElementById("vigTriangle").style.opacity =
+        telemetry.vigilance ? "1" : "0.22";
+
+    document.getElementById("tskbmTriangle").style.opacity =
+        telemetry.tskbm ? "1" : "0.20";
+
+    const dir = document.getElementById("dirTriangle");
+    if (Number(telemetry.reverser) > 0) {
+        dir.setAttribute("points", "0,25 42,0 42,50");
+        dir.style.opacity = "1";
+    } else if (Number(telemetry.reverser) < 0) {
+        dir.setAttribute("points", "42,25 0,0 0,50");
+        dir.style.opacity = "1";
+    } else {
+        dir.style.opacity = "0.15";
+    }
+
+    document.getElementById("powerOffOverlay").style.display =
+        telemetry.displayOn ? "none" : "";
+
+    document.getElementById("noSignalOverlay").style.display =
+        telemetry.connected ? "none" : "";
+}
+
+// -----------------------------------------------------------------------------
+// Мигание скорости при приближении к ограничению:
+// исходный Qt-код начинает мигать при limit - speed <= 3 км/ч.
+// -----------------------------------------------------------------------------
+let blink = true;
+setInterval(() => {
+    const nearLimit =
+        (Number(telemetry.currentLimit) - Math.round(Number(telemetry.speed))) <= 3;
+
+    if (nearLimit) {
+        blink = !blink;
+        document.getElementById("speedValue").style.opacity = blink ? "1" : "0";
+    } else {
+        document.getElementById("speedValue").style.opacity = "1";
+        blink = true;
+    }
+}, 500);
+
+// Часы.
+setInterval(() => {
+    document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString("ru-RU", {hour12:false});
+}, 250);
+
+// -----------------------------------------------------------------------------
+// Приём данных.
+// Когда появится ESP32, достаточно вызвать applyTelemetry(parsedJson)
+// из WebSocket onmessage.
+// -----------------------------------------------------------------------------
+function applyTelemetry(data) {
+    telemetry = {...telemetry, ...data};
+    telemetry.connected = true;
+    lastPacketTime = performance.now();
+    render();
+}
+
+// Контроль пропадания потока.
+setInterval(() => {
+    if ((performance.now() - lastPacketTime) > 1200) {
+        // В DEMO_MODE не выключаем связь автоматически.
+        if (!window.DEMO_MODE) {
+            telemetry.connected = false;
+            render();
+        }
+    }
+}, 250);
+
+// -----------------------------------------------------------------------------
+// Демонстрационный режим.
+// Для реальной работы ESP32 установит DEMO_MODE=false и будет кормить JSON.
+// -----------------------------------------------------------------------------
+window.DEMO_MODE = true;
+
+let demoT = 0;
+setInterval(() => {
+    if (!window.DEMO_MODE) return;
+
+    demoT += 0.10;
+
+    const speed = 74 + 18 * Math.sin(demoT * 0.55);
+    const brake = 0.08 + 0.10 * (0.5 + 0.5 * Math.sin(demoT * 0.4));
+
+    applyTelemetry({
+        speed,
+        acceleration: 0.18 * Math.cos(demoT * 0.55),
+        pressureTM: 0.50 + 0.01 * Math.sin(demoT * 0.30),
+        pressureUR: 0.49 + 0.012 * Math.sin(demoT * 0.28),
+        pressureTC: brake,
+        currentLimit: 90,
+        nextLimit: 60,
+        nextSignalDistance: Math.max(0, 1250 - demoT * 4),
+        nextLimitDistance: Math.max(0, 830 - demoT * 4),
+        railwayCoordinate: 125.340 + demoT * 0.00035
+    });
+}, 100);
+
+render();
+</script>
+</body>
+</html>
