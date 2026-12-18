@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <!-- Численная задержка перевода силовых переключателей 49/50. -->
+        <SwitchTime>0.40</SwitchTime>
+    </Device>
+</Config>
