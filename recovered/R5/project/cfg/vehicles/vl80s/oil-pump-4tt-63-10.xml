@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <!-- 6.9D: rotor speed + immersed-motor winding temperature -->
+        <Order>2</Order>
+        <SubStepNum>4</SubStepNum>
+        <Solver>rk4</Solver>
+
+        <!-- SOURCE: 4TT-63/10 / A42-4 -->
+        <U_nom>380.0</U_nom>
+        <U_min>280.0</U_min>
+        <U_max>460.0</U_max>
+        <rpm_sync>1500.0</rpm_sync>
+        <rpm_nom>1410.0</rpm_nom>
+        <shaft_power_nom_w>2200.0</shaft_power_nom_w>
+        <current_nom_a>7.5</current_nom_a>
+        <efficiency_nom>0.55</efficiency_nom>
+        <phase_resistance_20_ohm>1.74</phase_resistance_20_ohm>
+        <copper_alpha>0.00393</copper_alpha>
+
+        <flow_nom_m3h>63.0</flow_nom_m3h>
+        <head_nom_m>10.0</head_nom_m>
+        <oil_temp_min_c>-15.0</oil_temp_min_c>
+        <oil_temp_max_c>85.0</oil_temp_max_c>
+        <cold_start_forbidden_c>-30.0</cold_start_forbidden_c>
+
+        <!-- MODEL/CALIBRATION: source set does not provide the complete
+             locked-rotor current/torque curve or rotor inertia. -->
+        <locked_rotor_current_a>45.0</locked_rotor_current_a>
+        <torque_overload_factor>2.0</torque_overload_factor>
+        <rotor_inertia_kgm2>0.12</rotor_inertia_kgm2>
+        <bearing_friction_nms>0.001</bearing_friction_nms>
+
+        <!-- MODEL/CALIBRATION: viscosity influence. Anchors in code use
+             transformer-oil reference values around -30/+20/+50 C. -->
+        <oil_density_kgm3>850.0</oil_density_kgm3>
+        <viscosity_reference_cst>8.0</viscosity_reference_cst>
+        <viscosity_torque_exponent>0.20</viscosity_torque_exponent>
+        <viscosity_flow_sensitivity>0.35</viscosity_flow_sensitivity>
+
+        <ready_speed_ratio>0.90</ready_speed_ratio>
+        <ready_flow_ratio>0.75</ready_flow_ratio>
+
+        <!-- MODEL/CALIBRATION: immersed-motor thermal lump. -->
+        <motor_thermal_capacity_j_per_k>70000.0</motor_thermal_capacity_j_per_k>
+        <motor_to_oil_ua_w_per_k>120.0</motor_to_oil_ua_w_per_k>
+    </Device>
+</Config>
