@@ -20,3 +20,5 @@ DOC-01b2c: pantograph, reactors, line contactor and PowerUnit source cards. PANT
 DOC-01b2d: GV ProtectiveDevice integration, LK permission, effective reactor XML and two-group traction path documented. Core GV internals and runtime OPEN. Next DOC-01b3: control circuits.
 
 DOC-01b3a: control supply and inter-apparatus wire map, 11 zero placeholders, K_rect XML not read by Shield_210::load_config. Next DOC-01b3b: shields 215/216/223/224 and KM. No code change.
+
+DOC-01b3b1: shields 215/216/223/224 source wire tables and keyboard behavior. Next DOC-01b3b2: KM-84 implementation and configuration. Runtime OPEN; documentation only.
