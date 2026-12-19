@@ -10,6 +10,7 @@
 #include "vl80-line-contactor.h"
 #include "vl80-protection-unit.h"
 #include "vl80-vuv60.h"
+#include "vl80-sme-signals.h"
 
 #include <automatic-train-stop.h>
 #include <physics.h>
@@ -291,19 +292,25 @@ bool VL80s::stepRheostaticBrake(const double &t,
     }
 
     const bool local_master =
-        km->isReversHandle();
+        brake_pair_role == 1 && km->isReversHandle();
 
     const bool paired_section_connected =
-        sme_fwd->isConnected() ||
-        sme_bwd->isConnected();
+        sme_bwd->isConnected() &&
+        sme_bwd->getSignal(SME_RT_PAIR_PORT) == 1.0;
+    const bool pair_acknowledged = paired_section_connected &&
+        sme_bwd->getSignal(SME_RT_PAIR_ACK) == 1.0;
+    // Independent RT permission; do not require a second active EPK key.
+    const bool rt_permission = !emergency_brake_request &&
+        (local_master ? epk->isKeyOn() && pair_acknowledged :
+         brake_pair_role == 2 && !km->isReversHandle() &&
+         paired_section_connected &&
+         sme_bwd->getSignal(SME_BRAKE_CMD_TTL) == 1.0);
 
     rheostatic_brake_available =
         brake_cmd_valid &&
         main_switch->getState() &&
         brake_interaction->isRheostaticPneumaticInterlockOK() &&
-        (local_master
-         ? paired_section_connected
-         : (brake_pair_role == 2));
+        rt_permission;
 
     // ----------------------------------------------------------
     // РПТ1..РПТ4 / РТВ2 / РТВ1.
@@ -477,8 +484,7 @@ bool VL80s::stepRheostaticBrake(const double &t,
     const bool bp_released =
         brakepipe->getPressure() > 0.28;
 
-    const bool epk_interlock =
-        epk->isKeyOn();
+    const bool epk_interlock = rt_permission;
 
     const bool oil_ok =
         oil_pump_command ||

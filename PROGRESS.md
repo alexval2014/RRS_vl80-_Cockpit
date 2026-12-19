@@ -47,3 +47,7 @@ KLUB-05.6c partial: RT source selects only a unique connected neighbor; two conn
 ## KLUB-05.6c/d
 
 KLUB-05.6c/d: rear-to-rear simulator pairing convention implemented via exchanged port flag; commands accepted only on paired rear connector; ACK and feedback only toward accepted source. ACK is not actual brake confirmation or freshness guarantee. Physical convention, stale feedback on reconnect, RT local EPK gate, build/runtime remain OPEN.
+
+## KLUB-05.6d1
+
+KLUB-05.6d1: RT power circuit uses explicit role, rear pair and ACK on master; follower requires live rear command, no local reverser, local emergency contact clear, not local EPK key. Existing pneumatic/electrical protections retained. ACK freshness across reconnect not solved; pneumatic substitution and inactive EPK contact behavior require runtime validation. Build deferred.
