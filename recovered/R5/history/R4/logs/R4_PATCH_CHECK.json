@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "method": "apply patch to disposable R3 files, compare nine outputs byte-for-byte",
+  "files": [
+    "tests/CMakeLists.txt",
+    "tests/README.md",
+    "tests/native_behavior.cpp",
+    "tests/prepare_native_fragments.py",
+    "tests/qt_wire_behavior.cpp",
+    "tests/run_checks.py",
+    "tests/source_contract.py",
+    "tests/test_project_contracts.py",
+    "tools/rrs-wire-reference/rrs_uncompressed_codec.py"
+  ]
+}

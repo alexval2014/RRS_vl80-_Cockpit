@@ -1,0 +1,34 @@
+{
+  "status": "PARTIAL_PASS",
+  "project_tests": {
+    "status": "PASS",
+    "count": 15,
+    "log": "project_contracts_final.txt"
+  },
+  "python_codec": {
+    "status": "PASS",
+    "count": 37,
+    "log": "python_wire_codec.txt"
+  },
+  "native_test_compile": {
+    "status": "PASS",
+    "attempts": 1,
+    "log": "native_test_compile.txt",
+    "scope": "standalone test executable, not RRS build"
+  },
+  "native_behavior": {
+    "status": "PASS",
+    "assertions": 665,
+    "td_combinations": 256,
+    "log": "native_behavior.txt",
+    "limit": "extracted current C++ fragments with test doubles"
+  },
+  "final_generated_fragments_identical_to_compiled_inputs": true,
+  "cmake_configure": "NOT RUN: cmake unavailable in PATH",
+  "ctest": "NOT RUN: ctest unavailable in PATH",
+  "qt_wire_behavior": "NOT RUN: ready Qt runtime unavailable; no installation attempted",
+  "msvc_windows": "NOT RUN",
+  "full_project_build": "NOT RUN",
+  "live_rrs_wt32": "NOT RUN",
+  "first_run_issue": "New lexer mistook ordinary string ending R for raw string; fixed token recognition, added two tests, reran affected group successfully. Initial log retained."
+}

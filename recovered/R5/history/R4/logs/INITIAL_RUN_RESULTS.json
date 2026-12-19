@@ -1,0 +1,100 @@
+{
+  "status": "FAIL",
+  "utc": "2026-10-11T22:12:40.740691+00:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "compiler": "/usr/bin/c++",
+  "cmake_in_path": null,
+  "ctest_in_path": null,
+  "results": [
+    {
+      "name": "project_contracts",
+      "status": "FAIL",
+      "returncode": 1,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/workspace/scratch/b257d0a640ca/r4_work/RRS_VL80S_R4_PROJECT_TESTS/project/tests",
+        "-p",
+        "test_project_contracts.py",
+        "-v"
+      ]
+    },
+    {
+      "name": "python_wire_codec",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/workspace/scratch/b257d0a640ca/r4_work/RRS_VL80S_R4_PROJECT_TESTS/project/tools/rrs-wire-reference/tests",
+        "-v"
+      ]
+    },
+    {
+      "name": "extract_production_fragments",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/b257d0a640ca/r4_work/RRS_VL80S_R4_PROJECT_TESTS/project/tests/prepare_native_fragments.py",
+        "--project",
+        "/workspace/scratch/b257d0a640ca/r4_work/RRS_VL80S_R4_PROJECT_TESTS/project",
+        "--output",
+        "/workspace/scratch/b257d0a640ca/r4_run_01/generated"
+      ]
+    },
+    {
+      "name": "native_test_compile",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_GLIBCXX_ASSERTIONS",
+        "-I/workspace/scratch/b257d0a640ca/r4_run_01/generated",
+        "-I/workspace/scratch/b257d0a640ca/r4_work/RRS_VL80S_R4_PROJECT_TESTS/project/vl80-equipment/include",
+        "/workspace/scratch/b257d0a640ca/r4_work/RRS_VL80S_R4_PROJECT_TESTS/project/tests/native_behavior.cpp",
+        "-o",
+        "/workspace/scratch/b257d0a640ca/r4_run_01/native_behavior"
+      ]
+    },
+    {
+      "name": "native_behavior",
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "/workspace/scratch/b257d0a640ca/r4_run_01/native_behavior"
+      ]
+    },
+    {
+      "name": "cmake_configure_and_ctest",
+      "status": "NOT RUN",
+      "reason": "not invoked by this bounded runner"
+    },
+    {
+      "name": "qt_wire_behavior",
+      "status": "NOT RUN",
+      "reason": "run this separately with the Qt6 CMake target"
+    },
+    {
+      "name": "full_rrs_build",
+      "status": "NOT RUN",
+      "reason": "outside R4 local checks"
+    },
+    {
+      "name": "live_rrs_wt32",
+      "status": "NOT RUN",
+      "reason": "no running simulator/hardware session"
+    }
+  ]
+}
