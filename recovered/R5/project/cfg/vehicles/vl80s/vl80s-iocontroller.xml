@@ -1,0 +1,543 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Config>
+  <Common>
+    <CabinesNum>1</CabinesNum>
+  </Common>
+  <Control>
+    <ID>100</ID>
+    <Name>Токоприемники</Name>
+    <Description>Общие цепи токоприемников</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_U</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+    <ObjectNameCab1>Cab1_Tumbler_Pnt</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>101</ID>
+    <Name>Токоприемник передний</Name>
+    <Description>Передний токоприемник</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_I</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+    <ObjectNameCab1>Cab1_Tumbler_Pnt1</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>102</ID>
+    <Name>Токоприемник задний</Name>
+    <Description>Задний токоприемник</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_O</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+    <ObjectNameCab1>Cab1_Tumbler_Pnt2</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>103</ID>
+    <Name>ГВ</Name>
+    <Description>Цепь включения/отключения ГВ</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_P</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+    <ObjectNameCab1>Cab1_Tumbler_GVonoff</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>104</ID>
+    <Name>Возврат защиты ГВ</Name>
+    <Description>Кнопка включения ГВ/возврата защиты</Description>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_K</KeyName>
+    <ObjectNameCab1>Cab1_Tumbler_GVon</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>113</ID>
+    <Name>Цепи управления</Name>
+    <Description>Цепи управления КМ</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_J</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+    <ObjectNameCab1>Cab1_Tumbler_CU</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>115</ID>
+    <Name>Прожектор тусклый</Name>
+    <Description>Тусклый прожектор</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_H</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+    <ObjectNameCab1>Cab1_Tumbler_PRG1</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>114</ID>
+    <Name>Прожектор яркий</Name>
+    <Description>Яркий прожектор</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_H</KeyName>
+    <KeyModOnName>Alt</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+    <ObjectNameCab1>Cab1_Tumbler_PRG2</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>169</ID>
+    <Name>Вспомогательные машины</Name>
+    <Description>Общий тумблер вспомогательных машин ВЛ80С</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_T</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
+  <Control>
+    <ID>105</ID>
+    <Name>Фазорасщепитель</Name>
+    <Description>Пуск ФР, кнопка с возвратом</Description>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_F</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <ObjectNameCab1>Cab1_Tumbler_FR</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>106</ID>
+    <Name>Компрессоры</Name>
+    <Description>Тумблер компрессоров</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_5</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+    <ObjectNameCab1>Cab1_Tumbler_MK</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>107</ID>
+    <Name>МВ1</Name>
+    <Description>Пуск МВ1, кнопка с возвратом</Description>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_1</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <ObjectNameCab1>Cab1_Tumbler_MV1</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>108</ID>
+    <Name>МВ2</Name>
+    <Description>Пуск МВ2, кнопка с возвратом</Description>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_2</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <ObjectNameCab1>Cab1_Tumbler_MV2</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>109</ID>
+    <Name>МВ3</Name>
+    <Description>Пуск МВ3, кнопка с возвратом</Description>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_3</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <ObjectNameCab1>Cab1_Tumbler_MV3</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>110</ID>
+    <Name>МВ4</Name>
+    <Description>Пуск МВ4, кнопка с возвратом</Description>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_4</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <ObjectNameCab1>Cab1_Tumbler_MV4</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>175</ID>
+    <Name>Сигнализация</Name>
+    <Type>Toggle</Type>
+    <value1>0</value1>
+    <KeyName>KEY_6</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+    <ObjectNameCab1>VL80_SignalLights</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>156</ID>
+    <Name>Автоматическая подача песка</Name>
+    <Description>Тумблер автопеска</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_7</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
+  <Control>
+    <ID>174</ID>
+    <Name>Локомотивная сигнализация</Name>
+    <Description>Питание/разрешение локомотивной сигнализации</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+  </Control>
+  <Control>
+    <ID>161</ID>
+    <Name>Проверка АЛСН</Name>
+    <Description>Тумблер проверки АЛСН</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+  </Control>
+  <Control>
+    <ID>120</ID>
+    <Name>Правый хвостовой/буферный фонарь</Name>
+    <Description>Правый фонарь</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+  </Control>
+  <Control>
+    <ID>119</ID>
+    <Name>Левый хвостовой/буферный фонарь</Name>
+    <Description>Левый фонарь</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+  </Control>
+  <Control>
+    <ID>118</ID>
+    <Name>Освещение приборов</Name>
+    <Description>Подсветка измерительных приборов</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_L</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
+  <Control>
+    <ID>160</ID>
+    <Name>Освещение ходовой части</Name>
+    <Description>Освещение тележек</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+  </Control>
+  <Control>
+    <ID>117</ID>
+    <Name>Освещение кабины яркое</Name>
+    <Description>Яркое освещение кабины</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_K</KeyName>
+    <KeyModOnName>Alt</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
+  <Control>
+    <ID>116</ID>
+    <Name>Освещение кабины тусклое</Name>
+    <Description>Тусклое освещение кабины</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_K</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
+  <Control>
+    <ID>159</ID>
+    <Name>Обогрев кабины 2 печи</Name>
+    <Description>Первая группа обогрева</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+  </Control>
+  <Control>
+    <ID>170</ID>
+    <Name>Обогрев кабины 3 печи</Name>
+    <Description>Вторая группа обогрева</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+  </Control>
+  <Control>
+    <ID>171</ID>
+    <Name>Освещение документов 1</Name>
+    <Description>Первая группа</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+  </Control>
+  <Control>
+    <ID>172</ID>
+    <Name>Освещение документов 2</Name>
+    <Description>Вторая группа</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+  </Control>
+  <Control>
+    <ID>173</ID>
+    <Name>Зеленое освещение</Name>
+    <Description>Служебное зеленое освещение</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+  </Control>
+  <Control>
+    <ID>124</ID>
+    <Name>Реверсивная рукоятка КМ-84</Name>
+    <Description>Вставка/извлечение</Description>
+    <Type>Toggle</Type>
+    <value1>1.0</value1>
+    <KeyName>KEY_W</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+    <ObjectNameCab1>Cab1_Pult_Revers_Holder</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>128</ID>
+    <Name>Реверсивный вал КМ-84</Name>
+    <Description>0..5</Description>
+    <Type>Switcher</Type>
+    <value1>1.0</value1>
+    <KeyNameInc>KEY_W</KeyNameInc>
+    <KeyNameDec>KEY_S</KeyNameDec>
+    <NumPositions>6</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>5</MaxValue>
+    <PositionsNames>ППН,0,ППВ,ОП1,ОП2,ОП3</PositionsNames>
+    <ObjectNameCab1>Cab1_revers_axis</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>129</ID>
+    <Name>Главный вал КМ-84</Name>
+    <Description>БВ,0,АВ,РВ,ФВ,ФП,РП,АП</Description>
+    <Type>Switcher</Type>
+    <value1>1.0</value1>
+    <KeyNameInc>KEY_A</KeyNameInc>
+    <KeyNameDec>KEY_D</KeyNameDec>
+    <NumPositions>8</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>7</MaxValue>
+    <PositionsNames>БВ,0,АВ,РВ,ФВ,ФП,РП,АП</PositionsNames>
+    <SpringReturnLow>0</SpringReturnLow>
+    <SpringReturnHigh>7</SpringReturnHigh>
+    <ResetKey>KEY_D</ResetKey>
+    <ResetModkey>Ctrl</ResetModkey>
+    <PositionForReset>1</PositionForReset>
+    <ObjectNameCab1>Cab1_Kontroller</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>168</ID>
+    <Name>Тормозной вал КМ-84</Name>
+    <Description>Нормализованный угол 0..1</Description>
+    <Type>Axis</Type>
+    <value1>0.0</value1>
+    <MinValue>0</MinValue>
+    <MaxValue>1</MaxValue>
+    <Speed>0.35</Speed>
+    <KeyNameInc>KEY_Q</KeyNameInc>
+    <KeyNameDec>KEY_E</KeyNameDec>
+  </Control>
+  <Control>
+    <ID>130</ID>
+    <Name>Кран 395</Name>
+    <Description>Положение 0..6</Description>
+    <Type>Switcher</Type>
+    <value1>1.0</value1>
+    <KeyNameDec>KEY_Semicolon</KeyNameDec>
+    <KeyNameInc>KEY_Quote</KeyNameInc>
+    <NumPositions>7</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>6</MaxValue>
+    <PositionsNames>I,II,III,IV,IVa,V,VI</PositionsNames>
+    <ObjectNameCab1>Cab1_Kran395-ruk</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>131</ID>
+    <Name>Кран 254</Name>
+    <Description>Ось крана 254</Description>
+    <Type>Axis</Type>
+    <value1>1.0</value1>
+    <MinValue>-0.03</MinValue>
+    <MaxValue>1.0</MaxValue>
+    <Speed>1.0</Speed>
+    <KeyNameInc>KEY_Rightbracket</KeyNameInc>
+    <KeyNameDec>KEY_Leftbracket</KeyNameDec>
+    <SpringReturnLow>0.0</SpringReturnLow>
+    <ObjectNameCab1>Cab1_Kran254-ruk</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>132</ID>
+    <Name>Комбинированный кран</Name>
+    <Description>-1,0,+1</Description>
+    <Type>Switcher</Type>
+    <value1>0.0</value1>
+    <KeyNameDec>KEY_BackSpace</KeyNameDec>
+    <KeyModDecName>Ctrl</KeyModDecName>
+    <KeyNameInc>KEY_BackSpace</KeyNameInc>
+    <KeyModIncName>Shift</KeyModIncName>
+    <NumPositions>3</NumPositions>
+    <MinValue>-1</MinValue>
+    <MaxValue>1</MaxValue>
+    <PositionsNames>Двойная тяга,Открыт,ЭТ</PositionsNames>
+    <ObjectNameCab1>Cab1_Kran_kombin</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>158</ID>
+    <Name>Свисток на панели</Name>
+    <Description>Орган свистка Shield 225</Description>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+  </Control>
+  <Control>
+    <ID>157</ID>
+    <Name>Тифон на панели</Name>
+    <Description>Орган тифона Shield 225</Description>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+  </Control>
+  <Control>
+    <ID>176</ID>
+    <Name>Компрессор токоприемника</Name>
+    <Type>Toggle</Type>
+    <value1>0</value1>
+    <KeyName>KEY_8</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+    <ObjectNameCab1>VL80_AuxCompressor</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>126</ID>
+    <Name>Блокировка 367</Name>
+    <Description>Рукоятка блокировки тормозов</Description>
+    <Type>Toggle</Type>
+    <value1>1.0</value1>
+    <KeyName>KEY_BackSpace</KeyName>
+    <KeyModOnName>Alt</KeyModOnName>
+    <ObjectNameCab1>Cab1_Bl_367_Holder</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>177</ID>
+    <Name>Состояние УБТ 367</Name>
+    <Type>Toggle</Type>
+    <value1>1</value1>
+    <ObjectNameCab1>VL80_BrakeLockState</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>125</ID>
+    <Name>ЭПК-150</Name>
+    <Description>Извлечь/вставить ключ</Description>
+    <Type>Toggle</Type>
+    <value1>1.0</value1>
+    <KeyName>KEY_N</KeyName>
+    <KeyModOnName>Alt</KeyModOnName>
+    <ObjectNameCab1>Cab1_EPK-150_Holder</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>127</ID>
+    <Name>Ключ ЭПК</Name>
+    <Description>Включение ЭПК автостопа</Description>
+    <Type>Toggle</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_N</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+    <ObjectNameCab1>Cab1_Kluch_EPK</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>137</ID>
+    <Name>РБ</Name>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_Z</KeyName>
+    <ObjectNameCab1>Cab1_RB-1</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>138</ID>
+    <Name>РБП</Name>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_Tilde</KeyName>
+    <ObjectNameCab1>Cab1_RBP</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>136</ID>
+    <Name>РБС</Name>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_M</KeyName>
+    <ObjectNameCab1>Cab1_RBS</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>178</ID>
+    <Name>Щ226 Компрессор</Name>
+    <Type>Toggle</Type>
+    <value1>1</value1>
+    <ObjectNameCab1>VL80_S226_Compressor</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>179</ID>
+    <Name>Щ226 Вентилятор 2</Name>
+    <Type>Toggle</Type>
+    <value1>1</value1>
+    <ObjectNameCab1>VL80_S226_Fan2</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>180</ID>
+    <Name>Щ226 Вентилятор 4</Name>
+    <Type>Toggle</Type>
+    <value1>1</value1>
+    <ObjectNameCab1>VL80_S226_Fan4</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>181</ID>
+    <Name>Щ227 Без фазорасщепителя</Name>
+    <Type>Toggle</Type>
+    <value1>0</value1>
+    <ObjectNameCab1>VL80_S227_WithoutPhaseSplitter</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>182</ID>
+    <Name>Щ227 Фазорасщепитель</Name>
+    <Type>Toggle</Type>
+    <value1>0</value1>
+    <ObjectNameCab1>VL80_S227_PhaseSplitter</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>183</ID>
+    <Name>Щ227 Вентилятор 1</Name>
+    <Type>Toggle</Type>
+    <value1>1</value1>
+    <ObjectNameCab1>VL80_S227_Fan1</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>184</ID>
+    <Name>Щ227 Вентилятор 3</Name>
+    <Type>Toggle</Type>
+    <value1>1</value1>
+    <ObjectNameCab1>VL80_S227_Fan3</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>185</ID>
+    <Name>Щ227 Маслонасос трансформатора</Name>
+    <Type>Toggle</Type>
+    <value1>1</value1>
+    <ObjectNameCab1>VL80_S227_OilPump</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>186</ID>
+    <Name>Щ227 Низкая температура масла</Name>
+    <Type>Toggle</Type>
+    <value1>0</value1>
+    <ObjectNameCab1>VL80_S227_LowOilTemperature</ObjectNameCab1>
+  </Control>
+  <Control>
+    <ID>187</ID>
+    <Name>БЗТС - задатчик тормозной силы</Name>
+    <Type>Switcher</Type>
+    <value1>0</value1>
+    <NumPositions>12</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>11</MaxValue>
+    <PositionsNames>1:20,2:22.7,3:25.5,4:28.2,5:30.9,6:33.6,7:36.4,8:39.1,9:41.8,10:44.5,11:47.3,12:50</PositionsNames>
+    <ObjectNameCab1>VL80_BZTS</ObjectNameCab1>
+  </Control>
+</Config>
