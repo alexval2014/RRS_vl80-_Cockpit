@@ -1,6 +1,8 @@
+#include <device.h>
 #include    "joint-vl80-sme.h"
 
 #include    "vl80-sme-signals.h"
+#include    <core/get_module.h>
 
 //------------------------------------------------------------------------------
 //
@@ -104,4 +106,4 @@ void JointVL80sme::load_config(CfgReader &cfg)
     cfg.getBool(secName, "initConnectionState", is_connected);
 }
 
-GET_JOINT(JointVL80sme)
+GET_MODULE(JointVL80sme)
