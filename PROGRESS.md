@@ -80,3 +80,5 @@ KLUB-05.6d4c3a: extracted unchanged production latch transition into shared head
 
 
 DOC-01a: [интерактивный справочник ВЛ80С](docs/LOCOMOTIVE_REFERENCE/README.md), инвентаризация исходников; подробные карточки OPEN. CI 50549874197 PASS.
+
+DOC-01b1: architecture and power circuit entry reviewed from vl80s.cpp, CMakeLists.txt, vl80s-step-power-circuit.cpp; diagrams and limitations documented. Next DOC-01b2: electrical apparatus cards. KLUB-05.6d4c3c remains pending.

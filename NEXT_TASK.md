@@ -6,3 +6,5 @@
 ## DOC-01b (текущий этап)
 
 Заполнить карточки оборудования по исходникам; затем вернуться к KLUB-05.6d4c3c.
+
+DOC-01b1: architecture and power circuit entry reviewed from vl80s.cpp, CMakeLists.txt, vl80s-step-power-circuit.cpp; diagrams and limitations documented. Next DOC-01b2: electrical apparatus cards. KLUB-05.6d4c3c remains pending.
