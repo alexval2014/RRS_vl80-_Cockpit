@@ -1,0 +1,35 @@
+--- a/vl80s/src/vl80s-signals.cpp
++++ b/vl80s/src/vl80s-signals.cpp
+@@ -50,7 +50,6 @@
+     analogSignal[SIG_LIGHT_TR] = static_cast<float>(!motor_fans[MV3]->isReady() || !motor_fans[MV4]->isReady());
+     analogSignal[SIG_LIGHT_VU1] = static_cast<float>(!motor_fans[MV1]->isReady() || !motor_fans[MV2]->isReady());
+     analogSignal[SIG_LIGHT_VU2] = static_cast<float>(!motor_fans[MV5]->isReady() || !motor_fans[MV6]->isReady());
+-    analogSignal[SIG_LIGHT_TD] = isLineContactorsOff();
+ */
+     analogSignal[KONTROLLER] = km->getMainHandlePos();
+     analogSignal[REVERS] = km->getReversHandlePos();
+@@ -143,8 +142,6 @@
+     analogSignal[SIG_LIGHT_0HP] =
+         main_controller->isRunningPosition() ? 1.0f : 0.0f;
+ 
+-    // Единственный writer SIG_LIGHT_TD ниже учитывает защиту.
+-
+     analogSignal[STRELKA_AMP1] =
+         static_cast<float>(
+             traction_motor[TED1]->getAncorCurrent() / 1500.0);
+@@ -179,10 +176,15 @@
+     analogSignal[SIG_LIGHT_VU2] =
+         traction_protection->isBRDTrip(VU2) ? 1.0f : 0.0f;
+ 
++    // Лампа ТД формируется только здесь. Проверяем фактическое состояние
++    // всех четырёх ЛК51..54: достаточно одного разомкнутого контактора.
+     bool any_lk_off = false;
+     for (auto *lk : line_contactor)
+         any_lk_off = any_lk_off || !lk->getState();
+ 
++    // Лампа включена (1.0f), если разомкнут хотя бы один ЛК ИЛИ сохранён
++    // флаг срабатывания любого РП1..РП4. РП учитываются независимо от ЛК.
++    // Лампа погашена (0.0f) только при всех замкнутых ЛК и отсутствии РП.
+     analogSignal[SIG_LIGHT_TD] =
+         (any_lk_off ||
+          traction_protection->isRPTrip(0) ||
