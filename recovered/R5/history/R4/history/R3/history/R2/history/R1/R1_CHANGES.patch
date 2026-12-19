@@ -1,0 +1,37 @@
+--- a/cfg/vehicles/vl80s/vl80s-inactive-iocontroller.xml
++++ b/cfg/vehicles/vl80s/vl80s-inactive-iocontroller.xml
+@@ -529,4 +529,17 @@
+     <value1>0</value1>
+     <ObjectNameCab1>VL80_S227_LowOilTemperature</ObjectNameCab1>
+   </Control>
+-</Config>
+\ No newline at end of file
++  <!-- Нативная инициализация проверяет этот вход и у неактивной секции.
++       Параметры БЗТС совпадают с активным профилем; начальная позиция — 0. -->
++  <Control>
++    <ID>187</ID>
++    <Name>БЗТС - задатчик тормозной силы</Name>
++    <Type>Switcher</Type>
++    <value1>0</value1>
++    <NumPositions>12</NumPositions>
++    <MinValue>0</MinValue>
++    <MaxValue>11</MaxValue>
++    <PositionsNames>1:20,2:22.7,3:25.5,4:28.2,5:30.9,6:33.6,7:36.4,8:39.1,9:41.8,10:44.5,11:47.3,12:50</PositionsNames>
++    <ObjectNameCab1>VL80_BZTS</ObjectNameCab1>
++  </Control>
++</Config>
+--- a/vl80s/src/vl80s-step-controls.cpp
++++ b/vl80s/src/vl80s-step-controls.cpp
+@@ -162,7 +162,11 @@
+ {
+     native_controls_ready = false;
+     if (native_control_schema == 0) return; // Явный старый профиль.
+-    if (native_control_schema != 615 || control_inputs.size() != 1)
++    // RRS 1.10 (12bcc749): Vehicle::initControlInputs создаёт CabinesNum + 1
++    // слотов. У секции ВЛ80С одна кабина: [CAB1 = 0] принимает value1,
++    // а последний слот [1] предназначен для общих входов value.
++    // Поэтому для обоих профилей секции ожидаются ровно два слота.
++    if (native_control_schema != 615 || control_inputs.size() != 2)
+         throw std::runtime_error("VL80 native schema/cab mismatch");
+     const int required[] = {CTRL_TUMBLER_PNT, CTRL_TUMBLER_PNT1, CTRL_TUMBLER_PNT2, CTRL_MAIN_SWITCH_ON, CTRL_RETURN_PROTECTION, CTRL_TUMBLER_CU, CTRL_TUMBLER_SPOT_LOW, CTRL_TUMBLER_SPOT_HIGH, CTRL_TUMBLER_AUX_MACHINES, CTRL_TUMBLER_FR, CTRL_TUMBLER_MK, CTRL_TUMBLER_MV1, CTRL_TUMBLER_MV2, CTRL_TUMBLER_MV3, CTRL_TUMBLER_MV4, CTRL_SIGNAL_LIGHTS, CTRL_TUMBLER_AUTOSAND, CTRL_TUMBLER_LOCO_SIGNALING, CTRL_TUMBLER_P_ALSN_CHECK, CTRL_TUMBLER_BUF_LIGHT_R, CTRL_TUMBLER_BUF_LIGHT_L, CTRL_TUMBLER_LIGHT_DEVICES, CTRL_TUMBLER_P_SHASSIS_LIGHT, CTRL_TUMBLER_CAB_LIGHT_HIGH, CTRL_TUMBLER_CAB_LIGHT_LOW, CTRL_TUMBLER_P_CAB_HEAT, CTRL_TUMBLER_CAB_HEAT_3, CTRL_TUMBLER_DOCS_LIGHT1, CTRL_TUMBLER_DOCS_LIGHT2, CTRL_TUMBLER_GREEN_LIGHT, CTRL_REVERS_INSERTION, CTRL_REVERS_POSITION, CTRL_KM_MAIN_POSITION, CTRL_KM_BRAKE_SHAFT, CTRL_KRM_395, CTRL_KVT_254, CTRL_COMBINE_KRAN, CTRL_TUMBLER_P_WHISTLE, CTRL_TUMBLER_P_TIFON, CTRL_AUX_COMPRESSOR, CTRL_LOCK_367_INSERTION, CTRL_BRAKE_LOCK_STATE, CTRL_EPK_INSERTION, CTRL_KEY_EPK, CTRL_RB_BUTTON, CTRL_RBP_BUTTON, CTRL_RBS_BUTTON, CTRL_S226_COMPRESSOR, CTRL_S226_FAN2, CTRL_S226_FAN4, CTRL_S227_WITHOUT_PHASE_SPLITTER, CTRL_S227_PHASE_SPLITTER, CTRL_S227_FAN1, CTRL_S227_FAN3, CTRL_S227_OILPUMP, CTRL_S227_LOW_OIL_TEMPERATURE, CTRL_BRAKE_FORCE_SELECTOR};
+     for (int id : required)
