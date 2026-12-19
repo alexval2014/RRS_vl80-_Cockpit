@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Config>
 	<Vehicle>
+        <CustomModulesDir>vl80</CustomModulesDir>
 		<EmptyMass>96000</EmptyMass>
 		<PayloadMass>800</PayloadMass>
 		<Length>21.0</Length>
@@ -10,6 +11,9 @@
 		<WheelRailFriction>loco-AC</WheelRailFriction>
 		<NumAxis>4</NumAxis>
 		<WheelInertia>100.0</WheelInertia>
+
+		<IOControllerModule>vl80-iocontroller</IOControllerModule>
+		<IOControllerConfig>vl80s-inactive-iocontroller</IOControllerConfig>
 
 		<!-- Натягиваем вл60к -->
 		<SoundDir>vl60</SoundDir>
@@ -29,6 +33,7 @@
 
 
 	<Settings>
+        <NativeControlSchema>615</NativeControlSchema>
 		<!-- Передаточное число зубчатой передачи тяговых электродвигателей -->
 		<ReductorCoeff>4.19</ReductorCoeff>
 
