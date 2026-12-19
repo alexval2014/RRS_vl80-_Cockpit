@@ -75,12 +75,24 @@ int main()
     exchangeSymmetric(a, b);
     std::array<bool, NUM_VL80_SME_SIGNALS> expected{};
     expected[SME_NUM_SECTIONS] = expected[SME_NO_REVERS_HANDLE] = true;
-    for (int id = SME_TRACTION_CMD_TTL; id <= SME_BRAKE_FEEDBACK_PROTECTION_TRIP; ++id)
+    for (int id = SME_TRACTION_CMD_TTL; id <= SME_RT_ACK_SESSION; ++id)
         expected[id] = true;
     for (int id = 0; id < NUM_VL80_SME_SIGNALS; ++id) {
         check(a.in[id] == (expected[id] ? b.out[id] : -1), "forward mapping");
         check(b.in[id] == (expected[id] ? a.out[id] : -1), "backward mapping");
     }
+    // Explicitly check new RT session fields and unchanged signal indices.
+    static_assert(SME_RT_ACK_SESSION < NUM_VL80_SME_SIGNALS);
+    a.out[SME_RT_SESSION] = 42;
+    b.out[SME_RT_PAIR_ACK] = 1;
+    b.out[SME_RT_ACK_SESSION] = 41;
+    exchange(a, b, true);
+    check(b.in[SME_RT_SESSION] == 42, "RT session transport");
+    check(a.in[SME_RT_PAIR_ACK] == 1, "RT acknowledgement transport");
+    check(a.in[SME_RT_ACK_SESSION] == 41, "RT old session transport");
+    b.out[SME_RT_ACK_SESSION] = 42;
+    exchange(a, b, true);
+    check(a.in[SME_RT_ACK_SESSION] == 42, "RT new session transport");
     exchange(a, b, false);
     for (int id = 0; id < NUM_VL80_SME_SIGNALS; ++id)
         check(a.in[id] == 0 && b.in[id] == 0, "disconnect clear");

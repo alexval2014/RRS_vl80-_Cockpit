@@ -67,3 +67,7 @@ KLUB-05.6d4b: latch lost follower demand at PT or higher on invalid command; ret
 ## KLUB-05.6d4c1
 
 KLUB-05.6d4c1: clear electrical substitution request on valid zero command before early return to traction, preserving pneumatic recovery latch and emergency logic. Static source review only; startup ACK timing, actual pressure recovery and regression tests remain OPEN.
+
+## KLUB-05.6d4c2a
+
+KLUB-05.6d4c2a: updated existing C++ transport regression expected map for four added RT fields, added four explicit session transport checks. Tests authored, NOT_RUN; no compiled result claimed. Full substitution and session lifecycle tests remain OPEN.

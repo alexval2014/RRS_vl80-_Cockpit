@@ -21,3 +21,5 @@ KLUB-05.6d4a: preserve local RT demand without rear pair; request pneumatic subs
 KLUB-05.6d4b: latch lost follower demand at PT or higher on invalid command; retain pneumatic substitution independently of electrical demand, clear only on valid zero command. No automatic release on missing frames. Runtime validation, reconnect identity and local takeover policy remain OPEN.
 
 KLUB-05.6d4c1: clear electrical substitution request on valid zero command before early return to traction, preserving pneumatic recovery latch and emergency logic. Static source review only; startup ACK timing, actual pressure recovery and regression tests remain OPEN.
+
+KLUB-05.6d4c2a: updated existing C++ transport regression expected map for four added RT fields, added four explicit session transport checks. Tests authored, NOT_RUN; no compiled result claimed. Full substitution and session lifecycle tests remain OPEN.
