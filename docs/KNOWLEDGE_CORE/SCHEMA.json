@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "claims": [
+    "id",
+    "claim",
+    "status",
+    "source"
+  ],
+  "sources": [
+    "id",
+    "locator",
+    "version",
+    "status"
+  ],
+  "issues": [
+    "id",
+    "question",
+    "status",
+    "github_issue",
+    "source"
+  ],
+  "rules": [
+    "Stable IDs",
+    "UNLINKED means no confirmed GitHub issue",
+    "Evidence status is not acceptance",
+    "UTF-8 TSV"
+  ]
+}

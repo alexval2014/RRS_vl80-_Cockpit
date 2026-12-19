@@ -1,0 +1,4 @@
+id	question	status	github_issue	source
+RRS-ARC-01	Полная побайтовая сверка R5	OPEN	UNLINKED	DEFERRED_TASKS.md
+RRS-ARC-02	Совместимость и сборка R5	OPEN	UNLINKED	DEFERRED_TASKS.md
+RRS-IO-01	Адаптация IOController и официального TCP	OPEN	UNLINKED	DEFERRED_TASKS.md
