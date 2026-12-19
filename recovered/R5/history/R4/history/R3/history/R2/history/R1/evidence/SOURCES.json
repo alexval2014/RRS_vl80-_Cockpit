@@ -1,0 +1,20 @@
+[
+  {
+    "repository": "maisvendoo/RRS",
+    "commit": "12bcc7490eab0010a8eb8355dcb4a839cf3b167b",
+    "path": "simulator/vehicle/src/vehicle.cpp",
+    "url": "https://github.com/maisvendoo/RRS/blob/12bcc7490eab0010a8eb8355dcb4a839cf3b167b/simulator/vehicle/src/vehicle.cpp",
+    "snapshot": "upstream/vehicle.cpp",
+    "snapshot_sha256": "1c5f48be40eee2fd0576774a6094743f5cc89a2f38645c643bb34e7f676b06bf",
+    "scope": "Read-only evidence; not part of project build"
+  },
+  {
+    "repository": "maisvendoo/RRS",
+    "commit": "12bcc7490eab0010a8eb8355dcb4a839cf3b167b",
+    "path": "simulator/vehicle/include/vehicle.h",
+    "url": "https://github.com/maisvendoo/RRS/blob/12bcc7490eab0010a8eb8355dcb4a839cf3b167b/simulator/vehicle/include/vehicle.h",
+    "snapshot": "upstream/vehicle.h",
+    "snapshot_sha256": "d9598633eedd40c1a928c65a7a094399642c1efd53fcf7df295f6bb1fecd03fa",
+    "scope": "Read-only evidence; not part of project build"
+  }
+]
