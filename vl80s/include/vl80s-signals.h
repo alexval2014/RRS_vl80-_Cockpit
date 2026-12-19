@@ -1,6 +1,8 @@
 #ifndef     VL80S_SIGNALS_H
 #define     VL80S_SIGNALS_H
 
+#include    <vl80-out-signals.h>
+
 enum
 {
     KONTROLLER = 0,
@@ -197,7 +199,10 @@ enum
     SOUND_EPK_OFF = 298,
     SOUND_EPK = 299,
 
-    SIG_LIGHT_PSS_PROPUSK = 300
+    SIG_LIGHT_PSS_PROPUSK = 300,
+
+    TUMBLER_AUTOSAND = 91,
+    SIGNALS_NUM_TOTAL = VL80_OUT_SIGNALS_NUM
 };
 
 #endif // VL80S_SIGNALS_H

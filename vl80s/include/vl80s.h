@@ -2,6 +2,7 @@
 #define		VL80S_H
 
 #include    <vehicle-api.h>
+#include    <pneumo-brake-lock.h>
 
 // Потом перенести в движок и в vehicle-api.h
 #include    <dc-motor.h>
@@ -35,6 +36,42 @@
 
 #include    <vl80-sme-connector.h>
 
+class VL80SafetyDevice;
+class VL80SL2M;
+class CoilALSN;
+class DecoderALSN;
+class AutoTrainStop;
+
+class VL80EKG8Zh;
+class VL80LineContactor;
+class VL80TracTransformer;
+class VL80Rectifier;
+class DCMotor;
+class ProtectiveDevice;
+class Relay;
+
+class VL80PhaseSplitter;
+class VL80OilPump;
+class VL80TransformerCoolingControl;
+class VL80ThermalRelayTRT;
+class ACMotorFan;
+
+class VL80ProtectionUnit;
+
+class VL80TransitionReactor;
+class VL80SmoothingReactor;
+
+class VL80BrakeSwitch;
+class VL80BrakeResistor;
+class VL80BURT125;
+class VL80VUV60;
+
+class VL80BrakeInteraction;
+
+class VL80ThermalNode;
+
+class VL80FaultModel;
+
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
@@ -45,6 +82,9 @@ public:
     VL80s(QObject *parent = Q_NULLPTR);
 
     ~VL80s();
+    /// Service/scenario API. ID space 6801..6856.
+    bool setInjectedFault(int fault_id, bool active);
+    bool getInjectedFault(int fault_id) const;
 
     /// Инициализация тормозных приборов
     void initBrakeDevices(double p0, double pBP, double pFL) override;
@@ -175,7 +215,7 @@ private:
     PneumoHose      *hose_fl_bwd = nullptr;
 
     /// Блокировочное устройство УБТ усл.№367м
-    BrakeLock   *brake_lock = nullptr;
+    PneumoBrakeLock *brake_lock = nullptr;
 
     /// Поездной кран машиниста усл.№395
     BrakeCrane  *brake_crane = nullptr;
@@ -346,6 +386,226 @@ private:
     Pantograph_new *pantograph = new Pantograph_new();
 
 
+    /// Приёмная катушка АЛСН у кабины секции
+    CoilALSN *coil_ALSN = nullptr;
+
+    /// Дешифратор АЛСН
+    DecoderALSN *alsn_decoder = nullptr;
+
+    /// Скоростемер 3СЛ-2М
+    VL80SL2M *speed_meter = nullptr;
+
+    /// Локомотивный светофор / УКБМ
+    VL80SafetyDevice *safety_device = nullptr;
+
+    /// ЭПК-150
+    AutoTrainStop *epk = nullptr;
+
+    bool rb_state = false;
+    bool rbp_state = false;
+    bool rbs_state = false;
+
+    enum
+    {
+        NUM_RECTIFIERS = 2,
+        VU1 = 0,
+        VU2 = 1
+    };
+
+    enum
+    {
+        NUM_TRACTION_MOTORS = 4,
+        TED1 = 0,
+        TED2 = 1,
+        TED3 = 2,
+        TED4 = 3
+    };
+
+    ProtectiveDevice *main_switch = nullptr;
+    VL80EKG8Zh *main_controller = nullptr;
+    VL80TracTransformer *traction_transformer = nullptr;
+
+    std::array<VL80Rectifier *, NUM_RECTIFIERS> traction_rectifier = {nullptr, nullptr};
+    std::array<DCMotor *, NUM_TRACTION_MOTORS> traction_motor = {nullptr, nullptr, nullptr, nullptr};
+    std::array<VL80LineContactor *, NUM_TRACTION_MOTORS> line_contactor = {nullptr, nullptr, nullptr, nullptr};
+
+    bool traction_cmd_valid = false;
+    double traction_cmd_ttl = 0.0;
+    int traction_cmd_main_pos = 1;
+    int traction_cmd_revers_pos = 1;
+    bool traction_cmd_enable = false;
+    bool traction_cmd_gv_state = false;
+    bool traction_cmd_gv_return = false;
+
+    enum
+    {
+        NUM_MOTOR_FANS = 4,
+        FAN1_IDX = 0,
+        FAN2_IDX = 1,
+        FAN3_IDX = 2,
+        FAN4_IDX = 3
+    };
+
+    VL80PhaseSplitter *phase_splitter = nullptr;
+
+    std::array<ACMotorFan *, NUM_MOTOR_FANS> motor_fans =
+        {nullptr, nullptr, nullptr, nullptr};
+
+    VL80OilPump *oil_pump = nullptr;
+    VL80TransformerCoolingControl *transformer_cooling_control = nullptr;
+    VL80ThermalRelayTRT *trt153 = nullptr;
+    VL80ThermalRelayTRT *trt155 = nullptr;
+
+    double auxiliary_bus_voltage = 0.0;
+
+    std::array<bool, NUM_MOTOR_FANS> fan_command =
+        {false, false, false, false};
+
+    /// Самоподхват пусковых контакторов МВ1..МВ4
+    std::array<bool, NUM_MOTOR_FANS> fan_run_latch =
+        {false, false, false, false};
+
+    bool oil_pump_command = false;
+    bool low_oil_temp_bypass = false;
+    bool oil_pump_interlock_ok = false;
+    bool transformer_cooling_interlock_ok = false;
+    bool compressor_command = false;
+
+    bool aux_cmd_valid = false;
+    double aux_cmd_ttl = 0.0;
+    bool aux_cmd_master = false;
+    bool aux_cmd_phase_start = false;
+    bool aux_cmd_compressor = false;
+    bool aux_cmd_fan1 = false;
+    bool aux_cmd_fan2 = false;
+    bool aux_cmd_fan3 = false;
+    bool aux_cmd_fan4 = false;
+    bool aux_cmd_low_oil_temp = false;
+
+    /// Защиты силовой цепи: РМТ, РП1..РП4, БРД61/62, РЗ88
+    VL80ProtectionUnit *traction_protection = nullptr;
+
+    double primary_current_estimate = 0.0;
+
+    bool gv_protection_chain_ok = true;
+
+    bool lk_oil_interlock_ok = false;
+    bool lk_vu61_interlock_ok = false;
+    bool lk_vu62_interlock_ok = false;
+
+    std::array<bool, NUM_TRACTION_MOTORS> lk_permission =
+        {false, false, false, false};
+
+    /// ПРА-48: две независимые ветви для двух полуобмоток
+    std::array<VL80TransitionReactor *, NUM_RECTIFIERS>
+        transition_reactor = {nullptr, nullptr};
+
+    /// Сглаживающие реакторы РС55 / РС56
+    std::array<VL80SmoothingReactor *, NUM_RECTIFIERS>
+        smoothing_reactor = {nullptr, nullptr};
+
+    /// Напряжение после ВУ и РС-53, непосредственно на группах ТЭД
+    std::array<double, NUM_RECTIFIERS>
+        traction_bus_voltage = {0.0, 0.0};
+
+    // ------------------------------------------------------
+    // Этап 6.5: реостатное торможение
+    // ------------------------------------------------------
+    VL80BrakeSwitch *brake_switch = nullptr;
+    VL80BURT125 *burt = nullptr;
+    VL80VUV60 *vuv60 = nullptr;
+
+    std::array<VL80BrakeResistor *, NUM_TRACTION_MOTORS>
+        brake_resistor = {nullptr, nullptr, nullptr, nullptr};
+
+    /// Контакторы возбуждения 46 / 47 ведущей секции
+    std::array<VL80LineContactor *, 2>
+        excitation_contactor = {nullptr, nullptr};
+
+    /// Контакторы пониженной скорости 31..34
+    std::array<bool, NUM_TRACTION_MOTORS>
+        low_speed_contactor = {false, false, false, false};
+
+    int brake_force_selector_pos = 0;
+
+    bool rheostatic_motor_mode = false;
+    bool rheostatic_mode_active = false;
+    bool rheostatic_brake_available = false;
+
+    double brake_speed_kmh = 0.0;
+    double brake_force_section_n = 0.0;
+    double brake_force_est_total_n = 0.0;
+    double brake_field_current = 0.0;
+    double brake_vuv_control = 0.0;
+    bool brake_low_speed_shunt = false;
+
+    bool brake_cmd_valid = false;
+    double brake_cmd_ttl = 0.0;
+    int brake_cmd_position = BRAKE_POS_0;
+    double brake_cmd_t_level = 0.0;
+    int brake_cmd_force_selector = 0;
+    double brake_cmd_field_current = 0.0;
+    double brake_cmd_vuv_control = 0.0;
+    bool brake_cmd_excitation_contactors = false;
+    bool brake_cmd_low_speed_shunt = false;
+
+    /// Обратная связь ведомой секции для общей регулировки пары
+    double brake_remote_force_n = 0.0;
+    double brake_remote_max_ia = 0.0;
+    bool brake_remote_protection_trip = false;
+
+    /// 0=нет пары, 1=ведущая, 2=ведомая
+    int brake_pair_role = 0;
+
+    std::array<bool, NUM_TRACTION_MOTORS>
+        rpt_trip = {false, false, false, false};
+    bool rtv2_trip = false;
+    bool rtv1_trip = false;
+    bool rt_protection_trip = false;
+
+    /// На 6.5 только диагностический запрос.
+    bool pneumatic_substitution_request = false;
+
+    /// Этап 6.6: взаимодействие РТ и пневматических тормозов
+    VL80BrakeInteraction *brake_interaction = nullptr;
+
+    // ------------------------------------------------------
+    // Этап 6.7: тепловая модель силового оборудования
+    // ------------------------------------------------------
+    std::array<VL80ThermalNode *, NUM_TRACTION_MOTORS>
+        ted_thermal = {nullptr, nullptr, nullptr, nullptr};
+
+    std::array<VL80ThermalNode *, NUM_RECTIFIERS>
+        vu_thermal = {nullptr, nullptr};
+
+    VL80ThermalNode *pra_thermal = nullptr;
+
+    std::array<VL80ThermalNode *, NUM_RECTIFIERS>
+        rs_thermal = {nullptr, nullptr};
+
+    std::array<VL80ThermalNode *, NUM_TRACTION_MOTORS>
+        brake_resistor_thermal = {nullptr, nullptr, nullptr, nullptr};
+
+    bool thermal_warning_any = false;
+    bool thermal_critical_any = false;
+    bool thermal_cooling_fault_any = false;
+    bool thermal_outlet_limit_any = false;
+
+    bool traction_thermal_healthy = true;
+    bool rheostatic_thermal_healthy = true;
+    bool thermal_power_limit_requested = false;
+
+    double thermal_power_limit_factor = 1.0;
+    double thermal_total_loss_w = 0.0;
+    double thermal_total_cooling_w = 0.0;
+
+    // После РТ охлаждение БТР сохраняется 1-2 мин.
+    double brake_resistor_aftercool_time_s = 120.0;
+    double brake_resistor_aftercool_remaining_s = 0.0;
+
+    /// Этап 6.8: fault model силового оборудования
+    VL80FaultModel *fault_model = nullptr;
+
     // Инициализация:
     /// Инициализация подсистем секции электровоза
     void initialization() override;
@@ -359,6 +619,10 @@ private:
     /// Инициализация питательной магистрали
     void initPneumoSupply(const QString &modules_dir, const QString &custom_cfg_dir);
 
+    /// КЭБ / ВУП1 / ВУП2 / ЭПВ1 / пневматическое замещение
+    void initBrakeInteraction(const QString &modules_dir,
+                              const QString &custom_cfg_dir);
+
     /// Инициализация приборов управления тормозами
     void initBrakesControl(const QString &modules_dir, const QString &custom_cfg_dir);
 
@@ -368,18 +632,62 @@ private:
     /// Инициализация подсистемы питания цепей управления
     void initPowerControlCircuit(const QString &modules_dir, const QString &custom_cfg_dir);
 
+    /// Инициализация приборов безопасности
+    void initSafetyDevices(const QString &modules_dir,
+                           const QString &custom_cfg_dir);
+
+    /// Инициализация вспомогательных машин
+    void initAuxMachines(const QString &modules_dir,
+                         const QString &custom_cfg_dir);
+
+    /// Инициализация реостатного тормоза
+    void initRheostaticBrake(const QString &modules_dir,
+                             const QString &custom_cfg_dir);
+
+    /// Fault model и аварийные режимы
+    void initFaultModel(const QString &modules_dir,
+                        const QString &custom_cfg_dir);
+
+    /// Тепловая модель силового оборудования
+    void initThermalPower(const QString &modules_dir,
+                          const QString &custom_cfg_dir);
+
+    /// Инициализация силовой тяговой цепи ВЛ80С
+    void initTractionPower(const QString &modules_dir,
+                           const QString &custom_cfg_dir);
+
     /// Инициализация силовых цепей
     void initPowerCircuit(const QString &modules_dir, const QString &custom_cfg_dir);
 
     // Симуляция:
     /// Предварительные расчёты перед симуляцией
-    void preStep(double t) override;
+    void preStep(const double& t) override;
 
     /// Предварительный расчёт координат сцепных устройств
     void preStepCouplings(double t);
 
     /// Шаг симуляции всех систем электровоза
-    void step(double t, double dt) override;
+    void step(const double& t, const double& dt) override;
+
+    enum
+    {
+        CAB1 = 0,
+        CABS_NUM = 1
+    };
+
+    /// Применить команды нового IOController к аппаратам кабины
+    void stepControls(const double &t, const double &dt);
+
+    /// Нормализованный OUT-слой для внешних клиентов
+    void stepNormalizedOutput();
+
+    bool isIOControlEnabled() const;
+    bool isNativeControlInputsActive() const;
+    void initNativeControlInputs();
+    bool native_controls_ready = false;
+    int native_control_schema = 0;
+    float controlValue(int id, float fallback = 0.0f) const;
+    bool controlBool(int id, bool fallback = false) const;
 
     /// Моделирование сигналов системы многих единиц (СМЕ)
     void stepSME(double t, double dt);
@@ -401,6 +709,48 @@ private:
 
     /// Моделирование силовых цепей
     void stepPowerCircuit(double t, double dt);
+
+    /// Моделирование приборов безопасности
+    void stepSafetyDevices(const double &t, const double &dt);
+
+    /// Нормализованный OUT приборов безопасности
+    void stepSafetyOutput();
+
+    void updateTractionSME();
+    void updateAuxSME();
+    void updateBrakeSME();
+    /// Возвращает true, если силовой контур в этом кадре
+    /// принадлежит реостатному тормозу / переходу 49-50.
+    bool stepRheostaticBrake(const double &t, const double &dt);
+
+    void setTractionMotorsRheostaticMode(bool enabled);
+    double getRheostaticBrakeSpeedKmh() const;
+    double calculateSectionRheostaticBrakeForceN() const;
+    void resetRheostaticProtectionIfAllowed();
+
+    void stepTractionPower(const double &t, const double &dt);
+    void stepAuxMachines(const double &t, const double &dt);
+    void stepThermalPower(const double &t, const double &dt);
+    void stepFaultModel(const double &t, const double &dt);
+    void stepTractionOutput();
+    void stepAuxOutput();
+    int tractionDirection() const;
+    double tractionFieldBeta() const;
+
+    double estimatePrimaryTractionCurrent() const;
+    void updateTractionProtectionInputs(bool reset_command);
+    void stepProtectionOutput();
+    /// Detailed EKG/PRA/RS-53 normalized OUT
+    void stepEKGCommutationOutput();
+    void stepRheostaticBrakeOutput();
+    void stepBrakeInteractionOutput();
+    void stepThermalOutput();
+    void stepFaultOutput();
+    void stepTransformerElectricalOutput();
+    void stepTransformerCoolingOutput();
+    void stepOilPumpProtectionOutput();
+    void stepNB418K6Output();
+    void stepNB418K6ThermalOutput();
 
     /// Вывод сигналов анимаций
     void stepSignalsOutput(double t, double dt);
