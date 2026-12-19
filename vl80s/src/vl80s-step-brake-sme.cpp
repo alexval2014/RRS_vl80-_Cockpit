@@ -19,6 +19,12 @@ void VL80s::updateBrakeSME()
     const auto route = vl80_sme::commandRoute(km->isReversHandle(),
         *sme_fwd, *sme_bwd, SME_BRAKE_CMD_TTL, SOURCE_TTL);
     const bool local_master = route == vl80_sme::Route::Local;
+    // Without a verified physical pair ID, only a unique connected neighbor
+    // is eligible. Never guess which of two neighbors belongs to the pair.
+    VL80SME *pair = nullptr;
+    if (local_master && sme_fwd->isConnected() != sme_bwd->isConnected())
+        pair = sme_fwd->isConnected() ? sme_fwd : sme_bwd;
+    const bool ambiguous_pair = local_master && sme_fwd->isConnected() && sme_bwd->isConnected();
 
     // Обратная связь ведомой секции приходит с задержкой в один шаг СМЕ.
     brake_remote_force_n = 0.0;
@@ -27,7 +33,7 @@ void VL80s::updateBrakeSME()
 
     for (VL80SME *src : {sme_fwd, sme_bwd})
     {
-        if (!src->isConnected())
+        if (src != pair || !src->isConnected())
             continue;
 
         brake_remote_force_n +=
@@ -49,7 +55,7 @@ void VL80s::updateBrakeSME()
                 SME_BRAKE_FEEDBACK_PROTECTION_TRIP) > 0.5);
     }
 
-    if (local_master)
+    if (local_master && !ambiguous_pair)
     {
         brake_cmd_valid = true;
         brake_cmd_ttl = SOURCE_TTL;
@@ -163,10 +169,10 @@ void VL80s::updateBrakeSME()
     }
 
     // РТ ВЛ80С рассчитано на две спаренные секции.
-    // SOURCE_TTL=1 даёт команду только одной соседней секции.
+    // TTL limits depth; explicit pair selection limits recipients.
     for (VL80SME *dst : {sme_fwd, sme_bwd})
     {
-        if (vl80_sme::sendTo(route, dst == sme_fwd, brake_cmd_ttl))
+        if (dst == pair && vl80_sme::sendTo(route, dst == sme_fwd, brake_cmd_ttl))
         {
             dst->setSignal(
                 SME_BRAKE_CMD_TTL,

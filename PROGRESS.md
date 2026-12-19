@@ -39,3 +39,7 @@ Base ac06eed9fa32c8424d5764e6defcdba9a5f44851. Restored 28 symmetric fields, exi
 ## KLUB-05.6b
 
 KLUB-05.6b: traction LK interlock uses valid SME ENABLE; local source additionally checks its EPK key. Follower local key no longer blocks traction. Existing pressure, oil, fan and protection gates retained. RT unchanged; full build/runtime deferred.
+
+## KLUB-05.6c partial
+
+KLUB-05.6c partial: RT source selects only a unique connected neighbor; two connected neighbors inhibit local RT command instead of guessing physical pairing. Feedback consumption limited to selected neighbor, but sender handshake and physical pair identity remain OPEN. Single section retains local command. Full build/runtime deferred.
