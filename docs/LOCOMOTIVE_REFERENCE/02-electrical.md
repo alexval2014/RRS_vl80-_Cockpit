@@ -56,3 +56,9 @@ flowchart TD
 [Цепи управления](03-control.md) · [Тяга](04-traction.md) · [СМЕ](08-sme.md).
 
 [← Содержание](README.md)
+
+## Карточки аппаратов
+
+- [ОДЦЭ-5000/25Б](electrical-transformer.md)
+- [ЭКГ-8Ж](electrical-ekg.md)
+- [ВУК-4000Т-02](electrical-rectifier.md)
