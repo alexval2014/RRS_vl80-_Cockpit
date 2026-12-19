@@ -1,3 +1,4 @@
+#include <core/load_module.h>
 #include    "vl80s.h"
 #include    <QDir>
 
@@ -15,7 +16,7 @@ void VL80s::initBrakesEquipment(const QString &modules_dir, const QString &custo
     brakepipe->setLeakCoeff(3e-6);
 
     // Воздухораспределитель
-    air_dist = loadAirDistributor(modules_dir + QDir::separator() + airdist_module_name);
+    air_dist = LOAD_MODULE(AirDistributor, modules_dir + QDir::separator() + airdist_module_name);
     air_dist->read_config(airdist_config_name);
 
     // Запасный резервуар
@@ -47,23 +48,35 @@ void VL80s::initBrakesEquipment(const QString &modules_dir, const QString &custo
 
     // Концевые краны тормозной магистрали
     anglecock_bp_fwd = new PneumoAngleCock();
-    anglecock_bp_fwd->setKeyCode(KEY_F2);
+    anglecock_bp_fwd->setKeySymbolOpen(KEY_F2);
+    anglecock_bp_fwd->setKeyModifierOpen(MODIFIER_OnlyShift);
+    anglecock_bp_fwd->setKeySymbolClose(KEY_F2);
+    anglecock_bp_fwd->setKeyModifierClose(MODIFIER_OnlyControl);
     anglecock_bp_fwd->read_config("pneumo-anglecock-BP");
     anglecock_bp_fwd->setPipeVolume(volume_bp);
 
     anglecock_bp_bwd = new PneumoAngleCock();
-    anglecock_bp_bwd->setKeyCode(KEY_F3);
+    anglecock_bp_bwd->setKeySymbolOpen(KEY_F3);
+    anglecock_bp_bwd->setKeyModifierOpen(MODIFIER_OnlyShift);
+    anglecock_bp_bwd->setKeySymbolClose(KEY_F3);
+    anglecock_bp_bwd->setKeyModifierClose(MODIFIER_OnlyControl);
     anglecock_bp_bwd->read_config("pneumo-anglecock-BP");
     anglecock_bp_bwd->setPipeVolume(volume_bp);
 
     // Рукава тормозной магистрали
     hose_bp_fwd = new PneumoHose();
-    hose_bp_fwd->setKeyCode(KEY_F1);
+    hose_bp_fwd->setKeySymbolConnect(KEY_F1);
+    hose_bp_fwd->setKeyModifierConnect(MODIFIER_OnlyShift);
+    hose_bp_fwd->setKeySymbolDisconnect(KEY_F1);
+    hose_bp_fwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
     hose_bp_fwd->read_config("pneumo-hose-BP");
     forward_connectors.push_back(hose_bp_fwd);
 
     hose_bp_bwd = new PneumoHose();
-    hose_bp_bwd->setKeyCode(KEY_F4);
+    hose_bp_bwd->setKeySymbolConnect(KEY_F4);
+    hose_bp_bwd->setKeyModifierConnect(MODIFIER_OnlyShift);
+    hose_bp_bwd->setKeySymbolDisconnect(KEY_F4);
+    hose_bp_bwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
     hose_bp_bwd->read_config("pneumo-hose-BP");
     backward_connectors.push_back(hose_bp_bwd);    
 }

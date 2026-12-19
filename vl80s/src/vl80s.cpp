@@ -1,12 +1,19 @@
 #include	<vl80s.h>
+#include    "vl80s-signals.h"
 #include    "filesystem.h"
+#include    <core/get_module.h>
 
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
 VL80s::VL80s(QObject *parent) : Vehicle(parent)
 {
+    // В RRS 1.10 Vehicle::analogSignal — динамический std::vector.
+    analogSignal.resize(SIGNALS_NUM_TOTAL);
 
+    // Один VL80s = одна секция ВЛ80С = одна кабина.
+    pressed_keys_by_cabine.resize(1);
+    pressed_keys_by_cabine.shrink_to_fit();
 }
 
 //------------------------------------------------------------------------------
@@ -27,6 +34,7 @@ void VL80s::loadConfig(QString cfg_path)
     if (cfg.load(cfg_path))
     {
         QString secName = "Settings";
+        cfg.getInt(secName, "NativeControlSchema", native_control_schema);
 
         cfg.getDouble(secName, "ReductorCoeff", ip);
         cfg.getString(secName, "CouplingModule", coupling_module_name);
@@ -78,12 +86,15 @@ void VL80s::initialization()
     initPowerControlCircuit(modules_dir, custom_cfg_dir);
 
     initPowerCircuit(modules_dir, custom_cfg_dir);
+
+    initSafetyDevices(modules_dir, custom_cfg_dir);
+    initNativeControlInputs();
 }
 
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-void VL80s::preStep(double t)
+void VL80s::preStep(const double& t)
 {
     preStepCouplings(t);
 }
@@ -91,11 +102,16 @@ void VL80s::preStep(double t)
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-void VL80s::step(double t, double dt)
+void VL80s::step(const double& t, const double& dt)
 {
+    // Сначала применяем команды IOController.
+    stepControls(t, dt);
+
     stepSME(t, dt);
 
     stepCouplings(t, dt);
+
+    stepPowerControlCircuit(t, dt);
 
     stepPneumoSupply(t, dt);
 
@@ -103,7 +119,7 @@ void VL80s::step(double t, double dt)
 
     stepBrakesEquipment(t, dt);
 
-    stepPowerControlCircuit(t, dt);
+    stepSafetyDevices(t, dt);
 
     stepPowerCircuit(t, dt);
 
@@ -117,4 +133,4 @@ void VL80s::step(double t, double dt)
     stepDebugPrint(t, dt);    
 }
 
-GET_VEHICLE(VL80s)
+GET_MODULE(VL80s)

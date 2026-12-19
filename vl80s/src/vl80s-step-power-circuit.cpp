@@ -22,4 +22,9 @@ void VL80s::stepPowerCircuit(double t, double dt)
     power_units->setInputVoltage(PowerUnit::E15, U_E15);
 
     power_units->step(t, dt);
+
+    stepFaultModel(t, dt);
+    stepTractionPower(t, dt);
+    stepAuxMachines(t, dt);
+    stepThermalPower(t, dt);
 }

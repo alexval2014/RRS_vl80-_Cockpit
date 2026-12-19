@@ -52,7 +52,7 @@ void VL80s::stepPneumoSupply(double t, double dt)
     double Q_aux_pant = K_aux_pant * (shutoff_pant->getPressureToDevice() - pant_reservoir->getPressure());
     shutoff_pant->setPipePressure(pneumoreducer_pant->getOutPressure());
     shutoff_pant->setDeviceFlow(-Q_aux_pant);
-    shutoff_pant->setControl(keys);
+    shutoff_pant->setControl(&pressed_keys, &control_signals);
     shutoff_pant->step(t, dt);
 
     // Резервуар токоприемника
@@ -83,8 +83,21 @@ void VL80s::stepPneumoSupply(double t, double dt)
     press_reg->setFLpressure(main_reservoir->getPressure());
     press_reg->step(t, dt);
 
-    // Мотор-компрессор
-    double U_power = 0.0;//380.0 * press_reg->getState(); // TODO
+    // Мотор-компрессор.
+    // auxiliary_bus_voltage рассчитано силовой подсистемой на предыдущем кадре.
+    compressor_command =
+        aux_cmd_valid &&
+        aux_cmd_master &&
+        aux_cmd_compressor &&
+        (shield_226->getTumblerPos(
+            Shield_226::TUMBLER_COMPRESSOR) > 0.5f) &&
+        press_reg->getState();
+
+    const double U_power =
+        compressor_command
+        ? auxiliary_bus_voltage
+        : 0.0;
+
     motor_compressor->setFLpressure(main_reservoir->getPressure());
     motor_compressor->setPowerVoltage(U_power);
     motor_compressor->step(t, dt);
@@ -93,6 +106,7 @@ void VL80s::stepPneumoSupply(double t, double dt)
     double FL_flow = 0.0;
     FL_flow += motor_compressor->getFLflow();
     FL_flow += brake_lock->getFLflow();
+    FL_flow += epk->getFLflow();
     FL_flow += bc_pressure_relay->getFLflow();
 
     anglecock_fl_fwd->setHoseFlow(hose_fl_fwd->getFlow());
@@ -108,23 +122,23 @@ void VL80s::stepPneumoSupply(double t, double dt)
 
     // Концевые краны питательной магистрали
     anglecock_fl_fwd->setPipePressure(main_reservoir->getPressure());
-    anglecock_fl_fwd->setControl(keys);
+    anglecock_fl_fwd->setControl(&pressed_keys, &control_signals);
     anglecock_fl_fwd->step(t, dt);
     anglecock_fl_bwd->setPipePressure(main_reservoir->getPressure());
-    anglecock_fl_bwd->setControl(keys);
+    anglecock_fl_bwd->setControl(&pressed_keys, &control_signals);
     anglecock_fl_bwd->step(t, dt);
 
     // Рукава питательной магистрали
     hose_fl_fwd->setPressure(anglecock_fl_fwd->getPressureToHose());
     hose_fl_fwd->setFlowCoeff(anglecock_fl_fwd->getFlowCoeff());
-    hose_fl_fwd->setCoord(train_coord + dir * orient * (length / 2.0 - anglecock_fl_fwd->getShiftCoord()));
+    hose_fl_fwd->setCoord(train_coord + dir * (length / 2.0 - anglecock_fl_fwd->getShiftCoord()));
     hose_fl_fwd->setShiftSide(anglecock_fl_fwd->getShiftSide());
-    hose_fl_fwd->setControl(keys);
+    hose_fl_fwd->setControl(&pressed_keys, &control_signals);
     hose_fl_fwd->step(t, dt);
     hose_fl_bwd->setPressure(anglecock_fl_bwd->getPressureToHose());
     hose_fl_bwd->setFlowCoeff(anglecock_fl_bwd->getFlowCoeff());
-    hose_fl_bwd->setCoord(train_coord - dir * orient * (length / 2.0 - anglecock_fl_bwd->getShiftCoord()));
+    hose_fl_bwd->setCoord(train_coord - dir * (length / 2.0 - anglecock_fl_bwd->getShiftCoord()));
     hose_fl_bwd->setShiftSide(anglecock_fl_bwd->getShiftSide());
-    hose_fl_bwd->setControl(keys);
+    hose_fl_bwd->setControl(&pressed_keys, &control_signals);
     hose_fl_bwd->step(t, dt);
 }

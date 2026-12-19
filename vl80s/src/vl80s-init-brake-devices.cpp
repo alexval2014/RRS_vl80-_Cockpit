@@ -13,6 +13,8 @@ void VL80s::initBrakeDevices(double p0, double pBP, double pFL)
     hose_fl_bwd->setPressure(pFL);
 
     // Инициализация давления в приборах управления тормозами
+    brake_lock->init(pBP, pFL);
+    epk->init(pBP, pFL);
     brake_crane->setChargePressure(p0);
     brake_crane->init(pBP, pFL);
     loco_crane->init(pBP, pFL);

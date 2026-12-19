@@ -1,0 +1,245 @@
+#include "vl80s.h"
+
+#include "vl80-burt125.h"
+#include "vl80-line-contactor.h"
+#include "vl80-sme-connector.h"
+#include "vl80-sme-signals.h"
+#include "vl80-vuv60.h"
+
+#include <vl80-controls.h>
+
+#include <algorithm>
+#include <cmath>
+
+void VL80s::updateBrakeSME()
+{
+    constexpr double SOURCE_TTL = 1.0;
+
+    const bool local_master =
+        km->isReversHandle();
+
+    // Обратная связь ведомой секции приходит с задержкой в один шаг СМЕ.
+    brake_remote_force_n = 0.0;
+    brake_remote_max_ia = 0.0;
+    brake_remote_protection_trip = false;
+
+    for (VL80SME *src : {sme_fwd, sme_bwd})
+    {
+        if (!src->isConnected())
+            continue;
+
+        brake_remote_force_n +=
+            std::max(
+                0.0,
+                src->getSignal(
+                    SME_BRAKE_FEEDBACK_FORCE_N));
+
+        brake_remote_max_ia =
+            std::max(
+                brake_remote_max_ia,
+                std::abs(
+                    src->getSignal(
+                        SME_BRAKE_FEEDBACK_MAX_IA)));
+
+        brake_remote_protection_trip =
+            brake_remote_protection_trip ||
+            (src->getSignal(
+                SME_BRAKE_FEEDBACK_PROTECTION_TRIP) > 0.5);
+    }
+
+    if (local_master)
+    {
+        brake_cmd_valid = true;
+        brake_cmd_ttl = SOURCE_TTL;
+
+        brake_force_selector_pos = static_cast<int>(std::lround(std::clamp(
+            controlValue(CTRL_BRAKE_FORCE_SELECTOR,
+                static_cast<float>(brake_force_selector_pos)), 0.0f, 11.0f)));
+
+        brake_cmd_position =
+            km->getBrakePositionIndex();
+
+        brake_cmd_t_level =
+            km->getBrakeTLevel();
+
+        brake_cmd_force_selector =
+            brake_force_selector_pos;
+
+        brake_cmd_field_current =
+            (vuv60 != nullptr)
+            ? vuv60->getFieldCurrent()
+            : 0.0;
+
+        brake_cmd_vuv_control =
+            (burt != nullptr)
+            ? burt->getVUVControl()
+            : 0.0;
+
+        brake_cmd_excitation_contactors =
+            (excitation_contactor[0] != nullptr) &&
+            (excitation_contactor[1] != nullptr) &&
+            excitation_contactor[0]->getState() &&
+            excitation_contactor[1]->getState();
+
+        brake_cmd_low_speed_shunt =
+            (burt != nullptr)
+            ? burt->isLowSpeedShuntRequested()
+            : false;
+
+        brake_pair_role = 1;
+    }
+    else
+    {
+        const double ttl_fwd =
+            sme_fwd->getSignal(
+                SME_BRAKE_CMD_TTL);
+
+        const double ttl_bwd =
+            sme_bwd->getSignal(
+                SME_BRAKE_CMD_TTL);
+
+        VL80SME *src = nullptr;
+        double ttl = 0.0;
+
+        if ((ttl_fwd >= ttl_bwd) &&
+            (ttl_fwd > 0.5))
+        {
+            src = sme_fwd;
+            ttl = ttl_fwd;
+        }
+        else if (ttl_bwd > 0.5)
+        {
+            src = sme_bwd;
+            ttl = ttl_bwd;
+        }
+
+        if (src != nullptr)
+        {
+            brake_cmd_valid = true;
+            brake_cmd_ttl =
+                std::max(0.0, ttl - 1.0);
+
+            brake_cmd_position =
+                static_cast<int>(
+                    std::lround(
+                        src->getSignal(
+                            SME_BRAKE_POSITION)));
+
+            brake_cmd_t_level =
+                std::clamp(
+                    src->getSignal(
+                        SME_BRAKE_T_LEVEL),
+                    0.0,
+                    1.0);
+
+            brake_cmd_force_selector =
+                std::clamp(
+                    static_cast<int>(
+                        std::lround(
+                            src->getSignal(
+                                SME_BRAKE_FORCE_SELECTOR))),
+                    0,
+                    11);
+
+            brake_cmd_field_current =
+                std::max(
+                    0.0,
+                    src->getSignal(
+                        SME_BRAKE_FIELD_CURRENT));
+
+            brake_cmd_vuv_control =
+                std::clamp(
+                    src->getSignal(
+                        SME_BRAKE_VUV_CONTROL),
+                    0.0,
+                    1.0);
+
+            brake_cmd_excitation_contactors =
+                src->getSignal(
+                    SME_BRAKE_EXCITATION_CONTACTORS) > 0.5;
+
+            brake_cmd_low_speed_shunt =
+                src->getSignal(
+                    SME_BRAKE_LOW_SPEED_SHUNT) > 0.5;
+
+            brake_pair_role = 2;
+        }
+        else
+        {
+            brake_cmd_valid = false;
+            brake_cmd_ttl = 0.0;
+            brake_cmd_position = BRAKE_POS_0;
+            brake_cmd_t_level = 0.0;
+            brake_cmd_force_selector = 0;
+            brake_cmd_field_current = 0.0;
+            brake_cmd_vuv_control = 0.0;
+            brake_cmd_excitation_contactors = false;
+            brake_cmd_low_speed_shunt = false;
+            brake_pair_role = 0;
+        }
+    }
+
+    // РТ ВЛ80С рассчитано на две спаренные секции.
+    // SOURCE_TTL=1 даёт команду только одной соседней секции.
+    for (VL80SME *dst : {sme_fwd, sme_bwd})
+    {
+        dst->setSignal(
+            SME_BRAKE_CMD_TTL,
+            brake_cmd_ttl);
+
+        dst->setSignal(
+            SME_BRAKE_POSITION,
+            static_cast<double>(
+                brake_cmd_position));
+
+        dst->setSignal(
+            SME_BRAKE_T_LEVEL,
+            brake_cmd_t_level);
+
+        dst->setSignal(
+            SME_BRAKE_FORCE_SELECTOR,
+            static_cast<double>(
+                brake_cmd_force_selector));
+
+        dst->setSignal(
+            SME_BRAKE_FIELD_CURRENT,
+            brake_cmd_field_current);
+
+        dst->setSignal(
+            SME_BRAKE_VUV_CONTROL,
+            brake_cmd_vuv_control);
+
+        dst->setSignal(
+            SME_BRAKE_EXCITATION_CONTACTORS,
+            brake_cmd_excitation_contactors
+            ? 1.0 : 0.0);
+
+        dst->setSignal(
+            SME_BRAKE_LOW_SPEED_SHUNT,
+            brake_cmd_low_speed_shunt
+            ? 1.0 : 0.0);
+
+        // Обратная связь каждой секции для БУРТ ведущей.
+        dst->setSignal(
+            SME_BRAKE_FEEDBACK_FORCE_N,
+            calculateSectionRheostaticBrakeForceN());
+
+        double local_max_ia = 0.0;
+        for (auto *motor : traction_motor)
+        {
+            local_max_ia =
+                std::max(
+                    local_max_ia,
+                    std::abs(
+                        motor->getAncorCurrent()));
+        }
+
+        dst->setSignal(
+            SME_BRAKE_FEEDBACK_MAX_IA,
+            local_max_ia);
+
+        dst->setSignal(
+            SME_BRAKE_FEEDBACK_PROTECTION_TRIP,
+            rt_protection_trip ? 1.0 : 0.0);
+    }
+}

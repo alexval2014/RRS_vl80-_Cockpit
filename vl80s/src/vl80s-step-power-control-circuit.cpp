@@ -1,3 +1,4 @@
+#include <vl80-trac-transformer.h>
 #include    <vl80s.h>
 #include    <vl80-sme-signals.h>
 
@@ -18,7 +19,7 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
     shield_210->setInputVoltage(Shield_210::SME_E66, 0.0); // !!! СМЕ ДОБАВИТЬ !!!
 
     // Напряжение от обмотки собственных нужд тягового трансформатора
-    shield_210->setVoltageAC(0.0);
+    shield_210->setVoltageAC(traction_transformer->getOwnNeedsVoltage());
 
     // Общий ток, потребляемый цепями управления
     double Icc = pf(aux_compr_motor->getAncorCurrent()) +
@@ -37,19 +38,19 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
                  valve_kep6->getCurrent();
 
     shield_210->setLoadCurrent(Icc);
-    shield_210->setControl(keys);
+    shield_210->setControl(&pressed_keys, &control_signals);
     shield_210->step(t, dt);
 
     // Панель автоматов (щиток 215)
     shield_215->setInputVoltage(Shield_215::N0, shield_210->getOutputVoltage(Shield_210::N0));
     shield_215->setInputVoltage(Shield_215::N119, shield_210->getOutputVoltage(Shield_210::N119));
     shield_215->setInputVoltage(Shield_215::N113, battery->getVoltage());
-    shield_215->setControl(keys);
+    shield_215->setControl(&pressed_keys, &control_signals);
     shield_215->step(t, dt);
 
     // Панель автоматов (щиток 216)
     shield_216->setInputVoltage(Shield_216::N0, shield_210->getOutputVoltage(Shield_210::N0));
-    shield_216->setControl(keys);
+    shield_216->setControl(&pressed_keys, &control_signals);
     shield_216->step(t, dt);
 
     // Щиток 223 (дальний "рояль")
@@ -58,7 +59,7 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
     shield_223->setInputVoltage(Shield_223::N011, shield_215->getOutputVoltage(Shield_215::N011));
     shield_223->setInputVoltage(Shield_223::SME_E16, 0.0); // !!! СМЕ ДОБАВИТЬ !!!
     shield_223->setInputVoltage(Shield_223::SME_E17, 0.0); // !!! СМЕ ДОБАВИТЬ !!!
-    shield_223->setControl(keys);
+    shield_223->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
     shield_223->step(t, dt);
 
     // Щиток 224 (ближний "рояль")
@@ -66,7 +67,7 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
     shield_224->setInputVoltage(Shield_224::N09, shield_215->getOutputVoltage(Shield_215::N09));
     shield_224->setInputVoltage(Shield_224::N010, shield_215->getOutputVoltage(Shield_215::N010));
     shield_224->setInputVoltage(Shield_224::N014, shield_215->getOutputVoltage(Shield_215::N014));
-    shield_224->setControl(keys);
+    shield_224->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
     shield_224->step(t, dt);
 
     // Щиток 225 ("рояль" помошника)
@@ -74,14 +75,14 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
     shield_225->setInputVoltage(Shield_225::N013, shield_215->getOutputVoltage(Shield_215::N013));
     shield_225->setInputVoltage(Shield_225::N014, shield_215->getOutputVoltage(Shield_215::N014));
     shield_225->setInputVoltage(Shield_225::N033, shield_216->getOutputVoltage(Shield_216::N033));
-    shield_225->setControl(keys);
+    shield_225->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
     shield_225->step(t, dt);
 
     // Щиток 226
     shield_226->setInputVoltage(Shield_226::N010, shield_215->getOutputVoltage(Shield_215::N010));
     shield_226->setInputVoltage(Shield_226::N512, 0.0); // !!! ЗАДАТЬ ПОСЛЕ РЕАЛИЗАЦИИ ВНЕШНЕЙ ЦЕПИ !!!
     shield_226->setInputVoltage(Shield_226::N514, 0.0); // !!! ЗАДАТЬ ПОСЛЕ РЕАЛИЗАЦИИ ВНЕШНЕЙ ЦЕПИ !!!
-    shield_226->setControl(keys);
+    shield_226->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
     shield_226->step(t, dt);
 
     // Щиток 227
@@ -92,21 +93,21 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
     shield_227->setInputVoltage(Shield_227::N505, 0.0); // !!! ЗАДАТЬ ПОСЛЕ РЕАЛИЗАЦИИ ВНЕШНЕЙ ЦЕПИ !!!
     shield_227->setInputVoltage(Shield_227::N101, 0.0); // !!! ЗАДАТЬ ПОСЛЕ РЕАЛИЗАЦИИ ВНЕШНЕЙ ЦЕПИ !!!
     shield_227->setInputVoltage(Shield_227::N66, shield_210->getOutputVoltage(Shield_210::N66));
-    shield_227->setControl(keys);
+    shield_227->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
     shield_227->step(t, dt);
 
     // Щиток 228
     shield_228->setInputVoltage(Shield_228::N014, shield_215->getOutputVoltage(Shield_215::N014));
-    shield_228->setControl(keys);
+    shield_228->setControl(&pressed_keys, &control_signals);
     shield_228->step(t, dt);
 
     // Щиток 229
     shield_229->setInputVoltage(Shield_229::N014, shield_215->getOutputVoltage(Shield_215::N014));
-    shield_229->setControl(keys);
+    shield_229->setControl(&pressed_keys, &control_signals);
     shield_229->step(t, dt);
 
     // Контроллер машиниста
-    double U_N1 = shield_223->getOutputVoltage(Shield_223::E1) * static_cast<double>(brake_lock->isUnlocked());
+    double U_N1 = shield_223->getOutputVoltage(Shield_223::E1) * static_cast<double>(brake_lock->isStateOn());
     km->setInputVoltage(ControllerKM84::N1, U_N1);
     km->setInputVoltage(ControllerKM84::N03, shield_215->getOutputVoltage(Shield_215::N03));
     km->setInputVoltage(ControllerKM84::N05, shield_215->getOutputVoltage(Shield_215::N05));
@@ -114,7 +115,7 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
     km->setInputVoltage(ControllerKM84::N306, 0.0); // !!! ЗАДАТЬ ПОСЛЕ РЕАЛИЗАЦИИ ВНЕШНЕЙ ЦЕПИ !!!
 
     // Проверяем запрет на включение реверсивки в неактивной кабине
-    if ((sme_bwd->getSignal(SME_NO_REVERS_HANDLE) == 1.0) ||
+    if ((sme_fwd->getSignal(SME_NO_REVERS_HANDLE) == 1.0) ||
         (sme_bwd->getSignal(SME_NO_REVERS_HANDLE) == 1.0))
     {
         if (km->isReversHandle())
@@ -124,12 +125,11 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
             km->setReversHandlePos(REVERS_POS_0);
             km->insertReversHandle(false);
         }
-        QMap<int, bool> empty_keys = {};
-        km->setControl(empty_keys);
+        km->setControl(nullptr, &control_signals);
     }
     else
     {
-        km->setControl(keys);
+        km->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
     }
     km->step(t, dt);
 
@@ -140,34 +140,34 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
 
     panel_1->setInputVoltage(Panel_1::E28_IN, U_E38 * static_cast<double>(pvu1->getState()));
     panel_1->setInputVoltage(Panel_1::E35_IN, sme_bwd->getSignal(SME_E35_IN));
-    panel_1->setControl(keys);
+    panel_1->setControl(&pressed_keys, &control_signals);
     panel_1->step(t, dt);
 
     // Панель 2
-    panel_2->setControl(keys);
+    panel_2->setControl(&pressed_keys, &control_signals);
     panel_2->step(t, dt);
 
-    panel_3->setControl(keys);
+    panel_3->setControl(&pressed_keys, &control_signals);
     panel_3->step(t, dt);
 
-    panel_4->setControl(keys);
+    panel_4->setControl(&pressed_keys, &control_signals);
     panel_4->step(t, dt);
 
-    panel_5->setControl(keys);
+    panel_5->setControl(&pressed_keys, &control_signals);
     panel_5->step(t, dt);
 
-    panel_6->setControl(keys);
+    panel_6->setControl(&pressed_keys, &control_signals);
     panel_6->step(t, dt);
 
-    panel_7->setControl(keys);
+    panel_7->setControl(&pressed_keys, &control_signals);
     panel_7->step(t, dt);
 
-    panel_8->setControl(keys);
+    panel_8->setControl(&pressed_keys, &control_signals);
     panel_8->step(t, dt);
 
     double U_E37 = max(sme_bwd->getSignal(SME_E37_IN), panel_1->getOutputVoltage(Panel_1::E28_OUT));
     panel_9->setInputVoltage(Panel_9::E37, U_E37);
     panel_9->setInputVoltage(Panel_9::E16, shield_223->getOutputVoltage(Shield_223::E16));
-    panel_9->setControl(keys);
+    panel_9->setControl(&pressed_keys, &control_signals);
     panel_9->step(t, dt);
 }

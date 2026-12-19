@@ -1,4 +1,12 @@
 #include    "vl80s.h"
+#include    "vl80-phase-splitter.h"
+#include    <motor-compressor-ac.h>
+#include    <motor-fan-ac.h>
+#include    "vl80-ekg-8zh.h"
+#include    "vl80-trac-transformer.h"
+#include    <protective-device.h>
+#include    "vl80-sl2m.h"
+#include    <automatic-train-stop.h>
 
 // Сигналы для модели вл60к
 #include    <vl80s-signals.h>
@@ -27,9 +35,9 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_SPEED_METER_SL2M] = speed_meter->getSoundSignal();
 */
     // Устройство блокировки тормозов
-    analogSignal[SOUND_BRAKE_LOCK_CHANGE_LOCK_POS] = brake_lock->getSoundSignal(BrakeLock::CHANGE_LOCK_POS_SOUND);
-    analogSignal[SOUND_BRAKE_LOCK_CHANGE_COMB_POS] = brake_lock->getSoundSignal(BrakeLock::CHANGE_COMB_POS_SOUND);
-    analogSignal[SOUND_BRAKE_LOCK_BP_DRAIN_FLOW] = brake_lock->getSoundSignal(BrakeLock::BP_DRAIN_FLOW_SOUND);
+    analogSignal[SOUND_BRAKE_LOCK_CHANGE_LOCK_POS] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_STATE_CHANGED);
+    analogSignal[SOUND_BRAKE_LOCK_CHANGE_COMB_POS] = brake_lock->getSoundSignal(PneumoBrakeLock::CHANGE_COMB_POS_SOUND);
+    analogSignal[SOUND_BRAKE_LOCK_BP_DRAIN_FLOW] = brake_lock->getSoundSignal(PneumoBrakeLock::BP_DRAIN_FLOW_SOUND);
     // Кран поездного тормоза
     analogSignal[SOUND_BRAKE_CRANE_CHANGE_POS] = brake_crane->getSoundSignal(BrakeCrane::CHANGE_POS_SOUND);
     analogSignal[SOUND_BRAKE_CRANE_ER_STAB_FLOW] = brake_crane->getSoundSignal(BrakeCrane::ER_STAB_SOUND);
@@ -96,4 +104,57 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_EPK_OFF] = key_epk.getSoundSignal(Trigger::OFF_SOUND);
     analogSignal[SOUND_EPK] = epk->getSoundSignal();
 */
+
+    // Этап 5: скоростемер и ЭПК-150
+    analogSignal[SOUND_SPEED_METER_SL2M] =
+        speed_meter->getSoundSignal();
+
+    analogSignal[SOUND_EPK_ON] =
+        epk->getSoundSignal(AutoTrainStop::KEY_STATE_ON);
+
+    analogSignal[SOUND_EPK_OFF] =
+        epk->getSoundSignal(AutoTrainStop::KEY_STATE_OFF);
+
+    analogSignal[SOUND_EPK] =
+        epk->getSoundSignal(AutoTrainStop::AUTOSTOP_WHISTLE);
+
+
+    // Этап 6: ГВ, трансформатор, ЭКГ-8Ж
+    analogSignal[SOUND_GV_ON] =
+        main_switch->getSoundSignal(ProtectiveDevice::ON_SOUND);
+
+    analogSignal[SOUND_GV_OFF] =
+        main_switch->getSoundSignal(ProtectiveDevice::OFF_SOUND);
+
+    analogSignal[SOUND_TRANSFORMER] =
+        traction_transformer->getSoundSignal();
+
+    analogSignal[SOUND_EKG_ONE] =
+        main_controller->getSoundSignal(
+            VL80EKG8Zh::CHANGE_POS_ONE_SOUND);
+
+    analogSignal[SOUND_EKG_AUTO] =
+        main_controller->getSoundSignal(
+            VL80EKG8Zh::CHANGE_POS_AUTO_SOUND);
+
+
+    // Этап 6.2: ФР, МВ1-МВ4 и МК
+    analogSignal[SOUND_FAN1] =
+        motor_fans[FAN1_IDX]->getSoundSignal();
+    analogSignal[SOUND_FAN2] =
+        motor_fans[FAN2_IDX]->getSoundSignal();
+    analogSignal[SOUND_FAN3] =
+        motor_fans[FAN3_IDX]->getSoundSignal();
+    analogSignal[SOUND_FAN4] =
+        motor_fans[FAN4_IDX]->getSoundSignal();
+
+    analogSignal[SOUND_FAN5] = 0.0f;
+    analogSignal[SOUND_FAN6] = 0.0f;
+
+    analogSignal[SOUND_COMPR] =
+        motor_compressor->getSoundSignal();
+
+    analogSignal[SOUND_PHASESPLITTER] =
+        phase_splitter->getSoundSignal();
+
 }

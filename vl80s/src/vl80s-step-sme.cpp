@@ -39,9 +39,14 @@ void VL80s::stepSME(double t, double dt)
                        shield_223->getOutputSignal(Shield_223::E17));
     sme_bwd->setSignal(SME_E30_OUT, U_E30);
 
+    // Этап 6: команда тяги ведущей секции
+    updateTractionSME();
+    updateAuxSME();
+    updateBrakeSME();
+
     // Управление
-    sme_fwd->setControl(keys);
+    sme_fwd->setControl(&pressed_keys, &control_signals);
     sme_fwd->step(t, dt);
-    sme_bwd->setControl(keys);
+    sme_bwd->setControl(&pressed_keys, &control_signals);
     sme_bwd->step(t, dt);
 }

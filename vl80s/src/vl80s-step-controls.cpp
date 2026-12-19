@@ -1,0 +1,238 @@
+#include "vl80s.h"
+#include <vl80-controls.h>
+#include <automatic-train-stop.h>
+
+#include <algorithm>
+#include <cmath>
+#include <stdexcept>
+
+bool VL80s::isIOControlEnabled() const { return native_controls_ready; }
+bool VL80s::isNativeControlInputsActive() const { return native_controls_ready; }
+
+float VL80s::controlValue(int id, float fallback) const
+{
+    if (!native_controls_ready || control_inputs.size() <= CAB1)
+        return fallback;
+
+    auto it = control_inputs[CAB1].find(id);
+    if (it == control_inputs[CAB1].end())
+        return fallback;
+
+    const float value = it.value().value;
+    return std::isfinite(value) ? value : fallback;
+}
+
+bool VL80s::controlBool(int id, bool fallback) const
+{
+    return controlValue(id, fallback ? 1.0f : 0.0f) > 0.5f;
+}
+
+void VL80s::stepControls(const double &t, const double &dt)
+{
+    (void)t;
+    (void)dt;
+
+    if (!isIOControlEnabled())
+        return;
+
+    // Щиток 223
+    shield_223->setTumblerState(Shield_223::TUMBLER_PANTS, controlBool(CTRL_TUMBLER_PNT));
+    shield_223->setTumblerState(Shield_223::TUMBLER_PANT_FWD, controlBool(CTRL_TUMBLER_PNT1));
+    shield_223->setTumblerState(Shield_223::TUMBLER_PANT_BWD, controlBool(CTRL_TUMBLER_PNT2));
+    shield_223->setTumblerState(Shield_223::TUMBLER_GV_OFF, controlBool(CTRL_MAIN_SWITCH_ON));
+    shield_223->setTumblerState(Shield_223::TUMBLER_GV_ON, controlBool(CTRL_RETURN_PROTECTION));
+    shield_223->setTumblerState(Shield_223::TUMBLER_CTRL_CIRCUIT, controlBool(CTRL_TUMBLER_CU));
+    shield_223->setTumblerState(Shield_223::TUMBLER_SPOT_LIGHT, controlBool(CTRL_TUMBLER_SPOT_LOW));
+    shield_223->setTumblerState(Shield_223::TUMBLER_SPOT_LIGHT_BRIGHT, controlBool(CTRL_TUMBLER_SPOT_HIGH));
+
+    // Щиток 224
+    shield_224->setTumblerState(Shield_224::TUMBLER_AUX_MASHINES, controlBool(CTRL_TUMBLER_AUX_MACHINES));
+    shield_224->setTumblerState(Shield_224::TUMBLER_PHASE_SPLITTER, controlBool(CTRL_TUMBLER_FR));
+    shield_224->setTumblerState(Shield_224::TUMBLER_COMPRESSORS, controlBool(CTRL_TUMBLER_MK));
+    shield_224->setTumblerState(Shield_224::TUMBLER_FAN1, controlBool(CTRL_TUMBLER_MV1));
+    shield_224->setTumblerState(Shield_224::TUMBLER_FAN2, controlBool(CTRL_TUMBLER_MV2));
+    shield_224->setTumblerState(Shield_224::TUMBLER_FAN3, controlBool(CTRL_TUMBLER_MV3));
+    shield_224->setTumblerState(Shield_224::TUMBLER_FAN4, controlBool(CTRL_TUMBLER_MV4));
+    shield_224->setTumblerState(Shield_224::TUMBLER_SIGNAL_LIGHTS, controlBool(CTRL_SIGNAL_LIGHTS));
+    shield_224->setTumblerState(Shield_224::TUMBLER_SAND_AUTO, controlBool(CTRL_TUMBLER_AUTOSAND));
+
+    // Щиток 225
+    shield_225->setTumblerState(Shield_225::TUMBLER_LOCO_SIGNALING, controlBool(CTRL_TUMBLER_LOCO_SIGNALING));
+    shield_225->setTumblerState(Shield_225::TUMBLER_CHECK_ALSN, controlBool(CTRL_TUMBLER_P_ALSN_CHECK));
+    shield_225->setTumblerState(Shield_225::TUMBLER_TAILLIGHT_RIGHT, controlBool(CTRL_TUMBLER_BUF_LIGHT_R));
+    shield_225->setTumblerState(Shield_225::TUMBLER_TAILLIGHT_LEFT, controlBool(CTRL_TUMBLER_BUF_LIGHT_L));
+    shield_225->setTumblerState(Shield_225::TUMBLER_GAUGES_LIGHT, controlBool(CTRL_TUMBLER_LIGHT_DEVICES));
+    shield_225->setTumblerState(Shield_225::TUMBLER_BOGIE_LIGHT, controlBool(CTRL_TUMBLER_P_SHASSIS_LIGHT));
+    shield_225->setTumblerState(Shield_225::TUMBLER_CAB_LIGHT_HIGH, controlBool(CTRL_TUMBLER_CAB_LIGHT_HIGH));
+    shield_225->setTumblerState(Shield_225::TUMBLER_CAB_LIGHT_LOW, controlBool(CTRL_TUMBLER_CAB_LIGHT_LOW));
+    shield_225->setTumblerState(Shield_225::TUMBLER_CAB_HEAT_2, controlBool(CTRL_TUMBLER_P_CAB_HEAT));
+    shield_225->setTumblerState(Shield_225::TUMBLER_CAB_HEAT_3, controlBool(CTRL_TUMBLER_CAB_HEAT_3));
+    shield_225->setTumblerState(Shield_225::TUMBLER_DOCS_LIGHT1, controlBool(CTRL_TUMBLER_DOCS_LIGHT1));
+    shield_225->setTumblerState(Shield_225::TUMBLER_DOCS_LIGHT2, controlBool(CTRL_TUMBLER_DOCS_LIGHT2));
+    shield_225->setTumblerState(Shield_225::TUMBLER_GREEN_LIGHT, controlBool(CTRL_TUMBLER_GREEN_LIGHT));
+    shield_225->setTumblerState(Shield_225::TUMBLER_SVISTOK, controlBool(CTRL_TUMBLER_P_WHISTLE));
+    shield_225->setTumblerState(Shield_225::TUMBLER_TIFON, controlBool(CTRL_TUMBLER_P_TIFON));
+
+    // Щиток 227
+    shield_227->setTumblerState(Shield_227::TUMBLER_AUX_COMPRESSOR, controlBool(CTRL_AUX_COMPRESSOR));
+
+    // Щитки параллельной работы 226/227
+    shield_226->setTumblerState(
+        Shield_226::TUMBLER_COMPRESSOR,
+        controlBool(CTRL_S226_COMPRESSOR, true));
+
+    shield_226->setTumblerState(
+        Shield_226::TUMBLER_FAN2,
+        controlBool(CTRL_S226_FAN2, true));
+
+    shield_226->setTumblerState(
+        Shield_226::TUMBLER_FAN4,
+        controlBool(CTRL_S226_FAN4, true));
+
+    const bool s227_without_fr =
+        controlBool(CTRL_S227_WITHOUT_PHASE_SPLITTER);
+
+    const bool s227_with_fr =
+        controlBool(CTRL_S227_PHASE_SPLITTER) &&
+        !s227_without_fr;
+
+    // Механическая блокировка: оба режима одновременно невозможны.
+    // При конфликте приоритет получает аварийное положение «Без ФР».
+    shield_227->setTumblerState(
+        Shield_227::TUMBLER_WITHOUT_PHASE_SPLITTER,
+        s227_without_fr);
+
+    shield_227->setTumblerState(
+        Shield_227::TUMBLER_PHASE_SPLITTER,
+        s227_with_fr);
+
+    shield_227->setTumblerState(
+        Shield_227::TUMBLER_FAN1,
+        controlBool(CTRL_S227_FAN1, true));
+
+    shield_227->setTumblerState(
+        Shield_227::TUMBLER_FAN3,
+        controlBool(CTRL_S227_FAN3, true));
+
+    shield_227->setTumblerState(
+        Shield_227::TUMBLER_OILPUMP,
+        controlBool(CTRL_S227_OILPUMP, true));
+
+    shield_227->setTumblerState(
+        Shield_227::TUMBLER_LOW_OIL_TEMPERATURE,
+        controlBool(CTRL_S227_LOW_OIL_TEMPERATURE));
+
+    // КМ-84: реальные блокировки выполняют методы самого ControllerKM84.
+    km->insertReversHandle(controlBool(CTRL_REVERS_INSERTION));
+    km->setReversHandlePos(static_cast<int>(std::lround(std::clamp(controlValue(CTRL_REVERS_POSITION, 1.0f), 0.0f, 5.0f))));
+    km->setMainHandlePos(static_cast<int>(std::lround(std::clamp(controlValue(CTRL_KM_MAIN_POSITION, 1.0f), 0.0f, 7.0f))));
+
+    km->setBrakeHandleLevel(controlValue(CTRL_KM_BRAKE_SHAFT));
+
+    // ЭПК-150 и рукоятки бдительности
+    epk->insertKey(controlBool(CTRL_EPK_INSERTION));
+    epk->setKeyOn(controlBool(CTRL_KEY_EPK));
+
+    rb_state = controlBool(CTRL_RB_BUTTON);
+    rbp_state = controlBool(CTRL_RBP_BUTTON);
+    rbs_state = controlBool(CTRL_RBS_BUTTON);
+
+    // УБТ №367
+    brake_lock->insertLockHandle(controlBool(CTRL_LOCK_367_INSERTION));
+    brake_lock->setStateOn(brake_lock->isLockHandle() && controlBool(CTRL_BRAKE_LOCK_STATE));
+    brake_lock->setCombineCranePosition(std::clamp(
+        static_cast<int>(std::lround(std::clamp(controlValue(CTRL_COMBINE_KRAN, 0.0f), -1.0f, 1.0f))),
+        -1, 1));
+
+    // Кран 395
+    brake_crane->setHandlePosition(std::clamp(
+        static_cast<int>(std::lround(std::clamp(controlValue(
+            CTRL_KRM_395,
+            static_cast<float>(brake_crane->getHandlePosition())), 0.0f, 6.0f))),
+        0, 6));
+
+    // КВТ254: одна абсолютная ось; отрицательная зона = пружинный отпуск.
+    const double kvt = std::clamp(static_cast<double>(controlValue(CTRL_KVT_254,
+        static_cast<float>(loco_crane->getHandlePosition()))), -0.03, 1.0);
+    loco_crane->release(kvt < 0.0);
+    loco_crane->setHandlePosition(kvt);
+}
+
+void VL80s::initNativeControlInputs()
+{
+    native_controls_ready = false;
+    if (native_control_schema == 0) return; // Явный старый профиль.
+    // RRS 1.10 (12bcc749): Vehicle::initControlInputs создаёт CabinesNum + 1
+    // слотов. У секции ВЛ80С одна кабина: [CAB1 = 0] принимает value1,
+    // а последний слот [1] предназначен для общих входов value.
+    // Поэтому для обоих профилей секции ожидаются ровно два слота.
+    if (native_control_schema != 615 || control_inputs.size() != 2)
+        throw std::runtime_error("VL80 native schema/cab mismatch");
+    const int required[] = {CTRL_TUMBLER_PNT, CTRL_TUMBLER_PNT1, CTRL_TUMBLER_PNT2, CTRL_MAIN_SWITCH_ON, CTRL_RETURN_PROTECTION, CTRL_TUMBLER_CU, CTRL_TUMBLER_SPOT_LOW, CTRL_TUMBLER_SPOT_HIGH, CTRL_TUMBLER_AUX_MACHINES, CTRL_TUMBLER_FR, CTRL_TUMBLER_MK, CTRL_TUMBLER_MV1, CTRL_TUMBLER_MV2, CTRL_TUMBLER_MV3, CTRL_TUMBLER_MV4, CTRL_SIGNAL_LIGHTS, CTRL_TUMBLER_AUTOSAND, CTRL_TUMBLER_LOCO_SIGNALING, CTRL_TUMBLER_P_ALSN_CHECK, CTRL_TUMBLER_BUF_LIGHT_R, CTRL_TUMBLER_BUF_LIGHT_L, CTRL_TUMBLER_LIGHT_DEVICES, CTRL_TUMBLER_P_SHASSIS_LIGHT, CTRL_TUMBLER_CAB_LIGHT_HIGH, CTRL_TUMBLER_CAB_LIGHT_LOW, CTRL_TUMBLER_P_CAB_HEAT, CTRL_TUMBLER_CAB_HEAT_3, CTRL_TUMBLER_DOCS_LIGHT1, CTRL_TUMBLER_DOCS_LIGHT2, CTRL_TUMBLER_GREEN_LIGHT, CTRL_REVERS_INSERTION, CTRL_REVERS_POSITION, CTRL_KM_MAIN_POSITION, CTRL_KM_BRAKE_SHAFT, CTRL_KRM_395, CTRL_KVT_254, CTRL_COMBINE_KRAN, CTRL_TUMBLER_P_WHISTLE, CTRL_TUMBLER_P_TIFON, CTRL_AUX_COMPRESSOR, CTRL_LOCK_367_INSERTION, CTRL_BRAKE_LOCK_STATE, CTRL_EPK_INSERTION, CTRL_KEY_EPK, CTRL_RB_BUTTON, CTRL_RBP_BUTTON, CTRL_RBS_BUTTON, CTRL_S226_COMPRESSOR, CTRL_S226_FAN2, CTRL_S226_FAN4, CTRL_S227_WITHOUT_PHASE_SPLITTER, CTRL_S227_PHASE_SPLITTER, CTRL_S227_FAN1, CTRL_S227_FAN3, CTRL_S227_OILPUMP, CTRL_S227_LOW_OIL_TEMPERATURE, CTRL_BRAKE_FORCE_SELECTOR};
+    for (int id : required)
+        if (!control_inputs[CAB1].contains(id))
+            throw std::runtime_error("VL80 native map incomplete");
+    shield_223->setExternalControl(true);
+    shield_224->setExternalControl(true);
+    shield_225->setExternalControl(true);
+    shield_226->setExternalControl(true);
+    shield_227->setExternalControl(true);
+    initClientInputSignal(CAB1, CTRL_TUMBLER_PNT, shield_223->getTumblerPos(Shield_223::TUMBLER_PANTS));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_PNT1, shield_223->getTumblerPos(Shield_223::TUMBLER_PANT_FWD));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_PNT2, shield_223->getTumblerPos(Shield_223::TUMBLER_PANT_BWD));
+    initClientInputSignal(CAB1, CTRL_MAIN_SWITCH_ON, shield_223->getTumblerPos(Shield_223::TUMBLER_GV_OFF));
+    initClientInputSignal(CAB1, CTRL_RETURN_PROTECTION, shield_223->getTumblerPos(Shield_223::TUMBLER_GV_ON));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_CU, shield_223->getTumblerPos(Shield_223::TUMBLER_CTRL_CIRCUIT));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_SPOT_LOW, shield_223->getTumblerPos(Shield_223::TUMBLER_SPOT_LIGHT));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_SPOT_HIGH, shield_223->getTumblerPos(Shield_223::TUMBLER_SPOT_LIGHT_BRIGHT));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_AUX_MACHINES, shield_224->getTumblerPos(Shield_224::TUMBLER_AUX_MASHINES));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_FR, shield_224->getTumblerPos(Shield_224::TUMBLER_PHASE_SPLITTER));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_MK, shield_224->getTumblerPos(Shield_224::TUMBLER_COMPRESSORS));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_MV1, shield_224->getTumblerPos(Shield_224::TUMBLER_FAN1));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_MV2, shield_224->getTumblerPos(Shield_224::TUMBLER_FAN2));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_MV3, shield_224->getTumblerPos(Shield_224::TUMBLER_FAN3));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_MV4, shield_224->getTumblerPos(Shield_224::TUMBLER_FAN4));
+    initClientInputSignal(CAB1, CTRL_SIGNAL_LIGHTS, shield_224->getTumblerPos(Shield_224::TUMBLER_SIGNAL_LIGHTS));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_AUTOSAND, shield_224->getTumblerPos(Shield_224::TUMBLER_SAND_AUTO));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_LOCO_SIGNALING, shield_225->getTumblerPos(Shield_225::TUMBLER_LOCO_SIGNALING));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_P_ALSN_CHECK, shield_225->getTumblerPos(Shield_225::TUMBLER_CHECK_ALSN));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_BUF_LIGHT_R, shield_225->getTumblerPos(Shield_225::TUMBLER_TAILLIGHT_RIGHT));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_BUF_LIGHT_L, shield_225->getTumblerPos(Shield_225::TUMBLER_TAILLIGHT_LEFT));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_LIGHT_DEVICES, shield_225->getTumblerPos(Shield_225::TUMBLER_GAUGES_LIGHT));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_P_SHASSIS_LIGHT, shield_225->getTumblerPos(Shield_225::TUMBLER_BOGIE_LIGHT));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_CAB_LIGHT_HIGH, shield_225->getTumblerPos(Shield_225::TUMBLER_CAB_LIGHT_HIGH));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_CAB_LIGHT_LOW, shield_225->getTumblerPos(Shield_225::TUMBLER_CAB_LIGHT_LOW));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_P_CAB_HEAT, shield_225->getTumblerPos(Shield_225::TUMBLER_CAB_HEAT_2));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_CAB_HEAT_3, shield_225->getTumblerPos(Shield_225::TUMBLER_CAB_HEAT_3));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_DOCS_LIGHT1, shield_225->getTumblerPos(Shield_225::TUMBLER_DOCS_LIGHT1));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_DOCS_LIGHT2, shield_225->getTumblerPos(Shield_225::TUMBLER_DOCS_LIGHT2));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_GREEN_LIGHT, shield_225->getTumblerPos(Shield_225::TUMBLER_GREEN_LIGHT));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_P_WHISTLE, shield_225->getTumblerPos(Shield_225::TUMBLER_SVISTOK));
+    initClientInputSignal(CAB1, CTRL_TUMBLER_P_TIFON, shield_225->getTumblerPos(Shield_225::TUMBLER_TIFON));
+    initClientInputSignal(CAB1, CTRL_AUX_COMPRESSOR, shield_227->getTumblerPos(Shield_227::TUMBLER_AUX_COMPRESSOR));
+    initClientInputSignal(CAB1, CTRL_S226_COMPRESSOR, shield_226->getTumblerPos(Shield_226::TUMBLER_COMPRESSOR));
+    initClientInputSignal(CAB1, CTRL_S226_FAN2, shield_226->getTumblerPos(Shield_226::TUMBLER_FAN2));
+    initClientInputSignal(CAB1, CTRL_S226_FAN4, shield_226->getTumblerPos(Shield_226::TUMBLER_FAN4));
+    initClientInputSignal(CAB1, CTRL_S227_FAN1, shield_227->getTumblerPos(Shield_227::TUMBLER_FAN1));
+    initClientInputSignal(CAB1, CTRL_S227_FAN3, shield_227->getTumblerPos(Shield_227::TUMBLER_FAN3));
+    initClientInputSignal(CAB1, CTRL_S227_OILPUMP, shield_227->getTumblerPos(Shield_227::TUMBLER_OILPUMP));
+    initClientInputSignal(CAB1, CTRL_S227_LOW_OIL_TEMPERATURE, shield_227->getTumblerPos(Shield_227::TUMBLER_LOW_OIL_TEMPERATURE));
+    initClientInputSignal(CAB1, CTRL_S227_WITHOUT_PHASE_SPLITTER, shield_227->getTumblerPos(Shield_227::TUMBLER_WITHOUT_PHASE_SPLITTER));
+    initClientInputSignal(CAB1, CTRL_S227_PHASE_SPLITTER, shield_227->getTumblerPos(Shield_227::TUMBLER_PHASE_SPLITTER));
+    initClientInputSignal(CAB1, CTRL_REVERS_INSERTION, static_cast<float>(km->isReversHandle()));
+    initClientInputSignal(CAB1, CTRL_REVERS_POSITION, static_cast<float>(km->getReversPositionIndex()));
+    initClientInputSignal(CAB1, CTRL_KM_MAIN_POSITION, static_cast<float>(km->getMainPositionIndex()));
+    initClientInputSignal(CAB1, CTRL_KM_BRAKE_SHAFT, static_cast<float>(km->getBrakeHandlePos()));
+    initClientInputSignal(CAB1, CTRL_EPK_INSERTION, static_cast<float>(epk->isKey()));
+    initClientInputSignal(CAB1, CTRL_KEY_EPK, static_cast<float>(epk->isKeyOn()));
+    initClientInputSignal(CAB1, CTRL_LOCK_367_INSERTION, static_cast<float>(brake_lock_init_state));
+    initClientInputSignal(CAB1, CTRL_BRAKE_LOCK_STATE, static_cast<float>(brake_lock_init_state));
+    initClientInputSignal(CAB1, CTRL_COMBINE_KRAN, static_cast<float>(combine_crane_init_pos));
+    initClientInputSignal(CAB1, CTRL_KRM_395, static_cast<float>(brake_crane->getHandlePosition()));
+    initClientInputSignal(CAB1, CTRL_KVT_254, static_cast<float>(loco_crane->getHandlePosition()));
+    initClientInputSignal(CAB1, CTRL_RB_BUTTON, static_cast<float>(rb_state));
+    initClientInputSignal(CAB1, CTRL_RBP_BUTTON, static_cast<float>(rbp_state));
+    initClientInputSignal(CAB1, CTRL_RBS_BUTTON, static_cast<float>(rbs_state));
+    initClientInputSignal(CAB1, CTRL_BRAKE_FORCE_SELECTOR, static_cast<float>(brake_force_selector_pos));
+    native_controls_ready = true;
+}

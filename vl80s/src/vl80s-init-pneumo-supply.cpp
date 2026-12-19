@@ -65,21 +65,33 @@ void VL80s::initPneumoSupply(const QString &modules_dir, const QString &custom_c
 
     // Концевые краны питательной магистрали
     anglecock_fl_fwd = new PneumoAngleCock();
-    anglecock_fl_fwd->setKeyCode(KEY_F6);
+    anglecock_fl_fwd->setKeySymbolOpen(KEY_F6);
+    anglecock_fl_fwd->setKeyModifierOpen(MODIFIER_OnlyShift);
+    anglecock_fl_fwd->setKeySymbolClose(KEY_F6);
+    anglecock_fl_fwd->setKeyModifierClose(MODIFIER_OnlyControl);
     anglecock_fl_fwd->read_config("pneumo-anglecock-FL");
 
     anglecock_fl_bwd = new PneumoAngleCock();
-    anglecock_fl_bwd->setKeyCode(KEY_F7);
+    anglecock_fl_bwd->setKeySymbolOpen(KEY_F7);
+    anglecock_fl_bwd->setKeyModifierOpen(MODIFIER_OnlyShift);
+    anglecock_fl_bwd->setKeySymbolClose(KEY_F7);
+    anglecock_fl_bwd->setKeyModifierClose(MODIFIER_OnlyControl);
     anglecock_fl_bwd->read_config("pneumo-anglecock-FL");
 
     // Рукава питательной магистрали
     hose_fl_fwd = new PneumoHose();
-    hose_fl_fwd->setKeyCode(KEY_F5);
+    hose_fl_fwd->setKeySymbolConnect(KEY_F5);
+    hose_fl_fwd->setKeyModifierConnect(MODIFIER_OnlyShift);
+    hose_fl_fwd->setKeySymbolDisconnect(KEY_F5);
+    hose_fl_fwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
     hose_fl_fwd->read_config("pneumo-hose-FL");
     forward_connectors.push_back(hose_fl_fwd);
 
     hose_fl_bwd = new PneumoHose();
-    hose_fl_bwd->setKeyCode(KEY_F8);
+    hose_fl_bwd->setKeySymbolConnect(KEY_F8);
+    hose_fl_bwd->setKeyModifierConnect(MODIFIER_OnlyShift);
+    hose_fl_bwd->setKeySymbolDisconnect(KEY_F8);
+    hose_fl_bwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
     hose_fl_bwd->read_config("pneumo-hose-FL");
     backward_connectors.push_back(hose_fl_bwd);
 }

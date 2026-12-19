@@ -13,4 +13,10 @@ void VL80s::initPowerCircuit(const QString &modules_dir,
 
     // Блоки силовых аппаратов
     power_units->read_config("power-units", custom_cfg_dir);
+
+    initTractionPower(modules_dir, custom_cfg_dir);
+    initRheostaticBrake(modules_dir, custom_cfg_dir);
+    initThermalPower(modules_dir, custom_cfg_dir);
+    initFaultModel(modules_dir, custom_cfg_dir);
+    initAuxMachines(modules_dir, custom_cfg_dir);
 }
