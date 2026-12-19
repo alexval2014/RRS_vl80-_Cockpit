@@ -23,8 +23,7 @@ void VL80s::updateBrakeSME()
     // Do not infer a pair from the number of connected neighbors.
     VL80SME *pair = sme_bwd->isConnected() &&
         sme_bwd->getSignal(SME_RT_PAIR_PORT) == 1.0 ? sme_bwd : nullptr;
-    const bool ambiguous_pair = local_master && !pair &&
-        (sme_fwd->isConnected() || sme_bwd->isConnected());
+    // Preserve local brake demand even without an eligible pair.
 
     const bool session_active = local_master && pair;
     if (session_active && !brake_rt_session_active)
@@ -68,7 +67,7 @@ void VL80s::updateBrakeSME()
                 SME_BRAKE_FEEDBACK_PROTECTION_TRIP) > 0.5);
     }
 
-    if (local_master && !ambiguous_pair)
+    if (local_master)
     {
         brake_cmd_valid = true;
         brake_cmd_ttl = SOURCE_TTL;

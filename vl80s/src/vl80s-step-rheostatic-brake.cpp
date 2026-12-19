@@ -111,6 +111,18 @@ bool VL80s::stepRheostaticBrake(const double &t,
         brake_cmd_valid &&
         (brake_cmd_position != BRAKE_POS_0);
 
+    // Loss of electrical permission must not erase the driver's demand.
+    const bool pair_connected_now = sme_bwd->isConnected() &&
+        sme_bwd->getSignal(SME_RT_PAIR_PORT) == 1.0;
+    const bool local_rt_source = brake_pair_role == 1 && km->isReversHandle();
+    const bool pair_permission_now = pair_connected_now &&
+        (local_rt_source ? brake_rt_ack_valid && epk->isKeyOn() :
+         brake_pair_role == 2 && !km->isReversHandle() &&
+         sme_bwd->getSignal(SME_BRAKE_CMD_TTL) == 1.0);
+    if (brake_requested && brake_cmd_position >= BRAKE_POS_PT &&
+        !pair_permission_now)
+        pneumatic_substitution_request = true;
+
     // Этап 6.6: ВУП1 / ВУП2 / КЭБ / ЭПВ1.
     const bool emergency_brake_request =
         (brake_crane->getHandlePosition() >= 6.0) ||
@@ -634,7 +646,7 @@ bool VL80s::stepRheostaticBrake(const double &t,
 
     pneumatic_substitution_request =
         (brake_cmd_position >= BRAKE_POS_PT) &&
-        (!pair_excitation_contactors ||
+        (!rt_permission || !pair_excitation_contactors ||
          !all_brake_lk_closed ||
          rt_protection_trip ||
          brake_remote_protection_trip);

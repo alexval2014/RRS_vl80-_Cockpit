@@ -55,3 +55,7 @@ KLUB-05.6d1: RT power circuit uses explicit role, rear pair and ACK on master; f
 ## KLUB-05.6d3
 
 KLUB-05.6d3: session counter increments on observed local pair activation, echoed by follower; master gates feedback and RT on matching ACK session. Does not detect disconnect/reconnect entirely between samples, restart counter reuse or frozen transport; no runtime validation. EPK150 source audit confirms emergency contact depends on delay chamber pressure <=0.15 MPa, not key directly.
+
+## KLUB-05.6d4a
+
+KLUB-05.6d4a: preserve local RT demand without rear pair; request pneumatic substitution before brake interaction evaluation at PT or higher when pair permission absent; include RT permission in final substitution calculation. Follower command-loss latch and explicit release remain OPEN; startup ACK timing may cause substitution, runtime not tested.
