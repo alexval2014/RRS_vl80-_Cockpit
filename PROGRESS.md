@@ -73,3 +73,5 @@ KLUB-05.6d4c1: clear electrical substitution request on valid zero command befor
 KLUB-05.6d4c2a: updated existing C++ transport regression expected map for four added RT fields, added four explicit session transport checks. Tests authored, NOT_RUN; no compiled result claimed. Full substitution and session lifecycle tests remain OPEN.
 
 KLUB-05.6d4c2b: standalone GitHub Actions C++17 transport workflow added; result pending. Full RRS build deferred.
+
+KLUB-05.6d4c2c: GitHub Actions run 50549613015 completed SUCCESS for 96be893d8280f93e2f8cfa73ee9513b2d77452e7. Standalone transport regression PASS; full RRS and pneumatic lifecycle not verified.
