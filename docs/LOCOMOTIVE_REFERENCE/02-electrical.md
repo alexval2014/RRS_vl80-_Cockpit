@@ -62,3 +62,9 @@ flowchart TD
 - [ОДЦЭ-5000/25Б](electrical-transformer.md)
 - [ЭКГ-8Ж](electrical-ekg.md)
 - [ВУК-4000Т-02](electrical-rectifier.md)
+
+## Остальные аппараты
+
+- [Токоприёмник](electrical-pantograph.md)
+- [Переходный и сглаживающий реакторы](electrical-reactors.md)
+- [Коммутационные аппараты и PowerUnit](electrical-switching.md)
