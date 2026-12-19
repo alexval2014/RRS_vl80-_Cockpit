@@ -1,0 +1,924 @@
+--- /dev/null
++++ b/tests/CMakeLists.txt
+@@ -0,0 +1,93 @@
++cmake_minimum_required(VERSION 3.23)
++
++# Можно подключать из основного проекта либо проверять только tests/ без SDK RRS.
++if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
++  project(VL80RegressionTests LANGUAGES CXX)
++  include(CTest)
++endif()
++if(NOT BUILD_TESTING)
++  return()
++endif()
++
++get_filename_component(_project_root "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
++set(_generated_dir "${CMAKE_CURRENT_BINARY_DIR}/generated")
++
++# Отсутствующая зависимость не превращает проверку в фиктивный PASS:
++# CTest показывает такую запись как Disabled / Not Run.
++function(vl80_unavailable name reason)
++  message(WARNING "${name}: NOT RUN — ${reason}")
++  add_test(NAME ${name} COMMAND "${CMAKE_COMMAND}" -E echo "NOT RUN: ${reason}")
++  set_tests_properties(${name} PROPERTIES DISABLED TRUE)
++endfunction()
++
++find_package(Python3 3.9 QUIET COMPONENTS Interpreter)
++if(Python3_Interpreter_FOUND)
++  add_test(NAME vl80_project_contracts
++    COMMAND "${Python3_EXECUTABLE}" -m unittest discover
++            -s "${CMAKE_CURRENT_SOURCE_DIR}" -p "test_project_contracts.py" -v)
++  add_test(NAME vl80_python_wire_codec
++    COMMAND "${Python3_EXECUTABLE}" -m unittest discover
++            -s "${_project_root}/tools/rrs-wire-reference/tests" -v)
++  set_tests_properties(vl80_project_contracts vl80_python_wire_codec PROPERTIES
++    ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1" TIMEOUT 30)
++
++  # Все три результата принадлежат одной команде генерации. Указание их в
++  # add_executable создаёт зависимость до компиляции native_behavior.cpp.
++  add_custom_command(
++    OUTPUT "${_generated_dir}/native_guard.inc"
++           "${_generated_dir}/td_lamp.inc"
++           "${_generated_dir}/profile_inputs.inc"
++    COMMAND "${CMAKE_COMMAND}" -E env "PYTHONDONTWRITEBYTECODE=1"
++            "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/prepare_native_fragments.py"
++            --project "${_project_root}" --output "${_generated_dir}"
++    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/prepare_native_fragments.py"
++            "${CMAKE_CURRENT_SOURCE_DIR}/source_contract.py"
++            "${_project_root}/vl80s/src/vl80s-step-controls.cpp"
++            "${_project_root}/vl80s/src/vl80s-signals.cpp"
++            "${_project_root}/vl80s/include/vl80s.h"
++            "${_project_root}/vl80-equipment/include/vl80-controls.h"
++            "${_project_root}/cfg/vehicles/vl80s/vl80s.xml"
++            "${_project_root}/cfg/vehicles/vl80s/vl80s-inactive.xml"
++            "${_project_root}/cfg/vehicles/vl80s/vl80s-iocontroller.xml"
++            "${_project_root}/cfg/vehicles/vl80s/vl80s-inactive-iocontroller.xml"
++    COMMENT "Extracting current VL80 native preflight and TD logic for regression tests"
++    VERBATIM)
++  add_executable(vl80_native_behavior
++    "${CMAKE_CURRENT_SOURCE_DIR}/native_behavior.cpp"
++    "${_generated_dir}/native_guard.inc"
++    "${_generated_dir}/td_lamp.inc"
++    "${_generated_dir}/profile_inputs.inc")
++  target_include_directories(vl80_native_behavior PRIVATE
++    "${_generated_dir}" "${_project_root}/vl80-equipment/include")
++  target_compile_features(vl80_native_behavior PRIVATE cxx_std_17)
++  set_target_properties(vl80_native_behavior PROPERTIES AUTOMOC OFF)
++  if(MSVC)
++    target_compile_options(vl80_native_behavior PRIVATE /utf-8)
++  endif()
++  add_test(NAME vl80_native_behavior COMMAND vl80_native_behavior)
++  set_tests_properties(vl80_native_behavior PROPERTIES TIMEOUT 15)
++else()
++  vl80_unavailable(vl80_project_contracts "Python >= 3.9 is unavailable")
++  vl80_unavailable(vl80_python_wire_codec "Python >= 3.9 is unavailable")
++  vl80_unavailable(vl80_native_behavior "Python >= 3.9 is required to extract current source fragments")
++endif()
++
++if(NOT TARGET Qt6::Core)
++  find_package(Qt6 QUIET COMPONENTS Core)
++endif()
++if(TARGET Qt6::Core)
++  add_executable(vl80_qt_wire_behavior "${CMAKE_CURRENT_SOURCE_DIR}/qt_wire_behavior.cpp")
++  target_include_directories(vl80_qt_wire_behavior PRIVATE
++    "${_project_root}/tools/rrs-vl80-tcp-probe")
++  target_link_libraries(vl80_qt_wire_behavior PRIVATE Qt6::Core)
++  target_compile_features(vl80_qt_wire_behavior PRIVATE cxx_std_17)
++  set_target_properties(vl80_qt_wire_behavior PROPERTIES AUTOMOC OFF)
++  if(MSVC)
++    target_compile_options(vl80_qt_wire_behavior PRIVATE /utf-8)
++  endif()
++  add_test(NAME vl80_qt_wire_behavior COMMAND vl80_qt_wire_behavior
++    "${_project_root}/tools/rrs-wire-reference/golden_vectors.json")
++  set_tests_properties(vl80_qt_wire_behavior PROPERTIES TIMEOUT 15)
++else()
++  vl80_unavailable(vl80_qt_wire_behavior "Qt6::Core is unavailable; no real Qt comparison performed")
++endif()
+--- /dev/null
++++ b/tests/README.md
+@@ -0,0 +1,118 @@
++# Проверки проекта VL80S — R4
++
++Этот каталог закрывает существующий `add_subdirectory(tests)` в корневом CMake.
++Содержит проверки контрактов R1, сигнала ТД R2 и кодека R3. Производственная
++логика не вынесена в тестовые копии и не заменена новой реализацией.
++
++## Что именно проверяется
++
++| Проверка | Поведение / данные | Ограничение |
++|---|---|---|
++| `test_project_contracts.py` | Оба XML-профиля, 57 обязательных ID, ControlID 187, value1, два слота, дубликаты, диапазон 0..11, ссылки CMake, один явный writer ТД | Анализ данных/исходников, не загрузчик Vehicle |
++| `native_behavior.cpp` | Условия инициализации native inputs, отказ при отсутствующем ID, неправильных схеме/числе слотов; полная таблица ТД | Компилируются реальные извлечённые фрагменты с минимальными тестовыми объектами |
++| `../tools/rrs-wire-reference/tests/test_codec.py` | 37 проверок Python-кодека из R3, 8 эталонных пакетов | Нет живого TCP |
++| `qt_wire_behavior.cpp` | Реальный QDataStream формирует эталонные пакеты, читает команды; действующий C++ parseFeedback принимает/отклоняет payload | Требуется Qt6::Core; это ещё не сервер RRS |
++
++**Индексы:** при CabinesNum=1 массив имеет два слота. Первая кабина — CAB1=0,
++общие входы — слот 1. Перенос ControlID 187 только в общий слот не удовлетворяет
++обязательному входу первой кабины.
++
++## C++-проверка поведения без SDK RRS
++
++`prepare_native_fragments.py` читает текущие производственные файлы и формирует
++три `.inc` в каталоге результатов. Формулы не хранятся в тесте второй копией.
++
++Из `VL80s::initNativeControlInputs` берётся участок до первого включения внешнего
++управления щитком. Подменён только интерфейс наличия ключа в карте входов.
++Проверяются оба профиля, каждый из 57 отсутствующих ID, схема 0, неверные схемы,
++0/1/3 слота, перенос входов в общий слот, сброс ready до работы с оборудованием.
++Инициализация самих щитков и установка ready после неё в этот тест не входят.
++
++Из формирования сигналов берётся обход четырёх ЛК и присваивание SIG_LIGHT_TD.
++Тест предоставляет состояния ЛК и флаги РП, исполняет исходный C++ и проверяет
++все 16×16 комбинаций: лампа погашена только при всех замкнутых ЛК и отсутствии
++всех четырёх флагов РП. Есть последовательность «ЛК разомкнуты → ЛК замкнуты,
++РП4 сохранён → защита сброшена». Срабатывание/сброс реального реле не моделируются.
++
++При существенном изменении формы участка генератор явно отказывает, а не продолжает
++тестировать устаревшую копию. Это ограниченный анализатор данного исходника.
++Настоящие C++ raw-литералы требуют его расширения; обычные строки и комментарии
++обрабатываются раздельно.
++
++## Ограниченный запуск без CMake
++
++Нужны Python 3.9+ и готовый компилятор C++17. Из корня `project/`:
++
++```sh
++python3 tests/run_checks.py --output ../r4-results-01
++```
++
++На Windows из **Developer PowerShell for VS 2022**:
++
++```powershell
++py -3 tests/run_checks.py --cxx cl --output ..\r4-results-01
++```
++
++Путь `--output` должен быть новым и находиться вне `project/`. Старый каталог
++не перезаписывается. Runner запускает две Python-группы, генератор, одну компиляцию
++отдельной C++ тестовой программы и её исполнение. Это не сборка RRS.
++Установка зависимостей и поиск/загрузка SDK отсутствуют. У каждого процесса есть
++тайм-аут: 30 секунд, у компилятора 60, у C++-теста 15.
++
++Итог `PARTIAL_PASS` означает: выполненная часть прошла, другие проверки имеют
++`NOT RUN`. Код возврата 0 означает отсутствие ошибок выполненной части, **не**
++полную проверенность проекта. Смотрите `RESULTS.json` и индивидуальные логи.
++Ошибка компиляции тестовой программы сохраняется и завершает её ветку без повтора.
++
++## Запуск через CMake / CTest
++
++В готовой среде с CMake 3.23+ можно конфигурировать только тесты:
++
++```sh
++cmake -S tests -B ../r4-cmake-tests -DBUILD_TESTING=ON
++cmake --build ../r4-cmake-tests --config Release
++ctest --test-dir ../r4-cmake-tests -C Release --output-on-failure
++```
++
++Для Visual Studio 2022 при необходимости добавьте генератор
++`-G "Visual Studio 17 2022"` и подходящую архитектуру `-A x64`.
++Для Qt-теста укажите уже установленный совместимый комплект Qt через
++`-DCMAKE_PREFIX_PATH="C:/Qt/<version>/msvc2022_64"`; это пример пути, не требование
++установки конкретной версии. ABI/архитектура Qt должны соответствовать компилятору.
++
++Тот же каталог подключается основным проектом при `BUILD_TESTING=ON`; для этого
++по-прежнему нужны все зависимости основного RRS-проекта. Самостоятельный режим
++`-S tests` не требует SDK RRS.
++
++CMake регистрирует четыре имени:
++
++- `vl80_project_contracts`;
++- `vl80_python_wire_codec`;
++- `vl80_native_behavior`;
++- `vl80_qt_wire_behavior`.
++
++При отсутствии Python или Qt соответствующие записи явно помечаются
++`DISABLED TRUE` с предупреждением причины; CTest показывает их как Disabled/Not Run.
++Такие проверки не следует принимать за PASS даже при итоговом «100%» для оставшихся
++выполненных тестов. Исходные `.cpp`, `.py`, XML и JSON существуют; `.inc` — объявленные
++результаты `add_custom_command`, генерируемые до компиляции теста.
++
++Семантика CMake сверена с официальной документацией:
++[DISABLED](https://cmake.org/cmake/help/v3.23/prop_test/DISABLED.html),
++[add_custom_command](https://cmake.org/cmake/help/v3.23/command/add_custom_command.html).
++
++## Фактический статус контрольной точки
++
++- 15 Python-тестов проекта — PASS.
++- 37 Python-тестов кодека R3 — PASS.
++- Одна компиляция изолированного C++-теста — PASS.
++- 665 C++ assertions, включая 256 состояний ТД — PASS.
++- CMake configure, генерация проектов CMake и CTest — **NOT RUN**: CMake/CTest
++  отсутствовали в PATH. Проверены существование входных файлов и работа генератора,
++  но не выполнение самого CMake.
++- Qt-производитель и C++ feedback-тест — **NOT RUN**: готовый Qt не найден.
++- MSVC/Windows-вариант — **NOT RUN**; выполненная компиляция использовала Linux C++.
++- Полная сборка, Vehicle runtime, живой RRS и WT32 — **NOT RUN**.
++
++Серверная инверсия `compression_allowed`, зафиксированная в R3, здесь не исправлена.
++Qt-тест также не подтверждает правильность этого серверного условия.
+--- /dev/null
++++ b/tests/native_behavior.cpp
+@@ -0,0 +1,156 @@
++// R4: выполняются фрагменты действующих C++-исходников, а не их Python-перевод.
++// Ограничение: это изолированная проверка условий, не экземпляр Vehicle/RRS.
++#include <vl80-controls.h>
++#include <array>
++#include <iostream>
++#include <set>
++#include <stdexcept>
++#include <string>
++#include <vector>
++
++#include "profile_inputs.inc"
++
++namespace {
++int checks = 0;
++void check(bool condition, const std::string &message)
++{
++    ++checks;
++    // Не используем assert: проверки работают также в Release с NDEBUG.
++    if (!condition) throw std::runtime_error(message);
++}
++
++// Заменяем только интерфейс .contains(); семантика наличия ключа соответствует
++// используемому QMap. Qt, оборудование и initClientInputSignal здесь не запускаются.
++struct InputMap {
++    std::set<int> ids;
++    bool contains(int id) const { return ids.count(id) != 0; }
++};
++struct NativeHarness {
++    static constexpr int CAB1 = actual_cab_index;
++    int native_control_schema = 615;
++    bool native_controls_ready = true; // Проверяем сброс ранее выставленного флага.
++    bool reached_hardware = false;
++    std::vector<InputMap> control_inputs;
++    void validate()
++    {
++#include "native_guard.inc"
++        reached_hardware = true;
++    }
++};
++
++NativeHarness makeNative(const std::set<int> &ids, int count = 2)
++{
++    NativeHarness model;
++    model.control_inputs.resize(static_cast<std::size_t>(count));
++    if (count > 0) model.control_inputs[0].ids = ids;
++    return model;
++}
++
++void checkRejected(NativeHarness &model, const std::string &label)
++{
++    bool threw = false;
++    try { model.validate(); }
++    catch (const std::runtime_error &) { threw = true; }
++    check(threw, label + ": should throw");
++    check(!model.reached_hardware, label + ": hardware must not be enabled");
++    check(!model.native_controls_ready, label + ": ready must be reset");
++}
++
++struct Contactor {
++    bool closed = false;
++    bool getState() const { return closed; }
++};
++struct Protection {
++    std::array<bool, 4> tripped{};
++    bool isRPTrip(int index) const { return tripped.at(static_cast<std::size_t>(index)); }
++};
++
++float actualTdLamp(unsigned closed_mask, unsigned trip_mask)
++{
++    std::array<Contactor, 4> contactors{};
++    std::array<Contactor *, 4> line_contactor{};
++    Protection protection;
++    auto *traction_protection = &protection;
++    for (unsigned i = 0; i < 4; ++i) {
++        contactors[i].closed = (closed_mask & (1u << i)) != 0;
++        line_contactor[i] = &contactors[i];
++        protection.tripped[i] = (trip_mask & (1u << i)) != 0;
++    }
++    constexpr int SIG_LIGHT_TD = 0;
++    float analogSignal[1] = {-99.0f}; // Доказываем, что значение действительно записано.
++#include "td_lamp.inc"
++    return analogSignal[SIG_LIGHT_TD];
++}
++
++void testNative()
++{
++    check(actual_cab_index == 0, "CAB1 must address slot zero");
++    check(CTRL_BRAKE_FORCE_SELECTOR == 187, "brake force ControlID");
++    for (const auto *ids : {&active_ids, &inactive_ids}) {
++        auto good = makeNative(*ids);
++        good.validate();
++        check(good.reached_hardware, "schema 615 with two slots must pass preflight");
++        check(!good.native_controls_ready, "ready is set only after hardware initialization");
++        check(ids->size() == 57 && ids->count(187) == 1, "all 57 profile IDs including 187");
++        // Каждый отсутствующий обязательный вход должен прервать инициализацию.
++        for (int id : *ids) {
++            auto missing = makeNative(*ids);
++            missing.control_inputs[0].ids.erase(id);
++            checkRejected(missing, "missing ControlID " + std::to_string(id));
++        }
++        for (int count : {0, 1, 3}) {
++            auto bad = makeNative(*ids, count);
++            checkRejected(bad, "wrong slot count " + std::to_string(count));
++        }
++        for (int schema : {-1, 614, 616}) {
++            auto bad = makeNative(*ids);
++            bad.native_control_schema = schema;
++            checkRejected(bad, "wrong schema");
++        }
++        auto commonOnly = makeNative({});
++        commonOnly.control_inputs[1].ids = *ids;
++        checkRejected(commonOnly, "common slot cannot replace first-cab controls");
++        auto missing187 = makeNative(*ids);
++        missing187.control_inputs[0].ids.erase(187);
++        missing187.control_inputs[1].ids.insert(187);
++        checkRejected(missing187, "187 in common slot is insufficient");
++        for (int count : {0, 1, 2, 3}) {
++            auto legacy = makeNative({}, count);
++            legacy.native_control_schema = 0;
++            legacy.validate();
++            check(!legacy.reached_hardware && !legacy.native_controls_ready,
++                  "legacy schema returns without activating native controls");
++        }
++    }
++}
++
++void testTd()
++{
++    // Полная таблица истинности 4 ЛК + 4 РП: ровно 256 комбинаций.
++    // Независимый критерий: единственное состояние «погашена» — 1111/0000.
++    for (unsigned lk = 0; lk < 16; ++lk)
++        for (unsigned rp = 0; rp < 16; ++rp)
++            check(actualTdLamp(lk, rp) == ((lk == 15 && rp == 0) ? 0.0f : 1.0f),
++                  "TD mismatch LK=" + std::to_string(lk) + " RP=" + std::to_string(rp));
++    // Последовательность повторных вычислений: размыкание, замыкание при
++    // сохранённой защите, затем сброс защиты. Это не модель реле/его защёлки.
++    check(actualTdLamp(0, 0) == 1.0f, "open contactors");
++    check(actualTdLamp(15, 8) == 1.0f, "RP4 remains active after closure");
++    check(actualTdLamp(15, 0) == 0.0f, "reset protection with all contactors closed");
++}
++} // namespace
++
++int main()
++{
++    try {
++        testNative();
++        testTd();
++        std::cout << "PASS: " << checks
++                  << " C++ assertions; 256 TD combinations; native preflight for both profiles\n";
++        std::cout << "LIMIT: extracted production fragments with test doubles; full Vehicle NOT RUN\n";
++        return 0;
++    } catch (const std::exception &error) {
++        std::cerr << "FAIL: " << error.what() << '\n';
++        return 1;
++    }
++}
+--- /dev/null
++++ b/tests/prepare_native_fragments.py
+@@ -0,0 +1,39 @@
++#!/usr/bin/env python3
++"""Генерирует включаемые C++-фрагменты из рабочих исходников, не копирует формулы.
++
++Генерация не выполняет модель. Фрагменты затем компилирует отдельная тестовая
++программа с минимальными заменами контейнера входов, контакторов и флагов РП.
++"""
++import argparse
++from pathlib import Path
++from source_contract import PROJECT, check_profile, load_profile, read_contract, require
++
++
++def prepare(project, output):
++    contract = read_contract(project)
++    require(contract["cab"] == 0, "CAB1 must be slot 0; common inputs use slot 1")
++    require(len(contract["required"]) == len(set(contract["required"])) == 57, "expected 57 unique controls")
++    require(contract["ids"]["CTRL_BRAKE_FORCE_SELECTOR"] == 187, "selector ID changed")
++    profiles = [check_profile(*load_profile(name, project), contract["required"])
++                for name in ("vl80s", "vl80s-inactive")]
++    output.mkdir(parents=True, exist_ok=True)
++    (output / "native_guard.inc").write_text(
++        "// Extracted from VL80s::initNativeControlInputs before hardware activation.\n"
++        + contract["preflight"] + "\n", encoding="utf-8")
++    (output / "td_lamp.inc").write_text(
++        "// Extracted from VL80s::stepSignals: contactor scan and TD assignment.\n"
++        + contract["td"] + "\n", encoding="utf-8")
++    fixture = "// Live profile IDs; expected outcomes are specified in native_behavior.cpp.\n"
++    fixture += "constexpr int actual_cab_index = " + str(contract["cab"]) + ";\n"
++    for name, profile in zip(("active", "inactive"), profiles):
++        fixture += "const std::set<int> " + name + "_ids = {"
++        fixture += ", ".join(map(str, sorted(profile["cab_inputs"]))) + "};\n"
++    (output / "profile_inputs.inc").write_text(fixture, encoding="utf-8")
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--project", type=Path, default=PROJECT)
++    parser.add_argument("--output", type=Path, required=True)
++    args = parser.parse_args()
++    prepare(args.project, args.output)
+--- /dev/null
++++ b/tests/qt_wire_behavior.cpp
+@@ -0,0 +1,154 @@
++// R4: проверка настоящим QDataStream и действующим C++ parseFeedback.
++// Требует Qt6::Core. В контрольной точке без Qt этот тест имеет статус NOT RUN.
++#include "feedback.h"
++#include <QFile>
++#include <QJsonArray>
++#include <QJsonDocument>
++#include <QJsonObject>
++#include <QJsonParseError>
++#include <QtGlobal>
++#include <iostream>
++#include <limits>
++#include <stdexcept>
++
++namespace {
++int checks = 0;
++void check(bool condition, const char *message)
++{
++    ++checks;
++    if (!condition) throw std::runtime_error(message);
++}
++
++QByteArray frame(quint8 type, const QByteArray &payload)
++{
++    QByteArray bytes;
++    QDataStream stream(&bytes, QIODevice::WriteOnly);
++    // Точность/порядок/версию намеренно не задаём: проверяем default Qt как в RRS.
++    stream << quint32(10 + payload.size()) << type << false << payload;
++    check(stream.status() == QDataStream::Ok, "Qt frame serialization failed");
++    return bytes;
++}
++
++QByteArray feedback(qint32 vehicle, const QVector<float> &values)
++{
++    QByteArray bytes;
++    QDataStream stream(&bytes, QIODevice::WriteOnly);
++    stream << vehicle << quint32(values.size());
++    for (float value : values) stream << value;
++    check(stream.status() == QDataStream::Ok, "Qt feedback serialization failed");
++    return bytes;
++}
++
++void reject(const QByteArray &bytes)
++{
++    QVector<float> output{99.0f};
++    check(!parseFeedback(bytes, 7, output), "malformed feedback was accepted");
++    check(output == QVector<float>{99.0f}, "failed parser changed caller output");
++}
++
++void goldenTests(const QString &path)
++{
++    QFile file(path);
++    check(file.open(QIODevice::ReadOnly), "cannot read golden_vectors.json");
++    QJsonParseError error;
++    const auto document = QJsonDocument::fromJson(file.readAll(), &error);
++    check(error.error == QJsonParseError::NoError && document.isObject(), "bad golden JSON");
++    const auto vectors = document.object().value("vectors").toArray();
++    check(vectors.size() == 8, "expected eight golden vectors");
++    for (const auto &item : vectors) {
++        const auto vector = item.toObject();
++        const auto operation = vector.value("operation").toString();
++        const auto args = vector.value("args").toArray();
++        const auto expected = QByteArray::fromHex(vector.value("hex").toString().toLatin1());
++        QByteArray payload;
++        QDataStream out(&payload, QIODevice::WriteOnly);
++        quint8 type = 0;
++        if (operation == "control") {
++            type = 30;
++            // Сначала C++ float, затем default DoublePrecision — ключевой случай 0.1.
++            float value = static_cast<float>(args.at(3).toDouble());
++            // JSON-парсер вправе нормализовать -0.0 в 0; тестовый сценарий
++            // задаёт знак явно до передачи числа настоящему QDataStream.
++            if (vector.value("name").toString() == "control_negative_zero")
++                value = -0.0f;
++            out << qint32(args.at(0).toInt()) << qint32(args.at(1).toInt())
++                << quint16(args.at(2).toInt()) << value << qint8(args.at(4).toInt());
++            QDataStream in(expected.mid(10));
++            qint32 vehicle = -1, cab = -1;
++            quint16 id = 0;
++            float decoded = 0.0f;
++            qint8 priority = -1;
++            in >> vehicle >> cab >> id >> decoded >> priority;
++            check(in.status() == QDataStream::Ok && in.atEnd(), "Qt could not read golden command");
++            check(vehicle == args.at(0).toInt() && cab == args.at(1).toInt()
++                  && id == args.at(2).toInt() && decoded == value
++                  && priority == args.at(4).toInt(), "Qt command field mismatch");
++        } else if (operation == "get") {
++            type = 40;
++            out << qint32(args.at(0).toInt()) << qint8(args.at(1).toBool() ? 1 : 0);
++        } else if (operation == "priority") {
++            type = 42;
++            out << qint32(args.at(0).toInt()) << qint8(args.at(1).toInt());
++        } else if (operation == "feedback") {
++            type = 41;
++            QVector<float> values;
++            for (const auto &value : vector.value("values").toArray())
++                values.push_back(static_cast<float>(value.toDouble()));
++            payload = feedback(vector.value("vehicle").toInt(), values);
++            QVector<float> parsed;
++            check(parseFeedback(expected.mid(10), vector.value("vehicle").toInt(), parsed),
++                  "production C++ parser rejected golden feedback");
++            check(parsed == values, "production C++ parser returned wrong values");
++        } else {
++            throw std::runtime_error("unknown golden operation");
++        }
++        check(out.status() == QDataStream::Ok, "Qt payload serialization failed");
++        const auto actual = frame(type, payload);
++        check(actual.size() == vector.value("size").toInt(), "golden packet size mismatch");
++        check(actual == expected, "actual Qt producer differs from reference bytes");
++    }
++}
++
++void malformedTests()
++{
++    const auto good = feedback(7, QVector<float>{1.0f, 2.0f, 3.5f});
++    for (qsizetype size = 0; size < good.size(); ++size) reject(good.left(size));
++    reject(good + char(0));
++    reject(feedback(8, QVector<float>{1.0f}));
++    reject(feedback(7, {}));
++    reject(feedback(7, QVector<float>{std::numeric_limits<float>::quiet_NaN()}));
++    reject(feedback(7, QVector<float>{std::numeric_limits<float>::infinity()}));
++    reject(feedback(7, QVector<float>{-std::numeric_limits<float>::infinity()}));
++    QByteArray tooMany;
++    QDataStream countStream(&tooMany, QIODevice::WriteOnly);
++    countStream << qint32(7) << quint32(65537);
++    reject(tooMany);
++    QByteArray legacy;
++    QDataStream legacyStream(&legacy, QIODevice::WriteOnly);
++    legacyStream.setFloatingPointPrecision(QDataStream::SinglePrecision);
++    legacyStream << qint32(7) << quint32(3) << 1.0f << 2.0f << 3.5f;
++    reject(legacy);
++    QByteArray overflow;
++    QDataStream overflowStream(&overflow, QIODevice::WriteOnly);
++    overflowStream << qint32(7) << quint32(1) << 1e300;
++    reject(overflow);
++    QVector<float> output;
++    check(parseFeedback(feedback(7, QVector<float>(65536, 0.0f)), 7, output)
++          && output.size() == 65536, "maximum feedback count must be accepted");
++}
++} // namespace
++
++int main(int argc, char **argv)
++{
++    try {
++        check(argc == 2, "usage: vl80_qt_wire_behavior golden_vectors.json");
++        goldenTests(QString::fromLocal8Bit(argv[1]));
++        malformedTests();
++        std::cout << "PASS: Qt " << qVersion() << ", " << checks << " checks\n";
++        std::cout << "LIMIT: Qt producer and C++ parser checked; live RRS/WT32 NOT tested\n";
++        return 0;
++    } catch (const std::exception &error) {
++        std::cerr << "FAIL: " << error.what() << '\n';
++        return 1;
++    }
++}
+--- /dev/null
++++ b/tests/run_checks.py
+@@ -0,0 +1,101 @@
++#!/usr/bin/env python3
++"""Ограниченный локальный прогон без CMake, Qt и установки зависимостей.
++
++Выполняет Python-тесты, один раз компилирует отдельную C++ тестовую программу
++и запускает её. Это не сборка RRS/VL80. Каждый subprocess ограничен тайм-аутом.
++Qt/CTest здесь не запускаются: их статус явно NOT RUN даже при наличии на машине.
++"""
++import argparse
++from datetime import datetime, timezone
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++
++PROJECT = Path(__file__).resolve().parents[1]
++TESTS = PROJECT / "tests"
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--output", required=True, type=Path,
++                        help="New output directory outside the source tree")
++    parser.add_argument("--cxx", help="Path to one C++ compiler executable (g++, clang++, or cl)")
++    args = parser.parse_args()
++    output = args.output.resolve()
++    if output == PROJECT or PROJECT in output.parents:
++        parser.error("--output must be outside the project source tree")
++    # Старый прогон никогда не стираем. Новый каталог = новая контрольная запись.
++    output.mkdir(parents=True, exist_ok=False)
++    compiler = args.cxx or shutil.which("c++") or shutil.which("g++") or shutil.which("cl")
++    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
++    results = []
++
++    def run(name, command, timeout=30):
++        try:
++            completed = subprocess.run(command, cwd=output, env=env,
++                                       capture_output=True, text=True, timeout=timeout)
++            log = completed.stdout + completed.stderr
++            status = "PASS" if completed.returncode == 0 else "FAIL"
++            code = completed.returncode
++        except (OSError, subprocess.TimeoutExpired) as error:
++            log = str(error) + "\n"
++            status, code = "FAIL", None
++        (output / (name + ".txt")).write_text(log, encoding="utf-8")
++        results.append({"name": name, "status": status, "returncode": code,
++                        "command": [str(item) for item in command]})
++        print(name + ": " + status, flush=True)
++        return status == "PASS"
++
++    run("project_contracts", [sys.executable, "-m", "unittest", "discover",
++                              "-s", str(TESTS), "-p", "test_project_contracts.py", "-v"])
++    run("python_wire_codec", [sys.executable, "-m", "unittest", "discover",
++                              "-s", str(PROJECT / "tools/rrs-wire-reference/tests"), "-v"])
++    generated = output / "generated"
++    prepared = run("extract_production_fragments", [sys.executable,
++        str(TESTS / "prepare_native_fragments.py"), "--project", str(PROJECT),
++        "--output", str(generated)])
++    if compiler and prepared:
++        exe = output / ("native_behavior.exe" if os.name == "nt" else "native_behavior")
++        includes = [generated, PROJECT / "vl80-equipment/include"]
++        if Path(compiler).name.lower() in ("cl", "cl.exe"):
++            command = [compiler, "/nologo", "/std:c++17", "/EHsc", "/utf-8", "/W4"]
++            command += ["/I" + str(path) for path in includes]
++            command += [str(TESTS / "native_behavior.cpp"), "/Fe:" + str(exe),
++                        "/Fo:" + str(output / "native_behavior.obj")]
++        else:
++            command = [compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic",
++                       "-D_GLIBCXX_ASSERTIONS"]
++            command += ["-I" + str(path) for path in includes]
++            command += [str(TESTS / "native_behavior.cpp"), "-o", str(exe)]
++        if run("native_test_compile", command, 60):
++            run("native_behavior", [str(exe)], 15)
++        else:
++            results.append({"name": "native_behavior", "status": "NOT RUN",
++                            "reason": "standalone test compilation failed"})
++    else:
++        results.append({"name": "native_behavior", "status": "NOT RUN",
++                        "reason": "C++ compiler missing or fragment extraction failed"})
++    for name, reason in (
++        ("cmake_configure_and_ctest", "not invoked by this bounded runner"),
++        ("qt_wire_behavior", "run this separately with the Qt6 CMake target"),
++        ("full_rrs_build", "outside R4 local checks"),
++        ("live_rrs_wt32", "no running simulator/hardware session")):
++        results.append({"name": name, "status": "NOT RUN", "reason": reason})
++    failed = any(item["status"] == "FAIL" for item in results)
++    incomplete = any(item["status"] == "NOT RUN" for item in results)
++    summary = {"status": "FAIL" if failed else ("PARTIAL_PASS" if incomplete else "PASS"),
++               "utc": datetime.now(timezone.utc).isoformat(), "python": sys.version,
++               "compiler": compiler, "cmake_in_path": shutil.which("cmake"),
++               "ctest_in_path": shutil.which("ctest"), "results": results}
++    (output / "RESULTS.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
++                                       encoding="utf-8")
++    print("Overall: " + summary["status"] + "; see RESULTS.json", flush=True)
++    # NOT RUN не считается PASS; 0 означает лишь отсутствие ошибок выполненной части.
++    return 1 if failed else 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- /dev/null
++++ b/tests/source_contract.py
+@@ -0,0 +1,96 @@
++"""Чтение действующих исходников/профилей для регрессионных проверок.
++
++Это ограниченный анализатор конкретных участков C++, не компилятор C++ и
++не загрузчик Vehicle. При изменении формы участка он должен явно отказать.
++"""
++from collections import Counter
++from pathlib import Path
++import math
++import re
++import xml.etree.ElementTree as ET
++
++PROJECT = Path(__file__).resolve().parents[1]
++LEXEMES = re.compile(
++    r'(?P<raw>(?:u8|u|U|L)?R"[^\s()\\]{0,16}\()|'
++    r'(?P<block>/\*.*?\*/)|(?P<line>//[^\n]*)|'
++    r'(?P<string>"(?:\\.|[^"\\])*")|(?P<char>\'(?:\\.|[^\'\\])*\')', re.S)
++TD_WRITE = re.compile(r'analogSignal\s*\[\s*SIG_LIGHT_TD\s*\]\s*=(?!=)')
++
++
++def require(condition, message):
++    if not condition:
++        raise ValueError(message)
++
++
++def code_only(text):
++    """Комментарии заменяем пробелами; строки и номера строк сохраняем."""
++    def replace(match):
++        # Проверяем токен, а не подстроку R": обычное "COMPRESSOR" ею
++        # заканчивается, но не является raw-литералом.
++        require(match.lastgroup != "raw", "Raw string requires a parser update")
++        if match.lastgroup in ("block", "line"):
++            return "".join("\n" if c == "\n" else " " for c in match.group())
++        return match.group()
++    return LEXEMES.sub(replace, text)
++
++
++def read_contract(project=PROJECT):
++    """Извлекаем именно проверку до включения внешнего управления оборудованием."""
++    controls = code_only((project / "vl80s/src/vl80s-step-controls.cpp").read_text(encoding="utf-8"))
++    header = code_only((project / "vl80s/include/vl80s.h").read_text(encoding="utf-8"))
++    ids_text = code_only((project / "vl80-equipment/include/vl80-controls.h").read_text(encoding="utf-8"))
++    ids = {name: int(value) for name, value in re.findall(r"\b(CTRL_\w+)\s*=\s*(\d+)", ids_text)}
++    signature = "void VL80s::initNativeControlInputs()"
++    require(controls.count(signature) == 1, "Expected one native initializer")
++    start = controls.index("{", controls.index(signature)) + 1
++    boundary = "shield_223->setExternalControl(true);"
++    require(controls.count(boundary) == 1, "Native preflight boundary changed")
++    end = controls.index(boundary, start)
++    preflight = controls[start:end]
++    require(preflight.count("{") == preflight.count("}"), "Unbalanced preflight fragment")
++    required_match = re.search(r"const int required\[\]\s*=\s*\{([^}]+)\}", preflight)
++    require(required_match is not None, "Missing native required list")
++    required_names = re.findall(r"\bCTRL_\w+", required_match.group(1))
++    cab_match = re.search(r"\bCAB1\s*=\s*(\d+)", header)
++    require(cab_match is not None, "Missing CAB1 constant")
++    signals = code_only((project / "vl80s/src/vl80s-signals.cpp").read_text(encoding="utf-8"))
++    writes = list(TD_WRITE.finditer(signals))
++    require(len(writes) == 1, "TD must have one active assignment in signals.cpp")
++    td_start = signals.rfind("bool any_lk_off", 0, writes[0].start())
++    require(td_start >= 0, "TD contactor loop boundary changed")
++    td_end = signals.index(";", writes[0].end()) + 1
++    td = signals[td_start:td_end]
++    return {"cab": int(cab_match.group(1)), "ids": ids,
++            "required": [ids[name] for name in required_names],
++            "preflight": preflight, "td": td}
++
++
++def check_profile(vehicle, io, required):
++    """Проверяем данные, которые RRS загрузит в карту первой кабины через value1."""
++    require(vehicle.findtext("Settings/NativeControlSchema") == "615", "schema must be 615")
++    cabs = int(io.findtext("Common/CabinesNum"))
++    require(cabs == 1, "one cab per section is required")
++    counts = Counter(int(node.findtext("ID")) for node in io.findall("Control"))
++    require(all(n == 1 for n in counts.values()), "duplicate ControlID")
++    cab = {int(node.findtext("ID")): float(node.findtext("value1"))
++           for node in io.findall("Control") if node.find("value1") is not None}
++    require(set(required) <= set(cab), "missing value1 controls")
++    require(all(math.isfinite(value) for value in cab.values()), "non-finite initial value")
++    selectors = [node for node in io.findall("Control") if node.findtext("ID") == "187"]
++    require(len(selectors) == 1, "ControlID 187 must occur once")
++    fields = {child.tag: child.text for child in selectors[0]}
++    require(fields.get("Type") == "Switcher", "187 must be Switcher")
++    require(float(fields.get("value1", "nan")) == 0, "187 initial value must be 0")
++    require(int(fields.get("NumPositions", "0")) == 12, "187 must have 12 positions")
++    require(float(fields.get("MinValue", "nan")) == 0
++            and float(fields.get("MaxValue", "nan")) == 11, "187 range must be 0..11")
++    require(fields.get("ObjectNameCab1") == "VL80_BZTS", "187 cab object changed")
++    return {"slots": cabs + 1, "cab_inputs": cab, "selector": fields}
++
++
++def load_profile(name, project=PROJECT):
++    config = project / "cfg/vehicles/vl80s"
++    vehicle = ET.parse(config / (name + ".xml")).getroot()
++    io_name = vehicle.findtext("Vehicle/IOControllerConfig")
++    require(io_name == name + "-iocontroller", "unexpected IOControllerConfig reference")
++    return vehicle, ET.parse(config / (io_name + ".xml")).getroot()
+--- /dev/null
++++ b/tests/test_project_contracts.py
+@@ -0,0 +1,130 @@
++"""Данные XML и связи исходников; это не запуск загрузчика Vehicle."""
++import copy
++from pathlib import Path
++import re
++import sys
++import unittest
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from source_contract import (PROJECT, TD_WRITE, check_profile, code_only,
++                             load_profile, read_contract)
++
++
++class ProjectContractTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.contract = read_contract()
++
++    def test_cab_zero_and_required_control_187(self):
++        self.assertEqual(self.contract["cab"], 0)
++        self.assertEqual(self.contract["ids"]["CTRL_BRAKE_FORCE_SELECTOR"], 187)
++        self.assertEqual(len(self.contract["required"]), 57)
++        self.assertEqual(len(set(self.contract["required"])), 57)
++        self.assertIn(187, self.contract["required"])
++
++    def test_both_referenced_profiles_have_two_slots_and_complete_cab_map(self):
++        for name in ("vl80s", "vl80s-inactive"):
++            with self.subTest(profile=name):
++                profile = check_profile(*load_profile(name), self.contract["required"])
++                self.assertEqual(profile["slots"], 2)
++                self.assertEqual(set(profile["cab_inputs"]), set(self.contract["required"]))
++
++    def test_selector_configuration_matches_between_profiles(self):
++        profiles = [check_profile(*load_profile(name), self.contract["required"])
++                    for name in ("vl80s", "vl80s-inactive")]
++        self.assertEqual(profiles[0]["selector"], profiles[1]["selector"])
++
++    def test_187_missing_from_inactive_profile_is_rejected(self):
++        vehicle, io = load_profile("vl80s-inactive")
++        io.remove(next(node for node in io.findall("Control") if node.findtext("ID") == "187"))
++        with self.assertRaisesRegex(ValueError, "missing value1"):
++            check_profile(vehicle, io, self.contract["required"])
++
++    def test_common_value_cannot_replace_cab_value1(self):
++        vehicle, io = load_profile("vl80s-inactive")
++        node = next(node for node in io.findall("Control") if node.findtext("ID") == "187")
++        node.find("value1").tag = "value"
++        with self.assertRaisesRegex(ValueError, "missing value1"):
++            check_profile(vehicle, io, self.contract["required"])
++
++    def test_duplicate_control_id_is_rejected(self):
++        vehicle, io = load_profile("vl80s")
++        io.append(copy.deepcopy(next(node for node in io.findall("Control") if node.findtext("ID") == "187")))
++        with self.assertRaisesRegex(ValueError, "duplicate"):
++            check_profile(vehicle, io, self.contract["required"])
++
++    def test_wrong_cab_count_is_rejected(self):
++        for count in ("0", "2"):
++            with self.subTest(count=count):
++                vehicle, io = load_profile("vl80s")
++                io.find("Common/CabinesNum").text = count
++                with self.assertRaises(ValueError):
++                    check_profile(vehicle, io, self.contract["required"])
++
++    def test_invalid_selector_parameters_are_rejected(self):
++        for field, value in (("Type", "Toggle"), ("value1", "1"),
++                             ("NumPositions", "11"), ("MinValue", "-1"),
++                             ("MaxValue", "12"), ("ObjectNameCab1", "other")):
++            with self.subTest(field=field):
++                vehicle, io = load_profile("vl80s")
++                node = next(node for node in io.findall("Control") if node.findtext("ID") == "187")
++                node.find(field).text = value
++                with self.assertRaises(ValueError):
++                    check_profile(vehicle, io, self.contract["required"])
++
++    def test_nonfinite_profile_value_is_rejected(self):
++        for text in ("nan", "inf", "-inf"):
++            with self.subTest(value=text):
++                vehicle, io = load_profile("vl80s")
++                io.find("Control/value1").text = text
++                with self.assertRaisesRegex(ValueError, "non-finite"):
++                    check_profile(vehicle, io, self.contract["required"])
++
++    def test_single_td_writer_in_production_tree(self):
++        writers = []
++        for directory in ("vl80s", "vl80-equipment", "vl80-iocontroller", "joint-vl80-sme"):
++            for path in (PROJECT / directory).rglob("*"):
++                if path.suffix in (".cpp", ".h", ".hpp", ".cc", ".c") and path.is_file():
++                    source = code_only(path.read_text(encoding="utf-8"))
++                    writers.extend(path.relative_to(PROJECT).as_posix() for _ in TD_WRITE.finditer(source))
++        self.assertEqual(writers, ["vl80s/src/vl80s-signals.cpp"])
++
++    def test_comments_do_not_count_as_executable_td_writes(self):
++        source = ('/* analogSignal[SIG_LIGHT_TD] = 9; */\n'
++                  '// analogSignal[SIG_LIGHT_TD] = 9;\n'
++                  'analogSignal[SIG_LIGHT_TD] = 1;\n')
++        self.assertEqual(len(list(TD_WRITE.finditer(code_only(source)))), 1)
++
++    def test_ordinary_string_ending_in_r_is_not_raw_string(self):
++        source = 'name = "COMPRESSOR"; // R"(not code)"\n'
++        self.assertIn('"COMPRESSOR"', code_only(source))
++
++    def test_actual_raw_string_requires_explicit_parser_update(self):
++        with self.assertRaisesRegex(ValueError, "Raw string"):
++            code_only('auto text = R"(some text)";')
++
++    def test_root_local_cmake_subdirectories_exist(self):
++        source = (PROJECT / "CMakeLists.txt").read_text(encoding="utf-8")
++        paths = re.findall(r"add_subdirectory\(([a-zA-Z0-9_-]+)\)", source)
++        self.assertIn("tests", paths)
++        for name in paths:
++            with self.subTest(directory=name):
++                self.assertTrue((PROJECT / name / "CMakeLists.txt").is_file())
++        # Отдельная проверка существующего локального инструмента, чей путь задан переменной.
++        self.assertTrue((PROJECT / "tools/rrs-vl80-tcp-probe/CMakeLists.txt").is_file())
++
++    def test_cmake_test_input_paths_exist(self):
++        source = (PROJECT / "tests/CMakeLists.txt").read_text(encoding="utf-8")
++        paths = re.findall(r'\$\{(CMAKE_CURRENT_SOURCE_DIR|_project_root)\}/([^"\s;)]+)', source)
++        self.assertGreaterEqual(len(paths), 15)
++        for variable, relative in paths:
++            base = PROJECT / "tests" if variable == "CMAKE_CURRENT_SOURCE_DIR" else PROJECT
++            with self.subTest(path=relative):
++                self.assertTrue((base / relative).exists(), relative)
++        # Generated .inc отсутствуют в исходниках намеренно: их создаёт custom command.
++        for generated in ("native_guard.inc", "td_lamp.inc", "profile_inputs.inc"):
++            self.assertIn(generated, source)
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- a/tools/rrs-wire-reference/rrs_uncompressed_codec.py
++++ b/tools/rrs-wire-reference/rrs_uncompressed_codec.py
+@@ -121,8 +121,8 @@
+ def make_control(vehicle: int, cab: int, control_id: int, value: float,
+                  priority: int = CTRL_PRIORITY_HARDWARE) -> bytes:
+     _vehicle(vehicle)
+-    # Это индекс control_inputs, а не физический номер секции: 0 — общий слот,
+-    # 1..N — кабины. Для текущего VL80S используются 0 и 1 (контракт R1).
++    # Это индекс control_inputs: 0..N-1 — кабины, последний слот N — общие входы.
++    # У текущего VL80S CAB1=0, общий слот=1 (контракт R1).
+     _integer(cab, "cab", 0, 0x7fffffff)
+     _integer(control_id, "control_id", 0, 0xffff)
+     _priority(priority)
