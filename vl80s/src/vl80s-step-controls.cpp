@@ -11,9 +11,13 @@ bool VL80s::isNativeControlInputsActive() const { return native_controls_ready; 
 
 float VL80s::controlValue(int id, float fallback) const
 {
-    if (!native_controls_ready || control_inputs.size() <= CAB1) return fallback;
+    if (!native_controls_ready || control_inputs.size() <= CAB1)
+        return fallback;
+
     auto it = control_inputs[CAB1].find(id);
-    if (it == control_inputs[CAB1].end()) return fallback;
+    if (it == control_inputs[CAB1].end())
+        return fallback;
+
     const float value = it.value().value;
     return std::isfinite(value) ? value : fallback;
 }
@@ -25,8 +29,11 @@ bool VL80s::controlBool(int id, bool fallback) const
 
 void VL80s::stepControls(const double &t, const double &dt)
 {
-    (void)t; (void)dt;
-    if (!isIOControlEnabled()) return;
+    (void)t;
+    (void)dt;
+
+    if (!isIOControlEnabled())
+        return;
 
     // Щиток 223
     shield_223->setTumblerState(Shield_223::TUMBLER_PANTS, controlBool(CTRL_TUMBLER_PNT));
@@ -70,30 +77,62 @@ void VL80s::stepControls(const double &t, const double &dt)
     shield_227->setTumblerState(Shield_227::TUMBLER_AUX_COMPRESSOR, controlBool(CTRL_AUX_COMPRESSOR));
 
     // Щитки параллельной работы 226/227
-    shield_226->setTumblerState(Shield_226::TUMBLER_COMPRESSOR, controlBool(CTRL_S226_COMPRESSOR, true));
-    shield_226->setTumblerState(Shield_226::TUMBLER_FAN2, controlBool(CTRL_S226_FAN2, true));
-    shield_226->setTumblerState(Shield_226::TUMBLER_FAN4, controlBool(CTRL_S226_FAN4, true));
+    shield_226->setTumblerState(
+        Shield_226::TUMBLER_COMPRESSOR,
+        controlBool(CTRL_S226_COMPRESSOR, true));
 
-    const bool s227_without_fr = controlBool(CTRL_S227_WITHOUT_PHASE_SPLITTER);
-    const bool s227_with_fr = controlBool(CTRL_S227_PHASE_SPLITTER) && !s227_without_fr;
+    shield_226->setTumblerState(
+        Shield_226::TUMBLER_FAN2,
+        controlBool(CTRL_S226_FAN2, true));
+
+    shield_226->setTumblerState(
+        Shield_226::TUMBLER_FAN4,
+        controlBool(CTRL_S226_FAN4, true));
+
+    const bool s227_without_fr =
+        controlBool(CTRL_S227_WITHOUT_PHASE_SPLITTER);
+
+    const bool s227_with_fr =
+        controlBool(CTRL_S227_PHASE_SPLITTER) &&
+        !s227_without_fr;
+
     // Механическая блокировка: оба режима одновременно невозможны.
     // При конфликте приоритет получает аварийное положение «Без ФР».
-    shield_227->setTumblerState(Shield_227::TUMBLER_WITHOUT_PHASE_SPLITTER, s227_without_fr);
-    shield_227->setTumblerState(Shield_227::TUMBLER_PHASE_SPLITTER, s227_with_fr);
-    shield_227->setTumblerState(Shield_227::TUMBLER_FAN1, controlBool(CTRL_S227_FAN1, true));
-    shield_227->setTumblerState(Shield_227::TUMBLER_FAN3, controlBool(CTRL_S227_FAN3, true));
-    shield_227->setTumblerState(Shield_227::TUMBLER_OILPUMP, controlBool(CTRL_S227_OILPUMP, true));
-    shield_227->setTumblerState(Shield_227::TUMBLER_LOW_OIL_TEMPERATURE, controlBool(CTRL_S227_LOW_OIL_TEMPERATURE));
+    shield_227->setTumblerState(
+        Shield_227::TUMBLER_WITHOUT_PHASE_SPLITTER,
+        s227_without_fr);
+
+    shield_227->setTumblerState(
+        Shield_227::TUMBLER_PHASE_SPLITTER,
+        s227_with_fr);
+
+    shield_227->setTumblerState(
+        Shield_227::TUMBLER_FAN1,
+        controlBool(CTRL_S227_FAN1, true));
+
+    shield_227->setTumblerState(
+        Shield_227::TUMBLER_FAN3,
+        controlBool(CTRL_S227_FAN3, true));
+
+    shield_227->setTumblerState(
+        Shield_227::TUMBLER_OILPUMP,
+        controlBool(CTRL_S227_OILPUMP, true));
+
+    shield_227->setTumblerState(
+        Shield_227::TUMBLER_LOW_OIL_TEMPERATURE,
+        controlBool(CTRL_S227_LOW_OIL_TEMPERATURE));
 
     // КМ-84: реальные блокировки выполняют методы самого ControllerKM84.
     km->insertReversHandle(controlBool(CTRL_REVERS_INSERTION));
     km->setReversHandlePos(static_cast<int>(std::lround(std::clamp(controlValue(CTRL_REVERS_POSITION, 1.0f), 0.0f, 5.0f))));
     km->setMainHandlePos(static_cast<int>(std::lround(std::clamp(controlValue(CTRL_KM_MAIN_POSITION, 1.0f), 0.0f, 7.0f))));
+
     km->setBrakeHandleLevel(controlValue(CTRL_KM_BRAKE_SHAFT));
 
     // ЭПК-150 и рукоятки бдительности
     epk->insertKey(controlBool(CTRL_EPK_INSERTION));
     epk->setKeyOn(controlBool(CTRL_KEY_EPK));
+
     rb_state = controlBool(CTRL_RB_BUTTON);
     rbp_state = controlBool(CTRL_RBP_BUTTON);
     rbs_state = controlBool(CTRL_RBS_BUTTON);
@@ -101,13 +140,20 @@ void VL80s::stepControls(const double &t, const double &dt)
     // УБТ №367
     brake_lock->insertLockHandle(controlBool(CTRL_LOCK_367_INSERTION));
     brake_lock->setStateOn(brake_lock->isLockHandle() && controlBool(CTRL_BRAKE_LOCK_STATE));
-    brake_lock->setCombineCranePosition(std::clamp(static_cast<int>(std::lround(std::clamp(controlValue(CTRL_COMBINE_KRAN, 0.0f), -1.0f, 1.0f))), -1, 1));
+    brake_lock->setCombineCranePosition(std::clamp(
+        static_cast<int>(std::lround(std::clamp(controlValue(CTRL_COMBINE_KRAN, 0.0f), -1.0f, 1.0f))),
+        -1, 1));
 
     // Кран 395
-    brake_crane->setHandlePosition(std::clamp(static_cast<int>(std::lround(std::clamp(controlValue(CTRL_KRM_395, static_cast<float>(brake_crane->getHandlePosition())), 0.0f, 6.0f))), 0, 6));
+    brake_crane->setHandlePosition(std::clamp(
+        static_cast<int>(std::lround(std::clamp(controlValue(
+            CTRL_KRM_395,
+            static_cast<float>(brake_crane->getHandlePosition())), 0.0f, 6.0f))),
+        0, 6));
 
     // КВТ254: одна абсолютная ось; отрицательная зона = пружинный отпуск.
-    const double kvt = std::clamp(static_cast<double>(controlValue(CTRL_KVT_254, static_cast<float>(loco_crane->getHandlePosition()))), -0.03, 1.0);
+    const double kvt = std::clamp(static_cast<double>(controlValue(CTRL_KVT_254,
+        static_cast<float>(loco_crane->getHandlePosition()))), -0.03, 1.0);
     loco_crane->release(kvt < 0.0);
     loco_crane->setHandlePosition(kvt);
 }
