@@ -16,3 +16,5 @@ DOC-01b2b1: EKG 39-state generated contact/voltage table and rectifier equations
 DOC-01b2b2: transformer electrical and eight-node thermal equations reviewed; limitations documented. Next DOC-01b2c: remaining power apparatus. No code change or runtime validation.
 
 DOC-01b2c: pantograph, reactors, line contactor and PowerUnit source cards. PANTO-01/02 static defects documented; no fixes. Main switch implementation OPEN. Next DOC-01b2d: trace main switch and effective reactor configuration, then control circuits.
+
+DOC-01b2d: GV ProtectiveDevice integration, LK permission, effective reactor XML and two-group traction path documented. Core GV internals and runtime OPEN. Next DOC-01b3: control circuits.

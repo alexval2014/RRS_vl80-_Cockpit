@@ -15,3 +15,7 @@ SOURCE_REVIEWED, база 5332735f86a25c9765c2f9fd558b5fc218d51f20. Значен
 [CPP](../../vl80-equipment/src/vl80-smoothing-reactor.cpp) · [H](../../vl80-equipment/include/vl80-smoothing-reactor.h).
 
 L=L0+(Lhour−L0)*clamp(abs(I)/Ihour,0,1). Udrop=R(T)*I+clamp(L*(I−Iprev)/max(dt,1e-6),−Umax,Umax). Первый шаг принимает Iprev=I. Pcu=R*I²; Pthermal=max(Pcu,Pnom*(abs(I)/Inom)^2) при Inom>1. Defaults L0=6 мГн, Lhour=4 мГн, Ihour=1850 А, Rref=6.8 мОм, Umax=350 В, Pnom=30 кВт, Inom=1700 А. R(T) как у переходного. Обрыв: Udrop=1e9, потери=0, Iprev не обновляется. КЗ: Udrop=0, потери=0, Iprev обновляется. Индуктивность не обновляется в аварийных ветвях. Это функциональные приближения, не решение переходных процессов сети. Проверить внешнюю обработку обрыва, восстановление после отказа и фактическую конфигурацию.
+
+## Фактическая конфигурация SOURCE_REVIEWED
+
+[initTractionPower](../../vl80s/src/vl80s-init-traction.cpp) загружает [PRA-48.xml](../../cfg/vehicles/vl80s/PRA-48.xml) для обоих ПРА и [RS-53.xml](../../cfg/vehicles/vl80s/RS-53.xml) для обоих РС. Все числовые defaults, перечисленные выше, совпадают с XML. Фактическое чтение при запуске не проверено. В тяговом шаге падение ПРА вычитается независимо от режима BYPASSED; падение РС вычитается после ВУ. Это подтверждает необходимость отдельной проверки физического смысла BYPASSED. 
