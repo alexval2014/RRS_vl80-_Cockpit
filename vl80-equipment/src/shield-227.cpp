@@ -94,6 +94,10 @@ void Shield_227::load_config(CfgReader &cfg)
 //------------------------------------------------------------------------------
 void Shield_227::stepKeysControl(double t, double dt)
 {
+    if (external_control) return;
+    if (pressed_keys == nullptr)
+        return;
+
     if (getKeyState(KEY_8))
     {
         if (isShift())

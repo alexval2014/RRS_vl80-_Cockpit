@@ -201,6 +201,21 @@ float ControllerKM84::getBrakeHandlePos() const
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
+double ControllerKM84::getBrakeTLevel() const
+{
+    if (brake_pos != BRAKE_POS_T)
+        return 0.0;
+
+    const double range = brake_shaft_angle_max - bs_angles[BRAKE_POS_T];
+    if (range <= 1.0e-12)
+        return 0.0;
+
+    return cut((brake_shaft_angle - bs_angles[BRAKE_POS_T]) / range, 0.0, 1.0);
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
 sound_state_t ControllerKM84::getSoundState(size_t idx) const
 {
     if (idx < sounds.size())
@@ -372,6 +387,9 @@ void ControllerKM84::load_config(CfgReader &cfg)
 //------------------------------------------------------------------------------
 void ControllerKM84::stepKeysControl(double t, double dt)
 {
+    if (pressed_keys == nullptr)
+        return;
+
     // Главная рукоятка на себя
     if (getKeyState(KEY_A))
     {

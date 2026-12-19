@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <Order>1</Order>
+        <SubStepNum>2</SubStepNum>
+        <Solver>rk4</Solver>
+
+        <!-- Generic RRS ACMotorFan dynamics.
+             Real VL80S motor is AE92-4/AE92-402, ~1470 rpm. -->
+        <U_nom>380.0</U_nom>
+        <omega0>157.08</omega0>
+        <Mmax>611.5</Mmax>
+        <s_kr>0.08</s_kr>
+        <J>2.0</J>
+        <kf>0.0154</kf>
+
+        <RegulateSoundByOnOff>0</RegulateSoundByOnOff>
+        <RegulateSoundByPitch>1</RegulateSoundByPitch>
+    </Device>
+</Config>

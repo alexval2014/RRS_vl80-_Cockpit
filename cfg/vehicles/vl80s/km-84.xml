@@ -2,7 +2,7 @@
 <Config>
 	<Device>
 		<!-- Интервал времени переключения позиций -->
-		<SwtichTimeout>0.3</SwtichTimeout>
+		<SwitchTimeout>0.3</SwitchTimeout>
 		<!-- Скорость поворота тормозного вала -->
 		<BrakeShaftOmega>33.3</BrakeShaftOmega>
 		<!-- Максимальный угол поворота тормозного вала -->

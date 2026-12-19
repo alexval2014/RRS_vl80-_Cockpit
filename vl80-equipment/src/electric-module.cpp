@@ -6,7 +6,7 @@
 ElectricModule::ElectricModule(size_t input_wires_num,
                                size_t output_wires_num,
                                QObject *parent)
-    : Device(parent)
+    : LegacyKeyDevice(parent)
 {
     input_wire.resize(input_wires_num);
     std::fill(input_wire.begin(), input_wire.end(), 0.0);

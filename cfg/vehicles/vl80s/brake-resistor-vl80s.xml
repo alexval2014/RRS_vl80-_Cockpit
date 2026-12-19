@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <!-- BTR-171 nominal resistance under rated load. -->
+        <ResistanceHigh>0.98</ResistanceHigh>
+        <ResistanceLow>0.53</ResistanceLow>
+    </Device>
+</Config>

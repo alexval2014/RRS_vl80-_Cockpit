@@ -1,12 +1,12 @@
 #ifndef     PNEUMO_SHUTOFF_VALVE_H
 #define     PNEUMO_SHUTOFF_VALVE_H
 
-#include    "device.h"
+#include    "legacy-key-device.h"
 
 //------------------------------------------------------------------------------
 // Разобщительный кран
 //------------------------------------------------------------------------------
-class /*DEVICE_EXPORT*/ PneumoShutoffValve : public Device
+class /*DEVICE_EXPORT*/ PneumoShutoffValve : public LegacyKeyDevice
 {
 public:
 

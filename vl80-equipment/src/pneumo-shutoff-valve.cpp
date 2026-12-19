@@ -3,7 +3,7 @@
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-PneumoShutoffValve::PneumoShutoffValve(int key_code, QObject *parent) : Device(parent)
+PneumoShutoffValve::PneumoShutoffValve(int key_code, QObject *parent) : LegacyKeyDevice(parent)
     , keyCode(key_code)
 {
 

@@ -9,6 +9,7 @@
 class Shield_225 : public ElectricModule
 {
 public:
+    void setExternalControl(bool state) { external_control = state; }
 
     Shield_225(size_t input_wires_num = 1,
                size_t output_wires_num = 1,
@@ -78,6 +79,16 @@ public:
         N145 = 12
     };
 
+    /// Задать положение тумблера из внешнего IOController
+    void setTumblerState(size_t idx, bool state)
+    {
+        if (idx >= tumbler.size())
+            return;
+
+        if (tumbler[idx].getState() == state) return;
+        state ? tumbler[idx].set() : tumbler[idx].reset();
+    }
+
     /// Вернуть положение тумблеров
     float getTumblerPos(size_t idx) const
     {
@@ -90,6 +101,7 @@ public:
     }
 
 private:
+    bool external_control = false;
 
     /// Тумблеры на щитке
     std::array<Trigger, TUMBLERS_NUM> tumbler;

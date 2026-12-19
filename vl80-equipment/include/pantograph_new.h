@@ -61,6 +61,13 @@ public:
     /// Относительная высота токоприёмника, д.е.
     double getRelativeHeight() const;
 
+    /// Признак фактического контакта полоза с контактным проводом
+    bool isContact() const { return is_contact; }
+
+    /// Давление в цилиндре пневмопривода, МПа
+    double getPneumodrivePressure() const { return getY(PRESSURE); }
+
+
     // TODO // Переделать озвучку - отделить звуки касания провода и складывания
     enum {
         NUM_SOUNDS = 3,

@@ -1,0 +1,130 @@
+"""Данные XML и связи исходников; это не запуск загрузчика Vehicle."""
+import copy
+from pathlib import Path
+import re
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from source_contract import (PROJECT, TD_WRITE, check_profile, code_only,
+                             load_profile, read_contract)
+
+
+class ProjectContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.contract = read_contract()
+
+    def test_cab_zero_and_required_control_187(self):
+        self.assertEqual(self.contract["cab"], 0)
+        self.assertEqual(self.contract["ids"]["CTRL_BRAKE_FORCE_SELECTOR"], 187)
+        self.assertEqual(len(self.contract["required"]), 57)
+        self.assertEqual(len(set(self.contract["required"])), 57)
+        self.assertIn(187, self.contract["required"])
+
+    def test_both_referenced_profiles_have_two_slots_and_complete_cab_map(self):
+        for name in ("vl80s", "vl80s-inactive"):
+            with self.subTest(profile=name):
+                profile = check_profile(*load_profile(name), self.contract["required"])
+                self.assertEqual(profile["slots"], 2)
+                self.assertEqual(set(profile["cab_inputs"]), set(self.contract["required"]))
+
+    def test_selector_configuration_matches_between_profiles(self):
+        profiles = [check_profile(*load_profile(name), self.contract["required"])
+                    for name in ("vl80s", "vl80s-inactive")]
+        self.assertEqual(profiles[0]["selector"], profiles[1]["selector"])
+
+    def test_187_missing_from_inactive_profile_is_rejected(self):
+        vehicle, io = load_profile("vl80s-inactive")
+        io.remove(next(node for node in io.findall("Control") if node.findtext("ID") == "187"))
+        with self.assertRaisesRegex(ValueError, "missing value1"):
+            check_profile(vehicle, io, self.contract["required"])
+
+    def test_common_value_cannot_replace_cab_value1(self):
+        vehicle, io = load_profile("vl80s-inactive")
+        node = next(node for node in io.findall("Control") if node.findtext("ID") == "187")
+        node.find("value1").tag = "value"
+        with self.assertRaisesRegex(ValueError, "missing value1"):
+            check_profile(vehicle, io, self.contract["required"])
+
+    def test_duplicate_control_id_is_rejected(self):
+        vehicle, io = load_profile("vl80s")
+        io.append(copy.deepcopy(next(node for node in io.findall("Control") if node.findtext("ID") == "187")))
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            check_profile(vehicle, io, self.contract["required"])
+
+    def test_wrong_cab_count_is_rejected(self):
+        for count in ("0", "2"):
+            with self.subTest(count=count):
+                vehicle, io = load_profile("vl80s")
+                io.find("Common/CabinesNum").text = count
+                with self.assertRaises(ValueError):
+                    check_profile(vehicle, io, self.contract["required"])
+
+    def test_invalid_selector_parameters_are_rejected(self):
+        for field, value in (("Type", "Toggle"), ("value1", "1"),
+                             ("NumPositions", "11"), ("MinValue", "-1"),
+                             ("MaxValue", "12"), ("ObjectNameCab1", "other")):
+            with self.subTest(field=field):
+                vehicle, io = load_profile("vl80s")
+                node = next(node for node in io.findall("Control") if node.findtext("ID") == "187")
+                node.find(field).text = value
+                with self.assertRaises(ValueError):
+                    check_profile(vehicle, io, self.contract["required"])
+
+    def test_nonfinite_profile_value_is_rejected(self):
+        for text in ("nan", "inf", "-inf"):
+            with self.subTest(value=text):
+                vehicle, io = load_profile("vl80s")
+                io.find("Control/value1").text = text
+                with self.assertRaisesRegex(ValueError, "non-finite"):
+                    check_profile(vehicle, io, self.contract["required"])
+
+    def test_single_td_writer_in_production_tree(self):
+        writers = []
+        for directory in ("vl80s", "vl80-equipment", "vl80-iocontroller", "joint-vl80-sme"):
+            for path in (PROJECT / directory).rglob("*"):
+                if path.suffix in (".cpp", ".h", ".hpp", ".cc", ".c") and path.is_file():
+                    source = code_only(path.read_text(encoding="utf-8"))
+                    writers.extend(path.relative_to(PROJECT).as_posix() for _ in TD_WRITE.finditer(source))
+        self.assertEqual(writers, ["vl80s/src/vl80s-signals.cpp"])
+
+    def test_comments_do_not_count_as_executable_td_writes(self):
+        source = ('/* analogSignal[SIG_LIGHT_TD] = 9; */\n'
+                  '// analogSignal[SIG_LIGHT_TD] = 9;\n'
+                  'analogSignal[SIG_LIGHT_TD] = 1;\n')
+        self.assertEqual(len(list(TD_WRITE.finditer(code_only(source)))), 1)
+
+    def test_ordinary_string_ending_in_r_is_not_raw_string(self):
+        source = 'name = "COMPRESSOR"; // R"(not code)"\n'
+        self.assertIn('"COMPRESSOR"', code_only(source))
+
+    def test_actual_raw_string_requires_explicit_parser_update(self):
+        with self.assertRaisesRegex(ValueError, "Raw string"):
+            code_only('auto text = R"(some text)";')
+
+    def test_root_local_cmake_subdirectories_exist(self):
+        source = (PROJECT / "CMakeLists.txt").read_text(encoding="utf-8")
+        paths = re.findall(r"add_subdirectory\(([a-zA-Z0-9_-]+)\)", source)
+        self.assertIn("tests", paths)
+        for name in paths:
+            with self.subTest(directory=name):
+                self.assertTrue((PROJECT / name / "CMakeLists.txt").is_file())
+        # Отдельная проверка существующего локального инструмента, чей путь задан переменной.
+        self.assertTrue((PROJECT / "tools/rrs-vl80-tcp-probe/CMakeLists.txt").is_file())
+
+    def test_cmake_test_input_paths_exist(self):
+        source = (PROJECT / "tests/CMakeLists.txt").read_text(encoding="utf-8")
+        paths = re.findall(r'\$\{(CMAKE_CURRENT_SOURCE_DIR|_project_root)\}/([^"\s;)]+)', source)
+        self.assertGreaterEqual(len(paths), 15)
+        for variable, relative in paths:
+            base = PROJECT / "tests" if variable == "CMAKE_CURRENT_SOURCE_DIR" else PROJECT
+            with self.subTest(path=relative):
+                self.assertTrue((base / relative).exists(), relative)
+        # Generated .inc отсутствуют в исходниках намеренно: их создаёт custom command.
+        for generated in ("native_guard.inc", "td_lamp.inc", "profile_inputs.inc"):
+            self.assertIn(generated, source)
+
+
+if __name__ == "__main__":
+    unittest.main()

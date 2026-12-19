@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <Order>3</Order>
+        <SubStepNum>1</SubStepNum>
+        <Solver>euler</Solver>
+
+        <MaxSpeed>150.0</MaxSpeed>
+        <SpeedStep>2.5</SpeedStep>
+        <SoundSpeed>2.0</SoundSpeed>
+        <CycleTime>1.0</CycleTime>
+
+        <WheelNominalDiameter>1.180</WheelNominalDiameter>
+        <UseNominalDiameter>0</UseNominalDiameter>
+
+        <VelocityRandomPlus>0</VelocityRandomPlus>
+        <VelocityRandomMinus>50</VelocityRandomMinus>
+    </Device>
+</Config>

@@ -82,5 +82,6 @@ void Shield_226::load_config(CfgReader &cfg)
 //------------------------------------------------------------------------------
 void Shield_226::stepKeysControl(double t, double dt)
 {
+    if (external_control) return;
 
 }

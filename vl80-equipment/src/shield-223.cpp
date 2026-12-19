@@ -103,6 +103,10 @@ void Shield_223::load_config(CfgReader &cfg)
 //------------------------------------------------------------------------------
 void Shield_223::stepKeysControl(double t, double dt)
 {
+    if (external_control) return;
+    if (pressed_keys == nullptr)
+        return;
+
     // Выключение ГВ
     if (getKeyState(KEY_P))
     {

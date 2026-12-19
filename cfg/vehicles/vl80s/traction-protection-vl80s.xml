@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <RPThreshold>1500.0</RPThreshold>
+        <RMTThreshold>250.0</RMTThreshold>
+        <BRDThreshold>500.0</BRDThreshold>
+    </Device>
+</Config>

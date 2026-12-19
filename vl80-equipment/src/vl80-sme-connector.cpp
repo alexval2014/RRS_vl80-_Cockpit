@@ -5,7 +5,7 @@
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-VL80SME::VL80SME(QObject *parent) : Device(parent)
+VL80SME::VL80SME(QObject *parent) : LegacyKeyDevice(parent)
   , is_ref_state_command(false)
 {
     name = QString("VL80SME");

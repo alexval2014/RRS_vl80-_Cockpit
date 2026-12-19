@@ -103,6 +103,10 @@ void Shield_224::load_config(CfgReader &cfg)
 //------------------------------------------------------------------------------
 void Shield_224::stepKeysControl(double t, double dt)
 {
+    if (external_control) return;
+    if (pressed_keys == nullptr)
+        return;
+
     // Вспомогательные машины
     if (getKeyState(KEY_T))
     {
@@ -239,7 +243,7 @@ void Shield_224::stepSoundsSignals(double t, double dt)
 void Shield_224::stepAnimationsSignals(double t, double dt)
 {
     // !!!Сигналы в вл60к!!!
-    (*analogSignal)[91] = static_cast<float>(tumbler[TUMBLER_SAND_AUTO].getState());
+    (*analogSignal)[TUMBLER_AUTOSAND] = static_cast<float>(tumbler[TUMBLER_SAND_AUTO].getState());
     (*analogSignal)[TUMBLER_MV6] = static_cast<float>(tumbler[TUMBLER_SIGNAL_LIGHTS].getState());
     (*analogSignal)[TUMBLER_MV5] = static_cast<float>(tumbler[TUMBLER_FAN4].getState());
     (*analogSignal)[TUMBLER_MV4] = static_cast<float>(tumbler[TUMBLER_FAN3].getState());

@@ -39,13 +39,13 @@
 
 	<!-- Прожектор тускло -->
 	<Tumbler>
-		<Number>6</Number>
+		<Number>7</Number>
 		<InitState>0</InitState>
 	</Tumbler>
 
 	<!-- Прожектор ярко -->
 	<Tumbler>
-		<Number>7</Number>
+		<Number>8</Number>
 		<InitState>0</InitState>
 	</Tumbler>
 </Config>

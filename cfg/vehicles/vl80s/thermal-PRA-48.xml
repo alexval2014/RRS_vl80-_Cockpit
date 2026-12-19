@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <InitialTemperatureC>20.0</InitialTemperatureC>
+        <AmbientTemperatureC>20.0</AmbientTemperatureC>
+
+        <!-- MODEL/CALIBRATION: 450 kg apparatus, natural-air cooling. -->
+        <HeatCapacityJPerK>250000.0</HeatCapacityJPerK>
+        <NaturalConductanceWPerK>75.0</NaturalConductanceWPerK>
+        <ForcedConductanceWPerK>0.0</ForcedConductanceWPerK>
+        <NominalAirflowM3Min>0.0</NominalAirflowM3Min>
+
+        <!-- No source-backed automatic thermal trip found.
+             These are diagnostic model thresholds. -->
+        <WarningTemperatureC>130.0</WarningTemperatureC>
+        <CriticalTemperatureC>160.0</CriticalTemperatureC>
+        <ResetTemperatureC>110.0</ResetTemperatureC>
+
+        <CoolingRequiredLossW>0.0</CoolingRequiredLossW>
+    </Device>
+</Config>

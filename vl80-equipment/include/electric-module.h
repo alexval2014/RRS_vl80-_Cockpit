@@ -1,8 +1,8 @@
 #ifndef     ELECTRIC_MODULE_H
 #define     ELECTRIC_MODULE_H
 
-#include    <device.h>
-#include    <vehicle-signals.h>
+#include    <legacy-key-device.h>
+#include    <vector>
 
 //------------------------------------------------------------------------------
 //
@@ -12,12 +12,12 @@ using wire_t = std::vector<double>;
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-using analog_signals_t = std::array<float, MAX_ANALOG_SIGNALS>;
+using analog_signals_t = std::vector<float>;
 
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-class ElectricModule : public Device
+class ElectricModule : public LegacyKeyDevice
 {
 public:
 
@@ -39,7 +39,7 @@ public:
     /// Получить напряжение с выходного провода
     double getOutputVoltage(size_t wire_idx) const
     {
-        if (wire_idx < output_wire.max_size())
+        if (wire_idx < output_wire.size())
         {
             return output_wire[wire_idx];
         }
@@ -50,7 +50,7 @@ public:
     /// Получить напряжение с входного провода
     double getIutputVoltage(size_t wire_idx) const
     {
-        if (wire_idx < input_wire.max_size())
+        if (wire_idx < input_wire.size())
         {
             return input_wire[wire_idx];
         }

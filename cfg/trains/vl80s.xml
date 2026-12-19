@@ -14,7 +14,7 @@
 	</Common>
 
 	<Vehicle>
-		<ModuleDir>vl80s</ModuleDir>
+		<ModuleDir>vl80</ModuleDir>
 		<Module>vl80s</Module>
 		<ModuleConfigDir>vl80s</ModuleConfigDir>
 		<ModuleConfig>vl80s</ModuleConfig>
@@ -24,7 +24,7 @@
 	</Vehicle>
 
 	<Vehicle>
-		<ModuleDir>vl80s</ModuleDir>
+		<ModuleDir>vl80</ModuleDir>
 		<Module>vl80s</Module>
 		<ModuleConfigDir>vl80s</ModuleConfigDir>
 		<ModuleConfig>vl80s-inactive</ModuleConfig>

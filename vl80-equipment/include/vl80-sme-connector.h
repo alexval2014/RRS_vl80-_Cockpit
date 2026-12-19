@@ -1,12 +1,12 @@
 #ifndef     VL80_SME_CONNECTOR_H
 #define     VL80_SME_CONNECTOR_H
 
-#include    "device.h"
+#include    "legacy-key-device.h"
 
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-class VL80SME : public Device
+class VL80SME : public LegacyKeyDevice
 {
 public:
 

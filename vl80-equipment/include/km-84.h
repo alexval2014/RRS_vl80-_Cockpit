@@ -124,6 +124,8 @@ public:
     void setReversHandlePos(int pos);
 
     /// Задать положение тормозной рукоятки
+    // Абсолютная ось 0..1; блокировки остаются в физическом setter.
+    void setBrakeHandleLevel(double level);
     void setBrakeHandlePos(int pos, double pos_T_level = 0.0);
 
     /// Признак вставленной реверсивной рукоятки
@@ -137,6 +139,19 @@ public:
 
     /// Положение тормозной рукоятки
     float getBrakeHandlePos() const;
+
+    /// Фактический индекс позиции главного вала: 0..7
+    int getMainPositionIndex() const { return main_pos; }
+
+    /// Фактический индекс позиции реверсивного вала: 0..5
+    int getReversPositionIndex() const { return revers_pos; }
+
+    /// Фактический индекс позиции тормозного вала: 0..3
+    int getBrakePositionIndex() const { return brake_pos; }
+
+    /// Положение внутри непрерывного сектора Т: 0.0..1.0
+    double getBrakeTLevel() const;
+
 
     enum KM84_InputWires
     {

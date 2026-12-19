@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <LInitial>0.0060</LInitial>
+        <LAtHourCurrent>0.0040</LAtHourCurrent>
+        <HourCurrent>1850.0</HourCurrent>
+
+        <Resistance>0.0068</Resistance>
+        <ResistanceReferenceTemperatureC>20.0</ResistanceReferenceTemperatureC>
+        <AluminiumTemperatureCoeff>0.00403</AluminiumTemperatureCoeff>
+
+        <!-- Source thermal anchor. -->
+        <NominalThermalLossW>30000.0</NominalThermalLossW>
+        <NominalThermalCurrentA>1700.0</NominalThermalCurrentA>
+
+        <MaxInducedVoltage>350.0</MaxInducedVoltage>
+    </Device>
+</Config>

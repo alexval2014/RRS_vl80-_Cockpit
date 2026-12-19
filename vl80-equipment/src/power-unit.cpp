@@ -77,7 +77,7 @@ void PowerUnit::load_config(CfgReader &cfg)
     bool S20_state = false;
     cfg.getBool(secName, "S20", S20_state);
 
-    if (S19_state)
+    if (S20_state)
     {
         S20.set();
     }

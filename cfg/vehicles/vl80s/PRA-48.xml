@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <XBranch>0.12</XBranch>
+        <RBranch>0.0018</RBranch>
+        <CurrentLimit>1200.0</CurrentLimit>
+
+        <!-- Aluminium winding thermal feedback. -->
+        <ResistanceReferenceTemperatureC>20.0</ResistanceReferenceTemperatureC>
+        <AluminiumTemperatureCoeff>0.00403</AluminiumTemperatureCoeff>
+    </Device>
+</Config>
