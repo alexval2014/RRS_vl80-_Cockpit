@@ -35,3 +35,7 @@ Base b13071407f86a846772e8dd239e1650bde087094. Confirmed critical missing transp
 ## KLUB-05.5 — SME TRANSPORT / ISOLATED TEST PASS
 
 Base ac06eed9fa32c8424d5764e6defcdba9a5f44851. Restored 28 symmetric fields, existing pantograph cross mapping unchanged; connection count/limit, disconnected input clear, command source route/TTL and no echo, observed conflict -> invalid. RT feedback remains separate; RT TTL one hop, pair selection open. C++17 isolated production-header test 563 checks PASS. See docs/KLUB_05_5_SME_TRANSPORT_RU.md. Full RRS build and runtime DEFERRED; joint scheduling and transient conflict/reconnect need actual verification. Classic local EPK/LK and KLUB shadow authority unchanged. Next KLUB-05.6.
+
+## KLUB-05.6b
+
+KLUB-05.6b: traction LK interlock uses valid SME ENABLE; local source additionally checks its EPK key. Follower local key no longer blocks traction. Existing pressure, oil, fan and protection gates retained. RT unchanged; full build/runtime deferred.

@@ -101,7 +101,7 @@ void VL80s::stepSafetyDevices(const double &t, const double &dt)
 }
 
 // Keep the existing classic contract exactly: EPK coil from UKBM,
-// traction interlock from the EPK key. Shadow KLUB has no authority.
+// traction interlock from the validated SME command. Shadow KLUB has no authority.
 bool VL80s::safetyEPKPowered()
 {
     return safety_device->getEPKstate();
@@ -109,5 +109,8 @@ bool VL80s::safetyEPKPowered()
 
 bool VL80s::safetyTractionAllowed()
 {
-    return epk->isKeyOn();
+    // The local source already includes its EPK key and UBT in ENABLE.
+    // Followers must not require a second active EPK key.
+    return traction_cmd_valid && traction_cmd_enable &&
+           (!km->isReversHandle() || epk->isKeyOn());
 }
