@@ -36,6 +36,8 @@ void VL80s::updateBrakeSME()
         pair->getSignal(SME_RT_PAIR_ACK) == 1.0 &&
         pair->getSignal(SME_RT_ACK_SESSION) == double(brake_rt_session);
     double received_session = 0.0;
+    const bool previous_follower_demand = brake_pair_role == 2 &&
+        brake_cmd_valid && brake_cmd_position >= BRAKE_POS_PT;
 
     // Обратная связь ведомой секции приходит с задержкой в один шаг СМЕ.
     brake_remote_force_n = 0.0;
@@ -182,6 +184,13 @@ void VL80s::updateBrakeSME()
             brake_pair_role = 0;
         }
     }
+
+    // A missing frame is not an explicit release. Retain substitution demand
+    // until a valid zero command is received (or local cab takes control).
+    if (brake_cmd_valid && brake_cmd_position == BRAKE_POS_0)
+        brake_rt_lost_demand = false;
+    else if (!brake_cmd_valid && previous_follower_demand)
+        brake_rt_lost_demand = true;
 
     // РТ ВЛ80С рассчитано на две спаренные секции.
     // TTL limits depth; explicit pair selection limits recipients.

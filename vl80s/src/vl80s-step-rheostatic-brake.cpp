@@ -100,7 +100,7 @@ void VL80s::resetRheostaticProtectionIfAllowed()
         rtv2_trip = false;
         rtv1_trip = false;
         rt_protection_trip = false;
-        pneumatic_substitution_request = false;
+        pneumatic_substitution_request = brake_rt_lost_demand;
     }
 }
 
@@ -130,11 +130,13 @@ bool VL80s::stepRheostaticBrake(const double &t,
 
     brake_interaction->setBrakePipePressure(brakepipe->getPressure());
     brake_interaction->setBrakeCylinderPressure(bc_line->getInputPressure());
-    brake_interaction->setRheostaticRequested(brake_requested);
+    if (brake_rt_lost_demand)
+        pneumatic_substitution_request = true;
+    brake_interaction->setRheostaticRequested(brake_requested || brake_rt_lost_demand);
     brake_interaction->setRheostaticActive(rheostatic_mode_active);
     brake_interaction->setElectricalSubstitutionRequest(pneumatic_substitution_request);
     brake_interaction->setEmergencyRequest(emergency_brake_request);
-    brake_interaction->setBrakeCommandZero(!brake_requested);
+    brake_interaction->setBrakeCommandZero(!brake_requested && !brake_rt_lost_demand);
     brake_interaction->evaluate();
 
     const bool owns_power_circuit =
@@ -644,12 +646,12 @@ bool VL80s::stepRheostaticBrake(const double &t,
             lk->getState();
     }
 
-    pneumatic_substitution_request =
-        (brake_cmd_position >= BRAKE_POS_PT) &&
+    pneumatic_substitution_request = brake_rt_lost_demand ||
+        ((brake_cmd_position >= BRAKE_POS_PT) &&
         (!rt_permission || !pair_excitation_contactors ||
          !all_brake_lk_closed ||
          rt_protection_trip ||
-         brake_remote_protection_trip);
+         brake_remote_protection_trip));
 
     // Повторная оценка с результатом текущего силового шага.
     brake_interaction->setRheostaticActive(rheostatic_mode_active);

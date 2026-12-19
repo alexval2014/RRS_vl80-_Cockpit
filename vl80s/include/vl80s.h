@@ -573,6 +573,7 @@ private:
     unsigned int brake_rt_session = 0;
     bool brake_rt_session_active = false;
     bool brake_rt_ack_valid = false;
+    bool brake_rt_lost_demand = false;
 
     std::array<bool, NUM_TRACTION_MOTORS>
         rpt_trip = {false, false, false, false};
