@@ -71,3 +71,5 @@ KLUB-05.6d4c1: clear electrical substitution request on valid zero command befor
 ## KLUB-05.6d4c2a
 
 KLUB-05.6d4c2a: updated existing C++ transport regression expected map for four added RT fields, added four explicit session transport checks. Tests authored, NOT_RUN; no compiled result claimed. Full substitution and session lifecycle tests remain OPEN.
+
+KLUB-05.6d4c2b: standalone GitHub Actions C++17 transport workflow added; result pending. Full RRS build deferred.

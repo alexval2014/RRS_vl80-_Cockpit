@@ -1,0 +1,21 @@
+name: SME standalone regression
+on:
+  push:
+    branches: [RRS_vl80_Cockpit]
+    paths:
+      - 'tests/sme_transport_behavior.cpp'
+      - 'vl80-equipment/include/vl80-sme-*.h'
+      - '.github/workflows/sme-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile C++17 transport regression
+        run: g++ -std=c++17 -Wall -Wextra -pedantic -Ivl80-equipment/include tests/sme_transport_behavior.cpp -o sme_transport_test
+      - name: Run transport regression
+        run: ./sme_transport_test
