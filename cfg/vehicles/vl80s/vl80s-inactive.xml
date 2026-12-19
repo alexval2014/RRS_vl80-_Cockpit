@@ -34,6 +34,8 @@
 
 	<Settings>
         <NativeControlSchema>615</NativeControlSchema>
+        <!-- CLASSIC or KLUB-U (experimental shadow only; no authority yet) -->
+        <SafetyEquipment>CLASSIC</SafetyEquipment>
 		<!-- Передаточное число зубчатой передачи тяговых электродвигателей -->
 		<ReductorCoeff>4.19</ReductorCoeff>
 

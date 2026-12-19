@@ -18,3 +18,8 @@ Reviewed CMake conditional target, initialization and shadow input/step order. C
 ## KLUB-05.1
 
 Centralized classic EPK coil and LK traction key interlock via safetyEPKPowered and safetyTractionAllowed. No semantic change or KLUB authority. Build/runtime deferred. Active cab and SME remain open.
+
+
+## KLUB-05.2
+
+Added Settings/SafetyEquipment to active and inactive vehicle configs and parser. CLASSIC default; KLUB-U request stored but not authoritative, explicit warnings for shadow/unavailable/unknown. Build/runtime deferred.

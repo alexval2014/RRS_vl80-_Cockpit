@@ -390,6 +390,10 @@ private:
 
     /// Приёмная катушка АЛСН у кабины секции
     CoilALSN *coil_ALSN = nullptr;
+    // Requested equipment, not control authority (KLUB remains shadow-only).
+    enum class SafetyEquipment { Classic, KlubU };
+    SafetyEquipment safety_equipment = SafetyEquipment::Classic;
+
     // Experimental KLUB hardware; classic safety remains authoritative.
     KLUB *klub_BEL = nullptr;
     SpeedMap *klub_speedmap = nullptr;

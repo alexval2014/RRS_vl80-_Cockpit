@@ -2,6 +2,7 @@
 #include    "vl80s-signals.h"
 #include    "filesystem.h"
 #include    <core/get_module.h>
+#include    <QDebug>
 
 //------------------------------------------------------------------------------
 //
@@ -30,11 +31,30 @@ VL80s::~VL80s()
 //------------------------------------------------------------------------------
 void VL80s::loadConfig(QString cfg_path)
 {
+    safety_equipment = SafetyEquipment::Classic;
     CfgReader cfg;
     if (cfg.load(cfg_path))
     {
         QString secName = "Settings";
         cfg.getInt(secName, "NativeControlSchema", native_control_schema);
+
+        QString equipment = "CLASSIC";
+        cfg.getString(secName, "SafetyEquipment", equipment);
+        equipment = equipment.trimmed().toUpper();
+        if (equipment == "KLUB-U")
+        {
+            safety_equipment = SafetyEquipment::KlubU;
+#ifdef VL80_ENABLE_KLUB
+            qWarning() << "VL80s: KLUB-U requested; shadow only, classic authority retained";
+#else
+            qWarning() << "VL80s: KLUB-U requested but not built; classic authority retained";
+#endif
+        }
+        else if (equipment != "CLASSIC")
+        {
+            qWarning() << "VL80s: unknown SafetyEquipment" << equipment
+                       << "; classic authority retained";
+        }
 
         cfg.getDouble(secName, "ReductorCoeff", ip);
         cfg.getString(secName, "CouplingModule", coupling_module_name);
