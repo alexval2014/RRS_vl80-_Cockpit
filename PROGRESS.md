@@ -92,3 +92,5 @@ DOC-01b2b2: transformer electrical and eight-node thermal equations reviewed; li
 DOC-01b2c: pantograph, reactors, line contactor and PowerUnit source cards. PANTO-01/02 static defects documented; no fixes. Main switch implementation OPEN. Next DOC-01b2d: trace main switch and effective reactor configuration, then control circuits.
 
 DOC-01b2d: GV ProtectiveDevice integration, LK permission, effective reactor XML and two-group traction path documented. Core GV internals and runtime OPEN. Next DOC-01b3: control circuits.
+
+DOC-01b3a: control supply and inter-apparatus wire map, 11 zero placeholders, K_rect XML not read by Shield_210::load_config. Next DOC-01b3b: shields 215/216/223/224 and KM. No code change.
