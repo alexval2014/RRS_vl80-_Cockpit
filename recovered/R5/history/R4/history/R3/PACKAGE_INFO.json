@@ -1,0 +1,13 @@
+{
+  "stage": "R3 TCP codec",
+  "created_utc": "2026-10-11T21:19:36.199899+00:00",
+  "baseline": "RRS_VL80S_R2_TD_SIGNAL.zip",
+  "baseline_sha256": "cad1540ab6e68652fe1c34113e28a56770303544e9f149f1c8266f3b8c8f16b2",
+  "project_files": 244,
+  "unittest_passed": 37,
+  "golden_vectors": 8,
+  "native_qt_producer": "NOT RUN",
+  "live_rrs": "NOT RUN",
+  "build": "NOT RUN",
+  "dependencies_installed": false
+}

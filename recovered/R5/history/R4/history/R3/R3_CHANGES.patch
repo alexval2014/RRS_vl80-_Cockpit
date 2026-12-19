@@ -1,0 +1,663 @@
+--- a/tools/rrs-wire-reference/README.md
++++ b/tools/rrs-wire-reference/README.md
+@@ -1,29 +1,111 @@
+-# RRS uncompressed wire reference
++# RRS uncompressed wire reference — R3
+ 
+-This folder is preparation for WT32-ETH01.
++Python-эталон ограниченного несжатого профиля RRS. Не является прошивкой WT32
++или TCP-клиентом. Зависимости: только стандартная библиотека Python 3.9+.
++Контракт закреплён на `maisvendoo/RRS`, commit
++`12bcc7490eab0010a8eb8355dcb4a839cf3b167b`.
++При смене ревизии RRS числовые StructureType нужно сверить заново.
+ 
+-The Python codec intentionally supports only the planned hardware profile:
++## Формат
+ 
+-```text
+-compression_allowed = 0
+-response is_compression = 0
++Все многобайтовые поля — Big Endian. `data_size` включает собственные 4 байта.
++Несжатая оболочка имеет длину 10 байт:
++
++| Смещение | Поле | Формат | Байты |
++|---:|---|---|---:|
++| 0 | data_size | uint32 | 4 |
++| 4 | StructureType | uint8 | 1 |
++| 5 | is_compression | bool, обязательно 0 | 1 |
++| 6 | QByteArray length | uint32 | 4 |
++| 10 | payload | ровно указанное число байт | L |
++
++`STYPE_SEND_VEHICLE_CONTROL_COMMAND = 30`: `vehicle:int32`, `cab:int32`,
++`control_id:uint16`, `value:binary64`, `priority:int8`.
++Payload **19 байт**, весь пакет **29 байт**. Абсолютные смещения полей:
++10, 14, 18, 20, 28.
++
++`STYPE_GET_VEHICLE_SIGNALS = 40`: `vehicle:int32`,
++`compression_allowed:int8` (0/1). Payload 5 байт, пакет 15 байт.
++
++`STYPE_SET_VEHICLE_CONTROL_PRIORITY = 42`: `vehicle:int32`, `priority:int8`.
++Payload 5 байт, пакет 15 байт. Приоритеты: GOT=0, HARDWARE=1, FULL=2,
++LIMITED=3, GUEST=4; функция команды по умолчанию использует HARDWARE.
++
++`STYPE_VEHICLE_SIGNALS = 41`: `vehicle:int32`, `count:uint32`,
++затем `count` значений binary64. Payload **8 + 8×count**, весь пакет
++**18 + 8×count**. При 1400 сигналах: 11208 и 11218 байт соответственно.
++
++### Почему float занимает 8 байт
++
++У потоков в проверенных местах RRS не меняется точность QDataStream.
++Его default DoublePrecision передаёт C++ `float` как binary64. При кодировании
++команды сначала округляем число Python до binary32, затем расширяем до binary64.
++Например, для `float(0.1)` байты равны `3fb99999a0000000`, а не результату
++прямой записи Python `double(0.1)`. При приёме также округляем до binary32,
++повторяя семантику конечного C++ `float`. Знак нуля сохраняется; слишком малое
++по модулю число может округлиться до нуля.
++
++### Подтверждённое ограничение закреплённого сервера
++
++В `network/src/tcp-server.cpp` ответ формируется вызовом
++`net_data.serialize(compression_allowed == 0)`. Аргумент serialize означает
++**разрешить сжатие**, поэтому условие инвертировано относительно имени поля.
++Пакет с `compression_allowed=0` в этой ревизии может получить сжатый ответ:
++сжатие рассматривается при payload > 250 байт и применяется, если уменьшает размер.
++
++Кодек сохраняет смысл API `False -> 0`, `True -> 1`; скрытого обхода инверсией нет.
++Сжатый ответ вызывает ValueError. Несжатый обмен с настоящим сервером нельзя
++объявлять подтверждённым, пока серверное условие отдельно не исправлено и не
++проверено. Маленький синтетический ответ не проверяет эту проблему. В R3 сервер
++не менялся. Поддержка LZ4 также не добавлялась.
++
++## Проверка входных данных
++
++- Оболочка должна содержать ровно один полный пакет. Проверяются обе длины;
++  остаточные байты, конкатенация пакетов и все обрезанные префиксы отклоняются.
++- Флаг 1 означает неподдерживаемое сжатие, прочие ненулевые значения недопустимы.
++- Спецмаркеры QByteArray null (`ffffffff`) и extended length (`fffffffe`)
++  не входят в этот ограниченный профиль.
++- В feedback допустимы 1..65536 сигналов. Пакет ограничен 524306 байтами;
++  count и длина проверяются до выделения списка. Нулевой count допустим в
++  общем представлении контейнера Qt, но не принимается аппаратным профилем,
++  как и в существующем C++ `rrs-vl80-tcp-probe/feedback.h`.
++- NaN, ±Inf, значения с переполнением конечного float32 и отрицательный vehicle
++  отклоняются. Индексы vehicle/cab: 0..2147483647; ControlID: 0..65535;
++  приоритет: 0..4. Существование адресата/ControlID проверяет приложение.
++- `parse_vehicle_signals_frame` проверяет также StructureType=41. Опциональный
++  `expected_vehicle` проверяет адресата. Низкоуровневый
++  `parse_vehicle_signals_payload` не может проверить тип пакета: оболочка уже снята.
++- Ошибочные значения вызывают ValueError, неверные типы аргументов — TypeError.
++  `bytes` и `bytearray` принимаются; строки и произвольные списки не преобразуются.
++
++TCP может разбивать один пакет на несколько чтений или объединять несколько
++пакетов. Вызывающий код должен сначала проверить лимит data_size, собрать один
++полный пакет и сохранить остаток для следующего. Этот модуль не буферизует поток
++и не выполняет поиск синхронизации. Контрольной суммы в рассмотренном формате нет:
++искажение, сохраняющее допустимые поля и размеры, может остаться незамеченным.
++
++## Проверки
++
++Из этой папки:
++
++```sh
++PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
++python3 rrs_uncompressed_codec.py
+ ```
+ 
+-It documents:
+-- frame length;
+-- `StructureType`;
+-- uncompressed flag;
+-- QByteArray length;
+-- payload primitive order;
+-- Big Endian primitive representation.
++`golden_vectors.json` содержит 8 независимых литеральных векторов: обе формы
++GET, команду 3.0, ControlID 187 со значением 0.1, отрицательный ноль, приоритет
++FULL и два ответа. Векторы вычислены по исходникам и документации, **не сняты
++с настоящего Qt/RRS**. Тесты проверяют размеры, порядок и смещения, округление,
++границы, ошибочные параметры и повреждённые пакеты.
+ 
+-The numeric `StructureType` values are tagged to the current development tree
+-and must be rechecked at RRS 1.10.0 protocol freeze.
++При подготовке R3 выполнены 37 unittest-тестов: PASS. Сравнение с настоящим
++Qt-производителем: **NOT RUN** (доступный Qt runtime не найден).
++Живой обмен с RRS, сборка C++/RRS и проверка WT32: **NOT RUN**.
+ 
+-Run:
+-
+-```text
+-python rrs_uncompressed_codec.py
+-```
+-
+-A passing self-test does not substitute for runtime comparison against RRS.
++Источники: [QDataStream](https://doc.qt.io/qt-6/qdatastream.html),
++[структуры RRS](https://github.com/maisvendoo/RRS/blob/12bcc7490eab0010a8eb8355dcb4a839cf3b167b/network/include/network-data-types.h),
++[оболочка](https://github.com/maisvendoo/RRS/blob/12bcc7490eab0010a8eb8355dcb4a839cf3b167b/network/src/network-data-types.cpp),
++[разбор команд](https://github.com/maisvendoo/RRS/blob/12bcc7490eab0010a8eb8355dcb4a839cf3b167b/network/src/tcp-server.cpp),
++[формирование feedback](https://github.com/maisvendoo/RRS/blob/12bcc7490eab0010a8eb8355dcb4a839cf3b167b/simulator/model/src/model.cpp).
+--- /dev/null
++++ b/tools/rrs-wire-reference/golden_vectors.json
+@@ -0,0 +1,14 @@
++{
++  "provenance": "Hand-derived from pinned RRS field order and documented QDataStream defaults; NOT captured from Qt or a running RRS.",
++  "rrs_commit": "12bcc7490eab0010a8eb8355dcb4a839cf3b167b",
++  "vectors": [
++    {"name": "get_uncompressed", "operation": "get", "args": [7, false], "size": 15, "hex": "0000000f2800000000050000000700"},
++    {"name": "get_compression_allowed", "operation": "get", "args": [7, true], "size": 15, "hex": "0000000f2800000000050000000701"},
++    {"name": "control_integer", "operation": "control", "args": [7, 0, 129, 3.0, 1], "size": 29, "hex": "0000001d1e000000001300000007000000000081400800000000000001"},
++    {"name": "control_187_float32_rounding", "operation": "control", "args": [7, 1, 187, 0.1, 1], "size": 29, "hex": "0000001d1e0000000013000000070000000100bb3fb99999a000000001"},
++    {"name": "control_negative_zero", "operation": "control", "args": [7, 0, 187, -0.0, 1], "size": 29, "hex": "0000001d1e0000000013000000070000000000bb800000000000000001"},
++    {"name": "set_full_priority", "operation": "priority", "args": [7, 2], "size": 15, "hex": "0000000f2a00000000050000000702"},
++    {"name": "feedback_three_values", "operation": "feedback", "vehicle": 7, "values": [1.0, 2.0, 3.5], "size": 42, "hex": "0000002a29000000002000000007000000033ff00000000000004000000000000000400c000000000000"},
++    {"name": "feedback_float32_rounding", "operation": "feedback", "vehicle": 7, "values": [0.10000000149011612], "size": 26, "hex": "0000001a29000000001000000007000000013fb99999a0000000"}
++  ]
++}
+--- a/tools/rrs-wire-reference/rrs_uncompressed_codec.py
++++ b/tools/rrs-wire-reference/rrs_uncompressed_codec.py
+@@ -1,19 +1,20 @@
+ #!/usr/bin/env python3
+ """
+-Reference codec for the *uncompressed* RRS 1.10 hardware profile.
++Reference codec for the *uncompressed* RRS 1.10 hardware profile (R3).
+ 
+ This is NOT production WT32 firmware.
+ It exists to make the Qt/QDataStream byte layout explicit and testable.
+ 
+-Development StructureType values correspond to RRS v1.10.0-devel at the
+-Stage 6.15N.5 baseline and must be rechecked before final 1.10.0 freeze.
++Wire contract: maisvendoo/RRS commit 12bcc7490eab0010a8eb8355dcb4a839cf3b167b.
++See README.md for profile limits and the upstream compression-flag issue.
+ """
+ 
+ from __future__ import annotations
+ 
++import math
+ import struct
+ from dataclasses import dataclass
+-from typing import List
++from typing import List, Optional
+ 
+ STYPE_SEND_VEHICLE_CONTROL_COMMAND = 30
+ STYPE_GET_VEHICLE_SIGNALS = 40
+@@ -23,9 +24,53 @@
+ CTRL_PRIORITY_HARDWARE = 1
+ CTRL_PRIORITY_FULL = 2
+ 
++MAX_SIGNALS = 65536
++# Лимит профиля, а не универсальное ограничение протокола RRS/Qt.
++MAX_FRAME_BYTES = 18 + 8 * MAX_SIGNALS
++MAX_PAYLOAD_BYTES = MAX_FRAME_BYTES - 10
++VALID_PRIORITIES = frozenset(range(5))  # GOT, HARDWARE, FULL, LIMITED, GUEST
++
+ # QDataStream default byte order is BigEndian. The packet fields used here are
+-# fixed-width primitive types plus QByteArray, whose normal representation is
+-# quint32 length + raw bytes for this payload size.
++# fixed-width primitive types plus QByteArray (quint32 length + raw bytes).
++# В RRS используется default DoublePrecision: C++ float сначала имеет точность
++# binary32, затем передаётся как binary64. Простое pack('>d', 0.1) не повторяет
++# Qt float(0.1): сначала нужно округлить Python float до binary32.
++
++
++def _integer(value: int, name: str, minimum: int, maximum: int) -> int:
++    if not isinstance(value, int) or isinstance(value, bool):
++        raise TypeError(f"{name} must be an integer")
++    if not minimum <= value <= maximum:
++        raise ValueError(f"{name} out of range [{minimum}, {maximum}]")
++    return value
++
++
++def _vehicle(value: int) -> int:
++    return _integer(value, "vehicle", 0, 0x7fffffff)
++
++
++def _priority(value: int) -> int:
++    return _integer(value, "priority", min(VALID_PRIORITIES), max(VALID_PRIORITIES))
++
++
++def _bytes(value: bytes, name: str, limit: int) -> bytes:
++    if not isinstance(value, (bytes, bytearray)):
++        raise TypeError(f"{name} must be bytes or bytearray")
++    if len(value) > limit:
++        raise ValueError(f"{name} exceeds hardware-profile limit {limit}")
++    return bytes(value)
++
++
++def _float32(value: float) -> float:
++    if not isinstance(value, (int, float)) or isinstance(value, bool):
++        raise TypeError("signal value must be a real number")
++    try:
++        result = struct.unpack(">f", struct.pack(">f", value))[0]
++    except (OverflowError, struct.error) as exc:
++        raise ValueError("signal value is outside finite float32 range") from exc
++    if not math.isfinite(result):
++        raise ValueError("non-finite signal value")
++    return result
+ 
+ @dataclass
+ class Frame:
+@@ -34,10 +79,13 @@
+     payload: bytes
+ 
+ def qbytearray(data: bytes) -> bytes:
++    data = _bytes(data, "QByteArray", MAX_PAYLOAD_BYTES)
+     return struct.pack(">I", len(data)) + data
+ 
+ def make_uncompressed_frame(stype: int, payload: bytes) -> bytes:
+     # uint32 size + uint8 stype + bool(uint8) + QByteArray length(uint32) + data
++    _integer(stype, "stype", 0, 255)
++    payload = _bytes(payload, "payload", MAX_PAYLOAD_BYTES)
+     total_size = 4 + 1 + 1 + 4 + len(payload)
+     return (
+         struct.pack(">I", total_size)
+@@ -47,6 +95,8 @@
+     )
+ 
+ def parse_uncompressed_frame(data: bytes) -> Frame:
++    """Decode exactly one complete frame; TCP buffering belongs to the caller."""
++    data = _bytes(data, "frame", MAX_FRAME_BYTES)
+     if len(data) < 10:
+         raise ValueError("frame too short")
+ 
+@@ -55,70 +105,97 @@
+         raise ValueError(f"size mismatch: header={total_size}, actual={len(data)}")
+ 
+     stype = data[4]
+-    is_compression = bool(data[5])
+-    if is_compression:
++    if data[5] not in (0, 1):
++        raise ValueError("invalid compression flag (expected 0 or 1)")
++    if data[5] == 1:
+         raise ValueError("compressed frame is outside Hardware Profile v0.1")
+ 
+     payload_len, = struct.unpack_from(">I", data, 6)
+-    payload = data[10:10 + payload_len]
+-
+-    if len(payload) != payload_len:
+-        raise ValueError("truncated QByteArray payload")
+-
+-    return Frame(stype, is_compression, payload)
++    # Спецмаркеры Qt: null и extended length не входят в ограниченный профиль.
++    if payload_len in (0xffffffff, 0xfffffffe):
++        raise ValueError("null/extended QByteArray is outside hardware profile")
++    if payload_len != len(data) - 10:
++        raise ValueError("QByteArray length does not exactly match frame payload")
++    return Frame(stype, False, data[10:])
+ 
+ def make_control(vehicle: int, cab: int, control_id: int, value: float,
+                  priority: int = CTRL_PRIORITY_HARDWARE) -> bytes:
+-    payload = struct.pack(">iiHfb", vehicle, cab, control_id, value, priority)
++    _vehicle(vehicle)
++    # Это индекс control_inputs, а не физический номер секции: 0 — общий слот,
++    # 1..N — кабины. Для текущего VL80S используются 0 и 1 (контракт R1).
++    _integer(cab, "cab", 0, 0x7fffffff)
++    _integer(control_id, "control_id", 0, 0xffff)
++    _priority(priority)
++    payload = struct.pack(">iiHdb", vehicle, cab, control_id, _float32(value), priority)
+     return make_uncompressed_frame(STYPE_SEND_VEHICLE_CONTROL_COMMAND, payload)
+ 
+ def make_get_vehicle_signals(vehicle: int, compression_allowed: bool = False) -> bytes:
++    _vehicle(vehicle)
++    if not isinstance(compression_allowed, bool):
++        raise TypeError("compression_allowed must be bool")
++    # Сохраняем смысл поля: False -> 0. В закреплённом сервере условие передачи
++    # в serialize инвертировано; обход не прячем в кодеке (см. README).
+     payload = struct.pack(">ib", vehicle, 1 if compression_allowed else 0)
+     return make_uncompressed_frame(STYPE_GET_VEHICLE_SIGNALS, payload)
+ 
+ def make_set_priority(vehicle: int, priority: int) -> bytes:
++    _vehicle(vehicle)
++    _priority(priority)
+     payload = struct.pack(">ib", vehicle, priority)
+     return make_uncompressed_frame(STYPE_SET_VEHICLE_CONTROL_PRIORITY, payload)
+ 
+-def parse_vehicle_signals_payload(payload: bytes) -> tuple[int, List[float]]:
++def parse_vehicle_signals_payload(payload: bytes, *,
++                                  expected_vehicle: Optional[int] = None) -> tuple[int, List[float]]:
++    """Decode the bounded hardware profile; Qt float destinations are binary32."""
++    payload = _bytes(payload, "payload", MAX_PAYLOAD_BYTES)
+     if len(payload) < 8:
+         raise ValueError("vehicle-signal payload too short")
+ 
+     vehicle, count = struct.unpack_from(">iI", payload, 0)
+-    expected = 8 + count * 4
++    _vehicle(vehicle)
++    if expected_vehicle is not None:
++        _vehicle(expected_vehicle)
++        if vehicle != expected_vehicle:
++            raise ValueError("feedback vehicle does not match requested vehicle")
++    # Проверяем count и длину ДО распаковки/создания списка значений.
++    if not 1 <= count <= MAX_SIGNALS:
++        raise ValueError(f"signal count outside hardware profile [1, {MAX_SIGNALS}]")
++    expected = 8 + count * 8
+     if len(payload) != expected:
+         raise ValueError(f"signal payload length mismatch: expected {expected}, got {len(payload)}")
+ 
+-    values = list(struct.unpack_from(f">{count}f", payload, 8))
++    values = [_float32(value) for (value,) in struct.iter_unpack(">d", payload[8:])]
+     return vehicle, values
+ 
++
++def parse_vehicle_signals_frame(data: bytes, *,
++                                expected_vehicle: Optional[int] = None) -> tuple[int, List[float]]:
++    """Validate the envelope and type before decoding vehicle feedback."""
++    frame = parse_uncompressed_frame(data)
++    if frame.stype != STYPE_VEHICLE_SIGNALS:
++        raise ValueError("expected STYPE_VEHICLE_SIGNALS (41)")
++    return parse_vehicle_signals_payload(frame.payload, expected_vehicle=expected_vehicle)
++
+ def self_test() -> None:
+-    get_frame = make_get_vehicle_signals(7, False)
+-    parsed = parse_uncompressed_frame(get_frame)
+-    assert parsed.stype == STYPE_GET_VEHICLE_SIGNALS
+-    assert parsed.payload == struct.pack(">ib", 7, 0)
+-    assert len(get_frame) == 15
+-
+-    ctrl = make_control(7, 0, 129, 3.0, CTRL_PRIORITY_HARDWARE)
+-    parsed = parse_uncompressed_frame(ctrl)
+-    assert parsed.stype == STYPE_SEND_VEHICLE_CONTROL_COMMAND
+-    assert len(ctrl) == 25
+-
+-    prio = make_set_priority(7, CTRL_PRIORITY_FULL)
+-    parsed = parse_uncompressed_frame(prio)
+-    assert parsed.stype == STYPE_SET_VEHICLE_CONTROL_PRIORITY
+-    assert len(prio) == 15
+-
+-    # Synthetic STYPE_VEHICLE_SIGNALS payload.
+-    payload = struct.pack(">iI3f", 7, 3, 1.0, 2.0, 3.5)
+-    vehicle, values = parse_vehicle_signals_payload(payload)
+-    assert vehicle == 7
+-    assert values == [1.0, 2.0, 3.5]
+-
+-    print("OK: uncompressed RRS hardware reference codec self-test passed")
+-    print("GET frame:", get_frame.hex())
+-    print("CONTROL frame:", ctrl.hex())
+-    print("PRIORITY frame:", prio.hex())
++    # Литералы вычислены по контракту, не являются дампом настоящего Qt/RRS.
++    frames = {
++        "GET": (make_get_vehicle_signals(7, False), "0000000f2800000000050000000700"),
++        "CONTROL": (make_control(7, 0, 129, 3.0),
++                    "0000001d1e000000001300000007000000000081400800000000000001"),
++        "PRIORITY": (make_set_priority(7, CTRL_PRIORITY_FULL),
++                     "0000000f2a00000000050000000702"),
++    }
++    for name, (actual, expected_hex) in frames.items():
++        if actual != bytes.fromhex(expected_hex):
++            raise AssertionError(f"{name} golden-vector mismatch")
++        print(f"{name} frame: {actual.hex()}")
++    feedback = bytes.fromhex(
++        "0000002a2900000000200000000700000003"
++        "3ff00000000000004000000000000000400c000000000000"
++    )
++    if parse_vehicle_signals_frame(feedback, expected_vehicle=7) != (7, [1.0, 2.0, 3.5]):
++        raise AssertionError("feedback golden-vector mismatch")
++    print("OK: reference vectors passed; actual Qt/RRS interoperability NOT tested here")
+ 
+ if __name__ == "__main__":
+     self_test()
+--- /dev/null
++++ b/tools/rrs-wire-reference/tests/test_codec.py
+@@ -0,0 +1,265 @@
++"""R3: independent literal wire vectors, boundaries and malformed packets.
++
++No Qt, network, third-party dependencies or project build are used.
++These tests verify the Python implementation against the documented contract,
++not interoperability with a live producer.
++"""
++import contextlib
++import io
++import json
++import math
++from pathlib import Path
++import struct
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++import rrs_uncompressed_codec as codec
++
++VECTORS = json.loads((ROOT / "golden_vectors.json").read_text(encoding="utf-8"))["vectors"]
++BY_NAME = {item["name"]: bytes.fromhex(item["hex"]) for item in VECTORS}
++FEEDBACK = BY_NAME["feedback_three_values"]
++
++
++def envelope(payload, stype=41):
++    """Independent fixture builder; never calls the codec under test."""
++    return struct.pack(">IBBI", 10 + len(payload), stype, 0, len(payload)) + payload
++
++
++def changed(data, offset, replacement):
++    return data[:offset] + replacement + data[offset + len(replacement):]
++
++
++class GoldenTests(unittest.TestCase):
++    def test_all_eight_literal_vectors(self):
++        operations = {"get": codec.make_get_vehicle_signals,
++                      "control": codec.make_control, "priority": codec.make_set_priority}
++        for vector in VECTORS:
++            with self.subTest(vector=vector["name"]):
++                expected = bytes.fromhex(vector["hex"])
++                self.assertEqual(len(expected), vector["size"])
++                if vector["operation"] == "feedback":
++                    self.assertEqual(codec.parse_vehicle_signals_frame(
++                        expected, expected_vehicle=vector["vehicle"]),
++                        (vector["vehicle"], vector["values"]))
++                else:
++                    self.assertEqual(operations[vector["operation"]](*vector["args"]), expected)
++
++    def test_command_field_offsets_and_widths(self):
++        packet = codec.make_control(0x01020304, 0x05060708, 0x090a, -2.5, 4)
++        self.assertEqual(len(packet), 29)
++        self.assertEqual(packet[:10], bytes.fromhex("0000001d1e0000000013"))
++        self.assertEqual(packet[10:20], bytes.fromhex("0102030405060708090a"))
++        self.assertEqual(packet[20:28], bytes.fromhex("c004000000000000"))
++        self.assertEqual(packet[28:], b"\x04")
++
++    def test_float32_rounding_precedes_double_encoding(self):
++        wire_value = codec.make_control(7, 1, 187, 0.1)[20:28]
++        self.assertEqual(wire_value.hex(), "3fb99999a0000000")
++        self.assertNotEqual(wire_value, struct.pack(">d", 0.1))
++
++    def test_negative_zero_sign_is_preserved(self):
++        packet = codec.make_control(7, 0, 187, -0.0)
++        self.assertEqual(packet[20:28].hex(), "8000000000000000")
++        values = codec.parse_vehicle_signals_frame(envelope(
++            bytes.fromhex("00000007000000018000000000000000")))[1]
++        self.assertEqual(math.copysign(1.0, values[0]), -1.0)
++
++    def test_signal_double_is_narrowed_like_qt_float_destination(self):
++        payload = struct.pack(">iId", 7, 1, 0.1)
++        self.assertEqual(codec.parse_vehicle_signals_payload(payload)[1], [0.10000000149011612])
++
++    def test_underflow_rounds_to_zero(self):
++        self.assertEqual(codec.make_control(7, 0, 1, 1e-100)[20:28], b"\0" * 8)
++
++    def test_feedback_1400_signal_size(self):
++        payload = struct.pack(">iI", 7, 1400) + bytes.fromhex("3ff0000000000000") * 1400
++        packet = envelope(payload)
++        self.assertEqual(len(payload), 11208)
++        self.assertEqual(len(packet), 11218)
++        self.assertEqual(codec.parse_vehicle_signals_frame(packet), (7, [1.0] * 1400))
++
++    def test_maximum_signal_count(self):
++        packet = envelope(struct.pack(">iI", 7, 65536) + b"\0" * (8 * 65536))
++        self.assertEqual(len(packet), codec.MAX_FRAME_BYTES)
++        vehicle, values = codec.parse_vehicle_signals_frame(packet)
++        self.assertEqual(vehicle, 7)
++        self.assertEqual(len(values), 65536)
++        self.assertTrue(all(value == 0.0 for value in values))
++
++    def test_integer_boundaries_and_all_priority_values(self):
++        for priority in range(5):
++            with self.subTest(priority=priority):
++                packet = codec.make_control(0x7fffffff, 0x7fffffff, 0xffff, 1.0, priority)
++                self.assertEqual(packet[10:20], bytes.fromhex("7fffffff7fffffffffff"))
++                self.assertEqual(packet[28], priority)
++                self.assertEqual(codec.make_set_priority(0, priority)[-1], priority)
++        self.assertEqual(codec.make_control(0, 0, 0, 0)[10:20], b"\0" * 10)
++
++    def test_finite_float32_extrema(self):
++        maximum = float.fromhex("0x1.fffffep+127")
++        for value in (maximum, -maximum):
++            with self.subTest(value=value):
++                self.assertEqual(struct.unpack(">d", codec.make_control(0, 0, 0, value)[20:28])[0], value)
++                self.assertEqual(codec.parse_vehicle_signals_payload(struct.pack(">iId", 0, 1, value)),
++                                 (0, [value]))
++
++    def test_bytearray_input(self):
++        self.assertEqual(codec.parse_vehicle_signals_frame(bytearray(FEEDBACK)), (7, [1.0, 2.0, 3.5]))
++        self.assertEqual(codec.make_uncompressed_frame(41, bytearray(FEEDBACK[10:])), FEEDBACK)
++
++    def test_generic_empty_qbytearray_is_valid(self):
++        packet = bytes.fromhex("0000000a000000000000")
++        self.assertEqual(codec.make_uncompressed_frame(0, b""), packet)
++        self.assertEqual(codec.parse_uncompressed_frame(packet).payload, b"")
++
++    def test_self_test_runs(self):
++        with contextlib.redirect_stdout(io.StringIO()) as captured:
++            codec.self_test()
++        self.assertIn("actual Qt/RRS interoperability NOT tested", captured.getvalue())
++
++
++class MalformedFrameTests(unittest.TestCase):
++    def test_every_truncated_prefix(self):
++        for name, packet in BY_NAME.items():
++            for size in range(len(packet)):
++                with self.subTest(vector=name, size=size):
++                    with self.assertRaises(ValueError):
++                        codec.parse_uncompressed_frame(packet[:size])
++
++    def test_total_size_mismatch(self):
++        for size in (0, 9, len(FEEDBACK) - 1, len(FEEDBACK) + 1, 0xffffffff):
++            with self.subTest(size=size), self.assertRaises(ValueError):
++                codec.parse_uncompressed_frame(changed(FEEDBACK, 0, struct.pack(">I", size)))
++
++    def test_inner_length_mismatch_in_both_directions(self):
++        for size in (0, len(FEEDBACK) - 11, len(FEEDBACK) - 9):
++            with self.subTest(size=size), self.assertRaises(ValueError):
++                codec.parse_uncompressed_frame(changed(FEEDBACK, 6, struct.pack(">I", size)))
++
++    def test_trailing_data_with_correct_outer_length(self):
++        packet = changed(FEEDBACK, 0, struct.pack(">I", len(FEEDBACK) + 1)) + b"\0"
++        with self.assertRaises(ValueError):
++            codec.parse_uncompressed_frame(packet)
++
++    def test_concatenated_frames_are_not_one_frame(self):
++        with self.assertRaises(ValueError):
++            codec.parse_uncompressed_frame(FEEDBACK + FEEDBACK)
++
++    def test_null_and_extended_qbytearray_lengths(self):
++        for size in (0xffffffff, 0xfffffffe):
++            with self.subTest(size=size), self.assertRaises(ValueError):
++                codec.parse_uncompressed_frame(changed(FEEDBACK, 6, struct.pack(">I", size)))
++
++    def test_compressed_packet_is_explicitly_unsupported(self):
++        # Сжатый формат содержит ещё original_size; содержимое не распаковываем.
++        packet = struct.pack(">IBBII", 15, 41, 1, 11208, 1) + b"X"
++        with self.assertRaisesRegex(ValueError, "compressed frame"):
++            codec.parse_uncompressed_frame(packet)
++
++    def test_invalid_compression_flags(self):
++        for flag in (2, 128, 255):
++            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, "invalid compression"):
++                codec.parse_uncompressed_frame(changed(FEEDBACK, 5, bytes([flag])))
++
++    def test_oversized_frame_and_payload(self):
++        with self.assertRaises(ValueError):
++            codec.parse_uncompressed_frame(b"\0" * (codec.MAX_FRAME_BYTES + 1))
++        with self.assertRaises(ValueError):
++            codec.make_uncompressed_frame(41, b"\0" * (codec.MAX_PAYLOAD_BYTES + 1))
++        with self.assertRaises(ValueError):
++            codec.parse_vehicle_signals_payload(b"\0" * (codec.MAX_PAYLOAD_BYTES + 1))
++
++    def test_wrong_feedback_type(self):
++        for stype in (0, 30, 40, 42, 255):
++            with self.subTest(stype=stype), self.assertRaises(ValueError):
++                codec.parse_vehicle_signals_frame(changed(FEEDBACK, 4, bytes([stype])))
++
++    def test_old_float32_feedback_is_rejected(self):
++        packet = envelope(struct.pack(">iI3f", 7, 3, 1.0, 2.0, 3.5))
++        with self.assertRaises(ValueError):
++            codec.parse_vehicle_signals_frame(packet)
++
++    def test_short_signal_header(self):
++        for size in range(8):
++            with self.subTest(size=size), self.assertRaises(ValueError):
++                codec.parse_vehicle_signals_payload(b"\0" * size)
++
++    def test_invalid_counts_before_allocation(self):
++        for count in (0, 65537, 0xffffffff):
++            with self.subTest(count=count), self.assertRaisesRegex(ValueError, "signal count"):
++                codec.parse_vehicle_signals_payload(struct.pack(">iI", 7, count))
++
++    def test_signal_payload_trailing_or_missing_bytes(self):
++        for payload in (FEEDBACK[10:] + b"\0", FEEDBACK[10:-1], FEEDBACK[10:] + b"\0" * 8):
++            with self.subTest(length=len(payload)), self.assertRaises(ValueError):
++                codec.parse_vehicle_signals_payload(payload)
++
++    def test_feedback_vehicle_mismatch_and_negative_vehicle(self):
++        with self.assertRaises(ValueError):
++            codec.parse_vehicle_signals_frame(FEEDBACK, expected_vehicle=8)
++        with self.assertRaises(ValueError):
++            codec.parse_vehicle_signals_frame(changed(FEEDBACK, 10, b"\xff" * 4))
++
++    def test_nonfinite_and_float32_overflow_signals(self):
++        for value in (float("nan"), float("inf"), -float("inf"), 1e300, -1e300):
++            with self.subTest(value=value), self.assertRaises(ValueError):
++                codec.parse_vehicle_signals_payload(struct.pack(">iId", 7, 1, value))
++
++
++class EncoderValidationTests(unittest.TestCase):
++    def test_invalid_vehicle_for_all_encoders(self):
++        for value in (-1, 0x80000000, True, "7", 7.5):
++            for operation in (lambda v: codec.make_control(v, 0, 187, 1),
++                              codec.make_get_vehicle_signals,
++                              lambda v: codec.make_set_priority(v, 1)):
++                with self.subTest(value=value), self.assertRaises((ValueError, TypeError)):
++                    operation(value)
++
++    def test_invalid_cab(self):
++        for cab in (-1, 0x80000000, False, 1.5):
++            with self.subTest(cab=cab), self.assertRaises((ValueError, TypeError)):
++                codec.make_control(7, cab, 187, 1)
++
++    def test_invalid_control_id(self):
++        for control_id in (-1, 65536, True, "187"):
++            with self.subTest(control_id=control_id), self.assertRaises((ValueError, TypeError)):
++                codec.make_control(7, 0, control_id, 1)
++
++    def test_invalid_priority(self):
++        for priority in (-1, 5, 127, 128, True, "1"):
++            with self.subTest(priority=priority):
++                with self.assertRaises((ValueError, TypeError)):
++                    codec.make_control(7, 0, 187, 1, priority)
++                with self.assertRaises((ValueError, TypeError)):
++                    codec.make_set_priority(7, priority)
++
++    def test_invalid_command_value(self):
++        for value in (float("nan"), float("inf"), -float("inf"), 1e300, 10**1000, True, "1.0"):
++            with self.subTest(value=str(value)[:20]), self.assertRaises((ValueError, TypeError)):
++                codec.make_control(7, 0, 187, value)
++
++    def test_compression_argument_is_boolean(self):
++        for value in (0, 1, 2, None, "false"):
++            with self.subTest(value=value), self.assertRaises(TypeError):
++                codec.make_get_vehicle_signals(7, value)
++
++    def test_invalid_stype(self):
++        for value in (-1, 256, True, "41"):
++            with self.subTest(value=value), self.assertRaises((ValueError, TypeError)):
++                codec.make_uncompressed_frame(value, b"")
++
++    def test_input_types_are_not_silently_coerced(self):
++        for value in ("abc", [0] * 10, None, 100):
++            with self.subTest(value=value):
++                with self.assertRaises(TypeError):
++                    codec.parse_uncompressed_frame(value)
++                with self.assertRaises(TypeError):
++                    codec.qbytearray(value)
++                with self.assertRaises(TypeError):
++                    codec.parse_vehicle_signals_payload(value)
++
++
++if __name__ == "__main__":
++    unittest.main()
