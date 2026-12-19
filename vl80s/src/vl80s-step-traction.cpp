@@ -195,7 +195,7 @@ void VL80s::stepTractionPower(const double &t,
         brakepipe->getPressure() > 0.30;
 
     const bool epk_interlock =
-        epk->isKeyOn();
+        safetyTractionAllowed();
 
     const bool revers_interlock =
         (dir_state != 0);

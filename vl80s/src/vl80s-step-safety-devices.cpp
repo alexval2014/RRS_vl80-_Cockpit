@@ -58,6 +58,18 @@ void VL80s::stepSafetyDevices(const double &t, const double &dt)
 
     epk->setFLpressure(main_reservoir->getPressure());
     epk->setBPpressure(brakepipe->getPressure());
-    epk->setPowered(safety_device->getEPKstate());
+    epk->setPowered(safetyEPKPowered());
     epk->step(t, dt);
+}
+
+// Keep the existing classic contract exactly: EPK coil from UKBM,
+// traction interlock from the EPK key. Shadow KLUB has no authority.
+bool VL80s::safetyEPKPowered()
+{
+    return safety_device->getEPKstate();
+}
+
+bool VL80s::safetyTractionAllowed()
+{
+    return epk->isKeyOn();
 }

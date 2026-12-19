@@ -718,6 +718,10 @@ private:
     /// Моделирование приборов безопасности
     void stepSafetyDevices(const double &t, const double &dt);
 
+    // Single authority boundary. Classic behavior until KLUB selection is validated.
+    bool safetyEPKPowered();
+    bool safetyTractionAllowed();
+
     /// Нормализованный OUT приборов безопасности
     void stepSafetyOutput();
 

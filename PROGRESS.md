@@ -13,3 +13,8 @@ Optional KLUB and SpeedMap instantiated; live section inputs and shadow step wir
 ## KLUB-04.6 — PARTIAL STATIC REVIEW
 
 Reviewed CMake conditional target, initialization and shadow input/step order. Classic EPK remains authoritative. Traction code has an EPK key interlock; audit complete traction and active-cab contract before changing authority. Build/runtime deferred. Ownership, topology orientation and train length remain open. No control authority granted.
+
+
+## KLUB-05.1
+
+Centralized classic EPK coil and LK traction key interlock via safetyEPKPowered and safetyTractionAllowed. No semantic change or KLUB authority. Build/runtime deferred. Active cab and SME remain open.
