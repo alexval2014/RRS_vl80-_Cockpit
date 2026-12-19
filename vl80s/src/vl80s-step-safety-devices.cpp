@@ -23,7 +23,7 @@ void VL80s::stepSafetyDevices(const double &t, const double &dt)
 
 #ifdef VL80_ENABLE_KLUB
     // Feed the experimental KLUB from the existing section model.
-    // No KLUB step or control authority at this stage.
+    // Shadow calculation only: classic safety retains control authority.
     if (klub_BEL && klub_speedmap)
     {
         klub_speedmap->setDirection(dir);
@@ -37,6 +37,8 @@ void VL80s::stepSafetyDevices(const double &t, const double &dt)
         klub_BEL->setRBstate(key_on && rb_state);
         klub_BEL->setRBSstate(key_on && rbs_state);
         // No identified shunting switch yet; retain train-mode default.
+        // SpeedMap::step is empty in RRS; topology supplies its inputs.
+        klub_BEL->step(t, dt);
     }
 #endif
 
