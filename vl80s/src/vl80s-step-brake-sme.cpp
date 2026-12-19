@@ -26,6 +26,18 @@ void VL80s::updateBrakeSME()
     const bool ambiguous_pair = local_master && !pair &&
         (sme_fwd->isConnected() || sme_bwd->isConnected());
 
+    const bool session_active = local_master && pair;
+    if (session_active && !brake_rt_session_active)
+    {
+        // All 32-bit unsigned values are exactly representable in double.
+        if (++brake_rt_session == 0) ++brake_rt_session;
+    }
+    brake_rt_session_active = session_active;
+    brake_rt_ack_valid = session_active &&
+        pair->getSignal(SME_RT_PAIR_ACK) == 1.0 &&
+        pair->getSignal(SME_RT_ACK_SESSION) == double(brake_rt_session);
+    double received_session = 0.0;
+
     // Обратная связь ведомой секции приходит с задержкой в один шаг СМЕ.
     brake_remote_force_n = 0.0;
     brake_remote_max_ia = 0.0;
@@ -34,7 +46,7 @@ void VL80s::updateBrakeSME()
     for (VL80SME *src : {sme_fwd, sme_bwd})
     {
         if (!local_master || src != pair || !src->isConnected() ||
-            src->getSignal(SME_RT_PAIR_ACK) != 1.0)
+            !brake_rt_ack_valid)
             continue;
 
         brake_remote_force_n +=
@@ -103,7 +115,9 @@ void VL80s::updateBrakeSME()
                        route == vl80_sme::Route::Backward ? sme_bwd : nullptr;
         const double ttl = src ? src->getSignal(SME_BRAKE_CMD_TTL) : 0.0;
 
-        if (src != nullptr && src == pair)
+        const double session = src ? src->getSignal(SME_RT_SESSION) : 0.0;
+        if (src != nullptr && src == pair && session >= 1.0 &&
+            session <= 4294967295.0 && std::floor(session) == session)
         {
             brake_cmd_valid = true;
             brake_cmd_ttl =
@@ -153,6 +167,7 @@ void VL80s::updateBrakeSME()
                     SME_BRAKE_LOW_SPEED_SHUNT) > 0.5;
 
             brake_pair_role = 2;
+            received_session = session;
         }
         else
         {
@@ -173,7 +188,9 @@ void VL80s::updateBrakeSME()
     // TTL limits depth; explicit pair selection limits recipients.
     for (VL80SME *dst : {sme_fwd, sme_bwd})
     {
-        if (dst == pair && vl80_sme::sendTo(route, dst == sme_fwd, brake_cmd_ttl))
+        const bool send = dst == pair && vl80_sme::sendTo(route, dst == sme_fwd, brake_cmd_ttl);
+        dst->setSignal(SME_RT_SESSION, send ? double(brake_rt_session) : 0.0);
+        if (send)
         {
             dst->setSignal(
                 SME_BRAKE_CMD_TTL,
@@ -219,6 +236,7 @@ void VL80s::updateBrakeSME()
         // Feedback only toward the accepted source. ACK is not proof of braking.
         const bool feedback = brake_cmd_valid && brake_pair_role == 2 && dst == pair;
         dst->setSignal(SME_RT_PAIR_ACK, feedback ? 1.0 : 0.0);
+        dst->setSignal(SME_RT_ACK_SESSION, feedback ? received_session : 0.0);
         dst->setSignal(
             SME_BRAKE_FEEDBACK_FORCE_N,
             feedback ? calculateSectionRheostaticBrakeForceN() : 0.0);

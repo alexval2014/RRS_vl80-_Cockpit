@@ -80,6 +80,8 @@ enum
     SME_BRAKE_FEEDBACK_PROTECTION_TRIP,
     SME_RT_PAIR_PORT, // 1 = rear candidate, 0 = other/unknown
     SME_RT_PAIR_ACK,  // accepted command, not actual braking
+    SME_RT_SESSION,
+    SME_RT_ACK_SESSION,
 
 };
 

@@ -51,3 +51,7 @@ KLUB-05.6c/d: rear-to-rear simulator pairing convention implemented via exchange
 ## KLUB-05.6d1
 
 KLUB-05.6d1: RT power circuit uses explicit role, rear pair and ACK on master; follower requires live rear command, no local reverser, local emergency contact clear, not local EPK key. Existing pneumatic/electrical protections retained. ACK freshness across reconnect not solved; pneumatic substitution and inactive EPK contact behavior require runtime validation. Build deferred.
+
+## KLUB-05.6d3
+
+KLUB-05.6d3: session counter increments on observed local pair activation, echoed by follower; master gates feedback and RT on matching ACK session. Does not detect disconnect/reconnect entirely between samples, restart counter reuse or frozen transport; no runtime validation. EPK150 source audit confirms emergency contact depends on delay chamber pressure <=0.15 MPa, not key directly.

@@ -570,6 +570,9 @@ private:
 
     /// 0=нет пары, 1=ведущая, 2=ведомая
     int brake_pair_role = 0;
+    unsigned int brake_rt_session = 0;
+    bool brake_rt_session_active = false;
+    bool brake_rt_ack_valid = false;
 
     std::array<bool, NUM_TRACTION_MOTORS>
         rpt_trip = {false, false, false, false};

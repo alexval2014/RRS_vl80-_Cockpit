@@ -298,7 +298,9 @@ bool VL80s::stepRheostaticBrake(const double &t,
         sme_bwd->isConnected() &&
         sme_bwd->getSignal(SME_RT_PAIR_PORT) == 1.0;
     const bool pair_acknowledged = paired_section_connected &&
-        sme_bwd->getSignal(SME_RT_PAIR_ACK) == 1.0;
+        brake_rt_ack_valid &&
+        sme_bwd->getSignal(SME_RT_PAIR_ACK) == 1.0 &&
+        sme_bwd->getSignal(SME_RT_ACK_SESSION) == double(brake_rt_session);
     // Independent RT permission; do not require a second active EPK key.
     const bool rt_permission = !emergency_brake_request &&
         (local_master ? epk->isKeyOn() && pair_acknowledged :
