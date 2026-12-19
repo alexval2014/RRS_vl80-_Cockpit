@@ -1,0 +1,616 @@
+PATH	FILENAME	CATEGORY	ROLE	DESCRIPTION_RU	SIZE_BYTES	GIT_BLOB_SHA1	DUPLICATE_OF	CONTENT_REVIEW
+.gitattributes	.gitattributes	.gitattributes	рабочий	Материал 	92	3d54b31aad300ac05b178384cc942bd04d7d4644		NAME_CLASSIFIED
+.gitignore	.gitignore	.gitignore	рабочий	Материал 	54	921604c0697d011379ee6dca6309140e2627bfe8		NAME_CLASSIFIED
+AGENT_HANDOFF.md	AGENT_HANDOFF.md	AGENT_HANDOFF.md	рабочий	Материал AGENT_HANDOFF	2178	e5a119e62457bc38c17e12a9726086009f31fb95		NAME_CLASSIFIED
+AGENT_STATE.json	AGENT_STATE.json	AGENT_STATE.json	рабочий	Материал AGENT_STATE	558	2753271df4c1e22b3990648829282b3652fa9dc1		NAME_CLASSIFIED
+AGENTS.md	AGENTS.md	AGENTS.md	рабочий	Материал AGENTS	4511	d9ff8955d56b36dec0a3a7439fa1f3c23dd6cc2f		NAME_CLASSIFIED
+ARCHITECTURE.md	ARCHITECTURE.md	ARCHITECTURE.md	рабочий	Материал ARCHITECTURE	686	c33b154fc63ee25283feda61c7ca68d2239def1d		NAME_CLASSIFIED
+cfg/trains/vl80s.xml	vl80s.xml	cfg	рабочий	Модель электровоза ВЛ80С	1099	eefa5e1b0a52cb9ee7a7432e82dcfb777f9a43e2		NAME_CLASSIFIED
+cfg/vehicles/vl80s/3SL-2M.xml	3SL-2M.xml	cfg	рабочий	XML-конфигурация 3SL-2M	536	7856b189aad488bbd53b24e4ed579efd2d5d76a1		NAME_CLASSIFIED
+cfg/vehicles/vl80s/battery.xml	battery.xml	cfg	рабочий	XML-конфигурация battery	303	f48f91873d5a009263cd9eb797891de565922de6		NAME_CLASSIFIED
+cfg/vehicles/vl80s/bc-splitter.xml	bc-splitter.xml	cfg	рабочий	XML-конфигурация bc-splitter	384	836ca4127a40e7977a858f6e6af643ee59ad1002		NAME_CLASSIFIED
+cfg/vehicles/vl80s/BD-404A.xml	BD-404A.xml	cfg	рабочий	XML-конфигурация BD-404A	98	ceb99eedb1bd2f903356f92f60280fb0ebb7dc18		NAME_CLASSIFIED
+cfg/vehicles/vl80s/brake-interaction-vl80s.xml	brake-interaction-vl80s.xml	cfg	рабочий	XML-конфигурация brake-interaction-vl80s	994	f03802d66c31bad59878c9909d46edb18420a914		NAME_CLASSIFIED
+cfg/vehicles/vl80s/brake-mech-bwd.xml	brake-mech-bwd.xml	cfg	рабочий	XML-конфигурация brake-mech-bwd	1913	e3a0c2f4e513c9e15d6fa65667c2cd1adbeccacf		NAME_CLASSIFIED
+cfg/vehicles/vl80s/brake-mech-fwd.xml	brake-mech-fwd.xml	cfg	рабочий	XML-конфигурация brake-mech-fwd	1913	e3a0c2f4e513c9e15d6fa65667c2cd1adbeccacf	cfg/vehicles/vl80s/brake-mech-bwd.xml	NAME_CLASSIFIED
+cfg/vehicles/vl80s/brake-resistor-vl80s.xml	brake-resistor-vl80s.xml	cfg	рабочий	XML-конфигурация brake-resistor-vl80s	237	5ceba06d69a73f69942d2ffcbb92855a041cddc6		NAME_CLASSIFIED
+cfg/vehicles/vl80s/brake-switch-49-50.xml	brake-switch-49-50.xml	cfg	рабочий	XML-конфигурация brake-switch-49-50	244	66ff54e1d38f998bea1f925b84f2aca8153aa5fe		NAME_CLASSIFIED
+cfg/vehicles/vl80s/BURT-125.xml	BURT-125.xml	cfg	рабочий	XML-конфигурация BURT-125	1117	9172afdcb314efa557785663ced133989b798e8b		NAME_CLASSIFIED
+cfg/vehicles/vl80s/ekg-8zh.xml	ekg-8zh.xml	cfg	рабочий	XML-конфигурация ekg-8zh	197	3b2aaf8c4d46359cfa38c5d7627e72ff4020c77f		NAME_CLASSIFIED
+cfg/vehicles/vl80s/fault-model-vl80s.xml	fault-model-vl80s.xml	cfg	рабочий	XML-конфигурация fault-model-vl80s	1476	ea76e704a8907dc98e1dd6125977499cb5382810		NAME_CLASSIFIED
+cfg/vehicles/vl80s/joint-IL-IL.xml	joint-IL-IL.xml	cfg	рабочий	XML-конфигурация joint-IL-IL	306	10a4f3911eee0d4ad28d2230466419907637095c		NAME_CLASSIFIED
+cfg/vehicles/vl80s/joint-VL80SME-VL80SME.xml	joint-VL80SME-VL80SME.xml	cfg	рабочий	XML-конфигурация joint-VL80SME-VL80SME	319	e80d56ece36089b8d1a96ef5f29d8c3808c78961		NAME_CLASSIFIED
+cfg/vehicles/vl80s/KB-1V.xml	KB-1V.xml	cfg	рабочий	XML-конфигурация KB-1V	272	51418fa0555ea89e52f06dbac9c07dc66586965e		NAME_CLASSIFIED
+cfg/vehicles/vl80s/km-84.xml	km-84.xml	cfg	рабочий	Контроллер машиниста КМ-84	761	99ce9405c13eea1d3b704c019f1d4c6d2077d7c3		NAME_CLASSIFIED
+cfg/vehicles/vl80s/main-switch.xml	main-switch.xml	cfg	рабочий	XML-конфигурация main-switch	176	9171012fcd7cf1c1bed51110c61782dfb3fb8a7e		NAME_CLASSIFIED
+cfg/vehicles/vl80s/mk-69.xml	mk-69.xml	cfg	рабочий	XML-конфигурация mk-69	642	5a7d125625db40d0bd3a1f92a6e4110d68af1c15		NAME_CLASSIFIED
+cfg/vehicles/vl80s/mode-switch.xml	mode-switch.xml	cfg	рабочий	XML-конфигурация mode-switch	745	ce186e2ff6fc57041a6c443bced347a91f063192		NAME_CLASSIFIED
+cfg/vehicles/vl80s/motor-fan-vl80s.xml	motor-fan-vl80s.xml	cfg	рабочий	XML-конфигурация motor-fan-vl80s	554	dc084da85cc6f2d9d1623d7fa1b1a0fd3fd0b757		NAME_CLASSIFIED
+cfg/vehicles/vl80s/NB-418K6.xml	NB-418K6.xml	cfg	рабочий	XML-конфигурация NB-418K6	6109	bc6a048e156af0d291c155f908d4a2c40eedd83b		NAME_CLASSIFIED
+cfg/vehicles/vl80s/oil-pump-4tt-63-10.xml	oil-pump-4tt-63-10.xml	cfg	рабочий	XML-конфигурация oil-pump-4tt-63-10	2028	8f37a8298fd33df8c283624a764cee978f28bd3f		NAME_CLASSIFIED
+cfg/vehicles/vl80s/P11M.xml	P11M.xml	cfg	рабочий	XML-конфигурация P11M	309	311e8f1c3df3a43d984f1a903148e94a5ad2505b		NAME_CLASSIFIED
+cfg/vehicles/vl80s/panel-1.xml	panel-1.xml	cfg	рабочий	Релейная панель 1	152	215a635c8dbc9924547d268b2e604add522b8efe		NAME_CLASSIFIED
+cfg/vehicles/vl80s/pantograph.xml	pantograph.xml	cfg	рабочий	XML-конфигурация pantograph	1244	028f2ec02be6eb665f9827a1b0204608dc19d39a		NAME_CLASSIFIED
+cfg/vehicles/vl80s/phase-splitter-vl80s.xml	phase-splitter-vl80s.xml	cfg	рабочий	XML-конфигурация phase-splitter-vl80s	604	3761c1a665f7e361bf5a82ae0562cda87c2c8c15		NAME_CLASSIFIED
+cfg/vehicles/vl80s/pneumo-anglecock-IL.xml	pneumo-anglecock-IL.xml	cfg	рабочий	XML-конфигурация pneumo-anglecock-IL	1277	7aad6d19b24bfce28897ef6d0c80fce21a6d13c6		NAME_CLASSIFIED
+cfg/vehicles/vl80s/pneumo-electro-valve-atm.xml	pneumo-electro-valve-atm.xml	cfg	рабочий	XML-конфигурация pneumo-electro-valve-atm	1344	e85394d09f725f9eb93b74a9a048d4f9585710ef		NAME_CLASSIFIED
+cfg/vehicles/vl80s/pneumo-electro-valve.xml	pneumo-electro-valve.xml	cfg	рабочий	XML-конфигурация pneumo-electro-valve	1344	e616d4fe53ad680c43f4f91f2fcacf63acb11220		NAME_CLASSIFIED
+cfg/vehicles/vl80s/pneumo-hose-IL.xml	pneumo-hose-IL.xml	cfg	рабочий	XML-конфигурация pneumo-hose-IL	351	715ab47104f8b74dc8ca97a8b46077a759718752		NAME_CLASSIFIED
+cfg/vehicles/vl80s/pneumo-shutoff-valve-atm.xml	pneumo-shutoff-valve-atm.xml	cfg	рабочий	XML-конфигурация pneumo-shutoff-valve-atm	881	7da7dac5fd5230efc042214262e44d5ab9016788		NAME_CLASSIFIED
+cfg/vehicles/vl80s/pneumo-shutoff-valve.xml	pneumo-shutoff-valve.xml	cfg	рабочий	XML-конфигурация pneumo-shutoff-valve	881	b68ecd54f32f4ba85431e6b5a459f32f6048efdc		NAME_CLASSIFIED
+cfg/vehicles/vl80s/power-units.xml	power-units.xml	cfg	рабочий	XML-конфигурация power-units	246	2499a3fe1290602bb4696753369feea0b6d619fa		NAME_CLASSIFIED
+cfg/vehicles/vl80s/PRA-48.xml	PRA-48.xml	cfg	рабочий	XML-конфигурация PRA-48	400	18bafee308aef3345b0d09bff5b90de4b2ad171f		NAME_CLASSIFIED
+cfg/vehicles/vl80s/PVU1.xml	PVU1.xml	cfg	рабочий	XML-конфигурация PVU1	155	44a07d9a0a4b92720ce5b5992bf07c174cd124dd		NAME_CLASSIFIED
+cfg/vehicles/vl80s/PVU7.xml	PVU7.xml	cfg	рабочий	XML-конфигурация PVU7	155	2757b98d8f17461b625445464725cbad77c94e92		NAME_CLASSIFIED
+cfg/vehicles/vl80s/RS-53.xml	RS-53.xml	cfg	рабочий	XML-конфигурация RS-53	621	8c24d2b2aae55f9f4f6b625571625989f997fd09		NAME_CLASSIFIED
+cfg/vehicles/vl80s/shield-210.xml	shield-210.xml	cfg	рабочий	Щиток 210: конфигурация	978	072f4cb1e6b30b26c515d9c9a539bc865115d290		NAME_CLASSIFIED
+cfg/vehicles/vl80s/shield-215.xml	shield-215.xml	cfg	рабочий	Щиток 215: конфигурация	1542	efc3db148635ea6a8563b82254ff60e24a93adcc		NAME_CLASSIFIED
+cfg/vehicles/vl80s/shield-216.xml	shield-216.xml	cfg	рабочий	Щиток 216: конфигурация	574	974476c1675cd4f61a460488194d0526a7b31bd0		NAME_CLASSIFIED
+cfg/vehicles/vl80s/shield-223.xml	shield-223.xml	cfg	рабочий	Щиток 223: конфигурация	991	4c378f73c5a6aa045552b5202889d569fd32cce8		NAME_CLASSIFIED
+cfg/vehicles/vl80s/shield-224.xml	shield-224.xml	cfg	рабочий	Щиток 224: конфигурация	1067	c34c6f9e83ca79965677dfcda551fd96e256274f		NAME_CLASSIFIED
+cfg/vehicles/vl80s/shield-225.xml	shield-225.xml	cfg	рабочий	Щиток 225: конфигурация	1869	351597dd26b20e6d19b7060e1be83c2f3a7039f3		NAME_CLASSIFIED
+cfg/vehicles/vl80s/shield-226.xml	shield-226.xml	cfg	рабочий	Щиток 226: конфигурация	371	18a0be77015988317a860c70f51fa681b7c71d15		NAME_CLASSIFIED
+cfg/vehicles/vl80s/shield-227.xml	shield-227.xml	cfg	рабочий	Щиток 227: конфигурация	860	9fec02458fdf359be46ac086324132ea0b4c1b46		NAME_CLASSIFIED
+cfg/vehicles/vl80s/shield-228.xml	shield-228.xml	cfg	рабочий	Щиток 228: конфигурация	341	c8b910865cd9a03d2cfaac8be52aed8bcac59b63		NAME_CLASSIFIED
+cfg/vehicles/vl80s/shield-229.xml	shield-229.xml	cfg	рабочий	Щиток 229: конфигурация	151	2d4f9d165834011dfb0f15fd5d6b3914be7cf1b4		NAME_CLASSIFIED
+cfg/vehicles/vl80s/thermal-BTR-171.xml	thermal-BTR-171.xml	cfg	рабочий	XML-конфигурация thermal-BTR-171	1325	bb4fbe34d99b5f2ddf2702d45dbd674c1700ff1d		NAME_CLASSIFIED
+cfg/vehicles/vl80s/thermal-NB-418K6.xml	thermal-NB-418K6.xml	cfg	рабочий	XML-конфигурация thermal-NB-418K6	1007	4b074bc80aa9c1586d62019459061495af68ff65		NAME_CLASSIFIED
+cfg/vehicles/vl80s/thermal-PRA-48.xml	thermal-PRA-48.xml	cfg	рабочий	XML-конфигурация thermal-PRA-48	853	676c65b3aea630b6a632e63d5848f310c14f54ac		NAME_CLASSIFIED
+cfg/vehicles/vl80s/thermal-RS-53.xml	thermal-RS-53.xml	cfg	рабочий	XML-конфигурация thermal-RS-53	1009	d69e3ebc7525777447d193f2d7da11f9675ec698		NAME_CLASSIFIED
+cfg/vehicles/vl80s/thermal-VUK-4000T-02.xml	thermal-VUK-4000T-02.xml	cfg	рабочий	XML-конфигурация thermal-VUK-4000T-02	1018	b7c5757fd409f52386af5d3e0099b0d5ff748946		NAME_CLASSIFIED
+cfg/vehicles/vl80s/trac-transformer-vl80s.xml	trac-transformer-vl80s.xml	cfg	рабочий	XML-конфигурация trac-transformer-vl80s	7618	be1fd863ef41340b96f36260975c5810b034ece4		NAME_CLASSIFIED
+cfg/vehicles/vl80s/traction-protection-vl80s.xml	traction-protection-vl80s.xml	cfg	рабочий	XML-конфигурация traction-protection-vl80s	213	1e561211c71f86e8e7a9cdf256ef7cc4c3a02df7		NAME_CLASSIFIED
+cfg/vehicles/vl80s/vl80s-inactive-iocontroller.xml	vl80s-inactive-iocontroller.xml	cfg	рабочий	XML-конфигурация vl80s-inactive-iocontroller	17660	352552409d2349680ed02a4f1241721bf3e3e3f1		NAME_CLASSIFIED
+cfg/vehicles/vl80s/vl80s-inactive.xml	vl80s-inactive.xml	cfg	рабочий	XML-конфигурация vl80s-inactive	5158	42d3b02f67106fdfe05e2792bc89c5bd8c065c1b		NAME_CLASSIFIED
+cfg/vehicles/vl80s/vl80s-iocontroller.xml	vl80s-iocontroller.xml	cfg	рабочий	XML-конфигурация vl80s-iocontroller	17393	1780a48a24ca0a859f10b8c8fb404c8345892184		NAME_CLASSIFIED
+cfg/vehicles/vl80s/vl80s.xml	vl80s.xml	cfg	рабочий	Модель электровоза ВЛ80С	5149	682b173a2812badfb3151249fb2f8e40ff2b5f15		NAME_CLASSIFIED
+cfg/vehicles/vl80s/VUK-4000T-02.xml	VUK-4000T-02.xml	cfg	рабочий	XML-конфигурация VUK-4000T-02	363	93c1ac328aafc73381abdbc9f212e81f6c6bc516		NAME_CLASSIFIED
+cfg/vehicles/vl80s/VUV-60.xml	VUV-60.xml	cfg	рабочий	XML-конфигурация VUV-60	1016	305fb02d25d46c25f05ae5e94011bcc44bd691d3		NAME_CLASSIFIED
+CHANGELOG.md	CHANGELOG.md	CHANGELOG.md	рабочий	Материал CHANGELOG	599	c43bd511965a0adef7b200ef10c2df8906227aca		NAME_CLASSIFIED
+CMakeLists.txt	CMakeLists.txt	CMakeLists.txt	рабочий	Правила сборки CMake	1917	1ac257b16e052a069fc5bb57b6f666b158fa483d		NAME_CLASSIFIED
+compat/qt64/QtTypes	QtTypes	compat	рабочий	Материал QtTypes	102	f477a1d681864c4898aa10746ff92f470ba77b53		NAME_CLASSIFIED
+CURRENT_CONTEXT.md	CURRENT_CONTEXT.md	CURRENT_CONTEXT.md	рабочий	Материал CURRENT_CONTEXT	2065	89912032b634ef4165640fa2d65e682703292dfc		NAME_CLASSIFIED
+data/sounds/vl80/sounds.xml	sounds.xml	data	рабочий	XML-конфигурация sounds	59	9e9583f9e5553eec8ca9708aef342ff80486cafa		NAME_CLASSIFIED
+DECISIONS.md	DECISIONS.md	DECISIONS.md	рабочий	Материал DECISIONS	873	d3f20d9a8bbe1ac9a53ef102cc3b26e992e308c3		NAME_CLASSIFIED
+DEVELOPMENT_STATUS.md	DEVELOPMENT_STATUS.md	DEVELOPMENT_STATUS.md	рабочий	Материал DEVELOPMENT_STATUS	875	f3fdc8945d7e55a7b70b801ca58a243ca55daf2e		NAME_CLASSIFIED
+docs/ARCHIVE_SOURCE_INDEX.md	ARCHIVE_SOURCE_INDEX.md	docs	справочный	Материал ARCHIVE_SOURCE_INDEX	1560	26f53243619680f8937ae3ff57a6e540e9786d59		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/CLAIMS.tsv	CLAIMS.tsv	docs	справочный	Реестр утверждений	248	ea5095ead679862af674b10243d948db5abdd24c		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/DEFERRED_IMPROVEMENTS.md	DEFERRED_IMPROVEMENTS.md	docs	справочный	Материал DEFERRED_IMPROVEMENTS	499	24458bff8a26800f13e1db89a21b0843d3357011		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/DEFERRED_TASKS.md	DEFERRED_TASKS.md	docs	справочный	Материал DEFERRED_TASKS	2446	e981e97726663e81433d5729e5af9a093e4598e4		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/EP1M_IOCONTROLLER_REFERENCE.md	EP1M_IOCONTROLLER_REFERENCE.md	docs	справочный	Материал EP1M_IOCONTROLLER_REFERENCE	4294	85d0a6ddd44dbf3692095cce1feba08178b3c21d		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/history/RRS_VL80S_R3_REPORT.md	RRS_VL80S_R3_REPORT.md	docs	справочный	Материал RRS_VL80S_R3_REPORT	17997	5884d5fa3e5be466118abde1a795d24805212ec5		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/INDEX.md	INDEX.md	docs	справочный	Навигация по документации	735	60a68e992c3710ea6f93cd7519897bd9899f0a36		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/OPEN_ISSUES.tsv	OPEN_ISSUES.tsv	docs	справочный	Реестр открытых вопросов	327	76ec69e0c002b39131b74bbd86d44c7cc8c5d933		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/PROJECT_CONTEXT.md	PROJECT_CONTEXT.md	docs	справочный	Материал PROJECT_CONTEXT	762	eccf71abe9a9de3c834e675bc76e8eea3f3d2b03		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/RESEARCH_NAVIGATION.md	RESEARCH_NAVIGATION.md	docs	справочный	Материал RESEARCH_NAVIGATION	725	ef18a2cfa262e01fbc7dca32437bf1c3e410dbdc		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/RRS_SOURCE_REGISTER.md	RRS_SOURCE_REGISTER.md	docs	справочный	Материал RRS_SOURCE_REGISTER	5422	9e98a1cf4a8f81d040a1e0aba853efd5e927b202		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/RRS_TCP_R3_RESEARCH.md	RRS_TCP_R3_RESEARCH.md	docs	справочный	Материал RRS_TCP_R3_RESEARCH	5159	327b27dd6972e5e9edf40a6397826458b19d9db8		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/SCHEMA.json	SCHEMA.json	docs	справочный	Материал SCHEMA	394	1f9e8f9016b3c4b8c16540f0a5146e940eccde60		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/SESSION_RECOVERY_HISTORY.md	SESSION_RECOVERY_HISTORY.md	docs	справочный	Материал SESSION_RECOVERY_HISTORY	1921	1c8d4ec3039fb4cd41b9b04d76bdbae8842a233b		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/SOURCE_REGISTER.tsv	SOURCE_REGISTER.tsv	docs	справочный	Реестр источников	319	1b614046a8b31932a5807d3cbb08af3f387f4116		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/TERMINOLOGY.md	TERMINOLOGY.md	docs	справочный	Материал TERMINOLOGY	564	c1b8b1c12e694a6483b771b67cd73e1d6265c06a		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/TRANSFER_POLICY.md	TRANSFER_POLICY.md	docs	справочный	Правила переноса файлов	1074	fbabee433f173a209b4072ea88ee374bbcf1898a		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/VERSION_BRANCHES.md	VERSION_BRANCHES.md	docs	справочный	Материал VERSION_BRANCHES	674	4332de18a5585aa0ac797c0668f19670ef433521		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/VL80S_IO_CONTRACT_HISTORY.md	VL80S_IO_CONTRACT_HISTORY.md	docs	справочный	Материал VL80S_IO_CONTRACT_HISTORY	2645	0771fac8a5b76ee34ca2289ca94661409e07c6b1		NAME_CLASSIFIED
+docs/KNOWLEDGE_CORE/WT32_COCKPIT_HISTORY.md	WT32_COCKPIT_HISTORY.md	docs	справочный	Материал WT32_COCKPIT_HISTORY	4330	3a53737abdb665f5f90f2ce18c3791b5ea51e1e3		NAME_CLASSIFIED
+docs/standards/BRANCHING_STRATEGY.md	BRANCHING_STRATEGY.md	docs	справочный	Материал BRANCHING_STRATEGY	542	bf3ff8e846fffbd59851be466fbccc031eb9ee65		NAME_CLASSIFIED
+docs/standards/ENGINEERING_MEMORY.md	ENGINEERING_MEMORY.md	docs	справочный	Материал ENGINEERING_MEMORY	690	b29ccf1e205b698a779138b40485f7a358834ca1		NAME_CLASSIFIED
+docs/standards/ISSUE_DRIVEN_DEVELOPMENT.md	ISSUE_DRIVEN_DEVELOPMENT.md	docs	справочный	Материал ISSUE_DRIVEN_DEVELOPMENT	575	2c3220e842bb451a6f17b77a9c61320b059a25a4		NAME_CLASSIFIED
+DRIVE_MANIFEST.tsv	DRIVE_MANIFEST.tsv	DRIVE_MANIFEST.tsv	рабочий	Материал DRIVE_MANIFEST	285	ca7c3914a1f05a9fedb174519262a633abe7dc71		NAME_CLASSIFIED
+HUMAN_REFERENCE/INDEX.md	INDEX.md	HUMAN_REFERENCE	рабочий	Навигация по документации	403	92499dbdb3f1fb649b31310d7c26995480bdf010		NAME_CLASSIFIED
+joint-vl80-sme/CMakeLists.txt	CMakeLists.txt	joint-vl80-sme	рабочий	Правила сборки CMake	560	091c7b5012752ed234c0fad8d236b6cb79bcfc1c		NAME_CLASSIFIED
+joint-vl80-sme/include/joint-vl80-sme.h	joint-vl80-sme.h	joint-vl80-sme	рабочий	Заголовочный файл joint-vl80-sme	803	0534d8403d4b8aaa21af1c24dcc4c1b9be6a8c04		NAME_CLASSIFIED
+joint-vl80-sme/src/joint-vl80-sme.cpp	joint-vl80-sme.cpp	joint-vl80-sme	рабочий	Реализация C++ joint-vl80-sme	4447	ec060e936b9fbeb46e870498b935a46bdd0741e4		NAME_CLASSIFIED
+LICENSE	LICENSE	LICENSE	рабочий	Материал LICENSE	17610	1ffbfae82684c7d114dc0a6b27da439d0cdf083c		NAME_CLASSIFIED
+LICENSE-Russian	LICENSE-Russian	LICENSE-Russian	рабочий	Материал LICENSE-Russian	21155	eba06122aaaa5c9fb118e6b4c0ba639ee1519e29		NAME_CLASSIFIED
+NEXT_TASK.md	NEXT_TASK.md	NEXT_TASK.md	рабочий	Материал NEXT_TASK	663	6cc82dd9fb27bb7512997fae84f2ee6e1201af82		NAME_CLASSIFIED
+PROGRESS.md	PROGRESS.md	PROGRESS.md	рабочий	Материал PROGRESS	710	dc08bdc84db9c87ef495dd530853c1ffb829a5d4		NAME_CLASSIFIED
+README.md	README.md	README.md	рабочий	Документация каталога	4	6936a9bd46e3c82a3f9bcce8b884ea11d82762ac		NAME_CLASSIFIED
+recovered/R5/checks/.gitkeep	.gitkeep	recovered	исторический	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/MANIFEST_SHA256.txt	MANIFEST_SHA256.txt	recovered	исторический	Контрольные суммы пакета	34638	a296ae16d244cce737407f9d163c0d2d6b6cac38		NAME_CLASSIFIED
+recovered/R5/history/NEXT_STEP.md	NEXT_STEP.md	recovered	исторический	Следующий шаг исторического этапа	907	e9865368a13b13e6df30c8020a7631b2f318701c		NAME_CLASSIFIED
+recovered/R5/history/PACKAGE_INFO.json	PACKAGE_INFO.json	recovered	исторический	Метаданные пакета	551	2acd1ebc288a9309a731a7c13bec9db6833a25c7		NAME_CLASSIFIED
+recovered/R5/history/R4_CHANGES.patch	R4_CHANGES.patch	recovered	исторический	Исторический патч R4_CHANGES	49861	37d52d7cf7b24cd804c4fc4e3da5196df5983fb9		NAME_CLASSIFIED
+recovered/R5/history/R4/evidence/tested_fragments/profile_inputs.inc	profile_inputs.inc	recovered	исторический	Материал profile_inputs	755	fa332f7095046afbb8835959e4a20bab2edee9d9		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/checks/.gitkeep	.gitkeep	recovered	исторический	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/evidence/upstream/common-headers/.gitkeep	.gitkeep	recovered	исторический	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/evidence/upstream/network/include/.gitkeep	.gitkeep	recovered	исторический	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/evidence/upstream/network/src/.gitkeep	.gitkeep	recovered	исторический	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/evidence/upstream/simulator/model/src/.gitkeep	.gitkeep	recovered	исторический	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/CHANGES.md	CHANGES.md	recovered	исторический	Материал CHANGES	1064	daed4f5901bee07eebe72fb4caa9c209d77b26be		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/checks/.gitkeep	.gitkeep	recovered	исторический	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/evidence/.gitkeep	.gitkeep	recovered	исторический	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/CHANGES.md	CHANGES.md	recovered	исторический	Материал CHANGES	1075	8dd0f48207caff091955958cf809f6f636515390		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/checks/.gitkeep	.gitkeep	recovered	исторический	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/evidence/.gitkeep	.gitkeep	recovered	исторический	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/evidence/SOURCES.json	SOURCES.json	recovered	исторический	Материал SOURCES	949	7bdba051fae6eed4622193df7a1174f16e1521fb		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/evidence/upstream/.gitkeep	.gitkeep	recovered	исторический	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/evidence/upstream/vehicle.cpp	vehicle.cpp	recovered	исторический	Реализация C++ vehicle	39089	87e66b516ab18e24acf8f9ae59ea2f004fc7a87c		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/evidence/upstream/vehicle.h	vehicle.h	recovered	исторический	Заголовочный файл vehicle	12418	8273ba7d7c0898ab66ae9a567eb601bf45abe4b2		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/logs/R1_PATCH_CHECK.json	R1_PATCH_CHECK.json	recovered	исторический	Журнал или результат проверки R1_PATCH_CHECK	240	f73dd60ce543aa28beab31510c930978219152f5		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/logs/R1_SCOPE_CHECK.json	R1_SCOPE_CHECK.json	recovered	исторический	Журнал или результат проверки R1_SCOPE_CHECK	1219	4c9e36850d1342bf5577340667c1e2a65e14f306		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/logs/R1_STATIC_CHECK.json	R1_STATIC_CHECK.json	recovered	исторический	Журнал или результат проверки R1_STATIC_CHECK	1656	bb861eea558bb74114341a662837084f19fc2c9e		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/logs/R1_STATIC_CHECK.stderr.txt	R1_STATIC_CHECK.stderr.txt	recovered	исторический	Журнал или результат проверки R1_STATIC_CHECK.stderr	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/MANIFEST_SHA256.txt	MANIFEST_SHA256.txt	recovered	исторический	Контрольные суммы пакета	27940	7c8d69e7958298e4238fd43830578870b71df3fc		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/NEXT_STEP.md	NEXT_STEP.md	recovered	исторический	Следующий шаг исторического этапа	1104	81e96900a5568827a7b272a2409638fac318e7a6		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/R1_CHANGES.patch	R1_CHANGES.patch	recovered	исторический	Исторический патч R1_CHANGES	3155	bc64d4da278ce4e0a041aec071bb150964e39134		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/RRS_VL80S_R1_REPORT.md	RRS_VL80S_R1_REPORT.md	recovered	исторический	Материал RRS_VL80S_R1_REPORT	12194	894398f5f0a477382b502016930aa1ddb36b047b		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/history/R1/STATUS.md	STATUS.md	recovered	исторический	Зафиксированный статус этапа	1328	8bbab4f6a41892990b629f77f8619d83ad537404		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/logs/R2_STATIC_CHECK.stderr.txt	R2_STATIC_CHECK.stderr.txt	recovered	исторический	Журнал или результат проверки R2_STATIC_CHECK.stderr	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/MANIFEST_SHA256.txt	MANIFEST_SHA256.txt	recovered	исторический	Контрольные суммы пакета	29228	154bdcecf70a6f0123b0e847210da1bfc93e2768		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/NEXT_STEP.md	NEXT_STEP.md	recovered	исторический	Следующий шаг исторического этапа	1184	fd920b7ef715c0f5edc8a2bcf51aab96d3f238d4		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/R2_CHANGES.patch	R2_CHANGES.patch	recovered	исторический	Исторический патч R2_CHANGES	1925	b319c58eba4d3d0a4d4f104c8000fea0b6d4e6fd		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/RRS_VL80S_R2_REPORT.md	RRS_VL80S_R2_REPORT.md	recovered	исторический	Материал RRS_VL80S_R2_REPORT	14563	2223db5875a15e1a898b8796f3d0335c64770567		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/history/R2/STATUS.md	STATUS.md	recovered	исторический	Зафиксированный статус этапа	1424	fd2c6a3598bbca694fcf6649cfad2a666981cfc4		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/logs/R3_SELF_TEST.txt	R3_SELF_TEST.txt	recovered	исторический	Журнал или результат проверки R3_SELF_TEST	240	5a8f4dab7cba413b404d0338d0148b174c823edb		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/MANIFEST_SHA256.txt	MANIFEST_SHA256.txt	recovered	исторический	Контрольные суммы пакета	31496	1da6354806188c15487070680ecd60dae1809bfd		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/NEXT_STEP.md	NEXT_STEP.md	recovered	исторический	Следующий шаг исторического этапа	1626	abca613a5d0c2595baf49a7f7b7e10e44f73ebcc		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/PACKAGE_INFO.json	PACKAGE_INFO.json	recovered	исторический	Метаданные пакета	405	c0a410f4c59287c796e1dba97ad4a0df2325e7b9		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/R3_CHANGES.patch	R3_CHANGES.patch	recovered	исторический	Исторический патч R3_CHANGES	35254	65ecfdfee756ef36b50d4e6ec4279be9008e1cfd		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/RRS_VL80S_R3_REPORT.md	RRS_VL80S_R3_REPORT.md	recovered	исторический	Материал RRS_VL80S_R3_REPORT	17998	5e882d677570dd099d7077b90a2709878b56576f		NAME_CLASSIFIED
+recovered/R5/history/R4/history/R3/STATUS.md	STATUS.md	recovered	исторический	Зафиксированный статус этапа	866	a6ffb6c3b33873043fcf28f7686092239567db2d		NAME_CLASSIFIED
+recovered/R5/history/R4/logs/CXX_VERSION.txt	CXX_VERSION.txt	recovered	исторический	Журнал или результат проверки CXX_VERSION	244	2a84b2386a56c4a62ffc873f124ceb8b4326cd6d		NAME_CLASSIFIED
+recovered/R5/history/R4/logs/extract_production_fragments.txt	extract_production_fragments.txt	recovered	исторический	Журнал или результат проверки extract_production_fragments	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/logs/INITIAL_RUN_RESULTS.json	INITIAL_RUN_RESULTS.json	recovered	исторический	Журнал или результат проверки INITIAL_RUN_RESULTS	2951	84a3eba1cf4c064f41bc012e46f428c30ce48cd3		NAME_CLASSIFIED
+recovered/R5/history/R4/logs/native_behavior.txt	native_behavior.txt	recovered	исторический	Тест поведения производственных фрагментов	160	d63c44d562d855d136d628c53680cfd0527335ac		NAME_CLASSIFIED
+recovered/R5/history/R4/logs/native_test_compile.txt	native_test_compile.txt	recovered	исторический	Журнал или результат проверки native_test_compile	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/history/R4/logs/project_contracts_final.txt	project_contracts_final.txt	recovered	исторический	Журнал или результат проверки project_contracts_final	2266	8647c756d24439b173d49c2d2d5fc86c876ebf89		NAME_CLASSIFIED
+recovered/R5/history/R4/logs/project_contracts.txt	project_contracts.txt	recovered	исторический	Журнал или результат проверки project_contracts	2972	739e2619130ec183cac1fc25234e20d249ec70aa		NAME_CLASSIFIED
+recovered/R5/history/R4/logs/python_wire_codec.txt	python_wire_codec.txt	recovered	исторический	Журнал или результат проверки python_wire_codec	4077	aaa5e345cf6985f30dfecdebcd30d1b1a96f2195		NAME_CLASSIFIED
+recovered/R5/history/R4/logs/R4_FINAL_RESULTS.json	R4_FINAL_RESULTS.json	recovered	исторический	Журнал или результат проверки R4_FINAL_RESULTS	1144	9a41f5499133ddb797c62f0a924ecadd470d8f00		NAME_CLASSIFIED
+recovered/R5/history/R4/logs/R4_PATCH_CHECK.json	R4_PATCH_CHECK.json	recovered	исторический	Журнал или результат проверки R4_PATCH_CHECK	441	ca345ba6b984e3b487b4f134cf81704cae8d5ada		NAME_CLASSIFIED
+recovered/R5/history/R4/logs/R4_SCOPE_CHECK.json	R4_SCOPE_CHECK.json	recovered	исторический	Журнал или результат проверки R4_SCOPE_CHECK	612	172e331864dfd368f3807b9e6a9f459b41d26b96		NAME_CLASSIFIED
+recovered/R5/history/R4/MANIFEST_SHA256.txt	MANIFEST_SHA256.txt	recovered	исторический	Контрольные суммы пакета	34638	a296ae16d244cce737407f9d163c0d2d6b6cac38	recovered/R5/history/MANIFEST_SHA256.txt	NAME_CLASSIFIED
+recovered/R5/history/R4/NEXT_STEP.md	NEXT_STEP.md	recovered	исторический	Следующий шаг исторического этапа	907	e9865368a13b13e6df30c8020a7631b2f318701c	recovered/R5/history/NEXT_STEP.md	NAME_CLASSIFIED
+recovered/R5/history/R4/PACKAGE_INFO.json	PACKAGE_INFO.json	recovered	исторический	Метаданные пакета	551	2acd1ebc288a9309a731a7c13bec9db6833a25c7	recovered/R5/history/PACKAGE_INFO.json	NAME_CLASSIFIED
+recovered/R5/history/R4/R4_CHANGES.patch	R4_CHANGES.patch	recovered	исторический	Исторический патч R4_CHANGES	49861	37d52d7cf7b24cd804c4fc4e3da5196df5983fb9	recovered/R5/history/R4_CHANGES.patch	NAME_CLASSIFIED
+recovered/R5/history/R4/RRS_VL80S_R4_REPORT.md	RRS_VL80S_R4_REPORT.md	recovered	исторический	Материал RRS_VL80S_R4_REPORT	18300	8783a762c6d35369b6531b307f5fda070459f381		NAME_CLASSIFIED
+recovered/R5/history/R4/STATUS.md	STATUS.md	recovered	исторический	Зафиксированный статус этапа	706	e8b88597bc907927d5af4bad5ae89b70953faf4c		NAME_CLASSIFIED
+recovered/R5/history/RRS_VL80S_R4_REPORT.md	RRS_VL80S_R4_REPORT.md	recovered	исторический	Материал RRS_VL80S_R4_REPORT	18300	8783a762c6d35369b6531b307f5fda070459f381	recovered/R5/history/R4/RRS_VL80S_R4_REPORT.md	NAME_CLASSIFIED
+recovered/R5/history/STATUS.md	STATUS.md	recovered	исторический	Зафиксированный статус этапа	706	e8b88597bc907927d5af4bad5ae89b70953faf4c	recovered/R5/history/R4/STATUS.md	NAME_CLASSIFIED
+recovered/R5/logs/build_attempt_01/configure.output.log	configure.output.log	recovered	исторический	Журнал или результат проверки configure.output	44	98002c5a8fd695162d27066b1b4feb9c02003744		NAME_CLASSIFIED
+recovered/R5/logs/build_attempt_01/R5_BUILD_RESULT.json	R5_BUILD_RESULT.json	recovered	исторический	Журнал или результат проверки R5_BUILD_RESULT	1859	22daafbf6cb20ee2217b76f81a32cff063fdd271		NAME_CLASSIFIED
+recovered/R5/logs/build_attempt_01/R5_BUILD.log	R5_BUILD.log	recovered	исторический	Журнал или результат проверки R5_BUILD	1254	bb5f2553496bc0b0b47b4811b4e6356a483c9c94		NAME_CLASSIFIED
+recovered/R5/logs/CXX_VERSION.txt	CXX_VERSION.txt	recovered	исторический	Журнал или результат проверки CXX_VERSION	244	2a84b2386a56c4a62ffc873f124ceb8b4326cd6d	recovered/R5/history/R4/logs/CXX_VERSION.txt	NAME_CLASSIFIED
+recovered/R5/logs/extract_production_fragments.txt	extract_production_fragments.txt	recovered	исторический	Журнал или результат проверки extract_production_fragments	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/logs/INITIAL_RUN_RESULTS.json	INITIAL_RUN_RESULTS.json	recovered	исторический	Журнал или результат проверки INITIAL_RUN_RESULTS	2951	84a3eba1cf4c064f41bc012e46f428c30ce48cd3	recovered/R5/history/R4/logs/INITIAL_RUN_RESULTS.json	NAME_CLASSIFIED
+recovered/R5/logs/native_behavior.txt	native_behavior.txt	recovered	исторический	Тест поведения производственных фрагментов	160	d63c44d562d855d136d628c53680cfd0527335ac	recovered/R5/history/R4/logs/native_behavior.txt	NAME_CLASSIFIED
+recovered/R5/logs/native_test_compile.txt	native_test_compile.txt	recovered	исторический	Журнал или результат проверки native_test_compile	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+recovered/R5/logs/project_contracts_final.txt	project_contracts_final.txt	recovered	исторический	Журнал или результат проверки project_contracts_final	2266	8647c756d24439b173d49c2d2d5fc86c876ebf89	recovered/R5/history/R4/logs/project_contracts_final.txt	NAME_CLASSIFIED
+recovered/R5/logs/project_contracts.txt	project_contracts.txt	recovered	исторический	Журнал или результат проверки project_contracts	2972	739e2619130ec183cac1fc25234e20d249ec70aa	recovered/R5/history/R4/logs/project_contracts.txt	NAME_CLASSIFIED
+recovered/R5/logs/python_wire_codec.txt	python_wire_codec.txt	recovered	исторический	Журнал или результат проверки python_wire_codec	4077	aaa5e345cf6985f30dfecdebcd30d1b1a96f2195	recovered/R5/history/R4/logs/python_wire_codec.txt	NAME_CLASSIFIED
+recovered/R5/logs/R4_FINAL_RESULTS.json	R4_FINAL_RESULTS.json	recovered	исторический	Журнал или результат проверки R4_FINAL_RESULTS	1144	9a41f5499133ddb797c62f0a924ecadd470d8f00	recovered/R5/history/R4/logs/R4_FINAL_RESULTS.json	NAME_CLASSIFIED
+recovered/R5/logs/R4_PATCH_CHECK.json	R4_PATCH_CHECK.json	recovered	исторический	Журнал или результат проверки R4_PATCH_CHECK	441	ca345ba6b984e3b487b4f134cf81704cae8d5ada	recovered/R5/history/R4/logs/R4_PATCH_CHECK.json	NAME_CLASSIFIED
+recovered/R5/logs/R4_SCOPE_CHECK.json	R4_SCOPE_CHECK.json	recovered	исторический	Журнал или результат проверки R4_SCOPE_CHECK	612	172e331864dfd368f3807b9e6a9f459b41d26b96	recovered/R5/history/R4/logs/R4_SCOPE_CHECK.json	NAME_CLASSIFIED
+recovered/R5/logs/R5_SOURCE_PRESERVATION.json	R5_SOURCE_PRESERVATION.json	recovered	исторический	Журнал или результат проверки R5_SOURCE_PRESERVATION	332	2dc24c721639e59c11388ccc310819969705909f		NAME_CLASSIFIED
+recovered/R5/NEXT_STEP.md	NEXT_STEP.md	recovered	исторический	Следующий шаг исторического этапа	1039	3dc2006567a5f07734767cd4f1daa03979ff8fe7		NAME_CLASSIFIED
+recovered/R5/PACKAGE_INFO.json	PACKAGE_INFO.json	recovered	исторический	Метаданные пакета	507	e15ff64e22ef211c40e91e9cc6f67be068539a16		NAME_CLASSIFIED
+recovered/R5/project/.gitattributes	.gitattributes	.gitattributes	восстановленная копия	Материал 	92	3d54b31aad300ac05b178384cc942bd04d7d4644	.gitattributes	NAME_CLASSIFIED
+recovered/R5/project/.gitignore	.gitignore	.gitignore	восстановленная копия	Материал 	54	921604c0697d011379ee6dca6309140e2627bfe8	.gitignore	NAME_CLASSIFIED
+recovered/R5/project/cfg/trains/vl80s.xml	vl80s.xml	cfg	восстановленная копия	Модель электровоза ВЛ80С	1099	eefa5e1b0a52cb9ee7a7432e82dcfb777f9a43e2	cfg/trains/vl80s.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/3SL-2M.xml	3SL-2M.xml	cfg	восстановленная копия	XML-конфигурация 3SL-2M	536	7856b189aad488bbd53b24e4ed579efd2d5d76a1	cfg/vehicles/vl80s/3SL-2M.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/battery.xml	battery.xml	cfg	восстановленная копия	XML-конфигурация battery	303	f48f91873d5a009263cd9eb797891de565922de6	cfg/vehicles/vl80s/battery.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/bc-splitter.xml	bc-splitter.xml	cfg	восстановленная копия	XML-конфигурация bc-splitter	384	836ca4127a40e7977a858f6e6af643ee59ad1002	cfg/vehicles/vl80s/bc-splitter.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/BD-404A.xml	BD-404A.xml	cfg	восстановленная копия	XML-конфигурация BD-404A	98	ceb99eedb1bd2f903356f92f60280fb0ebb7dc18	cfg/vehicles/vl80s/BD-404A.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/brake-interaction-vl80s.xml	brake-interaction-vl80s.xml	cfg	восстановленная копия	XML-конфигурация brake-interaction-vl80s	994	f03802d66c31bad59878c9909d46edb18420a914	cfg/vehicles/vl80s/brake-interaction-vl80s.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/brake-mech-bwd.xml	brake-mech-bwd.xml	cfg	восстановленная копия	XML-конфигурация brake-mech-bwd	1913	e3a0c2f4e513c9e15d6fa65667c2cd1adbeccacf	cfg/vehicles/vl80s/brake-mech-bwd.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/brake-mech-fwd.xml	brake-mech-fwd.xml	cfg	восстановленная копия	XML-конфигурация brake-mech-fwd	1913	e3a0c2f4e513c9e15d6fa65667c2cd1adbeccacf	cfg/vehicles/vl80s/brake-mech-bwd.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/brake-resistor-vl80s.xml	brake-resistor-vl80s.xml	cfg	восстановленная копия	XML-конфигурация brake-resistor-vl80s	237	5ceba06d69a73f69942d2ffcbb92855a041cddc6	cfg/vehicles/vl80s/brake-resistor-vl80s.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/brake-switch-49-50.xml	brake-switch-49-50.xml	cfg	восстановленная копия	XML-конфигурация brake-switch-49-50	244	66ff54e1d38f998bea1f925b84f2aca8153aa5fe	cfg/vehicles/vl80s/brake-switch-49-50.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/BURT-125.xml	BURT-125.xml	cfg	восстановленная копия	XML-конфигурация BURT-125	1117	9172afdcb314efa557785663ced133989b798e8b	cfg/vehicles/vl80s/BURT-125.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/ekg-8zh.xml	ekg-8zh.xml	cfg	восстановленная копия	XML-конфигурация ekg-8zh	197	3b2aaf8c4d46359cfa38c5d7627e72ff4020c77f	cfg/vehicles/vl80s/ekg-8zh.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/fault-model-vl80s.xml	fault-model-vl80s.xml	cfg	восстановленная копия	XML-конфигурация fault-model-vl80s	1476	ea76e704a8907dc98e1dd6125977499cb5382810	cfg/vehicles/vl80s/fault-model-vl80s.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/joint-IL-IL.xml	joint-IL-IL.xml	cfg	восстановленная копия	XML-конфигурация joint-IL-IL	306	10a4f3911eee0d4ad28d2230466419907637095c	cfg/vehicles/vl80s/joint-IL-IL.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/joint-VL80SME-VL80SME.xml	joint-VL80SME-VL80SME.xml	cfg	восстановленная копия	XML-конфигурация joint-VL80SME-VL80SME	319	e80d56ece36089b8d1a96ef5f29d8c3808c78961	cfg/vehicles/vl80s/joint-VL80SME-VL80SME.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/KB-1V.xml	KB-1V.xml	cfg	восстановленная копия	XML-конфигурация KB-1V	272	51418fa0555ea89e52f06dbac9c07dc66586965e	cfg/vehicles/vl80s/KB-1V.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/km-84.xml	km-84.xml	cfg	восстановленная копия	Контроллер машиниста КМ-84	761	99ce9405c13eea1d3b704c019f1d4c6d2077d7c3	cfg/vehicles/vl80s/km-84.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/main-switch.xml	main-switch.xml	cfg	восстановленная копия	XML-конфигурация main-switch	176	9171012fcd7cf1c1bed51110c61782dfb3fb8a7e	cfg/vehicles/vl80s/main-switch.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/mk-69.xml	mk-69.xml	cfg	восстановленная копия	XML-конфигурация mk-69	642	5a7d125625db40d0bd3a1f92a6e4110d68af1c15	cfg/vehicles/vl80s/mk-69.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/mode-switch.xml	mode-switch.xml	cfg	восстановленная копия	XML-конфигурация mode-switch	745	ce186e2ff6fc57041a6c443bced347a91f063192	cfg/vehicles/vl80s/mode-switch.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/motor-fan-vl80s.xml	motor-fan-vl80s.xml	cfg	восстановленная копия	XML-конфигурация motor-fan-vl80s	554	dc084da85cc6f2d9d1623d7fa1b1a0fd3fd0b757	cfg/vehicles/vl80s/motor-fan-vl80s.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/NB-418K6.xml	NB-418K6.xml	cfg	восстановленная копия	XML-конфигурация NB-418K6	6109	bc6a048e156af0d291c155f908d4a2c40eedd83b	cfg/vehicles/vl80s/NB-418K6.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/oil-pump-4tt-63-10.xml	oil-pump-4tt-63-10.xml	cfg	восстановленная копия	XML-конфигурация oil-pump-4tt-63-10	2028	8f37a8298fd33df8c283624a764cee978f28bd3f	cfg/vehicles/vl80s/oil-pump-4tt-63-10.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/P11M.xml	P11M.xml	cfg	восстановленная копия	XML-конфигурация P11M	309	311e8f1c3df3a43d984f1a903148e94a5ad2505b	cfg/vehicles/vl80s/P11M.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/panel-1.xml	panel-1.xml	cfg	восстановленная копия	Релейная панель 1	152	215a635c8dbc9924547d268b2e604add522b8efe	cfg/vehicles/vl80s/panel-1.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/pantograph.xml	pantograph.xml	cfg	восстановленная копия	XML-конфигурация pantograph	1244	028f2ec02be6eb665f9827a1b0204608dc19d39a	cfg/vehicles/vl80s/pantograph.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/phase-splitter-vl80s.xml	phase-splitter-vl80s.xml	cfg	восстановленная копия	XML-конфигурация phase-splitter-vl80s	604	3761c1a665f7e361bf5a82ae0562cda87c2c8c15	cfg/vehicles/vl80s/phase-splitter-vl80s.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/pneumo-anglecock-IL.xml	pneumo-anglecock-IL.xml	cfg	восстановленная копия	XML-конфигурация pneumo-anglecock-IL	1277	7aad6d19b24bfce28897ef6d0c80fce21a6d13c6	cfg/vehicles/vl80s/pneumo-anglecock-IL.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/pneumo-electro-valve-atm.xml	pneumo-electro-valve-atm.xml	cfg	восстановленная копия	XML-конфигурация pneumo-electro-valve-atm	1344	e85394d09f725f9eb93b74a9a048d4f9585710ef	cfg/vehicles/vl80s/pneumo-electro-valve-atm.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/pneumo-electro-valve.xml	pneumo-electro-valve.xml	cfg	восстановленная копия	XML-конфигурация pneumo-electro-valve	1344	e616d4fe53ad680c43f4f91f2fcacf63acb11220	cfg/vehicles/vl80s/pneumo-electro-valve.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/pneumo-hose-IL.xml	pneumo-hose-IL.xml	cfg	восстановленная копия	XML-конфигурация pneumo-hose-IL	351	715ab47104f8b74dc8ca97a8b46077a759718752	cfg/vehicles/vl80s/pneumo-hose-IL.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/pneumo-shutoff-valve-atm.xml	pneumo-shutoff-valve-atm.xml	cfg	восстановленная копия	XML-конфигурация pneumo-shutoff-valve-atm	881	7da7dac5fd5230efc042214262e44d5ab9016788	cfg/vehicles/vl80s/pneumo-shutoff-valve-atm.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/pneumo-shutoff-valve.xml	pneumo-shutoff-valve.xml	cfg	восстановленная копия	XML-конфигурация pneumo-shutoff-valve	881	b68ecd54f32f4ba85431e6b5a459f32f6048efdc	cfg/vehicles/vl80s/pneumo-shutoff-valve.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/power-units.xml	power-units.xml	cfg	восстановленная копия	XML-конфигурация power-units	246	2499a3fe1290602bb4696753369feea0b6d619fa	cfg/vehicles/vl80s/power-units.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/PRA-48.xml	PRA-48.xml	cfg	восстановленная копия	XML-конфигурация PRA-48	400	18bafee308aef3345b0d09bff5b90de4b2ad171f	cfg/vehicles/vl80s/PRA-48.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/PVU1.xml	PVU1.xml	cfg	восстановленная копия	XML-конфигурация PVU1	155	44a07d9a0a4b92720ce5b5992bf07c174cd124dd	cfg/vehicles/vl80s/PVU1.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/PVU7.xml	PVU7.xml	cfg	восстановленная копия	XML-конфигурация PVU7	155	2757b98d8f17461b625445464725cbad77c94e92	cfg/vehicles/vl80s/PVU7.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/RS-53.xml	RS-53.xml	cfg	восстановленная копия	XML-конфигурация RS-53	621	8c24d2b2aae55f9f4f6b625571625989f997fd09	cfg/vehicles/vl80s/RS-53.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/shield-210.xml	shield-210.xml	cfg	восстановленная копия	Щиток 210: конфигурация	979	b8de7bc17ab522298a32de8319a77418c1893cf7		NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/shield-215.xml	shield-215.xml	cfg	восстановленная копия	Щиток 215: конфигурация	1543	8dbe2af697f5ecfcc973425db8de1de64738847f		NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/shield-216.xml	shield-216.xml	cfg	восстановленная копия	Щиток 216: конфигурация	575	11167b347962db2d81e77df7a7a46e1c9f4dd2e3		NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/shield-223.xml	shield-223.xml	cfg	восстановленная копия	Щиток 223: конфигурация	992	ead84680e72ec446f37d5a81127dd932eeb95881		NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/shield-224.xml	shield-224.xml	cfg	восстановленная копия	Щиток 224: конфигурация	1068	efdaf3c4cc4035b83099da2492771c5346ebf3e7		NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/shield-225.xml	shield-225.xml	cfg	восстановленная копия	Щиток 225: конфигурация	1870	516df492946d4617a207f14394564652ed74da77		NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/shield-226.xml	shield-226.xml	cfg	восстановленная копия	Щиток 226: конфигурация	372	157ef809b7457e7ca8846330cce41281c72a6d06		NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/shield-227.xml	shield-227.xml	cfg	восстановленная копия	Щиток 227: конфигурация	861	ac33313b622c73b4813299ab8410a11190b5f223		NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/shield-228.xml	shield-228.xml	cfg	восстановленная копия	Щиток 228: конфигурация	342	bc9f92580d43366e2ab5acbf1d9ad2ef3bab9c0a		NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/shield-229.xml	shield-229.xml	cfg	восстановленная копия	Щиток 229: конфигурация	152	565b3d05e1fd9e881baac4e423ad3684cee537af		NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/thermal-BTR-171.xml	thermal-BTR-171.xml	cfg	восстановленная копия	XML-конфигурация thermal-BTR-171	1325	bb4fbe34d99b5f2ddf2702d45dbd674c1700ff1d	cfg/vehicles/vl80s/thermal-BTR-171.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/thermal-NB-418K6.xml	thermal-NB-418K6.xml	cfg	восстановленная копия	XML-конфигурация thermal-NB-418K6	1007	4b074bc80aa9c1586d62019459061495af68ff65	cfg/vehicles/vl80s/thermal-NB-418K6.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/thermal-PRA-48.xml	thermal-PRA-48.xml	cfg	восстановленная копия	XML-конфигурация thermal-PRA-48	853	676c65b3aea630b6a632e63d5848f310c14f54ac	cfg/vehicles/vl80s/thermal-PRA-48.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/thermal-RS-53.xml	thermal-RS-53.xml	cfg	восстановленная копия	XML-конфигурация thermal-RS-53	1009	d69e3ebc7525777447d193f2d7da11f9675ec698	cfg/vehicles/vl80s/thermal-RS-53.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/thermal-VUK-4000T-02.xml	thermal-VUK-4000T-02.xml	cfg	восстановленная копия	XML-конфигурация thermal-VUK-4000T-02	1018	b7c5757fd409f52386af5d3e0099b0d5ff748946	cfg/vehicles/vl80s/thermal-VUK-4000T-02.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/trac-transformer-vl80s.xml	trac-transformer-vl80s.xml	cfg	восстановленная копия	XML-конфигурация trac-transformer-vl80s	7618	be1fd863ef41340b96f36260975c5810b034ece4	cfg/vehicles/vl80s/trac-transformer-vl80s.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/traction-protection-vl80s.xml	traction-protection-vl80s.xml	cfg	восстановленная копия	XML-конфигурация traction-protection-vl80s	213	1e561211c71f86e8e7a9cdf256ef7cc4c3a02df7	cfg/vehicles/vl80s/traction-protection-vl80s.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/vl80s-inactive-iocontroller.xml	vl80s-inactive-iocontroller.xml	cfg	восстановленная копия	XML-конфигурация vl80s-inactive-iocontroller	17660	352552409d2349680ed02a4f1241721bf3e3e3f1	cfg/vehicles/vl80s/vl80s-inactive-iocontroller.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/vl80s-inactive.xml	vl80s-inactive.xml	cfg	восстановленная копия	XML-конфигурация vl80s-inactive	5158	42d3b02f67106fdfe05e2792bc89c5bd8c065c1b	cfg/vehicles/vl80s/vl80s-inactive.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/vl80s-iocontroller.xml	vl80s-iocontroller.xml	cfg	восстановленная копия	XML-конфигурация vl80s-iocontroller	17393	1780a48a24ca0a859f10b8c8fb404c8345892184	cfg/vehicles/vl80s/vl80s-iocontroller.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/vl80s.xml	vl80s.xml	cfg	восстановленная копия	Модель электровоза ВЛ80С	5149	682b173a2812badfb3151249fb2f8e40ff2b5f15	cfg/vehicles/vl80s/vl80s.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/VUK-4000T-02.xml	VUK-4000T-02.xml	cfg	восстановленная копия	XML-конфигурация VUK-4000T-02	363	93c1ac328aafc73381abdbc9f212e81f6c6bc516	cfg/vehicles/vl80s/VUK-4000T-02.xml	NAME_CLASSIFIED
+recovered/R5/project/cfg/vehicles/vl80s/VUV-60.xml	VUV-60.xml	cfg	восстановленная копия	XML-конфигурация VUV-60	1016	305fb02d25d46c25f05ae5e94011bcc44bd691d3	cfg/vehicles/vl80s/VUV-60.xml	NAME_CLASSIFIED
+recovered/R5/project/CMakeLists.txt	CMakeLists.txt	CMakeLists.txt	восстановленная копия	Правила сборки CMake	1917	1ac257b16e052a069fc5bb57b6f666b158fa483d	CMakeLists.txt	NAME_CLASSIFIED
+recovered/R5/project/compat/qt64/QtTypes	QtTypes	compat	восстановленная копия	Материал QtTypes	102	f477a1d681864c4898aa10746ff92f470ba77b53	compat/qt64/QtTypes	NAME_CLASSIFIED
+recovered/R5/project/data/sounds/vl80/sounds.xml	sounds.xml	data	восстановленная копия	XML-конфигурация sounds	59	9e9583f9e5553eec8ca9708aef342ff80486cafa	data/sounds/vl80/sounds.xml	NAME_CLASSIFIED
+recovered/R5/project/joint-vl80-sme/CMakeLists.txt	CMakeLists.txt	joint-vl80-sme	восстановленная копия	Правила сборки CMake	560	091c7b5012752ed234c0fad8d236b6cb79bcfc1c	joint-vl80-sme/CMakeLists.txt	NAME_CLASSIFIED
+recovered/R5/project/joint-vl80-sme/include/joint-vl80-sme.h	joint-vl80-sme.h	joint-vl80-sme	восстановленная копия	Заголовочный файл joint-vl80-sme	803	0534d8403d4b8aaa21af1c24dcc4c1b9be6a8c04	joint-vl80-sme/include/joint-vl80-sme.h	NAME_CLASSIFIED
+recovered/R5/project/joint-vl80-sme/src/joint-vl80-sme.cpp	joint-vl80-sme.cpp	joint-vl80-sme	восстановленная копия	Реализация C++ joint-vl80-sme	4447	ec060e936b9fbeb46e870498b935a46bdd0741e4	joint-vl80-sme/src/joint-vl80-sme.cpp	NAME_CLASSIFIED
+recovered/R5/project/LICENSE	LICENSE	LICENSE	восстановленная копия	Материал LICENSE	17610	1ffbfae82684c7d114dc0a6b27da439d0cdf083c	LICENSE	NAME_CLASSIFIED
+recovered/R5/project/LICENSE-Russian	LICENSE-Russian	LICENSE-Russian	восстановленная копия	Материал LICENSE-Russian	21155	eba06122aaaa5c9fb118e6b4c0ba639ee1519e29	LICENSE-Russian	NAME_CLASSIFIED
+recovered/R5/project/scripts/install.sh	install.sh	scripts	восстановленная копия	Материал install	130	fe22bd9df7e7bd03bc225e800e2bafb40567bcc9	scripts/install.sh	NAME_CLASSIFIED
+recovered/R5/project/tests/CMakeLists.txt	CMakeLists.txt	tests	восстановленная копия	Правила сборки CMake	4756	08906a27c969ac901ae1aecf157281069b1475cd	tests/CMakeLists.txt	NAME_CLASSIFIED
+recovered/R5/project/tests/native_behavior.cpp	native_behavior.cpp	tests	восстановленная копия	Тест поведения производственных фрагментов	6493	ceee7d51e52d9dcc4ae36aace29bf1f9dbf61e3e	tests/native_behavior.cpp	NAME_CLASSIFIED
+recovered/R5/project/tests/prepare_native_fragments.py	prepare_native_fragments.py	tests	восстановленная копия	Извлечение производственных фрагментов для тестов	2222	3a3a335a367e131b6fe15937bbefc3de842d4f2a	tests/prepare_native_fragments.py	NAME_CLASSIFIED
+recovered/R5/project/tests/qt_wire_behavior.cpp	qt_wire_behavior.cpp	tests	восстановленная копия	Тест сетевого формата Qt	6950	72d228c78b8cc2ce5c7587a671cc0fad323f0fd7	tests/qt_wire_behavior.cpp	NAME_CLASSIFIED
+recovered/R5/project/tests/run_checks.py	run_checks.py	tests	восстановленная копия	Запуск ограниченных проверок	5555	3d3fb91dce365262e47fe33e835812adb57a3736	tests/run_checks.py	NAME_CLASSIFIED
+recovered/R5/project/tests/source_contract.py	source_contract.py	tests	восстановленная копия	Анализ контрактов исходников	5564	1646fa1a4d2458e6b5cce08980bcd0dc93c89efb	tests/source_contract.py	NAME_CLASSIFIED
+recovered/R5/project/tests/test_project_contracts.py	test_project_contracts.py	tests	восстановленная копия	Проверки контрактов проекта	6784	bbfaabe0cf7b620d427269eb1b1b4573aba6e541	tests/test_project_contracts.py	NAME_CLASSIFIED
+recovered/R5/project/tools/rrs-vl80-tcp-probe/CMakeLists.txt	CMakeLists.txt	tools	восстановленная копия	Правила сборки CMake	115	b2693d86336109da46d6fb7221db6a3d5987f6b2	tools/rrs-vl80-tcp-probe/CMakeLists.txt	NAME_CLASSIFIED
+recovered/R5/project/tools/rrs-vl80-tcp-probe/feedback.h	feedback.h	tools	восстановленная копия	Разбор обратной связи TCP	790	d3b8a10d0b6720830676a89b9cb1a3e25b0eed9c	tools/rrs-vl80-tcp-probe/feedback.h	NAME_CLASSIFIED
+recovered/R5/project/tools/rrs-vl80-tcp-probe/README.md	README.md	tools	восстановленная копия	Документация каталога	731	467ca6828dd5810412ee359e2cae620b063e7b6a	tools/rrs-vl80-tcp-probe/README.md	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/CMakeLists.txt	CMakeLists.txt	vl80-equipment	восстановленная копия	Правила сборки CMake	245	9c8092db4d87d17b8b2572c14778a4fa88c26f94	vl80-equipment/CMakeLists.txt	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/compressor.h	compressor.h	vl80-equipment	восстановленная копия	Заголовочный файл compressor	2255	7e4be3f83d76321b4f39ca693aca86d6d86cbddc	vl80-equipment/include/compressor.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/electric-module.h	electric-module.h	vl80-equipment	восстановленная копия	Заголовочный файл electric-module	3026	593a857ea1edfc60bc011f8ef914cc838908a21d	vl80-equipment/include/electric-module.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/km-84.h	km-84.h	vl80-equipment	восстановленная копия	Контроллер машиниста КМ-84	9740	e808cf5ed81b546f690c73f04827d3ed60167372	vl80-equipment/include/km-84.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/legacy-key-device.h	legacy-key-device.h	vl80-equipment	восстановленная копия	Заголовочный файл legacy-key-device	1019	e6917f5497de4a91b32dd98cc7f631a3fb7af2db	vl80-equipment/include/legacy-key-device.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/mode-switch.h	mode-switch.h	vl80-equipment	восстановленная копия	Заголовочный файл mode-switch	1376	b4b3c8f12843574e14e9e7cd36cb86480e971057	vl80-equipment/include/mode-switch.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/panel-1.h	panel-1.h	vl80-equipment	восстановленная копия	Релейная панель 1	3831	416f765e9bdc3a8c8173b5e33a15ec6039cddfde	vl80-equipment/include/panel-1.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/panel-2.h	panel-2.h	vl80-equipment	восстановленная копия	Релейная панель 2	993	0d265b811caf599a7befea6774698d8835046717	vl80-equipment/include/panel-2.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/panel-3.h	panel-3.h	vl80-equipment	восстановленная копия	Релейная панель 3	993	9c933ac041968114a205c156badad313e773726c	vl80-equipment/include/panel-3.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/panel-4.h	panel-4.h	vl80-equipment	восстановленная копия	Релейная панель 4	993	01b6f85e0ae3604e3a929f7500e22b2223e8bc85	vl80-equipment/include/panel-4.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/panel-5.h	panel-5.h	vl80-equipment	восстановленная копия	Релейная панель 5	993	75edd4dd8175b2d0a1f6be55fa2faf060bf36d15	vl80-equipment/include/panel-5.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/panel-6.h	panel-6.h	vl80-equipment	восстановленная копия	Релейная панель 6	993	95b91955b5284ed2bab3d1e49518a4a21993d19d	vl80-equipment/include/panel-6.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/panel-7.h	panel-7.h	vl80-equipment	восстановленная копия	Релейная панель 7	993	39d2890143b2860da0ff6e2de5d9323af6ca24f6	vl80-equipment/include/panel-7.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/panel-8.h	panel-8.h	vl80-equipment	восстановленная копия	Релейная панель 8	993	ae285b33dc81fa31122b54a8e8f0bf92dfaad77b	vl80-equipment/include/panel-8.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/panel-9.h	panel-9.h	vl80-equipment	восстановленная копия	Релейная панель 9	1236	c0bd931a3476e4082d6db4ce156acfb00ecf61fb	vl80-equipment/include/panel-9.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/pantograph_new.h	pantograph_new.h	vl80-equipment	восстановленная копия	Заголовочный файл pantograph_new	5758	da6f25ee603636bb3bd1840f7c0d0d05828888a0	vl80-equipment/include/pantograph_new.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/pneumo-electro-valve.h	pneumo-electro-valve.h	vl80-equipment	восстановленная копия	Заголовочный файл pneumo-electro-valve	4286	43f9225ceb33edc88218c721e5d7c265da0e24c1	vl80-equipment/include/pneumo-electro-valve.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/pneumo-shutoff-valve.h	pneumo-shutoff-valve.h	vl80-equipment	восстановленная копия	Заголовочный файл pneumo-shutoff-valve	3665	c69bc9fd5909e8f06ef28d9bc62a4250a1e06b63	vl80-equipment/include/pneumo-shutoff-valve.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/power-unit.h	power-unit.h	vl80-equipment	восстановленная копия	Заголовочный файл power-unit	1331	29578aa710bb7633d35dbd8bc9d7fb83d6942ffd	vl80-equipment/include/power-unit.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/pressure-contact-sensor.h	pressure-contact-sensor.h	vl80-equipment	восстановленная копия	Заголовочный файл pressure-contact-sensor	1449	f029797e2a16f3c494ed077c486edd6530da55b0	vl80-equipment/include/pressure-contact-sensor.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/selsyn.h	selsyn.h	vl80-equipment	восстановленная копия	Заголовочный файл selsyn	842	b12158571a404b9179a3f295af2557c063053f97	vl80-equipment/include/selsyn.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/shield-210.h	shield-210.h	vl80-equipment	восстановленная копия	Щиток 210: интерфейс	3624	3a49d9827359232f60b5f7e5431167edeccafbe9	vl80-equipment/include/shield-210.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/shield-215.h	shield-215.h	vl80-equipment	восстановленная копия	Щиток 215: интерфейс	2974	06d6aa9054c12b1680b355b239be71cd5c127a5e	vl80-equipment/include/shield-215.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/shield-216.h	shield-216.h	vl80-equipment	восстановленная копия	Щиток 216: интерфейс	1597	a06630a76284180731ca73855ff9081b6665ab57	vl80-equipment/include/shield-216.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/shield-223.h	shield-223.h	vl80-equipment	восстановленная копия	Щиток 223: интерфейс	3015	cb4d7f0b1f52559616447884fe510e277a615761	vl80-equipment/include/shield-223.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/shield-224.h	shield-224.h	vl80-equipment	восстановленная копия	Щиток 224: интерфейс	3005	acb2a523040edd652af23f3024be148db15916e6	vl80-equipment/include/shield-224.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/shield-225.h	shield-225.h	vl80-equipment	восстановленная копия	Щиток 225: интерфейс	3297	ce4bba1216a5979dd006048d693eb9258f90ad89	vl80-equipment/include/shield-225.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/shield-226.h	shield-226.h	vl80-equipment	восстановленная копия	Щиток 226: интерфейс	1944	aa5a25de28a8ed4a9168e62717edf87e205e3935	vl80-equipment/include/shield-226.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/shield-227.h	shield-227.h	vl80-equipment	восстановленная копия	Щиток 227: интерфейс	2796	b41b3ff98a84f956597183c8af509753cd9da341	vl80-equipment/include/shield-227.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/shield-228.h	shield-228.h	vl80-equipment	восстановленная копия	Щиток 228: интерфейс	1477	00d843f68c0d31b5ef34ede5794dfb900c41abd3	vl80-equipment/include/shield-228.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/shield-229.h	shield-229.h	vl80-equipment	восстановленная копия	Щиток 229: интерфейс	1384	d1748d71e7c7b60c363b4974e05bec9d33a4280b	vl80-equipment/include/shield-229.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-brake-interaction.h	vl80-brake-interaction.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-brake-interaction	4796	65083d3d89e134062f0670b1a46cabe63f3fbe52	vl80-equipment/include/vl80-brake-interaction.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-brake-resistor.h	vl80-brake-resistor.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-brake-resistor	1498	8db88d57ef871dda3095abac9bfe43fd094db382	vl80-equipment/include/vl80-brake-resistor.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-brake-switch.h	vl80-brake-switch.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-brake-switch	1734	f11d235edcf942629c7750a30b2a9859b1b30fb6	vl80-equipment/include/vl80-brake-switch.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-burt125.h	vl80-burt125.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-burt125	3826	993e6e330592e733882f940dba1d7d160841f12a	vl80-equipment/include/vl80-burt125.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-fault-model.h	vl80-fault-model.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-fault-model	6437	76cefeaf1ef393d0d5b79a7062a87a7c90f74396	vl80-equipment/include/vl80-fault-model.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-line-contactor.h	vl80-line-contactor.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-line-contactor	1236	a3f11f024e2e4f95c827edc75bdf87070231004d	vl80-equipment/include/vl80-line-contactor.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-oil-pump.h	vl80-oil-pump.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-oil-pump	5827	06e72b964b22449d0b661ac85c5e45bc48ccd9a2	vl80-equipment/include/vl80-oil-pump.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-phase-splitter.h	vl80-phase-splitter.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-phase-splitter	1685	ac265008f8ec2514fab78794235c2050d9b47fb3	vl80-equipment/include/vl80-phase-splitter.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-protection-unit.h	vl80-protection-unit.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-protection-unit	2328	9e276d2ef57f6a040c61d1c80476d08ca4c7a3f1	vl80-equipment/include/vl80-protection-unit.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-rectifier.h	vl80-rectifier.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-rectifier	1228	c50cbf195dc1fbf14ef11f9829024633263001f2	vl80-equipment/include/vl80-rectifier.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-safety-device.h	vl80-safety-device.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-safety-device	2428	25ea35b7383252ecd45a582d26ed82f9919453d1	vl80-equipment/include/vl80-safety-device.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-sl2m.h	vl80-sl2m.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-sl2m	1413	38544acb38d9ff6fad3565908a187d452c85293d	vl80-equipment/include/vl80-sl2m.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-sme-connector.h	vl80-sme-connector.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-sme-connector	1463	b3ef175882634eeaf2c4db0c1245a411e2b0407b	vl80-equipment/include/vl80-sme-connector.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-sme-signals.h	vl80-sme-signals.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-sme-signals	2514	cf1285d6b5b491227f99436c146e8f2f34122e45	vl80-equipment/include/vl80-sme-signals.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-smoothing-reactor.h	vl80-smoothing-reactor.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-smoothing-reactor	1707	657b84176d07bb3b18692edf6fe21e64c940a4ee	vl80-equipment/include/vl80-smoothing-reactor.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-thermal-node.h	vl80-thermal-node.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-thermal-node	3805	56b60ba8e555921aba51e5f87f1bacbd9bf7a21c	vl80-equipment/include/vl80-thermal-node.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-thermal-relay-trt.h	vl80-thermal-relay-trt.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-thermal-relay-trt	2508	a6026001c25f4f514d6f2f6d88aa2ebafe8c172d	vl80-equipment/include/vl80-thermal-relay-trt.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-transformer-cooling-control.h	vl80-transformer-cooling-control.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-transformer-cooling-control	5080	06fff81ffb6a727d125af651a98ec4671bcc32b1	vl80-equipment/include/vl80-transformer-cooling-control.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-transition-reactor.h	vl80-transition-reactor.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-transition-reactor	1776	63c0fee66f94a677972d879d4e9b5a8daf587d1e	vl80-equipment/include/vl80-transition-reactor.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/include/vl80-vuv60.h	vl80-vuv60.h	vl80-equipment	восстановленная копия	Заголовочный файл vl80-vuv60	1791	2a1b84df217c273b4cfcc3922d32626f587e471d	vl80-equipment/include/vl80-vuv60.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/compressor.cpp	compressor.cpp	vl80-equipment	восстановленная копия	Реализация C++ compressor	2078	e7fcec2b9c91e8fc57665e358369a3d5ae77b67f	vl80-equipment/src/compressor.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/dc-motor.cpp	dc-motor.cpp	vl80-equipment	восстановленная копия	Двигатель постоянного тока	22814	07659543efe3f9a5d5d55179615189a9c12893d9	vl80-equipment/src/dc-motor.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/electric-module.cpp	electric-module.cpp	vl80-equipment	восстановленная копия	Реализация C++ electric-module	2830	7f2687f28d128eb83da4959dea407501cf953a22	vl80-equipment/src/electric-module.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/km-84-rrs110.cpp	km-84-rrs110.cpp	vl80-equipment	восстановленная копия	Реализация C++ km-84-rrs110	1603	c916c10d789970500f21fc34a17213926f059973	vl80-equipment/src/km-84-rrs110.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/km-84.cpp	km-84.cpp	vl80-equipment	восстановленная копия	Контроллер машиниста КМ-84	22945	5c28e9772b4b0cd046345b9c6c540d34af35e70b	vl80-equipment/src/km-84.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/mode-switch.cpp	mode-switch.cpp	vl80-equipment	восстановленная копия	Реализация C++ mode-switch	2043	7ff029b895e809a998e41990d1da73c7ee152526	vl80-equipment/src/mode-switch.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/panel-1.cpp	panel-1.cpp	vl80-equipment	восстановленная копия	Релейная панель 1	2592	d499a91732758642e2598b35445bddcb0b488ec2	vl80-equipment/src/panel-1.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/panel-2.cpp	panel-2.cpp	vl80-equipment	восстановленная копия	Релейная панель 2	1909	21d0122c0a8d7ea0cb091166ca75ae627beb50cd	vl80-equipment/src/panel-2.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/panel-3.cpp	panel-3.cpp	vl80-equipment	восстановленная копия	Релейная панель 3	1909	ff77c4af416563d5b4495487fae399933d89a306	vl80-equipment/src/panel-3.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/panel-4.cpp	panel-4.cpp	vl80-equipment	восстановленная копия	Релейная панель 4	1941	173e9e2d51b78e791d948d25f3b58cf18cc221c6	vl80-equipment/src/panel-4.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/panel-5.cpp	panel-5.cpp	vl80-equipment	восстановленная копия	Релейная панель 5	1941	e857c0091968fd934816f1ebac638aa2cbce9af9	vl80-equipment/src/panel-5.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/panel-6.cpp	panel-6.cpp	vl80-equipment	восстановленная копия	Релейная панель 6	1941	8fbea941a09425f170700f2cac459c29d320363e	vl80-equipment/src/panel-6.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/panel-7.cpp	panel-7.cpp	vl80-equipment	восстановленная копия	Релейная панель 7	1941	6a324e527455073631763ef889b044c1d6f0058a	vl80-equipment/src/panel-7.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/panel-8.cpp	panel-8.cpp	vl80-equipment	восстановленная копия	Релейная панель 8	1941	7f96f7c50b1fcda8fe36f7122ce74a24ea95beaa	vl80-equipment/src/panel-8.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/panel-9.cpp	panel-9.cpp	vl80-equipment	восстановленная копия	Релейная панель 9	2458	26b3273fa8e02f3bdcae2c5941afadec585872e1	vl80-equipment/src/panel-9.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/pantograph_new.cpp	pantograph_new.cpp	vl80-equipment	восстановленная копия	Реализация C++ pantograph_new	7383	edb71bd526ed92eab8ed2a0cdadde76bb0f514b2	vl80-equipment/src/pantograph_new.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/pneumo-electro-valve.cpp	pneumo-electro-valve.cpp	vl80-equipment	восстановленная копия	Реализация C++ pneumo-electro-valve	4935	f66f0d84516457e9ad893eedca900900ed9c27b4	vl80-equipment/src/pneumo-electro-valve.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/pneumo-shutoff-valve.cpp	pneumo-shutoff-valve.cpp	vl80-equipment	восстановленная копия	Реализация C++ pneumo-shutoff-valve	5748	6b8c65f84d5cbe94b41cd462f8779d6f8cdb3e76	vl80-equipment/src/pneumo-shutoff-valve.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/power-unit.cpp	power-unit.cpp	vl80-equipment	восстановленная копия	Реализация C++ power-unit	2506	c0b223f18eb170dbab2bf1acabb17328dc7f74c3	vl80-equipment/src/power-unit.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/pressure-contact-sensor.cpp	pressure-contact-sensor.cpp	vl80-equipment	восстановленная копия	Реализация C++ pressure-contact-sensor	1669	4d5ddb3522892b9a6554d08ad8d8109d8b73ac3a	vl80-equipment/src/pressure-contact-sensor.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/selsyn.cpp	selsyn.cpp	vl80-equipment	восстановленная копия	Реализация C++ selsyn	1339	feb86936369b98678a4debb125c2e7ef26d175d2	vl80-equipment/src/selsyn.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/shield-210.cpp	shield-210.cpp	vl80-equipment	восстановленная копия	Щиток 210: реализация	4264	174e05f37436d5d89b1c3a7aead8216d612ab64b	vl80-equipment/src/shield-210.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/shield-215.cpp	shield-215.cpp	vl80-equipment	восстановленная копия	Щиток 215: реализация	3210	aac1b9fb332e71c87a1da0a8b005faa227e7b87a	vl80-equipment/src/shield-215.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/shield-216.cpp	shield-216.cpp	vl80-equipment	восстановленная копия	Щиток 216: реализация	2499	3b6fa9dad87aec13d8638af859f748e158de319a	vl80-equipment/src/shield-216.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/shield-223.cpp	shield-223.cpp	vl80-equipment	восстановленная копия	Щиток 223: реализация	7865	577e09031bfa67931ad090d1ac6d8ab1195579aa	vl80-equipment/src/shield-223.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/shield-224.cpp	shield-224.cpp	vl80-equipment	восстановленная копия	Щиток 224: реализация	8842	b7a2d76a1fccbd4dfb3a302f719291ced0d98bbe	vl80-equipment/src/shield-224.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/shield-225.cpp	shield-225.cpp	vl80-equipment	восстановленная копия	Щиток 225: реализация	3599	58e58ba82782c78abe62fa1548ed6df78b36628e	vl80-equipment/src/shield-225.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/shield-226.cpp	shield-226.cpp	vl80-equipment	восстановленная копия	Щиток 226: реализация	2442	8af055e517282195e923b7ef1704e8d604004363	vl80-equipment/src/shield-226.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/shield-227.cpp	shield-227.cpp	vl80-equipment	восстановленная копия	Щиток 227: реализация	3186	aaf1166b5df699368abad98f8e065a0d220d2e44	vl80-equipment/src/shield-227.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/shield-228.cpp	shield-228.cpp	vl80-equipment	восстановленная копия	Щиток 228: реализация	2833	407558a420dee98057a9ee92b54f0937a64219e6	vl80-equipment/src/shield-228.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/shield-229.cpp	shield-229.cpp	vl80-equipment	восстановленная копия	Щиток 229: реализация	2187	30cd26f352868420c704176eb78b6dc5258ebbf1	vl80-equipment/src/shield-229.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-brake-interaction.cpp	vl80-brake-interaction.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-brake-interaction	5608	b561feac63f655ba37859cdacc5c0b6391bde8dc	vl80-equipment/src/vl80-brake-interaction.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-brake-resistor.cpp	vl80-brake-resistor.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-brake-resistor	769	92822f66159315e654e9b74b79755c65d121eadc	vl80-equipment/src/vl80-brake-resistor.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-brake-switch.cpp	vl80-brake-switch.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-brake-switch	1659	53fc66d252d655870f830378b85112f0224fe86b	vl80-equipment/src/vl80-brake-switch.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-burt125.cpp	vl80-burt125.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-burt125	8367	c85da11d5e2a7d03aac5edff7ff22626cf6c3d30	vl80-equipment/src/vl80-burt125.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-ekg-8zh.cpp	vl80-ekg-8zh.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-ekg-8zh	17933	60720c38a2f987e4ea5adf1be6264be4d71bd64e	vl80-equipment/src/vl80-ekg-8zh.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-fault-model.cpp	vl80-fault-model.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-fault-model	13913	91c3deb8eb5bbf2b450d6c5a9d3f891cebc1e23f	vl80-equipment/src/vl80-fault-model.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-line-contactor.cpp	vl80-line-contactor.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-line-contactor	997	38fc4d46f43b3292fadcb45b5409ac7cd729f8bd	vl80-equipment/src/vl80-line-contactor.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-oil-pump.cpp	vl80-oil-pump.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-oil-pump	9865	5be513662136f27b651dad7e85e3d6a02e1da056	vl80-equipment/src/vl80-oil-pump.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-phase-splitter.cpp	vl80-phase-splitter.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-phase-splitter	2693	ee941204c2b659d5c078d872769554a4fd2dfb0a	vl80-equipment/src/vl80-phase-splitter.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-protection-unit.cpp	vl80-protection-unit.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-protection-unit	1916	1cc4c4c7d8b43e73b3cec8032357a839da6d5671	vl80-equipment/src/vl80-protection-unit.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-rectifier.cpp	vl80-rectifier.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-rectifier	1029	71cb45d495e6067a2de256d3e715f0c683960ac7	vl80-equipment/src/vl80-rectifier.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-safety-device.cpp	vl80-safety-device.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-safety-device	3325	b5a1b991b43e40afb643ba4b2587e0ce4e18321b	vl80-equipment/src/vl80-safety-device.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-sl2m.cpp	vl80-sl2m.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-sl2m	3747	b8c61d626bcc02864840855fdc0a9a2494c55de4	vl80-equipment/src/vl80-sl2m.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-sme-connector.cpp	vl80-sme-connector.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-sme-connector	4293	d6a7759ce958b21b0770e96dfeae631d0343c380	vl80-equipment/src/vl80-sme-connector.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-smoothing-reactor.cpp	vl80-smoothing-reactor.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-smoothing-reactor	2011	0ad86095bc4d5dc9b8f4e14727534f0b987c03b8	vl80-equipment/src/vl80-smoothing-reactor.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-thermal-node.cpp	vl80-thermal-node.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-thermal-node	4643	4d58663638e5a937cdb5502295d9f4862bfddc8e	vl80-equipment/src/vl80-thermal-node.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-thermal-relay-trt.cpp	vl80-thermal-relay-trt.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-thermal-relay-trt	3505	ed563a55a8a3bf4029f69cf13561b000695717e6	vl80-equipment/src/vl80-thermal-relay-trt.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-trac-transformer.cpp	vl80-trac-transformer.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-trac-transformer	35802	0a92d4d845e24e65bdbf1132b51477a04e6dba4d	vl80-equipment/src/vl80-trac-transformer.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-transformer-cooling-control.cpp	vl80-transformer-cooling-control.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-transformer-cooling-control	4848	b75ae8ee3dbf1e3d80ecdf47f0fd3d70b595a2dd	vl80-equipment/src/vl80-transformer-cooling-control.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-transition-reactor.cpp	vl80-transition-reactor.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-transition-reactor	1265	a7eb9218cf6f5539d997314cac000f67a9747635	vl80-equipment/src/vl80-transition-reactor.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-equipment/src/vl80-vuv60.cpp	vl80-vuv60.cpp	vl80-equipment	восстановленная копия	Реализация C++ vl80-vuv60	1431	2bbc85f425a2928f4634af58c42b1a1439a5135d	vl80-equipment/src/vl80-vuv60.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80-iocontroller/CMakeLists.txt	CMakeLists.txt	vl80-iocontroller	восстановленная копия	Правила сборки CMake	591	ab1e75170b23bddcd9d607462c3d8bb3172395d9	vl80-iocontroller/CMakeLists.txt	NAME_CLASSIFIED
+recovered/R5/project/vl80-iocontroller/include/vl80-iocontroller.h	vl80-iocontroller.h	vl80-iocontroller	восстановленная копия	Адаптер управления Viewer	730	d606d9c80b821e9a05747d554e939ea11135768d	vl80-iocontroller/include/vl80-iocontroller.h	NAME_CLASSIFIED
+recovered/R5/project/vl80-iocontroller/src/vl80-iocontroller.cpp	vl80-iocontroller.cpp	vl80-iocontroller	восстановленная копия	Адаптер управления Viewer	1214	07e003fb60d53aaccf9b03bd3ec97a512c772a55	vl80-iocontroller/src/vl80-iocontroller.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/CMakeLists.txt	CMakeLists.txt	vl80s	восстановленная копия	Правила сборки CMake	521	17c68e04ca0ca115bc3b1fc41fb1940ad0c67ef0	vl80s/CMakeLists.txt	NAME_CLASSIFIED
+recovered/R5/project/vl80s/include/vl80s-signals.h	vl80s-signals.h	vl80s	восстановленная копия	Сигналы графической модели	4751	28ab2f3ee5c17ff6fdd34aff5fb35f19d79d0446	vl80s/include/vl80s-signals.h	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-aux-output.cpp	vl80s-aux-output.cpp	vl80s	восстановленная копия	Выходные параметры вспомогательных машин	4371	9258dad50cb96406aa778157a50a754426be99cd	vl80s/src/vl80s-aux-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-brake-interaction-output.cpp	vl80s-brake-interaction-output.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-brake-interaction-output	4316	ac051e217a6cab6232eeeb7afba1251974674d6b	vl80s/src/vl80s-brake-interaction-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-debug.cpp	vl80s-debug.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-debug	6391	b0d41676ece25ce76fba6b72041622761e78fb6d	vl80s/src/vl80s-debug.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-ekg-commutation-output.cpp	vl80s-ekg-commutation-output.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-ekg-commutation-output	4146	d84e5c5c3a6d04c3b7922ba292858210d1c947e6	vl80s/src/vl80s-ekg-commutation-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-fault-output.cpp	vl80s-fault-output.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-fault-output	2596	06c6709b3ca2237f163e293516fde548f503aae1	vl80s/src/vl80s-fault-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-aux-machines.cpp	vl80s-init-aux-machines.cpp	vl80s	восстановленная копия	Инициализация подсистемы aux-machines	1056	46b2fd646a7dc36d7fc04d9815278b984c14e707	vl80s/src/vl80s-init-aux-machines.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-brake-devices.cpp	vl80s-init-brake-devices.cpp	vl80s	восстановленная копия	Инициализация подсистемы brake-devices	3017	ecb3a6fd0eea3b432f64d8df582a47752292478d	vl80s/src/vl80s-init-brake-devices.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-brake-interaction.cpp	vl80s-init-brake-interaction.cpp	vl80s	восстановленная копия	Инициализация подсистемы brake-interaction	358	2c6b977a26230ac333c7f5dec3905c7a0a78564f	vl80s/src/vl80s-init-brake-interaction.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-brakes-control.cpp	vl80s-init-brakes-control.cpp	vl80s	восстановленная копия	Инициализация подсистемы brakes-control	4613	55e3fb736918ae4fd7ddde9b0091775f21c49e44	vl80s/src/vl80s-init-brakes-control.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-brakes-equipment.cpp	vl80s-init-brakes-equipment.cpp	vl80s	восстановленная копия	Инициализация подсистемы brakes-equipment	4214	4803925ff482e4307eb78409f4c13c385728d156	vl80s/src/vl80s-init-brakes-equipment.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-couplings.cpp	vl80s-init-couplings.cpp	vl80s	восстановленная копия	Инициализация подсистемы couplings	1094	6bffce82e76bc5ad6456715444977cadbf44b08b	vl80s/src/vl80s-init-couplings.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-pneumo-supply.cpp	vl80s-init-pneumo-supply.cpp	vl80s	восстановленная копия	Инициализация подсистемы pneumo-supply	4638	aaa29833fa197732a043244ae053b5019c47d978	vl80s/src/vl80s-init-pneumo-supply.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-power-circuit.cpp	vl80s-init-power-circuit.cpp	vl80s	восстановленная копия	Инициализация подсистемы power-circuit	928	7e82b62ee88573e1c0967331428376ca754e1bb6	vl80s/src/vl80s-init-power-circuit.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-power-control-circuit.cpp	vl80s-init-power-control-circuit.cpp	vl80s	восстановленная копия	Инициализация подсистемы power-control-circuit	2538	f10bdfafa539d8069685565f8f0a9e088d803251	vl80s/src/vl80s-init-power-control-circuit.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-rheostatic-brake.cpp	vl80s-init-rheostatic-brake.cpp	vl80s	восстановленная копия	Инициализация подсистемы rheostatic-brake	908	1f63ce2792994184674a9d740a768320d869c540	vl80s/src/vl80s-init-rheostatic-brake.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-safety-devices.cpp	vl80s-init-safety-devices.cpp	vl80s	восстановленная копия	Инициализация подсистемы safety-devices	924	d83bcb63f82479f529e643f34eacd2484943f859	vl80s/src/vl80s-init-safety-devices.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-sme.cpp	vl80s-init-sme.cpp	vl80s	восстановленная копия	Инициализация подсистемы sme	729	2bc1414652c1b4201052c634151e07b91d3bddf0	vl80s/src/vl80s-init-sme.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-thermal.cpp	vl80s-init-thermal.cpp	vl80s	восстановленная копия	Инициализация подсистемы thermal	1024	63a2d3b7709ad0c75770d384fd6b48448b03d643	vl80s/src/vl80s-init-thermal.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-init-traction.cpp	vl80s-init-traction.cpp	vl80s	восстановленная копия	Инициализация подсистемы traction	1740	c43c7a385434ef837082a8e4cf9e5a2b52dc4ff9	vl80s/src/vl80s-init-traction.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-nb418k6-output.cpp	vl80s-nb418k6-output.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-nb418k6-output	3034	def7eb01e500039d704faf194811888b9d84def7	vl80s/src/vl80s-nb418k6-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-nb418k6-thermal-output.cpp	vl80s-nb418k6-thermal-output.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-nb418k6-thermal-output	5594	298f3c8b7f42e0c2979c09bc1845770d2a7b535e	vl80s/src/vl80s-nb418k6-thermal-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-oil-pump-protection-output.cpp	vl80s-oil-pump-protection-output.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-oil-pump-protection-output	3595	69fd00e96bfaf1d50c866873e2ed310380f0a464	vl80s/src/vl80s-oil-pump-protection-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-output.cpp	vl80s-output.cpp	vl80s	восстановленная копия	Формирование общих нормализованных выходов	7571	e61ed7fe231567e06176b7fd2340603a277c5c19	vl80s/src/vl80s-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-protection-output.cpp	vl80s-protection-output.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-protection-output	2795	3296c3624012c6ece4db6971f74c7ee3f4c3d775	vl80s/src/vl80s-protection-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-rheostatic-brake-output.cpp	vl80s-rheostatic-brake-output.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-rheostatic-brake-output	6658	87ef40ba03c501844cea990b7a276ee6d75f655b	vl80s/src/vl80s-rheostatic-brake-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-safety-output.cpp	vl80s-safety-output.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-safety-output	2172	6b4bfca9366850f2f613b02ac2ea41c2355b94d6	vl80s/src/vl80s-safety-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-signals.cpp	vl80s-signals.cpp	vl80s	восстановленная копия	Сигналы графической модели	8792	234ca26a281874683335f37d98f8ecb85e187d7f	vl80s/src/vl80s-signals.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-sounds.cpp	vl80s-sounds.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-sounds	8033	55e84725b6a148b0c2290b3fbd51ac10ceae33b6	vl80s/src/vl80s-sounds.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-aux-machines.cpp	vl80s-step-aux-machines.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы aux-machines	10489	a621a33566acb4247d664adf8c82386c3e29c8f5	vl80s/src/vl80s-step-aux-machines.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-aux-sme.cpp	vl80s-step-aux-sme.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы aux-sme	4172	ce5a220fe023769700be3110d00bc05c7afee722	vl80s/src/vl80s-step-aux-sme.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-brake-sme.cpp	vl80s-step-brake-sme.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы brake-sme	6744	de303ad3f668435d5f47fa164a7dd24babfaaf39	vl80s/src/vl80s-step-brake-sme.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-brakes-control.cpp	vl80s-step-brakes-control.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы brakes-control	6553	ddcdf1749c15ac0c1a4b8864936fcd545a1e8cd6	vl80s/src/vl80s-step-brakes-control.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-brakes-equipment.cpp	vl80s-step-brakes-equipment.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы brakes-equipment	3852	68f523094d0e572afc1b772d73c814ff29ec9928	vl80s/src/vl80s-step-brakes-equipment.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-controls.cpp	vl80s-step-controls.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы controls	15982	945880fbf28aa571a86ddfed622aca0fa1709d0b		NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-couplings.cpp	vl80s-step-couplings.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы couplings	1985	34db8546e63785095ed7a43bb311096b8c67713f	vl80s/src/vl80s-step-couplings.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-fault-model.cpp	vl80s-step-fault-model.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы fault-model	5022	fcaccd51f9e9125dfeb04e65f29dcb0bc2f9763e	vl80s/src/vl80s-step-fault-model.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-pneumo-supply.cpp	vl80s-step-pneumo-supply.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы pneumo-supply	6517	86cdbb1319e76dd789e067c51ea121d703d62190	vl80s/src/vl80s-step-pneumo-supply.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-power-circuit.cpp	vl80s-step-power-circuit.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы power-circuit	1026	6a64ca5e9bfebdfa2cab25739383069f20fe2d2b	vl80s/src/vl80s-step-power-circuit.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-power-control-circuit.cpp	vl80s-step-power-control-circuit.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы power-control-circuit	8932	b95708cddaad1c7de51bef3dc5b8f1aaa9a40fa0	vl80s/src/vl80s-step-power-control-circuit.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-rheostatic-brake.cpp	vl80s-step-rheostatic-brake.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы rheostatic-brake	17051	d5a3ae61aac50c0e49ae7db55480ce8fcbe6dd80	vl80s/src/vl80s-step-rheostatic-brake.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-safety-devices.cpp	vl80s-step-safety-devices.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы safety-devices	1244	19283df3bd90c54ab4c3163e611e21fa5fee2360	vl80s/src/vl80s-step-safety-devices.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-sme.cpp	vl80s-step-sme.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы sme	2439	b300932c0620641a9ca27ceffaa06149db9bb5a4	vl80s/src/vl80s-step-sme.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-thermal.cpp	vl80s-step-thermal.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы thermal	9495	7f8dc14f6f13cb217bf1a7c09b5f0e5297964fc2	vl80s/src/vl80s-step-thermal.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-traction-sme.cpp	vl80s-step-traction-sme.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы traction-sme	3280	a2db5939c7cfe5e7c85d6fbb8953cd5f69fb4e2e	vl80s/src/vl80s-step-traction-sme.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-step-traction.cpp	vl80s-step-traction.cpp	vl80s	восстановленная копия	Циклический расчёт подсистемы traction	13176	208a1d5e3b4e99761aaa9e8aff38271819bdd31b	vl80s/src/vl80s-step-traction.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-thermal-output.cpp	vl80s-thermal-output.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-thermal-output	8704	0b399b37711f3459a0d2cf401368c8af4b75f60e	vl80s/src/vl80s-thermal-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-traction-output.cpp	vl80s-traction-output.cpp	vl80s	восстановленная копия	Выходные параметры тяги	3203	020a5b4035bba477dba556eb3d85321a4b681b39	vl80s/src/vl80s-traction-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-transformer-cooling-output.cpp	vl80s-transformer-cooling-output.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-transformer-cooling-output	2812	7a6d082221869953f6bf64a402f7ce305be38464	vl80s/src/vl80s-transformer-cooling-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s-transformer-output.cpp	vl80s-transformer-output.cpp	vl80s	восстановленная копия	Реализация C++ vl80s-transformer-output	8906	e0331f35d205436024f94fd5723e9e33ec4a42bd	vl80s/src/vl80s-transformer-output.cpp	NAME_CLASSIFIED
+recovered/R5/project/vl80s/src/vl80s.cpp	vl80s.cpp	vl80s	восстановленная копия	Модель электровоза ВЛ80С	4845	4fed4d084b29454682a8e56152344b1c1a185501	vl80s/src/vl80s.cpp	NAME_CLASSIFIED
+recovered/R5/RESEARCH_BACKLOG.md	RESEARCH_BACKLOG.md	recovered	исторический	Материал RESEARCH_BACKLOG	4168	d43abd868ca2a757912025bb400ca96cd0c0dd6f		NAME_CLASSIFIED
+recovered/R5/STATUS.md	STATUS.md	recovered	исторический	Зафиксированный статус этапа	620	849667c9245e33bf0efd30cf53a60f3a52f27c5c		NAME_CLASSIFIED
+recovered/RRS_VL80S_R3_REPORT.md	RRS_VL80S_R3_REPORT.md	recovered	исторический	Материал RRS_VL80S_R3_REPORT	17998	5e882d677570dd099d7077b90a2709878b56576f	recovered/R5/history/R4/history/R3/RRS_VL80S_R3_REPORT.md	NAME_CLASSIFIED
+recovered/RRS_VL80S_R4_REPORT.md	RRS_VL80S_R4_REPORT.md	recovered	исторический	Материал RRS_VL80S_R4_REPORT	18300	8783a762c6d35369b6531b307f5fda070459f381	recovered/R5/history/R4/RRS_VL80S_R4_REPORT.md	NAME_CLASSIFIED
+recovered/RRS_VL80S_R5_REPORT.md	RRS_VL80S_R5_REPORT.md	recovered	исторический	Материал RRS_VL80S_R5_REPORT	12760	890f5490c0185e500a40bece13a430b327f6900e		NAME_CLASSIFIED
+scripts/install.sh	install.sh	scripts	рабочий	Материал install	130	fe22bd9df7e7bd03bc225e800e2bafb40567bcc9		NAME_CLASSIFIED
+tests/CMakeLists.txt	CMakeLists.txt	tests	тестовый	Правила сборки CMake	4756	08906a27c969ac901ae1aecf157281069b1475cd		NAME_CLASSIFIED
+tests/native_behavior.cpp	native_behavior.cpp	tests	тестовый	Тест поведения производственных фрагментов	6493	ceee7d51e52d9dcc4ae36aace29bf1f9dbf61e3e		NAME_CLASSIFIED
+tests/prepare_native_fragments.py	prepare_native_fragments.py	tests	тестовый	Извлечение производственных фрагментов для тестов	2222	3a3a335a367e131b6fe15937bbefc3de842d4f2a		NAME_CLASSIFIED
+tests/qt_wire_behavior.cpp	qt_wire_behavior.cpp	tests	тестовый	Тест сетевого формата Qt	6950	72d228c78b8cc2ce5c7587a671cc0fad323f0fd7		NAME_CLASSIFIED
+tests/README.md	README.md	tests	тестовый	Документация каталога	9283	c7fc4e4e9d590c72d42dba670248b419266d4c91		NAME_CLASSIFIED
+tests/run_checks.py	run_checks.py	tests	тестовый	Запуск ограниченных проверок	5555	3d3fb91dce365262e47fe33e835812adb57a3736		NAME_CLASSIFIED
+tests/source_contract.py	source_contract.py	tests	тестовый	Анализ контрактов исходников	5564	1646fa1a4d2458e6b5cce08980bcd0dc93c89efb		NAME_CLASSIFIED
+tests/test_project_contracts.py	test_project_contracts.py	tests	тестовый	Проверки контрактов проекта	6784	bbfaabe0cf7b620d427269eb1b1b4573aba6e541		NAME_CLASSIFIED
+tools/rrs-vl80-tcp-probe/CMakeLists.txt	CMakeLists.txt	tools	рабочий	Правила сборки CMake	115	b2693d86336109da46d6fb7221db6a3d5987f6b2		NAME_CLASSIFIED
+tools/rrs-vl80-tcp-probe/feedback.h	feedback.h	tools	рабочий	Разбор обратной связи TCP	790	d3b8a10d0b6720830676a89b9cb1a3e25b0eed9c		NAME_CLASSIFIED
+tools/rrs-vl80-tcp-probe/main.cpp	main.cpp	tools	рабочий	Точка входа программы	6517	06c3ccaae8d1d8b465a463b1c9668ef428caf155		NAME_CLASSIFIED
+tools/rrs-vl80-tcp-probe/README.md	README.md	tools	рабочий	Документация каталога	731	467ca6828dd5810412ee359e2cae620b063e7b6a		NAME_CLASSIFIED
+tools/rrs-wire-reference/.gitkeep	.gitkeep	tools	рабочий	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		NAME_CLASSIFIED
+tools/rrs-wire-reference/golden_vectors.json	golden_vectors.json	tools	рабочий	Эталонные сетевые пакеты	1530	a3e383080597405a516e12478ce24764ed30e478		NAME_CLASSIFIED
+tools/rrs-wire-reference/README.md	README.md	tools	рабочий	Документация каталога	8588	ef99d2731a09259323e36b8c6a59bf1557e3d872		NAME_CLASSIFIED
+tools/rrs-wire-reference/rrs_uncompressed_codec.py	rrs_uncompressed_codec.py	tools	рабочий	Эталонный несжатый кодек RRS	8858	c5a451c94741386d5c7dfb69d0430b9153084e5d		NAME_CLASSIFIED
+tools/rrs-wire-reference/tests/.gitkeep	.gitkeep	tools	рабочий	Маркер каталога	0	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	tools/rrs-wire-reference/.gitkeep	NAME_CLASSIFIED
+tools/rrs-wire-reference/tests/test_codec.py	test_codec.py	tools	рабочий	Тесты кодека	12882	845f34c8bada1e466a747b343034009e3c054d7f		NAME_CLASSIFIED
+VALIDATION_CORE/INDEX.md	INDEX.md	VALIDATION_CORE	рабочий	Навигация по документации	531	8fcf28bbb1938b75c5f3a3b6081197b0c5dbdecd		NAME_CLASSIFIED
+vl80-equipment/CMakeLists.txt	CMakeLists.txt	vl80-equipment	рабочий	Правила сборки CMake	245	9c8092db4d87d17b8b2572c14778a4fa88c26f94		NAME_CLASSIFIED
+vl80-equipment/include/compressor.h	compressor.h	vl80-equipment	рабочий	Заголовочный файл compressor	2255	7e4be3f83d76321b4f39ca693aca86d6d86cbddc		NAME_CLASSIFIED
+vl80-equipment/include/dc-motor.h	dc-motor.h	vl80-equipment	рабочий	Двигатель постоянного тока	15234	30ec334950a8bd0b2092d980b279785c946c6a74		NAME_CLASSIFIED
+vl80-equipment/include/electric-module.h	electric-module.h	vl80-equipment	рабочий	Заголовочный файл electric-module	3026	593a857ea1edfc60bc011f8ef914cc838908a21d		NAME_CLASSIFIED
+vl80-equipment/include/km-84.h	km-84.h	vl80-equipment	рабочий	Контроллер машиниста КМ-84	9740	e808cf5ed81b546f690c73f04827d3ed60167372		NAME_CLASSIFIED
+vl80-equipment/include/legacy-key-device.h	legacy-key-device.h	vl80-equipment	рабочий	Заголовочный файл legacy-key-device	1019	e6917f5497de4a91b32dd98cc7f631a3fb7af2db		NAME_CLASSIFIED
+vl80-equipment/include/mode-switch.h	mode-switch.h	vl80-equipment	рабочий	Заголовочный файл mode-switch	1376	b4b3c8f12843574e14e9e7cd36cb86480e971057		NAME_CLASSIFIED
+vl80-equipment/include/panel-1.h	panel-1.h	vl80-equipment	рабочий	Релейная панель 1	3831	416f765e9bdc3a8c8173b5e33a15ec6039cddfde		NAME_CLASSIFIED
+vl80-equipment/include/panel-2.h	panel-2.h	vl80-equipment	рабочий	Релейная панель 2	993	0d265b811caf599a7befea6774698d8835046717		NAME_CLASSIFIED
+vl80-equipment/include/panel-3.h	panel-3.h	vl80-equipment	рабочий	Релейная панель 3	993	9c933ac041968114a205c156badad313e773726c		NAME_CLASSIFIED
+vl80-equipment/include/panel-4.h	panel-4.h	vl80-equipment	рабочий	Релейная панель 4	993	01b6f85e0ae3604e3a929f7500e22b2223e8bc85		NAME_CLASSIFIED
+vl80-equipment/include/panel-5.h	panel-5.h	vl80-equipment	рабочий	Релейная панель 5	993	75edd4dd8175b2d0a1f6be55fa2faf060bf36d15		NAME_CLASSIFIED
+vl80-equipment/include/panel-6.h	panel-6.h	vl80-equipment	рабочий	Релейная панель 6	993	95b91955b5284ed2bab3d1e49518a4a21993d19d		NAME_CLASSIFIED
+vl80-equipment/include/panel-7.h	panel-7.h	vl80-equipment	рабочий	Релейная панель 7	993	39d2890143b2860da0ff6e2de5d9323af6ca24f6		NAME_CLASSIFIED
+vl80-equipment/include/panel-8.h	panel-8.h	vl80-equipment	рабочий	Релейная панель 8	993	ae285b33dc81fa31122b54a8e8f0bf92dfaad77b		NAME_CLASSIFIED
+vl80-equipment/include/panel-9.h	panel-9.h	vl80-equipment	рабочий	Релейная панель 9	1236	c0bd931a3476e4082d6db4ce156acfb00ecf61fb		NAME_CLASSIFIED
+vl80-equipment/include/pantograph_new.h	pantograph_new.h	vl80-equipment	рабочий	Заголовочный файл pantograph_new	5758	da6f25ee603636bb3bd1840f7c0d0d05828888a0		NAME_CLASSIFIED
+vl80-equipment/include/pneumo-electro-valve.h	pneumo-electro-valve.h	vl80-equipment	рабочий	Заголовочный файл pneumo-electro-valve	4286	43f9225ceb33edc88218c721e5d7c265da0e24c1		NAME_CLASSIFIED
+vl80-equipment/include/pneumo-shutoff-valve.h	pneumo-shutoff-valve.h	vl80-equipment	рабочий	Заголовочный файл pneumo-shutoff-valve	3665	c69bc9fd5909e8f06ef28d9bc62a4250a1e06b63		NAME_CLASSIFIED
+vl80-equipment/include/power-unit.h	power-unit.h	vl80-equipment	рабочий	Заголовочный файл power-unit	1331	29578aa710bb7633d35dbd8bc9d7fb83d6942ffd		NAME_CLASSIFIED
+vl80-equipment/include/pressure-contact-sensor.h	pressure-contact-sensor.h	vl80-equipment	рабочий	Заголовочный файл pressure-contact-sensor	1449	f029797e2a16f3c494ed077c486edd6530da55b0		NAME_CLASSIFIED
+vl80-equipment/include/selsyn.h	selsyn.h	vl80-equipment	рабочий	Заголовочный файл selsyn	842	b12158571a404b9179a3f295af2557c063053f97		NAME_CLASSIFIED
+vl80-equipment/include/shield-210.h	shield-210.h	vl80-equipment	рабочий	Щиток 210: интерфейс	3624	3a49d9827359232f60b5f7e5431167edeccafbe9		NAME_CLASSIFIED
+vl80-equipment/include/shield-215.h	shield-215.h	vl80-equipment	рабочий	Щиток 215: интерфейс	2974	06d6aa9054c12b1680b355b239be71cd5c127a5e		NAME_CLASSIFIED
+vl80-equipment/include/shield-216.h	shield-216.h	vl80-equipment	рабочий	Щиток 216: интерфейс	1597	a06630a76284180731ca73855ff9081b6665ab57		NAME_CLASSIFIED
+vl80-equipment/include/shield-223.h	shield-223.h	vl80-equipment	рабочий	Щиток 223: интерфейс	3015	cb4d7f0b1f52559616447884fe510e277a615761		NAME_CLASSIFIED
+vl80-equipment/include/shield-224.h	shield-224.h	vl80-equipment	рабочий	Щиток 224: интерфейс	3005	acb2a523040edd652af23f3024be148db15916e6		NAME_CLASSIFIED
+vl80-equipment/include/shield-225.h	shield-225.h	vl80-equipment	рабочий	Щиток 225: интерфейс	3297	ce4bba1216a5979dd006048d693eb9258f90ad89		NAME_CLASSIFIED
+vl80-equipment/include/shield-226.h	shield-226.h	vl80-equipment	рабочий	Щиток 226: интерфейс	1944	aa5a25de28a8ed4a9168e62717edf87e205e3935		NAME_CLASSIFIED
+vl80-equipment/include/shield-227.h	shield-227.h	vl80-equipment	рабочий	Щиток 227: интерфейс	2796	b41b3ff98a84f956597183c8af509753cd9da341		NAME_CLASSIFIED
+vl80-equipment/include/shield-228.h	shield-228.h	vl80-equipment	рабочий	Щиток 228: интерфейс	1477	00d843f68c0d31b5ef34ede5794dfb900c41abd3		NAME_CLASSIFIED
+vl80-equipment/include/shield-229.h	shield-229.h	vl80-equipment	рабочий	Щиток 229: интерфейс	1384	d1748d71e7c7b60c363b4974e05bec9d33a4280b		NAME_CLASSIFIED
+vl80-equipment/include/vl80-brake-interaction.h	vl80-brake-interaction.h	vl80-equipment	рабочий	Заголовочный файл vl80-brake-interaction	4796	65083d3d89e134062f0670b1a46cabe63f3fbe52		NAME_CLASSIFIED
+vl80-equipment/include/vl80-brake-resistor.h	vl80-brake-resistor.h	vl80-equipment	рабочий	Заголовочный файл vl80-brake-resistor	1498	8db88d57ef871dda3095abac9bfe43fd094db382		NAME_CLASSIFIED
+vl80-equipment/include/vl80-brake-switch.h	vl80-brake-switch.h	vl80-equipment	рабочий	Заголовочный файл vl80-brake-switch	1734	f11d235edcf942629c7750a30b2a9859b1b30fb6		NAME_CLASSIFIED
+vl80-equipment/include/vl80-burt125.h	vl80-burt125.h	vl80-equipment	рабочий	Заголовочный файл vl80-burt125	3826	993e6e330592e733882f940dba1d7d160841f12a		NAME_CLASSIFIED
+vl80-equipment/include/vl80-controls.h	vl80-controls.h	vl80-equipment	рабочий	Идентификаторы органов управления	10434	8f1cc650fcd63eacab39c899fd7065f458235220		NAME_CLASSIFIED
+vl80-equipment/include/vl80-ekg-8zh.h	vl80-ekg-8zh.h	vl80-equipment	рабочий	Заголовочный файл vl80-ekg-8zh	4454	e5c0c5be073ac951b065d573308e8b010f7b7cc7		NAME_CLASSIFIED
+vl80-equipment/include/vl80-fault-model.h	vl80-fault-model.h	vl80-equipment	рабочий	Заголовочный файл vl80-fault-model	6437	76cefeaf1ef393d0d5b79a7062a87a7c90f74396		NAME_CLASSIFIED
+vl80-equipment/include/vl80-line-contactor.h	vl80-line-contactor.h	vl80-equipment	рабочий	Заголовочный файл vl80-line-contactor	1236	a3f11f024e2e4f95c827edc75bdf87070231004d		NAME_CLASSIFIED
+vl80-equipment/include/vl80-oil-pump.h	vl80-oil-pump.h	vl80-equipment	рабочий	Заголовочный файл vl80-oil-pump	5827	06e72b964b22449d0b661ac85c5e45bc48ccd9a2		NAME_CLASSIFIED
+vl80-equipment/include/vl80-out-signals.h	vl80-out-signals.h	vl80-equipment	рабочий	Идентификаторы нормализованных выходных сигналов	34120	0dff25e2a63fb441fe9bda5b8b28c1ad0d773a42		NAME_CLASSIFIED
+vl80-equipment/include/vl80-phase-splitter.h	vl80-phase-splitter.h	vl80-equipment	рабочий	Заголовочный файл vl80-phase-splitter	1685	ac265008f8ec2514fab78794235c2050d9b47fb3		NAME_CLASSIFIED
+vl80-equipment/include/vl80-protection-unit.h	vl80-protection-unit.h	vl80-equipment	рабочий	Заголовочный файл vl80-protection-unit	2328	9e276d2ef57f6a040c61d1c80476d08ca4c7a3f1		NAME_CLASSIFIED
+vl80-equipment/include/vl80-rectifier.h	vl80-rectifier.h	vl80-equipment	рабочий	Заголовочный файл vl80-rectifier	1228	c50cbf195dc1fbf14ef11f9829024633263001f2		NAME_CLASSIFIED
+vl80-equipment/include/vl80-safety-device.h	vl80-safety-device.h	vl80-equipment	рабочий	Заголовочный файл vl80-safety-device	2428	25ea35b7383252ecd45a582d26ed82f9919453d1		NAME_CLASSIFIED
+vl80-equipment/include/vl80-sl2m.h	vl80-sl2m.h	vl80-equipment	рабочий	Заголовочный файл vl80-sl2m	1413	38544acb38d9ff6fad3565908a187d452c85293d		NAME_CLASSIFIED
+vl80-equipment/include/vl80-sme-connector.h	vl80-sme-connector.h	vl80-equipment	рабочий	Заголовочный файл vl80-sme-connector	1463	b3ef175882634eeaf2c4db0c1245a411e2b0407b		NAME_CLASSIFIED
+vl80-equipment/include/vl80-sme-signals.h	vl80-sme-signals.h	vl80-equipment	рабочий	Заголовочный файл vl80-sme-signals	2514	cf1285d6b5b491227f99436c146e8f2f34122e45		NAME_CLASSIFIED
+vl80-equipment/include/vl80-smoothing-reactor.h	vl80-smoothing-reactor.h	vl80-equipment	рабочий	Заголовочный файл vl80-smoothing-reactor	1707	657b84176d07bb3b18692edf6fe21e64c940a4ee		NAME_CLASSIFIED
+vl80-equipment/include/vl80-thermal-node.h	vl80-thermal-node.h	vl80-equipment	рабочий	Заголовочный файл vl80-thermal-node	3805	56b60ba8e555921aba51e5f87f1bacbd9bf7a21c		NAME_CLASSIFIED
+vl80-equipment/include/vl80-thermal-relay-trt.h	vl80-thermal-relay-trt.h	vl80-equipment	рабочий	Заголовочный файл vl80-thermal-relay-trt	2508	a6026001c25f4f514d6f2f6d88aa2ebafe8c172d		NAME_CLASSIFIED
+vl80-equipment/include/vl80-trac-transformer.h	vl80-trac-transformer.h	vl80-equipment	рабочий	Заголовочный файл vl80-trac-transformer	17295	f031c5dc844c6371143254cd5545824debe3b01e		NAME_CLASSIFIED
+vl80-equipment/include/vl80-transformer-cooling-control.h	vl80-transformer-cooling-control.h	vl80-equipment	рабочий	Заголовочный файл vl80-transformer-cooling-control	5080	06fff81ffb6a727d125af651a98ec4671bcc32b1		NAME_CLASSIFIED
+vl80-equipment/include/vl80-transition-reactor.h	vl80-transition-reactor.h	vl80-equipment	рабочий	Заголовочный файл vl80-transition-reactor	1776	63c0fee66f94a677972d879d4e9b5a8daf587d1e		NAME_CLASSIFIED
+vl80-equipment/include/vl80-vuv60.h	vl80-vuv60.h	vl80-equipment	рабочий	Заголовочный файл vl80-vuv60	1791	2a1b84df217c273b4cfcc3922d32626f587e471d		NAME_CLASSIFIED
+vl80-equipment/src/compressor.cpp	compressor.cpp	vl80-equipment	рабочий	Реализация C++ compressor	2078	e7fcec2b9c91e8fc57665e358369a3d5ae77b67f		NAME_CLASSIFIED
+vl80-equipment/src/dc-motor.cpp	dc-motor.cpp	vl80-equipment	рабочий	Двигатель постоянного тока	22814	07659543efe3f9a5d5d55179615189a9c12893d9		NAME_CLASSIFIED
+vl80-equipment/src/electric-module.cpp	electric-module.cpp	vl80-equipment	рабочий	Реализация C++ electric-module	2830	7f2687f28d128eb83da4959dea407501cf953a22		NAME_CLASSIFIED
+vl80-equipment/src/km-84-rrs110.cpp	km-84-rrs110.cpp	vl80-equipment	рабочий	Реализация C++ km-84-rrs110	1603	c916c10d789970500f21fc34a17213926f059973		NAME_CLASSIFIED
+vl80-equipment/src/km-84.cpp	km-84.cpp	vl80-equipment	рабочий	Контроллер машиниста КМ-84	22945	5c28e9772b4b0cd046345b9c6c540d34af35e70b		NAME_CLASSIFIED
+vl80-equipment/src/mode-switch.cpp	mode-switch.cpp	vl80-equipment	рабочий	Реализация C++ mode-switch	2043	7ff029b895e809a998e41990d1da73c7ee152526		NAME_CLASSIFIED
+vl80-equipment/src/panel-1.cpp	panel-1.cpp	vl80-equipment	рабочий	Релейная панель 1	2592	d499a91732758642e2598b35445bddcb0b488ec2		NAME_CLASSIFIED
+vl80-equipment/src/panel-2.cpp	panel-2.cpp	vl80-equipment	рабочий	Релейная панель 2	1909	21d0122c0a8d7ea0cb091166ca75ae627beb50cd		NAME_CLASSIFIED
+vl80-equipment/src/panel-3.cpp	panel-3.cpp	vl80-equipment	рабочий	Релейная панель 3	1909	ff77c4af416563d5b4495487fae399933d89a306		NAME_CLASSIFIED
+vl80-equipment/src/panel-4.cpp	panel-4.cpp	vl80-equipment	рабочий	Релейная панель 4	1941	173e9e2d51b78e791d948d25f3b58cf18cc221c6		NAME_CLASSIFIED
+vl80-equipment/src/panel-5.cpp	panel-5.cpp	vl80-equipment	рабочий	Релейная панель 5	1941	e857c0091968fd934816f1ebac638aa2cbce9af9		NAME_CLASSIFIED
+vl80-equipment/src/panel-6.cpp	panel-6.cpp	vl80-equipment	рабочий	Релейная панель 6	1941	8fbea941a09425f170700f2cac459c29d320363e		NAME_CLASSIFIED
+vl80-equipment/src/panel-7.cpp	panel-7.cpp	vl80-equipment	рабочий	Релейная панель 7	1941	6a324e527455073631763ef889b044c1d6f0058a		NAME_CLASSIFIED
+vl80-equipment/src/panel-8.cpp	panel-8.cpp	vl80-equipment	рабочий	Релейная панель 8	1941	7f96f7c50b1fcda8fe36f7122ce74a24ea95beaa		NAME_CLASSIFIED
+vl80-equipment/src/panel-9.cpp	panel-9.cpp	vl80-equipment	рабочий	Релейная панель 9	2458	26b3273fa8e02f3bdcae2c5941afadec585872e1		NAME_CLASSIFIED
+vl80-equipment/src/pantograph_new.cpp	pantograph_new.cpp	vl80-equipment	рабочий	Реализация C++ pantograph_new	7383	edb71bd526ed92eab8ed2a0cdadde76bb0f514b2		NAME_CLASSIFIED
+vl80-equipment/src/pneumo-electro-valve.cpp	pneumo-electro-valve.cpp	vl80-equipment	рабочий	Реализация C++ pneumo-electro-valve	4935	f66f0d84516457e9ad893eedca900900ed9c27b4		NAME_CLASSIFIED
+vl80-equipment/src/pneumo-shutoff-valve.cpp	pneumo-shutoff-valve.cpp	vl80-equipment	рабочий	Реализация C++ pneumo-shutoff-valve	5748	6b8c65f84d5cbe94b41cd462f8779d6f8cdb3e76		NAME_CLASSIFIED
+vl80-equipment/src/power-unit.cpp	power-unit.cpp	vl80-equipment	рабочий	Реализация C++ power-unit	2506	c0b223f18eb170dbab2bf1acabb17328dc7f74c3		NAME_CLASSIFIED
+vl80-equipment/src/pressure-contact-sensor.cpp	pressure-contact-sensor.cpp	vl80-equipment	рабочий	Реализация C++ pressure-contact-sensor	1669	4d5ddb3522892b9a6554d08ad8d8109d8b73ac3a		NAME_CLASSIFIED
+vl80-equipment/src/selsyn.cpp	selsyn.cpp	vl80-equipment	рабочий	Реализация C++ selsyn	1339	feb86936369b98678a4debb125c2e7ef26d175d2		NAME_CLASSIFIED
+vl80-equipment/src/shield-210.cpp	shield-210.cpp	vl80-equipment	рабочий	Щиток 210: реализация	4264	174e05f37436d5d89b1c3a7aead8216d612ab64b		NAME_CLASSIFIED
+vl80-equipment/src/shield-215.cpp	shield-215.cpp	vl80-equipment	рабочий	Щиток 215: реализация	3210	aac1b9fb332e71c87a1da0a8b005faa227e7b87a		NAME_CLASSIFIED
+vl80-equipment/src/shield-216.cpp	shield-216.cpp	vl80-equipment	рабочий	Щиток 216: реализация	2499	3b6fa9dad87aec13d8638af859f748e158de319a		NAME_CLASSIFIED
+vl80-equipment/src/shield-223.cpp	shield-223.cpp	vl80-equipment	рабочий	Щиток 223: реализация	7865	577e09031bfa67931ad090d1ac6d8ab1195579aa		NAME_CLASSIFIED
+vl80-equipment/src/shield-224.cpp	shield-224.cpp	vl80-equipment	рабочий	Щиток 224: реализация	8842	b7a2d76a1fccbd4dfb3a302f719291ced0d98bbe		NAME_CLASSIFIED
+vl80-equipment/src/shield-225.cpp	shield-225.cpp	vl80-equipment	рабочий	Щиток 225: реализация	3599	58e58ba82782c78abe62fa1548ed6df78b36628e		NAME_CLASSIFIED
+vl80-equipment/src/shield-226.cpp	shield-226.cpp	vl80-equipment	рабочий	Щиток 226: реализация	2442	8af055e517282195e923b7ef1704e8d604004363		NAME_CLASSIFIED
+vl80-equipment/src/shield-227.cpp	shield-227.cpp	vl80-equipment	рабочий	Щиток 227: реализация	3186	aaf1166b5df699368abad98f8e065a0d220d2e44		NAME_CLASSIFIED
+vl80-equipment/src/shield-228.cpp	shield-228.cpp	vl80-equipment	рабочий	Щиток 228: реализация	2833	407558a420dee98057a9ee92b54f0937a64219e6		NAME_CLASSIFIED
+vl80-equipment/src/shield-229.cpp	shield-229.cpp	vl80-equipment	рабочий	Щиток 229: реализация	2187	30cd26f352868420c704176eb78b6dc5258ebbf1		NAME_CLASSIFIED
+vl80-equipment/src/vl80-brake-interaction.cpp	vl80-brake-interaction.cpp	vl80-equipment	рабочий	Реализация C++ vl80-brake-interaction	5608	b561feac63f655ba37859cdacc5c0b6391bde8dc		NAME_CLASSIFIED
+vl80-equipment/src/vl80-brake-resistor.cpp	vl80-brake-resistor.cpp	vl80-equipment	рабочий	Реализация C++ vl80-brake-resistor	769	92822f66159315e654e9b74b79755c65d121eadc		NAME_CLASSIFIED
+vl80-equipment/src/vl80-brake-switch.cpp	vl80-brake-switch.cpp	vl80-equipment	рабочий	Реализация C++ vl80-brake-switch	1659	53fc66d252d655870f830378b85112f0224fe86b		NAME_CLASSIFIED
+vl80-equipment/src/vl80-burt125.cpp	vl80-burt125.cpp	vl80-equipment	рабочий	Реализация C++ vl80-burt125	8367	c85da11d5e2a7d03aac5edff7ff22626cf6c3d30		NAME_CLASSIFIED
+vl80-equipment/src/vl80-ekg-8zh.cpp	vl80-ekg-8zh.cpp	vl80-equipment	рабочий	Реализация C++ vl80-ekg-8zh	17933	60720c38a2f987e4ea5adf1be6264be4d71bd64e		NAME_CLASSIFIED
+vl80-equipment/src/vl80-fault-model.cpp	vl80-fault-model.cpp	vl80-equipment	рабочий	Реализация C++ vl80-fault-model	13913	91c3deb8eb5bbf2b450d6c5a9d3f891cebc1e23f		NAME_CLASSIFIED
+vl80-equipment/src/vl80-line-contactor.cpp	vl80-line-contactor.cpp	vl80-equipment	рабочий	Реализация C++ vl80-line-contactor	997	38fc4d46f43b3292fadcb45b5409ac7cd729f8bd		NAME_CLASSIFIED
+vl80-equipment/src/vl80-oil-pump.cpp	vl80-oil-pump.cpp	vl80-equipment	рабочий	Реализация C++ vl80-oil-pump	9865	5be513662136f27b651dad7e85e3d6a02e1da056		NAME_CLASSIFIED
+vl80-equipment/src/vl80-phase-splitter.cpp	vl80-phase-splitter.cpp	vl80-equipment	рабочий	Реализация C++ vl80-phase-splitter	2693	ee941204c2b659d5c078d872769554a4fd2dfb0a		NAME_CLASSIFIED
+vl80-equipment/src/vl80-protection-unit.cpp	vl80-protection-unit.cpp	vl80-equipment	рабочий	Реализация C++ vl80-protection-unit	1916	1cc4c4c7d8b43e73b3cec8032357a839da6d5671		NAME_CLASSIFIED
+vl80-equipment/src/vl80-rectifier.cpp	vl80-rectifier.cpp	vl80-equipment	рабочий	Реализация C++ vl80-rectifier	1029	71cb45d495e6067a2de256d3e715f0c683960ac7		NAME_CLASSIFIED
+vl80-equipment/src/vl80-safety-device.cpp	vl80-safety-device.cpp	vl80-equipment	рабочий	Реализация C++ vl80-safety-device	3325	b5a1b991b43e40afb643ba4b2587e0ce4e18321b		NAME_CLASSIFIED
+vl80-equipment/src/vl80-sl2m.cpp	vl80-sl2m.cpp	vl80-equipment	рабочий	Реализация C++ vl80-sl2m	3747	b8c61d626bcc02864840855fdc0a9a2494c55de4		NAME_CLASSIFIED
+vl80-equipment/src/vl80-sme-connector.cpp	vl80-sme-connector.cpp	vl80-equipment	рабочий	Реализация C++ vl80-sme-connector	4293	d6a7759ce958b21b0770e96dfeae631d0343c380		NAME_CLASSIFIED
+vl80-equipment/src/vl80-smoothing-reactor.cpp	vl80-smoothing-reactor.cpp	vl80-equipment	рабочий	Реализация C++ vl80-smoothing-reactor	2011	0ad86095bc4d5dc9b8f4e14727534f0b987c03b8		NAME_CLASSIFIED
+vl80-equipment/src/vl80-thermal-node.cpp	vl80-thermal-node.cpp	vl80-equipment	рабочий	Реализация C++ vl80-thermal-node	4643	4d58663638e5a937cdb5502295d9f4862bfddc8e		NAME_CLASSIFIED
+vl80-equipment/src/vl80-thermal-relay-trt.cpp	vl80-thermal-relay-trt.cpp	vl80-equipment	рабочий	Реализация C++ vl80-thermal-relay-trt	3505	ed563a55a8a3bf4029f69cf13561b000695717e6		NAME_CLASSIFIED
+vl80-equipment/src/vl80-trac-transformer.cpp	vl80-trac-transformer.cpp	vl80-equipment	рабочий	Реализация C++ vl80-trac-transformer	35802	0a92d4d845e24e65bdbf1132b51477a04e6dba4d		NAME_CLASSIFIED
+vl80-equipment/src/vl80-transformer-cooling-control.cpp	vl80-transformer-cooling-control.cpp	vl80-equipment	рабочий	Реализация C++ vl80-transformer-cooling-control	4848	b75ae8ee3dbf1e3d80ecdf47f0fd3d70b595a2dd		NAME_CLASSIFIED
+vl80-equipment/src/vl80-transition-reactor.cpp	vl80-transition-reactor.cpp	vl80-equipment	рабочий	Реализация C++ vl80-transition-reactor	1265	a7eb9218cf6f5539d997314cac000f67a9747635		NAME_CLASSIFIED
+vl80-equipment/src/vl80-vuv60.cpp	vl80-vuv60.cpp	vl80-equipment	рабочий	Реализация C++ vl80-vuv60	1431	2bbc85f425a2928f4634af58c42b1a1439a5135d		NAME_CLASSIFIED
+vl80-iocontroller/CMakeLists.txt	CMakeLists.txt	vl80-iocontroller	рабочий	Правила сборки CMake	591	ab1e75170b23bddcd9d607462c3d8bb3172395d9		NAME_CLASSIFIED
+vl80-iocontroller/include/vl80-iocontroller.h	vl80-iocontroller.h	vl80-iocontroller	рабочий	Адаптер управления Viewer	730	d606d9c80b821e9a05747d554e939ea11135768d		NAME_CLASSIFIED
+vl80-iocontroller/src/vl80-iocontroller.cpp	vl80-iocontroller.cpp	vl80-iocontroller	рабочий	Адаптер управления Viewer	1214	07e003fb60d53aaccf9b03bd3ec97a512c772a55		NAME_CLASSIFIED
+vl80s/CMakeLists.txt	CMakeLists.txt	vl80s	рабочий	Правила сборки CMake	521	17c68e04ca0ca115bc3b1fc41fb1940ad0c67ef0		NAME_CLASSIFIED
+vl80s/include/vl80s-signals.h	vl80s-signals.h	vl80s	рабочий	Сигналы графической модели	4751	28ab2f3ee5c17ff6fdd34aff5fb35f19d79d0446		NAME_CLASSIFIED
+vl80s/include/vl80s.h	vl80s.h	vl80s	рабочий	Модель электровоза ВЛ80С	28864	5fd7422661e35335f24f679fe4e4a09d4f6d266a		NAME_CLASSIFIED
+vl80s/src/vl80s-aux-output.cpp	vl80s-aux-output.cpp	vl80s	рабочий	Выходные параметры вспомогательных машин	4371	9258dad50cb96406aa778157a50a754426be99cd		NAME_CLASSIFIED
+vl80s/src/vl80s-brake-interaction-output.cpp	vl80s-brake-interaction-output.cpp	vl80s	рабочий	Реализация C++ vl80s-brake-interaction-output	4316	ac051e217a6cab6232eeeb7afba1251974674d6b		NAME_CLASSIFIED
+vl80s/src/vl80s-debug.cpp	vl80s-debug.cpp	vl80s	рабочий	Реализация C++ vl80s-debug	6391	b0d41676ece25ce76fba6b72041622761e78fb6d		NAME_CLASSIFIED
+vl80s/src/vl80s-ekg-commutation-output.cpp	vl80s-ekg-commutation-output.cpp	vl80s	рабочий	Реализация C++ vl80s-ekg-commutation-output	4146	d84e5c5c3a6d04c3b7922ba292858210d1c947e6		NAME_CLASSIFIED
+vl80s/src/vl80s-fault-output.cpp	vl80s-fault-output.cpp	vl80s	рабочий	Реализация C++ vl80s-fault-output	2596	06c6709b3ca2237f163e293516fde548f503aae1		NAME_CLASSIFIED
+vl80s/src/vl80s-init-aux-machines.cpp	vl80s-init-aux-machines.cpp	vl80s	рабочий	Инициализация подсистемы aux-machines	1056	46b2fd646a7dc36d7fc04d9815278b984c14e707		NAME_CLASSIFIED
+vl80s/src/vl80s-init-brake-devices.cpp	vl80s-init-brake-devices.cpp	vl80s	рабочий	Инициализация подсистемы brake-devices	3017	ecb3a6fd0eea3b432f64d8df582a47752292478d		NAME_CLASSIFIED
+vl80s/src/vl80s-init-brake-interaction.cpp	vl80s-init-brake-interaction.cpp	vl80s	рабочий	Инициализация подсистемы brake-interaction	358	2c6b977a26230ac333c7f5dec3905c7a0a78564f		NAME_CLASSIFIED
+vl80s/src/vl80s-init-brakes-control.cpp	vl80s-init-brakes-control.cpp	vl80s	рабочий	Инициализация подсистемы brakes-control	4613	55e3fb736918ae4fd7ddde9b0091775f21c49e44		NAME_CLASSIFIED
+vl80s/src/vl80s-init-brakes-equipment.cpp	vl80s-init-brakes-equipment.cpp	vl80s	рабочий	Инициализация подсистемы brakes-equipment	4214	4803925ff482e4307eb78409f4c13c385728d156		NAME_CLASSIFIED
+vl80s/src/vl80s-init-couplings.cpp	vl80s-init-couplings.cpp	vl80s	рабочий	Инициализация подсистемы couplings	1094	6bffce82e76bc5ad6456715444977cadbf44b08b		NAME_CLASSIFIED
+vl80s/src/vl80s-init-pneumo-supply.cpp	vl80s-init-pneumo-supply.cpp	vl80s	рабочий	Инициализация подсистемы pneumo-supply	4638	aaa29833fa197732a043244ae053b5019c47d978		NAME_CLASSIFIED
+vl80s/src/vl80s-init-power-circuit.cpp	vl80s-init-power-circuit.cpp	vl80s	рабочий	Инициализация подсистемы power-circuit	928	7e82b62ee88573e1c0967331428376ca754e1bb6		NAME_CLASSIFIED
+vl80s/src/vl80s-init-power-control-circuit.cpp	vl80s-init-power-control-circuit.cpp	vl80s	рабочий	Инициализация подсистемы power-control-circuit	2538	f10bdfafa539d8069685565f8f0a9e088d803251		NAME_CLASSIFIED
+vl80s/src/vl80s-init-rheostatic-brake.cpp	vl80s-init-rheostatic-brake.cpp	vl80s	рабочий	Инициализация подсистемы rheostatic-brake	908	1f63ce2792994184674a9d740a768320d869c540		NAME_CLASSIFIED
+vl80s/src/vl80s-init-safety-devices.cpp	vl80s-init-safety-devices.cpp	vl80s	рабочий	Инициализация подсистемы safety-devices	924	d83bcb63f82479f529e643f34eacd2484943f859		NAME_CLASSIFIED
+vl80s/src/vl80s-init-sme.cpp	vl80s-init-sme.cpp	vl80s	рабочий	Инициализация подсистемы sme	729	2bc1414652c1b4201052c634151e07b91d3bddf0		NAME_CLASSIFIED
+vl80s/src/vl80s-init-thermal.cpp	vl80s-init-thermal.cpp	vl80s	рабочий	Инициализация подсистемы thermal	1024	63a2d3b7709ad0c75770d384fd6b48448b03d643		NAME_CLASSIFIED
+vl80s/src/vl80s-init-traction.cpp	vl80s-init-traction.cpp	vl80s	рабочий	Инициализация подсистемы traction	1740	c43c7a385434ef837082a8e4cf9e5a2b52dc4ff9		NAME_CLASSIFIED
+vl80s/src/vl80s-nb418k6-output.cpp	vl80s-nb418k6-output.cpp	vl80s	рабочий	Реализация C++ vl80s-nb418k6-output	3034	def7eb01e500039d704faf194811888b9d84def7		NAME_CLASSIFIED
+vl80s/src/vl80s-nb418k6-thermal-output.cpp	vl80s-nb418k6-thermal-output.cpp	vl80s	рабочий	Реализация C++ vl80s-nb418k6-thermal-output	5594	298f3c8b7f42e0c2979c09bc1845770d2a7b535e		NAME_CLASSIFIED
+vl80s/src/vl80s-oil-pump-protection-output.cpp	vl80s-oil-pump-protection-output.cpp	vl80s	рабочий	Реализация C++ vl80s-oil-pump-protection-output	3595	69fd00e96bfaf1d50c866873e2ed310380f0a464		NAME_CLASSIFIED
+vl80s/src/vl80s-output.cpp	vl80s-output.cpp	vl80s	рабочий	Формирование общих нормализованных выходов	7571	e61ed7fe231567e06176b7fd2340603a277c5c19		NAME_CLASSIFIED
+vl80s/src/vl80s-protection-output.cpp	vl80s-protection-output.cpp	vl80s	рабочий	Реализация C++ vl80s-protection-output	2795	3296c3624012c6ece4db6971f74c7ee3f4c3d775		NAME_CLASSIFIED
+vl80s/src/vl80s-rheostatic-brake-output.cpp	vl80s-rheostatic-brake-output.cpp	vl80s	рабочий	Реализация C++ vl80s-rheostatic-brake-output	6658	87ef40ba03c501844cea990b7a276ee6d75f655b		NAME_CLASSIFIED
+vl80s/src/vl80s-safety-output.cpp	vl80s-safety-output.cpp	vl80s	рабочий	Реализация C++ vl80s-safety-output	2172	6b4bfca9366850f2f613b02ac2ea41c2355b94d6		NAME_CLASSIFIED
+vl80s/src/vl80s-signals.cpp	vl80s-signals.cpp	vl80s	рабочий	Сигналы графической модели	8792	234ca26a281874683335f37d98f8ecb85e187d7f		NAME_CLASSIFIED
+vl80s/src/vl80s-sounds.cpp	vl80s-sounds.cpp	vl80s	рабочий	Реализация C++ vl80s-sounds	8033	55e84725b6a148b0c2290b3fbd51ac10ceae33b6		NAME_CLASSIFIED
+vl80s/src/vl80s-step-aux-machines.cpp	vl80s-step-aux-machines.cpp	vl80s	рабочий	Циклический расчёт подсистемы aux-machines	10489	a621a33566acb4247d664adf8c82386c3e29c8f5		NAME_CLASSIFIED
+vl80s/src/vl80s-step-aux-sme.cpp	vl80s-step-aux-sme.cpp	vl80s	рабочий	Циклический расчёт подсистемы aux-sme	4172	ce5a220fe023769700be3110d00bc05c7afee722		NAME_CLASSIFIED
+vl80s/src/vl80s-step-brake-sme.cpp	vl80s-step-brake-sme.cpp	vl80s	рабочий	Циклический расчёт подсистемы brake-sme	6744	de303ad3f668435d5f47fa164a7dd24babfaaf39		NAME_CLASSIFIED
+vl80s/src/vl80s-step-brakes-control.cpp	vl80s-step-brakes-control.cpp	vl80s	рабочий	Циклический расчёт подсистемы brakes-control	6553	ddcdf1749c15ac0c1a4b8864936fcd545a1e8cd6		NAME_CLASSIFIED
+vl80s/src/vl80s-step-brakes-equipment.cpp	vl80s-step-brakes-equipment.cpp	vl80s	рабочий	Циклический расчёт подсистемы brakes-equipment	3852	68f523094d0e572afc1b772d73c814ff29ec9928		NAME_CLASSIFIED
+vl80s/src/vl80s-step-controls.cpp	vl80s-step-controls.cpp	vl80s	рабочий	Циклический расчёт подсистемы controls	16268	04c2513aef12b97da22bd1e05ed8fd9efd397b34		NAME_CLASSIFIED
+vl80s/src/vl80s-step-couplings.cpp	vl80s-step-couplings.cpp	vl80s	рабочий	Циклический расчёт подсистемы couplings	1985	34db8546e63785095ed7a43bb311096b8c67713f		NAME_CLASSIFIED
+vl80s/src/vl80s-step-fault-model.cpp	vl80s-step-fault-model.cpp	vl80s	рабочий	Циклический расчёт подсистемы fault-model	5022	fcaccd51f9e9125dfeb04e65f29dcb0bc2f9763e		NAME_CLASSIFIED
+vl80s/src/vl80s-step-pneumo-supply.cpp	vl80s-step-pneumo-supply.cpp	vl80s	рабочий	Циклический расчёт подсистемы pneumo-supply	6517	86cdbb1319e76dd789e067c51ea121d703d62190		NAME_CLASSIFIED
+vl80s/src/vl80s-step-power-circuit.cpp	vl80s-step-power-circuit.cpp	vl80s	рабочий	Циклический расчёт подсистемы power-circuit	1026	6a64ca5e9bfebdfa2cab25739383069f20fe2d2b		NAME_CLASSIFIED
+vl80s/src/vl80s-step-power-control-circuit.cpp	vl80s-step-power-control-circuit.cpp	vl80s	рабочий	Циклический расчёт подсистемы power-control-circuit	8932	b95708cddaad1c7de51bef3dc5b8f1aaa9a40fa0		NAME_CLASSIFIED
+vl80s/src/vl80s-step-rheostatic-brake.cpp	vl80s-step-rheostatic-brake.cpp	vl80s	рабочий	Циклический расчёт подсистемы rheostatic-brake	17051	d5a3ae61aac50c0e49ae7db55480ce8fcbe6dd80		NAME_CLASSIFIED
+vl80s/src/vl80s-step-safety-devices.cpp	vl80s-step-safety-devices.cpp	vl80s	рабочий	Циклический расчёт подсистемы safety-devices	1244	19283df3bd90c54ab4c3163e611e21fa5fee2360		NAME_CLASSIFIED
+vl80s/src/vl80s-step-sme.cpp	vl80s-step-sme.cpp	vl80s	рабочий	Циклический расчёт подсистемы sme	2439	b300932c0620641a9ca27ceffaa06149db9bb5a4		NAME_CLASSIFIED
+vl80s/src/vl80s-step-thermal.cpp	vl80s-step-thermal.cpp	vl80s	рабочий	Циклический расчёт подсистемы thermal	9495	7f8dc14f6f13cb217bf1a7c09b5f0e5297964fc2		NAME_CLASSIFIED
+vl80s/src/vl80s-step-traction-sme.cpp	vl80s-step-traction-sme.cpp	vl80s	рабочий	Циклический расчёт подсистемы traction-sme	3280	a2db5939c7cfe5e7c85d6fbb8953cd5f69fb4e2e		NAME_CLASSIFIED
+vl80s/src/vl80s-step-traction.cpp	vl80s-step-traction.cpp	vl80s	рабочий	Циклический расчёт подсистемы traction	13176	208a1d5e3b4e99761aaa9e8aff38271819bdd31b		NAME_CLASSIFIED
+vl80s/src/vl80s-thermal-output.cpp	vl80s-thermal-output.cpp	vl80s	рабочий	Реализация C++ vl80s-thermal-output	8704	0b399b37711f3459a0d2cf401368c8af4b75f60e		NAME_CLASSIFIED
+vl80s/src/vl80s-traction-output.cpp	vl80s-traction-output.cpp	vl80s	рабочий	Выходные параметры тяги	3203	020a5b4035bba477dba556eb3d85321a4b681b39		NAME_CLASSIFIED
+vl80s/src/vl80s-transformer-cooling-output.cpp	vl80s-transformer-cooling-output.cpp	vl80s	рабочий	Реализация C++ vl80s-transformer-cooling-output	2812	7a6d082221869953f6bf64a402f7ce305be38464		NAME_CLASSIFIED
+vl80s/src/vl80s-transformer-output.cpp	vl80s-transformer-output.cpp	vl80s	рабочий	Реализация C++ vl80s-transformer-output	8906	e0331f35d205436024f94fd5723e9e33ec4a42bd		NAME_CLASSIFIED
+vl80s/src/vl80s.cpp	vl80s.cpp	vl80s	рабочий	Модель электровоза ВЛ80С	4845	4fed4d084b29454682a8e56152344b1c1a185501		NAME_CLASSIFIED
