@@ -397,6 +397,7 @@ private:
     // Предыдущий снимок кабины для диагностики KLUB-U (-1: ещё не опрошена).
     // Не используется в цепях управления и безопасности.
     int safety_cab_last_flags = -1;
+    int safety_output_last_flags = -1; // Диагностика выходов, не управление.
 
     // Experimental KLUB hardware; classic safety remains authoritative.
     KLUB *klub_BEL = nullptr;
