@@ -1,0 +1,17 @@
+{
+  "stage": "R4 Project tests",
+  "created_utc": "2026-10-11T22:18:31.622882+00:00",
+  "baseline": "RRS_VL80S_R3_TCP_CODEC.zip",
+  "baseline_sha256": "2f30080de5808d3d4caff592b9d2632a2a0a74320af2e53a6698ab7191b29d67",
+  "project_files": 252,
+  "project_python_tests_passed": 15,
+  "codec_python_tests_passed": 37,
+  "native_cpp_assertions_passed": 665,
+  "td_combinations": 256,
+  "status": "PARTIAL_PASS",
+  "cmake": "NOT RUN",
+  "ctest": "NOT RUN",
+  "qt_producer": "NOT RUN",
+  "full_project_build": "NOT RUN",
+  "dependencies_installed": false
+}
