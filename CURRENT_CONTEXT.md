@@ -19,3 +19,5 @@ KLUB-05.6d3: session counter increments on observed local pair activation, echoe
 KLUB-05.6d4a: preserve local RT demand without rear pair; request pneumatic substitution before brake interaction evaluation at PT or higher when pair permission absent; include RT permission in final substitution calculation. Follower command-loss latch and explicit release remain OPEN; startup ACK timing may cause substitution, runtime not tested.
 
 KLUB-05.6d4b: latch lost follower demand at PT or higher on invalid command; retain pneumatic substitution independently of electrical demand, clear only on valid zero command. No automatic release on missing frames. Runtime validation, reconnect identity and local takeover policy remain OPEN.
+
+KLUB-05.6d4c1: clear electrical substitution request on valid zero command before early return to traction, preserving pneumatic recovery latch and emergency logic. Static source review only; startup ACK timing, actual pressure recovery and regression tests remain OPEN.

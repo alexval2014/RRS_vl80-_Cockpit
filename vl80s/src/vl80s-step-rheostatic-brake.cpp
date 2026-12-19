@@ -130,6 +130,12 @@ bool VL80s::stepRheostaticBrake(const double &t,
 
     brake_interaction->setBrakePipePressure(brakepipe->getPressure());
     brake_interaction->setBrakeCylinderPressure(bc_line->getInputPressure());
+    // Clear the electrical request on explicit release even if the power
+    // circuit has already returned to traction. The pneumatic latch owns
+    // recovery and still checks pressure and emergency conditions.
+    if (brake_cmd_valid && brake_cmd_position == BRAKE_POS_0 &&
+        !brake_rt_lost_demand)
+        pneumatic_substitution_request = false;
     if (brake_rt_lost_demand)
         pneumatic_substitution_request = true;
     brake_interaction->setRheostaticRequested(brake_requested || brake_rt_lost_demand);
