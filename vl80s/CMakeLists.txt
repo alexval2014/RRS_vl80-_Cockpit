@@ -10,4 +10,5 @@ install(TARGETS vl80s LIBRARY DESTINATION modules/vl80 RUNTIME DESTINATION modul
 
 if(VL80_ENABLE_KLUB)
   target_link_libraries(vl80s PRIVATE vl80-klub-core)
+  target_compile_definitions(vl80s PRIVATE VL80_ENABLE_KLUB=1)
 endif()

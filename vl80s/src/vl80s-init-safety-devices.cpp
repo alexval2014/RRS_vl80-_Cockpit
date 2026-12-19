@@ -10,6 +10,11 @@
 
 #include <QDir>
 
+#ifdef VL80_ENABLE_KLUB
+#include <klub.h>
+#include <speedmap.h>
+#endif
+
 void VL80s::initSafetyDevices(const QString &modules_dir,
                               const QString &custom_cfg_dir)
 {
@@ -32,4 +37,18 @@ void VL80s::initSafetyDevices(const QString &modules_dir,
         modules_dir + QDir::separator() + "epk150");
 
     epk->read_config("epk150");
+
+#ifdef VL80_ENABLE_KLUB
+    // One section, one cab. Both topology receivers use the same end.
+    klub_speedmap = new SpeedMap();
+    klub_speedmap->setDirection(1);
+    addRailwayConnector(klub_speedmap, length / 2.0);
+
+    klub_BEL = new KLUB(this);
+    klub_BEL->setTrainLength(length);
+    klub_BEL->setSpeedMapModule(klub_speedmap);
+    klub_BEL->setCoilALSNModule(coil_ALSN);
+    klub_BEL->setMaxVelocity(110.0); // provisional VL80S default, config follows
+    // No step or EPK/traction authority until subsequent integration.
+#endif
 }

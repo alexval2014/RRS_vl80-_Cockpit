@@ -39,6 +39,8 @@
 class VL80SafetyDevice;
 class VL80SL2M;
 class CoilALSN;
+class KLUB;
+class SpeedMap;
 class DecoderALSN;
 class AutoTrainStop;
 
@@ -388,6 +390,9 @@ private:
 
     /// Приёмная катушка АЛСН у кабины секции
     CoilALSN *coil_ALSN = nullptr;
+    // Experimental KLUB hardware; classic safety remains authoritative.
+    KLUB *klub_BEL = nullptr;
+    SpeedMap *klub_speedmap = nullptr;
 
     /// Дешифратор АЛСН
     DecoderALSN *alsn_decoder = nullptr;
