@@ -1,0 +1,2 @@
+PASS: 665 C++ assertions; 256 TD combinations; native preflight for both profiles
+LIMIT: extracted production fragments with test doubles; full Vehicle NOT RUN

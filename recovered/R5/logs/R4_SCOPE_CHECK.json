@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "baseline_sha256": "2f30080de5808d3d4caff592b9d2632a2a0a74320af2e53a6698ab7191b29d67",
+  "baseline_files": 244,
+  "project_files": 252,
+  "unchanged": 243,
+  "changed": [
+    "tools/rrs-wire-reference/rrs_uncompressed_codec.py"
+  ],
+  "added": [
+    "tests/CMakeLists.txt",
+    "tests/README.md",
+    "tests/native_behavior.cpp",
+    "tests/prepare_native_fragments.py",
+    "tests/qt_wire_behavior.cpp",
+    "tests/run_checks.py",
+    "tests/source_contract.py",
+    "tests/test_project_contracts.py"
+  ],
+  "deleted": [],
+  "codec_ast_unchanged": true,
+  "root_cmake_unchanged": true
+}

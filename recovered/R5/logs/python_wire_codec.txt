@@ -1,0 +1,42 @@
+test_compression_argument_is_boolean (test_codec.EncoderValidationTests.test_compression_argument_is_boolean) ... ok
+test_input_types_are_not_silently_coerced (test_codec.EncoderValidationTests.test_input_types_are_not_silently_coerced) ... ok
+test_invalid_cab (test_codec.EncoderValidationTests.test_invalid_cab) ... ok
+test_invalid_command_value (test_codec.EncoderValidationTests.test_invalid_command_value) ... ok
+test_invalid_control_id (test_codec.EncoderValidationTests.test_invalid_control_id) ... ok
+test_invalid_priority (test_codec.EncoderValidationTests.test_invalid_priority) ... ok
+test_invalid_stype (test_codec.EncoderValidationTests.test_invalid_stype) ... ok
+test_invalid_vehicle_for_all_encoders (test_codec.EncoderValidationTests.test_invalid_vehicle_for_all_encoders) ... ok
+test_all_eight_literal_vectors (test_codec.GoldenTests.test_all_eight_literal_vectors) ... ok
+test_bytearray_input (test_codec.GoldenTests.test_bytearray_input) ... ok
+test_command_field_offsets_and_widths (test_codec.GoldenTests.test_command_field_offsets_and_widths) ... ok
+test_feedback_1400_signal_size (test_codec.GoldenTests.test_feedback_1400_signal_size) ... ok
+test_finite_float32_extrema (test_codec.GoldenTests.test_finite_float32_extrema) ... ok
+test_float32_rounding_precedes_double_encoding (test_codec.GoldenTests.test_float32_rounding_precedes_double_encoding) ... ok
+test_generic_empty_qbytearray_is_valid (test_codec.GoldenTests.test_generic_empty_qbytearray_is_valid) ... ok
+test_integer_boundaries_and_all_priority_values (test_codec.GoldenTests.test_integer_boundaries_and_all_priority_values) ... ok
+test_maximum_signal_count (test_codec.GoldenTests.test_maximum_signal_count) ... ok
+test_negative_zero_sign_is_preserved (test_codec.GoldenTests.test_negative_zero_sign_is_preserved) ... ok
+test_self_test_runs (test_codec.GoldenTests.test_self_test_runs) ... ok
+test_signal_double_is_narrowed_like_qt_float_destination (test_codec.GoldenTests.test_signal_double_is_narrowed_like_qt_float_destination) ... ok
+test_underflow_rounds_to_zero (test_codec.GoldenTests.test_underflow_rounds_to_zero) ... ok
+test_compressed_packet_is_explicitly_unsupported (test_codec.MalformedFrameTests.test_compressed_packet_is_explicitly_unsupported) ... ok
+test_concatenated_frames_are_not_one_frame (test_codec.MalformedFrameTests.test_concatenated_frames_are_not_one_frame) ... ok
+test_every_truncated_prefix (test_codec.MalformedFrameTests.test_every_truncated_prefix) ... ok
+test_feedback_vehicle_mismatch_and_negative_vehicle (test_codec.MalformedFrameTests.test_feedback_vehicle_mismatch_and_negative_vehicle) ... ok
+test_inner_length_mismatch_in_both_directions (test_codec.MalformedFrameTests.test_inner_length_mismatch_in_both_directions) ... ok
+test_invalid_compression_flags (test_codec.MalformedFrameTests.test_invalid_compression_flags) ... ok
+test_invalid_counts_before_allocation (test_codec.MalformedFrameTests.test_invalid_counts_before_allocation) ... ok
+test_nonfinite_and_float32_overflow_signals (test_codec.MalformedFrameTests.test_nonfinite_and_float32_overflow_signals) ... ok
+test_null_and_extended_qbytearray_lengths (test_codec.MalformedFrameTests.test_null_and_extended_qbytearray_lengths) ... ok
+test_old_float32_feedback_is_rejected (test_codec.MalformedFrameTests.test_old_float32_feedback_is_rejected) ... ok
+test_oversized_frame_and_payload (test_codec.MalformedFrameTests.test_oversized_frame_and_payload) ... ok
+test_short_signal_header (test_codec.MalformedFrameTests.test_short_signal_header) ... ok
+test_signal_payload_trailing_or_missing_bytes (test_codec.MalformedFrameTests.test_signal_payload_trailing_or_missing_bytes) ... ok
+test_total_size_mismatch (test_codec.MalformedFrameTests.test_total_size_mismatch) ... ok
+test_trailing_data_with_correct_outer_length (test_codec.MalformedFrameTests.test_trailing_data_with_correct_outer_length) ... ok
+test_wrong_feedback_type (test_codec.MalformedFrameTests.test_wrong_feedback_type) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.050s
+
+OK

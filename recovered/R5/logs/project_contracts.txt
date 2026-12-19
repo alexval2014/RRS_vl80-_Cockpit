@@ -1,0 +1,31 @@
+test_187_missing_from_inactive_profile_is_rejected (test_project_contracts.ProjectContractTests.test_187_missing_from_inactive_profile_is_rejected) ... ok
+test_both_referenced_profiles_have_two_slots_and_complete_cab_map (test_project_contracts.ProjectContractTests.test_both_referenced_profiles_have_two_slots_and_complete_cab_map) ... ok
+test_cab_zero_and_required_control_187 (test_project_contracts.ProjectContractTests.test_cab_zero_and_required_control_187) ... ok
+test_cmake_test_input_paths_exist (test_project_contracts.ProjectContractTests.test_cmake_test_input_paths_exist) ... ok
+test_comments_do_not_count_as_executable_td_writes (test_project_contracts.ProjectContractTests.test_comments_do_not_count_as_executable_td_writes) ... ok
+test_common_value_cannot_replace_cab_value1 (test_project_contracts.ProjectContractTests.test_common_value_cannot_replace_cab_value1) ... ok
+test_duplicate_control_id_is_rejected (test_project_contracts.ProjectContractTests.test_duplicate_control_id_is_rejected) ... ok
+test_invalid_selector_parameters_are_rejected (test_project_contracts.ProjectContractTests.test_invalid_selector_parameters_are_rejected) ... ok
+test_nonfinite_profile_value_is_rejected (test_project_contracts.ProjectContractTests.test_nonfinite_profile_value_is_rejected) ... ok
+test_root_local_cmake_subdirectories_exist (test_project_contracts.ProjectContractTests.test_root_local_cmake_subdirectories_exist) ... ok
+test_selector_configuration_matches_between_profiles (test_project_contracts.ProjectContractTests.test_selector_configuration_matches_between_profiles) ... ok
+test_single_td_writer_in_production_tree (test_project_contracts.ProjectContractTests.test_single_td_writer_in_production_tree) ... ERROR
+test_wrong_cab_count_is_rejected (test_project_contracts.ProjectContractTests.test_wrong_cab_count_is_rejected) ... ok
+
+======================================================================
+ERROR: test_single_td_writer_in_production_tree (test_project_contracts.ProjectContractTests.test_single_td_writer_in_production_tree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b257d0a640ca/r4_work/RRS_VL80S_R4_PROJECT_TESTS/project/tests/test_project_contracts.py", line 88, in test_single_td_writer_in_production_tree
+    source = code_only(path.read_text(encoding="utf-8"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b257d0a640ca/r4_work/RRS_VL80S_R4_PROJECT_TESTS/project/tests/source_contract.py", line 26, in code_only
+    require('R"' not in text, "Raw string requires a parser update")
+  File "/workspace/scratch/b257d0a640ca/r4_work/RRS_VL80S_R4_PROJECT_TESTS/project/tests/source_contract.py", line 21, in require
+    raise ValueError(message)
+ValueError: Raw string requires a parser update
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.071s
+
+FAILED (errors=1)
