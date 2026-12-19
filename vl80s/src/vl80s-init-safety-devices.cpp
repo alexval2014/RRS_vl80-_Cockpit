@@ -12,6 +12,7 @@
 
 #ifdef VL80_ENABLE_KLUB
 #include <klub.h>
+#include <filesystem.h>
 #include <speedmap.h>
 #endif
 
@@ -49,6 +50,14 @@ void VL80s::initSafetyDevices(const QString &modules_dir,
     klub_BEL->setSpeedMapModule(klub_speedmap);
     klub_BEL->setCoilALSNModule(coil_ALSN);
     klub_BEL->setMaxVelocity(110.0); // provisional VL80S default, config follows
-    // No step or EPK/traction authority until subsequent integration.
+    // Same station-map format and route-relative path as upstream EP1m.
+    FileSystem &fs = FileSystem::getInstance();
+    QString path = fs.getRouteRootDir().c_str();
+    path += QDir::separator() + route_dir;
+    path += QDir::separator() + QString("topology");
+    path += QDir::separator() + QString("stations.conf");
+    klub_BEL->loadStationsMap(path);
+
+    // Shadow calculation only; no EPK/traction authority yet.
 #endif
 }
