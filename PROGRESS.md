@@ -43,3 +43,7 @@ KLUB-05.6b: traction LK interlock uses valid SME ENABLE; local source additional
 ## KLUB-05.6c partial
 
 KLUB-05.6c partial: RT source selects only a unique connected neighbor; two connected neighbors inhibit local RT command instead of guessing physical pairing. Feedback consumption limited to selected neighbor, but sender handshake and physical pair identity remain OPEN. Single section retains local command. Full build/runtime deferred.
+
+## KLUB-05.6c/d
+
+KLUB-05.6c/d: rear-to-rear simulator pairing convention implemented via exchanged port flag; commands accepted only on paired rear connector; ACK and feedback only toward accepted source. ACK is not actual brake confirmation or freshness guarantee. Physical convention, stale feedback on reconnect, RT local EPK gate, build/runtime remain OPEN.

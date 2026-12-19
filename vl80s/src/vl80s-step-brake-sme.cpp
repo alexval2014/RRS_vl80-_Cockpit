@@ -19,12 +19,12 @@ void VL80s::updateBrakeSME()
     const auto route = vl80_sme::commandRoute(km->isReversHandle(),
         *sme_fwd, *sme_bwd, SME_BRAKE_CMD_TTL, SOURCE_TTL);
     const bool local_master = route == vl80_sme::Route::Local;
-    // Without a verified physical pair ID, only a unique connected neighbor
-    // is eligible. Never guess which of two neighbors belongs to the pair.
-    VL80SME *pair = nullptr;
-    if (local_master && sme_fwd->isConnected() != sme_bwd->isConnected())
-        pair = sme_fwd->isConnected() ? sme_fwd : sme_bwd;
-    const bool ambiguous_pair = local_master && sme_fwd->isConnected() && sme_bwd->isConnected();
+    // Rear-to-rear is the proposed simulator pairing convention.
+    // Do not infer a pair from the number of connected neighbors.
+    VL80SME *pair = sme_bwd->isConnected() &&
+        sme_bwd->getSignal(SME_RT_PAIR_PORT) == 1.0 ? sme_bwd : nullptr;
+    const bool ambiguous_pair = local_master && !pair &&
+        (sme_fwd->isConnected() || sme_bwd->isConnected());
 
     // Обратная связь ведомой секции приходит с задержкой в один шаг СМЕ.
     brake_remote_force_n = 0.0;
@@ -33,7 +33,8 @@ void VL80s::updateBrakeSME()
 
     for (VL80SME *src : {sme_fwd, sme_bwd})
     {
-        if (src != pair || !src->isConnected())
+        if (!local_master || src != pair || !src->isConnected() ||
+            src->getSignal(SME_RT_PAIR_ACK) != 1.0)
             continue;
 
         brake_remote_force_n +=
@@ -102,7 +103,7 @@ void VL80s::updateBrakeSME()
                        route == vl80_sme::Route::Backward ? sme_bwd : nullptr;
         const double ttl = src ? src->getSignal(SME_BRAKE_CMD_TTL) : 0.0;
 
-        if (src != nullptr)
+        if (src != nullptr && src == pair)
         {
             brake_cmd_valid = true;
             brake_cmd_ttl =
@@ -215,10 +216,12 @@ void VL80s::updateBrakeSME()
             vl80_sme::clearCommand(*dst, SME_BRAKE_CMD_TTL, SME_BRAKE_LOW_SPEED_SHUNT);
         }
 
-        // Обратная связь каждой секции для БУРТ ведущей.
+        // Feedback only toward the accepted source. ACK is not proof of braking.
+        const bool feedback = brake_cmd_valid && brake_pair_role == 2 && dst == pair;
+        dst->setSignal(SME_RT_PAIR_ACK, feedback ? 1.0 : 0.0);
         dst->setSignal(
             SME_BRAKE_FEEDBACK_FORCE_N,
-            calculateSectionRheostaticBrakeForceN());
+            feedback ? calculateSectionRheostaticBrakeForceN() : 0.0);
 
         double local_max_ia = 0.0;
         for (auto *motor : traction_motor)
@@ -232,10 +235,10 @@ void VL80s::updateBrakeSME()
 
         dst->setSignal(
             SME_BRAKE_FEEDBACK_MAX_IA,
-            local_max_ia);
+            feedback ? local_max_ia : 0.0);
 
         dst->setSignal(
             SME_BRAKE_FEEDBACK_PROTECTION_TRIP,
-            rt_protection_trip ? 1.0 : 0.0);
+            feedback && rt_protection_trip ? 1.0 : 0.0);
     }
 }
