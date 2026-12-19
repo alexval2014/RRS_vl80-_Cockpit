@@ -2,12 +2,15 @@
 #include "km-84.h"
 #include "vl80-sme-connector.h"
 #include "vl80-sme-signals.h"
+#include "vl80-sme-transport.h"
 
 void VL80s::updateTractionSME()
 {
     constexpr double SOURCE_TTL = 4.0;
 
-    const bool local_master = km->isReversHandle();
+    const auto route = vl80_sme::commandRoute(km->isReversHandle(),
+        *sme_fwd, *sme_bwd, SME_TRACTION_CMD_TTL, SOURCE_TTL);
+    const bool local_master = route == vl80_sme::Route::Local;
 
     if (local_master)
     {
@@ -32,24 +35,9 @@ void VL80s::updateTractionSME()
     }
     else
     {
-        const double ttl_fwd =
-            sme_fwd->getSignal(SME_TRACTION_CMD_TTL);
-        const double ttl_bwd =
-            sme_bwd->getSignal(SME_TRACTION_CMD_TTL);
-
-        VL80SME *src = nullptr;
-        double ttl = 0.0;
-
-        if ((ttl_fwd >= ttl_bwd) && (ttl_fwd > 0.5))
-        {
-            src = sme_fwd;
-            ttl = ttl_fwd;
-        }
-        else if (ttl_bwd > 0.5)
-        {
-            src = sme_bwd;
-            ttl = ttl_bwd;
-        }
+        VL80SME *src = route == vl80_sme::Route::Forward ? sme_fwd :
+                       route == vl80_sme::Route::Backward ? sme_bwd : nullptr;
+        const double ttl = src ? src->getSignal(SME_TRACTION_CMD_TTL) : 0.0;
 
         if (src != nullptr)
         {
@@ -80,10 +68,14 @@ void VL80s::updateTractionSME()
         }
     }
 
-    // TTL packet can propagate in either physical direction.
-    // Looped stale packets decay and disappear after <= 4 hops.
+    // Пакет идёт от источника, но не отражается обратно.
     for (VL80SME *dst : {sme_fwd, sme_bwd})
     {
+        if (!vl80_sme::sendTo(route, dst == sme_fwd, traction_cmd_ttl))
+        {
+            vl80_sme::clearCommand(*dst, SME_TRACTION_CMD_TTL, SME_TRACTION_GV_RETURN);
+            continue;
+        }
         dst->setSignal(SME_TRACTION_CMD_TTL,
                        traction_cmd_ttl);
         dst->setSignal(SME_TRACTION_MAIN_POS,

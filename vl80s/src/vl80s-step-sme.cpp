@@ -1,5 +1,6 @@
 #include    <vl80s.h>
 #include    <vl80-sme-signals.h>
+#include    <vl80-sme-transport.h>
 #include    <automatic-train-stop.h>
 #include    <QDebug>
 
@@ -14,8 +15,8 @@ void VL80s::observeSafetyCab()
     const bool key_present = epk->isKey();
     const bool key_on = epk->isKeyOn();
     // Сравнение совпадает с текущей блокировкой КМ-84.
-    const bool inhibit_fwd = sme_fwd->getSignal(SME_NO_REVERS_HANDLE) == 1.0;
-    const bool inhibit_bwd = sme_bwd->getSignal(SME_NO_REVERS_HANDLE) == 1.0;
+    const bool inhibit_fwd = vl80_sme::connectedSignal(*sme_fwd, SME_NO_REVERS_HANDLE) == 1.0;
+    const bool inhibit_bwd = vl80_sme::connectedSignal(*sme_bwd, SME_NO_REVERS_HANDLE) == 1.0;
     const bool connected_fwd = sme_fwd->isConnected();
     const bool connected_bwd = sme_bwd->isConnected();
 
@@ -51,8 +52,8 @@ void VL80s::stepSME(double t, double dt)
         observeSafetyCab();
 
     // Опрос количества секций в СМЕ
-    sme_fwd->setSignal(SME_NUM_SECTIONS, sme_bwd->getSignal(SME_NUM_SECTIONS) + 1.0);
-    sme_bwd->setSignal(SME_NUM_SECTIONS, sme_fwd->getSignal(SME_NUM_SECTIONS) + 1.0);
+    sme_fwd->setSignal(SME_NUM_SECTIONS, vl80_sme::connectedSignal(*sme_bwd, SME_NUM_SECTIONS) + 1.0);
+    sme_bwd->setSignal(SME_NUM_SECTIONS, vl80_sme::connectedSignal(*sme_fwd, SME_NUM_SECTIONS) + 1.0);
 
     if (km->isReversHandle())
     {
@@ -63,8 +64,8 @@ void VL80s::stepSME(double t, double dt)
     else
     {
         // Пропускаем дальше запрет на включение реверсивки в других кабинах
-        sme_fwd->setSignal(SME_NO_REVERS_HANDLE, sme_bwd->getSignal(SME_NO_REVERS_HANDLE));
-        sme_bwd->setSignal(SME_NO_REVERS_HANDLE, sme_fwd->getSignal(SME_NO_REVERS_HANDLE));
+        sme_fwd->setSignal(SME_NO_REVERS_HANDLE, vl80_sme::connectedSignal(*sme_bwd, SME_NO_REVERS_HANDLE));
+        sme_bwd->setSignal(SME_NO_REVERS_HANDLE, vl80_sme::connectedSignal(*sme_fwd, SME_NO_REVERS_HANDLE));
     }
 
     // TODO // Добавить в движке возможность вставить / снять рукоятку УБТ

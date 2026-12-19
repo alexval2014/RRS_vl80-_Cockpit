@@ -116,3 +116,7 @@ CMake регистрирует четыре имени:
 
 Серверная инверсия `compression_allowed`, зафиксированная в R3, здесь не исправлена.
 Qt-тест также не подтверждает правильность этого серверного условия.
+
+## KLUB-05.5 — тест транспорта СМЕ
+
+`vl80_sme_transport_behavior` (CTest) — изолированный C++17 тест общих производственных функций заголовка vl80-sme-transport.h. Без SDK/Qt: `g++ -std=c++17 -Wall -Wextra -Werror -pedantic tests/sme_transport_behavior.cpp -Ivl80-equipment/include -o /tmp/sme_transport && /tmp/sme_transport` из корня проекта. Фактически 563 проверок PASS в Linux; Windows и реальный планировщик Vehicle/Joint не проверены. См. docs/KLUB_05_5_SME_TRANSPORT_RU.md.

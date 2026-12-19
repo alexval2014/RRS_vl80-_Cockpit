@@ -2,6 +2,7 @@
 #include    "joint-vl80-sme.h"
 
 #include    "vl80-sme-signals.h"
+#include    "vl80-sme-transport.h"
 #include    <core/get_module.h>
 
 //------------------------------------------------------------------------------
@@ -29,20 +30,22 @@ void JointVL80sme::step(double t, double dt)
     Q_UNUSED(t)
     Q_UNUSED(dt)
 
-    // Управление соединением СМЕ, если не более 4 секций
+    const bool count_allowed = vl80_sme::sectionCountAllowed(
+        devices[FWD]->getOutputSignal(SME_NUM_SECTIONS),
+        devices[BWD]->getOutputSignal(SME_NUM_SECTIONS));
+
+    // Управление соединением СМЕ, если не более 4 секций.
     if (((devices[FWD]->getOutputSignal(SME_OUTPUT_REF_STATE) == 1.0) ||
         (devices[BWD]->getOutputSignal(SME_OUTPUT_REF_STATE) == 1.0)) &&
-        ((devices[FWD]->getOutputSignal(SME_NUM_SECTIONS) +
-        (devices[BWD]->getOutputSignal(SME_NUM_SECTIONS))) <= 4.0))
+        count_allowed)
     {
         is_connected = true;
     }
 
-    // Управление разъединением СМЕ, либо обнаружение уже 4 секций
+    // Размыкаем связь также при обнаружении превышения общего лимита.
     if ((devices[FWD]->getOutputSignal(SME_OUTPUT_REF_STATE) == -1.0) ||
         (devices[BWD]->getOutputSignal(SME_OUTPUT_REF_STATE) == -1.0) ||
-        (devices[FWD]->getOutputSignal(SME_NUM_SECTIONS) >= 4.0) ||
-        (devices[BWD]->getOutputSignal(SME_NUM_SECTIONS) >= 4.0))
+        !count_allowed)
     {
         is_connected = false;
     }
@@ -52,11 +55,8 @@ void JointVL80sme::step(double t, double dt)
         devices[FWD]->setInputSignal(SME_INPUT_IS_CONNECTED, 1.0);
         devices[BWD]->setInputSignal(SME_INPUT_IS_CONNECTED, 1.0);
 
-        /*for (size_t i = SME_NUM_SECTIONS; i < NUM_VL80_SME_SIGNALS; ++i)
-        {
-            devices[FWD]->setInputSignal(i, devices[BWD]->getOutputSignal(i));
-            devices[BWD]->setInputSignal(i, devices[FWD]->getOutputSignal(i));
-        }*/
+        // Только поля с одинаковыми индексами на обеих сторонах.
+        vl80_sme::exchangeSymmetric(*devices[FWD], *devices[BWD]);
 
         // Цепи управления токоприемниками
         devices[FWD]->setInputSignal(SME_E15_IN, devices[BWD]->getOutputSignal(SME_E15_OUT));
@@ -89,11 +89,7 @@ void JointVL80sme::step(double t, double dt)
         devices[BWD]->setInputSignal(SME_INPUT_IS_CONNECTED, 0.0);
 
         // Несоединённые контакты СМЕ
-        for (size_t i = SME_NUM_SECTIONS; i < NUM_VL80_SME_SIGNALS; ++i)
-        {
-            devices[FWD]->setInputSignal(i, 0.0);
-            devices[BWD]->setInputSignal(i, 0.0);
-        }
+        vl80_sme::clearDisconnected(*devices[FWD], *devices[BWD]);
     }
 }
 

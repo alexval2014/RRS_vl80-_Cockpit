@@ -31,3 +31,7 @@ Base: 634450687bc4e5eed616514b4cc79ec06def753b. In stepSME, requested KLUB-U onl
 ## KLUB-05.4 — STATIC AUDIT / DIAGNOSTIC
 
 Base b13071407f86a846772e8dd239e1650bde087094. Confirmed critical missing transport in joint-vl80-sme connected branch; normalized traction/aux/brake/feedback and reverser inhibit/count are not copied. Follower local EPK key gate exists in traction and RT. Raw KLUB EPK/traction outputs are not equivalent, power-loss coil state may be stale; missing speedmap sentinel 300/300. Added requested KLUB-U read-only output diagnostics after EPK step. See docs/KLUB_05_4_SME_EPK_AUDIT_RU.md for source evidence and NOT_RUN matrix. Classic authority unchanged, build/runtime deferred. Next KLUB-05.5: explicit SME transport.
+
+## KLUB-05.5 — SME TRANSPORT / ISOLATED TEST PASS
+
+Base ac06eed9fa32c8424d5764e6defcdba9a5f44851. Restored 28 symmetric fields, existing pantograph cross mapping unchanged; connection count/limit, disconnected input clear, command source route/TTL and no echo, observed conflict -> invalid. RT feedback remains separate; RT TTL one hop, pair selection open. C++17 isolated production-header test 563 checks PASS. See docs/KLUB_05_5_SME_TRANSPORT_RU.md. Full RRS build and runtime DEFERRED; joint scheduling and transient conflict/reconnect need actual verification. Classic local EPK/LK and KLUB shadow authority unchanged. Next KLUB-05.6.

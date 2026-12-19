@@ -4,6 +4,7 @@
 #include "vl80-line-contactor.h"
 #include "vl80-sme-connector.h"
 #include "vl80-sme-signals.h"
+#include "vl80-sme-transport.h"
 #include "vl80-vuv60.h"
 
 #include <vl80-controls.h>
@@ -15,8 +16,9 @@ void VL80s::updateBrakeSME()
 {
     constexpr double SOURCE_TTL = 1.0;
 
-    const bool local_master =
-        km->isReversHandle();
+    const auto route = vl80_sme::commandRoute(km->isReversHandle(),
+        *sme_fwd, *sme_bwd, SME_BRAKE_CMD_TTL, SOURCE_TTL);
+    const bool local_master = route == vl80_sme::Route::Local;
 
     // Обратная связь ведомой секции приходит с задержкой в один шаг СМЕ.
     brake_remote_force_n = 0.0;
@@ -90,28 +92,9 @@ void VL80s::updateBrakeSME()
     }
     else
     {
-        const double ttl_fwd =
-            sme_fwd->getSignal(
-                SME_BRAKE_CMD_TTL);
-
-        const double ttl_bwd =
-            sme_bwd->getSignal(
-                SME_BRAKE_CMD_TTL);
-
-        VL80SME *src = nullptr;
-        double ttl = 0.0;
-
-        if ((ttl_fwd >= ttl_bwd) &&
-            (ttl_fwd > 0.5))
-        {
-            src = sme_fwd;
-            ttl = ttl_fwd;
-        }
-        else if (ttl_bwd > 0.5)
-        {
-            src = sme_bwd;
-            ttl = ttl_bwd;
-        }
+        VL80SME *src = route == vl80_sme::Route::Forward ? sme_fwd :
+                       route == vl80_sme::Route::Backward ? sme_bwd : nullptr;
+        const double ttl = src ? src->getSignal(SME_BRAKE_CMD_TTL) : 0.0;
 
         if (src != nullptr)
         {
@@ -183,41 +166,48 @@ void VL80s::updateBrakeSME()
     // SOURCE_TTL=1 даёт команду только одной соседней секции.
     for (VL80SME *dst : {sme_fwd, sme_bwd})
     {
-        dst->setSignal(
-            SME_BRAKE_CMD_TTL,
-            brake_cmd_ttl);
+        if (vl80_sme::sendTo(route, dst == sme_fwd, brake_cmd_ttl))
+        {
+            dst->setSignal(
+                SME_BRAKE_CMD_TTL,
+                brake_cmd_ttl);
 
-        dst->setSignal(
-            SME_BRAKE_POSITION,
-            static_cast<double>(
-                brake_cmd_position));
+            dst->setSignal(
+                SME_BRAKE_POSITION,
+                static_cast<double>(
+                    brake_cmd_position));
 
-        dst->setSignal(
-            SME_BRAKE_T_LEVEL,
-            brake_cmd_t_level);
+            dst->setSignal(
+                SME_BRAKE_T_LEVEL,
+                brake_cmd_t_level);
 
-        dst->setSignal(
-            SME_BRAKE_FORCE_SELECTOR,
-            static_cast<double>(
-                brake_cmd_force_selector));
+            dst->setSignal(
+                SME_BRAKE_FORCE_SELECTOR,
+                static_cast<double>(
+                    brake_cmd_force_selector));
 
-        dst->setSignal(
-            SME_BRAKE_FIELD_CURRENT,
-            brake_cmd_field_current);
+            dst->setSignal(
+                SME_BRAKE_FIELD_CURRENT,
+                brake_cmd_field_current);
 
-        dst->setSignal(
-            SME_BRAKE_VUV_CONTROL,
-            brake_cmd_vuv_control);
+            dst->setSignal(
+                SME_BRAKE_VUV_CONTROL,
+                brake_cmd_vuv_control);
 
-        dst->setSignal(
-            SME_BRAKE_EXCITATION_CONTACTORS,
-            brake_cmd_excitation_contactors
-            ? 1.0 : 0.0);
+            dst->setSignal(
+                SME_BRAKE_EXCITATION_CONTACTORS,
+                brake_cmd_excitation_contactors
+                ? 1.0 : 0.0);
 
-        dst->setSignal(
-            SME_BRAKE_LOW_SPEED_SHUNT,
-            brake_cmd_low_speed_shunt
-            ? 1.0 : 0.0);
+            dst->setSignal(
+                SME_BRAKE_LOW_SPEED_SHUNT,
+                brake_cmd_low_speed_shunt
+                ? 1.0 : 0.0);
+        }
+        else
+        {
+            vl80_sme::clearCommand(*dst, SME_BRAKE_CMD_TTL, SME_BRAKE_LOW_SPEED_SHUNT);
+        }
 
         // Обратная связь каждой секции для БУРТ ведущей.
         dst->setSignal(

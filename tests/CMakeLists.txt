@@ -12,6 +12,18 @@ endif()
 get_filename_component(_project_root "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
 set(_generated_dir "${CMAKE_CURRENT_BINARY_DIR}/generated")
 
+# Изолированный тест производственного транспорта СМЕ (без SDK RRS).
+add_executable(vl80_sme_transport_behavior sme_transport_behavior.cpp)
+target_include_directories(vl80_sme_transport_behavior PRIVATE "${_project_root}/vl80-equipment/include")
+target_compile_features(vl80_sme_transport_behavior PRIVATE cxx_std_17)
+set_target_properties(vl80_sme_transport_behavior PROPERTIES AUTOMOC OFF)
+if(MSVC)
+  target_compile_options(vl80_sme_transport_behavior PRIVATE /utf-8)
+endif()
+add_test(NAME vl80_sme_transport_behavior COMMAND vl80_sme_transport_behavior)
+set_tests_properties(vl80_sme_transport_behavior PROPERTIES TIMEOUT 15)
+
+
 # Отсутствующая зависимость не превращает проверку в фиктивный PASS:
 # CTest показывает такую запись как Disabled / Not Run.
 function(vl80_unavailable name reason)
