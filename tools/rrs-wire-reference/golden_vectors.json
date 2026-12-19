@@ -1,0 +1,14 @@
+{
+  "provenance": "Hand-derived from pinned RRS field order and documented QDataStream defaults; NOT captured from Qt or a running RRS.",
+  "rrs_commit": "12bcc7490eab0010a8eb8355dcb4a839cf3b167b",
+  "vectors": [
+    {"name": "get_uncompressed", "operation": "get", "args": [7, false], "size": 15, "hex": "0000000f2800000000050000000700"},
+    {"name": "get_compression_allowed", "operation": "get", "args": [7, true], "size": 15, "hex": "0000000f2800000000050000000701"},
+    {"name": "control_integer", "operation": "control", "args": [7, 0, 129, 3.0, 1], "size": 29, "hex": "0000001d1e000000001300000007000000000081400800000000000001"},
+    {"name": "control_187_float32_rounding", "operation": "control", "args": [7, 1, 187, 0.1, 1], "size": 29, "hex": "0000001d1e0000000013000000070000000100bb3fb99999a000000001"},
+    {"name": "control_negative_zero", "operation": "control", "args": [7, 0, 187, -0.0, 1], "size": 29, "hex": "0000001d1e0000000013000000070000000000bb800000000000000001"},
+    {"name": "set_full_priority", "operation": "priority", "args": [7, 2], "size": 15, "hex": "0000000f2a00000000050000000702"},
+    {"name": "feedback_three_values", "operation": "feedback", "vehicle": 7, "values": [1.0, 2.0, 3.5], "size": 42, "hex": "0000002a29000000002000000007000000033ff00000000000004000000000000000400c000000000000"},
+    {"name": "feedback_float32_rounding", "operation": "feedback", "vehicle": 7, "values": [0.10000000149011612], "size": 26, "hex": "0000001a29000000001000000007000000013fb99999a0000000"}
+  ]
+}
