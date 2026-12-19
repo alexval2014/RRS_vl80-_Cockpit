@@ -96,3 +96,5 @@ DOC-01b2d: GV ProtectiveDevice integration, LK permission, effective reactor XML
 DOC-01b3a: control supply and inter-apparatus wire map, 11 zero placeholders, K_rect XML not read by Shield_210::load_config. Next DOC-01b3b: shields 215/216/223/224 and KM. No code change.
 
 DOC-01b3b1: shields 215/216/223/224 source wire tables and keyboard behavior. Next DOC-01b3b2: KM-84 implementation and configuration. Runtime OPEN; documentation only.
+
+DOC-01b3b2: KM84 all 23 contact rows, 19 output equations, interlocks and absolute brake axis documented. Static gaps recorded; no code changes. Next DOC-01b3c: shields 225–229 and panels.
