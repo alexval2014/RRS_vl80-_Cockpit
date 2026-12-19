@@ -394,6 +394,10 @@ private:
     enum class SafetyEquipment { Classic, KlubU };
     SafetyEquipment safety_equipment = SafetyEquipment::Classic;
 
+    // Предыдущий снимок кабины для диагностики KLUB-U (-1: ещё не опрошена).
+    // Не используется в цепях управления и безопасности.
+    int safety_cab_last_flags = -1;
+
     // Experimental KLUB hardware; classic safety remains authoritative.
     KLUB *klub_BEL = nullptr;
     SpeedMap *klub_speedmap = nullptr;
@@ -700,6 +704,9 @@ private:
 
     /// Моделирование сигналов системы многих единиц (СМЕ)
     void stepSME(double t, double dt);
+
+    // Снимок перед публикацией команд СМЕ (только диагностика).
+    void observeSafetyCab();
 
     /// Моделирование сцепных устройств
     void stepCouplings(double t, double dt);

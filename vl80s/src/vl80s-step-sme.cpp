@@ -1,11 +1,55 @@
 #include    <vl80s.h>
 #include    <vl80-sme-signals.h>
+#include    <automatic-train-stop.h>
+#include    <QDebug>
+
+// Снимок фактических устройств, а не названия XML или команд клиента.
+// Сигнал запрета СМЕ может распространяться через несколько секций;
+// он не идентифицирует уникального владельца кабины.
+void VL80s::observeSafetyCab()
+{
+    const bool revers = km->isReversHandle();
+    const bool lock_handle = brake_lock->isLockHandle();
+    const bool lock_on = brake_lock->isStateOn();
+    const bool key_present = epk->isKey();
+    const bool key_on = epk->isKeyOn();
+    // Сравнение совпадает с текущей блокировкой КМ-84.
+    const bool inhibit_fwd = sme_fwd->getSignal(SME_NO_REVERS_HANDLE) == 1.0;
+    const bool inhibit_bwd = sme_bwd->getSignal(SME_NO_REVERS_HANDLE) == 1.0;
+    const bool connected_fwd = sme_fwd->isConnected();
+    const bool connected_bwd = sme_bwd->isConnected();
+
+    const int flags = (revers ? 1 : 0) | (lock_handle ? 2 : 0) |
+        (lock_on ? 4 : 0) | (key_present ? 8 : 0) | (key_on ? 16 : 0) |
+        (inhibit_fwd ? 32 : 0) | (inhibit_bwd ? 64 : 0) |
+        (connected_fwd ? 128 : 0) | (connected_bwd ? 256 : 0);
+    if (flags == safety_cab_last_flags)
+        return;
+    safety_cab_last_flags = flags;
+
+    const bool remote_inhibit = inhibit_fwd || inhibit_bwd;
+    // Ключ ЭПК и УБТ — независимые блокировки, не признаки владельца.
+    const char *role = revers ? (remote_inhibit ? "CONFLICT" : "LOCAL_CANDIDATE")
+                              : (remote_inhibit ? "REMOTE_INHIBIT" : "NO_LOCAL_OWNER");
+    qInfo() << "VL80 KLUB cab diagnostic (pre-SME):" << static_cast<const void *>(this) << role
+            << "revers=" << revers << "UBT_handle=" << lock_handle
+            << "UBT_on=" << lock_on << "EPK_inserted=" << key_present
+            << "EPK_on=" << key_on << "SME_inhibit_fwd=" << inhibit_fwd
+            << "SME_inhibit_bwd=" << inhibit_bwd
+            << "SME_connected_fwd=" << connected_fwd
+            << "SME_connected_bwd=" << connected_bwd;
+}
 
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
 void VL80s::stepSME(double t, double dt)
 {
+    // Только при запрошенной комплектации KLUB-U. В CLASSIC новых сообщений нет.
+    // Диагностика выполняется до возможного принудительного снятия реверса.
+    if (safety_equipment == SafetyEquipment::KlubU)
+        observeSafetyCab();
+
     // Опрос количества секций в СМЕ
     sme_fwd->setSignal(SME_NUM_SECTIONS, sme_bwd->getSignal(SME_NUM_SECTIONS) + 1.0);
     sme_bwd->setSignal(SME_NUM_SECTIONS, sme_fwd->getSignal(SME_NUM_SECTIONS) + 1.0);

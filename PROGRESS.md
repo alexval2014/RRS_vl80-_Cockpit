@@ -23,3 +23,7 @@ Centralized classic EPK coil and LK traction key interlock via safetyEPKPowered 
 ## KLUB-05.2
 
 Added Settings/SafetyEquipment to active and inactive vehicle configs and parser. CLASSIC default; KLUB-U request stored but not authoritative, explicit warnings for shadow/unavailable/unknown. Build/runtime deferred.
+
+## KLUB-05.3 — STATIC REVIEW / DIAGNOSTIC
+
+Base: 634450687bc4e5eed616514b4cc79ec06def753b. In stepSME, requested KLUB-U only, log actual cab indicators on changes before command publication and possible reverser removal by stepPowerControlCircuit. LOCAL_CANDIDATE / CONFLICT / REMOTE_INHIBIT / NO_LOCAL_OWNER are diagnostic classifications, not authority. EPK key and UBT independent. Native input initial values resynced from device state in initNativeControlInputs (UBT from brake_lock_init_state). Existing SME_NO_REVERS_HANDLE forwards remote prohibition, not unique owner; isConnected differs from getSignal (which checks is_linked). Traction and rheostatic SME source currently selected by reverser; traction additionally requires UBT and EPK key. Follower LK also checks its local EPK key: potential follower inhibit; verify before modifying. UBT mutual exclusion TODO remains. Classic/SME actuation unchanged; no imported source changes. Static API references checked; original SME body text unchanged, 512-state truth table verified separately (not a compiled C++ test); full build/runtime DEFERRED.
