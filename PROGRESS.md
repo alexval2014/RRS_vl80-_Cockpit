@@ -102,3 +102,5 @@ DOC-01b3b2: KM84 all 23 contact rows, 19 output equations, interlocks and absolu
 DOC-01b3c1: shields 225–229, 27 wire equations extracted from source; keyboard and execution phase gaps recorded. Next DOC-01b3c2: relay panels 1–9. Documentation only.
 
 DOC-01b3c2: all nine panel CPP reviewed, 1/9 partial, 2–8 stubs; K119/K248 and missing E13 documented. Next DOC-01b3c3: panel headers 2–8 and consumer/alternative logic trace. Documentation only.
+
+DOC-01b3c3: panel headers 2–8 verified stubs; auxiliary functional mapping, direct tumbler command power dependency gap, K135/K248 consumers and OSN load approximation documented. Next DOC-01b4a: traction motor source and XML. Documentation only; runtime OPEN.
