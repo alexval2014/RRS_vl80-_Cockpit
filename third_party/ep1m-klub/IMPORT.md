@@ -1,9 +1,65 @@
-# KLUB-02.1 — upstream import
-Source: https://github.com/maisvendoo/ep1m/tree/cb0c151035730c05d8eee0e6a25c026336ec4372
-Original GPL-2.0 notices retained. Byte-identical core import, not compiled or integrated. Display/resources and integration examples pending. Archive R5 unchanged. Working baseline includes restored archive commit d8452067dab27b6220bde1d26b8ba410c28db8de.
+# KLUB-02.5 — original import verified
+Upstream: https://github.com/maisvendoo/ep1m/tree/cb0c151035730c05d8eee0e6a25c026336ec4372
+Verified 61/61 original files by exact path and Git blob SHA-1. Build/runtime NOT RUN. Next KLUB-03 CMake integration. Archive R5 unchanged.
 
-16b5c61a2ff30a55797e8c1cdfbaf0eb49176422 third_party/ep1m-klub/ep1m-equipment/include/klub.h
-9878d380a5b5c36709b69fe64021a8d464fce27a third_party/ep1m-klub/ep1m-equipment/include/klub-stations.h
-b8e874b3881e905da390d260ac4e4e73b5f65138 third_party/ep1m-klub/ep1m-equipment/src/klub.cpp
-1ffbfae82684c7d114dc0a6b27da439d0cdf083c third_party/ep1m-klub/LICENSE
-e22d04f7ad4cb598b8eda918b623ba6f2476610a third_party/ep1m-klub/LICENSE-Russian
+1ffbfae82684c7d114dc0a6b27da439d0cdf083c 17610 LICENSE
+e22d04f7ad4cb598b8eda918b623ba6f2476610a 38660 LICENSE-Russian
+4091871b3be872d8a4512c3ee9c9c333e3ab4cd9 181 cfg/vehicles/ep1m/CLUB-U/main.xml
+d7c3f30795a5b3f468cb83cae8012bea30793e79 422 cfg/vehicles/ep1m/CLUB-U/speed-coordinatesInsideScale.txt
+ef022203efea1d035cda8f573e8f374514e40458 411 cfg/vehicles/ep1m/CLUB-U/speed-coordinatesOutScale.txt
+9ca9ee5a0e7f1426bc245192a1048c44b1f08be0 1355 club-u-display/CMakeLists.txt
+f630bd448ef2b39f00ee22b0e12cef679408f8e7 994 club-u-display/include/block-SAUT.h
+744255c0e6eb7d5aa1d08bbda48f47aa0656dae5 547 club-u-display/include/block-bottom.h
+cff360d9002f2c9e00841550e896f8ab14a6621d 619 club-u-display/include/block-middle.h
+34175408f0fbeaf3c9f98537d1118c1c7d4d233f 930 club-u-display/include/block-right.h
+5d1420d5e22202d43e9775722314962db6aac9bf 2312 club-u-display/include/block-top.h
+4786064fbb7f54d63fb886ff96e291bfab346592 1262 club-u-display/include/club-u-display.h
+9314168d2a58047d242a6bc21d4871844984a519 240 club-u-display/include/club-u-funcs.h
+27d9c302dcbdd4bddb0dd1fed096c19e957b0d55 1208 club-u-display/include/image-widget.h
+5dc6a0d627239f1e4db0f412154c7cf00a63c9b7 291 club-u-display/include/reverse-indication.h
+87a580bd1326e7aedd398c25d3ed3ae8dbbbd18c 769 club-u-display/include/speedometer.h
+4394ea07c07254cb6d33e8904becdeb5a788e1c9 1674 club-u-display/include/text-paint.h
+a6c8ffd30742452ec2247b9509f000193d142fb7 4392 club-u-display/resources/DSEG-LICENSE.txt
+0c7ff49ccdffbf05e661a8fd03893fe688ebbb02 23452 club-u-display/resources/DSEG7ClassicMini-Italic.ttf
+02dc9a6cdbf4af34fe45256d24305209026b9c76 193108 club-u-display/resources/KLUBU.ttf
+d0db3325265d66b673505f7aede9fb771f3e0d04 673 club-u-display/resources/img/SAUT_off.png
+b2d0371cb493d0b77f6ee3be527a1157b4c3a018 674 club-u-display/resources/img/SAUT_on.png
+9f7e13701801d7e5dd40f11c2ff5fe67b9397fae 945 club-u-display/resources/img/SAUT_zapret_otpuska.png
+49a60c6679ea2d9a3916a054e214caa7a10bebe8 878 club-u-display/resources/img/cassette.png
+997640e8b68f99064d1a7ba55953e24eebbc95af 817680 club-u-display/resources/img/ep1m_9_RGBA.png
+8f3d9fb772a78a667330afb18be88213907116fa 841 club-u-display/resources/img/ind_M.png
+6872d88fe79ea8c0ac2574d0192f5628c20900a9 766 club-u-display/resources/img/ind_P.png
+b3dffccf1c316cdaf069b25befb4f6647354f751 2983 club-u-display/resources/img/ind_vigilance.png
+1ef90927bbcebfe445d78dd70eaaec5d3c422d7e 6346 club-u-display/resources/img/ind_zapret_otpuska.png
+1692beff210dbb63675bd023dc6354432b8a95b3 773 club-u-display/resources/img/side.png
+371e3ed2449d571a1e487b24a3066db49f3b7b49 702 club-u-display/resources/img/straight.png
+62465d1eff981a9c1630bee327c4dd46de31b910 6266 club-u-display/resources/leds/alsn_green.png
+60193a24cfb90c673c2c894438177bd8a9ae430d 6427 club-u-display/resources/leds/alsn_red.png
+1597dbe877d0689016d90320721ca1b1f1ce5ff7 3769 club-u-display/resources/leds/alsn_white.png
+416809774b4e1b003db02532dcce2093aeb8d646 5539 club-u-display/resources/leds/alsn_yellow.png
+90f1a15b85bd7315505ca1f1455388847b141e2f 6078 club-u-display/resources/leds/alsn_yellow_red.png
+26bfb40a86ab961ba203fb9cf6de182611899eb8 1160 club-u-display/resources/res.qrc
+13ae8d2de96ca552a9c114f05b17f0e578808cb1 4799 club-u-display/src/block-SAUT.cpp
+cb475bad0621de40bd2f364bf25ca16b38c1978b 2129 club-u-display/src/block-bottom.cpp
+c418a25a7a959b656e022d1b365a1181a8ae7776 2552 club-u-display/src/block-middle.cpp
+363ec3def34a3df971c769128e53428a5e931518 5259 club-u-display/src/block-right.cpp
+8665fffdc2e42b050200b2f704860da8ac1b002b 7913 club-u-display/src/block-top.cpp
+3bf7a80444df723dee72d4887c9ad0cb258c1898 12555 club-u-display/src/club-u-display.cpp
+c284fa9d9af00007df97e4c7ebee510a09c08cda 3706 club-u-display/src/image-widget.cpp
+0e96f4a757a17ff1294ce85f6ab87dc1dd6505f9 1952 club-u-display/src/reverse-indication.cpp
+44fa2dc02d9e4941d47ebb900a012ee80491ded6 4193 club-u-display/src/speedometer.cpp
+e190848152ef25fd57479271fd211e7591dad17f 3534 club-u-display/src/text-paint.cpp
+9be8033b4ed71e968419b496ed87096f9c0a3ec0 439 data/animations/ep1m/CAB1_KLUB_U.xml
+895bcea397abfc882da3b64473a9f7b09094b50b 439 data/animations/ep1m/CAB2_KLUB_U.xml
+ea2fc40ec5f555f7ca78a9e8682afe2a9e2752e6 1587026 data/sounds/ep1m/epk.wav
+e98ffa73fb4a90313ff376217cc8769525be1e31 13154 data/sounds/ep1m/epk_vkl.wav
+a49707d8928e54ee81d5ad054a0c0f3b02755d49 52060 data/sounds/ep1m/klub_On.wav
+1242e701b410fb172522aaeb7ce159e849c9f7e3 7976 data/sounds/ep1m/klub_buttons.wav
+9878d380a5b5c36709b69fe64021a8d464fce27a 499 ep1m-equipment/include/klub-stations.h
+16b5c61a2ff30a55797e8c1cdfbaf0eb49176422 9277 ep1m-equipment/include/klub.h
+b8e874b3881e905da390d260ac4e4e73b5f65138 15197 ep1m-equipment/src/klub.cpp
+ac604ca40ce028a3ce0e3c5a94b5278619b7438b 955 ep1m/CMakeLists.txt
+2a60ede9448c49fc6aebab2139cc75e8c2a7a7a5 39457 ep1m/include/ep1m-signals.h
+ce14d4eb1b2a99655aafb06deb8aebd0b006072f 1725 ep1m/src/ep1m-init-safety-devices.cpp
+2ffb97776a68c66bbdc526738e42b5a5f547b311 24078 ep1m/src/ep1m-process-signals.cpp
+ded0bc6d38029440103ad457b86dc60c98875a64 1937 ep1m/src/ep1m-step-safety-devices.cpp
