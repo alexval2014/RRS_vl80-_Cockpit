@@ -1,4 +1,5 @@
 #include "vl80-brake-interaction.h"
+#include "vl80-brake-latch.h"
 
 #include <physics.h>
 
@@ -39,44 +40,10 @@ void VL80BrakeInteraction::updatePressureSwitches()
 
 void VL80BrakeInteraction::updateSubstitutionLatch()
 {
-    // Электрический срыв РТ при тормозной команде требует
-    // автоматического пневматического замещения.
-    if (rheostatic_requested &&
-        electrical_substitution_request)
-    {
-        substitution_latched = true;
-        recovery_armed = false;
-    }
-
-    // При экстренном / автостопном торможении включаем местное
-    // пневматическое торможение независимо от БУРТ.
-    if (emergency_request)
-    {
-        substitution_latched = true;
-        recovery_armed = false;
-    }
-
-    // Для исключения автоколебаний "РТ -> замещение -> РТ"
-    // после срыва машинист должен снять тормозную команду.
-    if (substitution_latched &&
-        brake_command_zero &&
-        !electrical_substitution_request &&
-        !emergency_request)
-    {
-        recovery_armed = true;
-    }
-
-    // После снятия команды ждём реального отпуска ТЦ ниже
-    // уставки возврата ВУП2 и восстановления ТМ.
-    if (substitution_latched &&
-        recovery_armed &&
-        vup1_closed &&
-        vup2_closed &&
-        brake_command_zero)
-    {
-        substitution_latched = false;
-        recovery_armed = false;
-    }
+    vl80_brake::updateSubstitutionLatch(rheostatic_requested,
+        electrical_substitution_request, emergency_request,
+        brake_command_zero, vup1_closed, vup2_closed,
+        substitution_latched, recovery_armed);
 }
 
 void VL80BrakeInteraction::updateLogic()

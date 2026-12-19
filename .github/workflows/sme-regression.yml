@@ -4,6 +4,9 @@ on:
     branches: [RRS_vl80_Cockpit]
     paths:
       - 'tests/sme_transport_behavior.cpp'
+      - 'tests/brake_latch_behavior.cpp'
+      - 'vl80-equipment/include/vl80-brake-latch.h'
+      - 'vl80-equipment/src/vl80-brake-interaction.cpp'
       - 'vl80-equipment/include/vl80-sme-*.h'
       - '.github/workflows/sme-regression.yml'
   workflow_dispatch:
@@ -19,3 +22,7 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -pedantic -Ivl80-equipment/include tests/sme_transport_behavior.cpp -o sme_transport_test
       - name: Run transport regression
         run: ./sme_transport_test
+      - name: Compile and run production brake latch regression
+        run: |
+          g++ -std=c++17 -Wall -Wextra -pedantic -Ivl80-equipment/include tests/brake_latch_behavior.cpp -o brake_latch_test
+          ./brake_latch_test

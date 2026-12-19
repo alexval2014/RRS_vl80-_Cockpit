@@ -27,3 +27,5 @@ KLUB-05.6d4c2a: updated existing C++ transport regression expected map for four 
 KLUB-05.6d4c2b: standalone GitHub Actions C++17 transport workflow added; result pending. Full RRS build deferred.
 
 KLUB-05.6d4c2c: GitHub Actions run 50549613015 completed SUCCESS for 96be893d8280f93e2f8cfa73ee9513b2d77452e7. Standalone transport regression PASS; full RRS and pneumatic lifecycle not verified.
+
+KLUB-05.6d4c3a: extracted unchanged production latch transition into shared header; 12 sequential checks added to CI. Result pending; pressure dynamics and caller integration not covered.
