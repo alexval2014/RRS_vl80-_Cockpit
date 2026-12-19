@@ -7,3 +7,7 @@ if(UNIX AND NOT APPLE)
   target_link_options(vl80s PRIVATE -Wl,--no-undefined)
 endif()
 install(TARGETS vl80s LIBRARY DESTINATION modules/vl80 RUNTIME DESTINATION modules/vl80)
+
+if(VL80_ENABLE_KLUB)
+  target_link_libraries(vl80s PRIVATE vl80-klub-core)
+endif()

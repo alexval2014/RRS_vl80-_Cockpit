@@ -1,21 +1,7 @@
 # CURRENT_CONTEXT
 
-<!-- BEGIN CONTEXT_BOOTSTRAP_V1 -->
-## Проверенная исходная точка (2026-12-18)
+Repository: alexval2014/RRS_vl80-_Cockpit
+Branch: RRS_vl80_Cockpit
+Base HEAD: 2b86b3aa5d1030475954fa93727572d75896ac71
 
-- Репозиторий: `alexval2014/RRS_vl80-_Cockpit`
-- Ветка: `master`
-- HEAD до документального обновления: `e7caceaad14749b631adef98ab3a35aed5278c72`
-- Сообщение последнего коммита: Заготовка под переключатель режимов ПР-179
-- Это сведения Git, а не утверждение о приёмке этапа, результатах испытаний или готовности проекта.
-
-### Восстановление контекста
-- [AGENTS.md](AGENTS.md) — обязательные правила, включая правила конкретного проекта.
-- Корневые NEXT_TASK.md, DEVELOPMENT_STATUS.md и PROGRESS.md не подтверждены этим обходом. Проверить документацию ветки точечно.
-
-### Статус и следующий этап
-- Последний принятый этап, архитектура, нерешённые вопросы, испытания и критерии приёмки: уточнить по проверенным документам и исходникам; не выводить их только из названия коммита.
-- Следующую задачу брать из актуального NEXT_TASK.md, если он имеется, или из задания пользователя.
-- Перед разработкой сверить текущий HEAD; при завершении этапа заменить/актуализировать снимок, указать подтверждённые результаты, ограничения и ссылки на доказательства.
-- Рекомендуемый режим: Sol Medium; Instant для обсуждения, High/Astra при обоснованной сложности.
-<!-- END CONTEXT_BOOTSTRAP_V1 -->
+KLUB-02.5: imported upstream snapshot (61 files, reported SHA match). KLUB-03.4: optional CMake wiring added; no build or runtime acceptance yet. Default OFF preserves classic configuration. Original display signal IDs remain EP1m IDs; do not activate display in VL80 before remapping. Archive R5, master and WT32 branches excluded. Next: KLUB-03.5 configure/build both OFF and ON with actual RRS SDK/source, then KLUB-04 adapter. See AGENTS.md and third_party/ep1m-klub/IMPORT.md. Recommended Sol Medium.
