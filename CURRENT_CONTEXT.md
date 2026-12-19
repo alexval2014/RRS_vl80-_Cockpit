@@ -36,3 +36,5 @@ DOC-01a: [интерактивный справочник ВЛ80С](docs/LOCOMOT
 DOC-01b1: architecture and power circuit entry reviewed from vl80s.cpp, CMakeLists.txt, vl80s-step-power-circuit.cpp; diagrams and limitations documented. Next DOC-01b2: electrical apparatus cards. KLUB-05.6d4c3c remains pending.
 
 DOC-01b2a: transformer, EKG and rectifier API/XML cards; formula and primary reference review OPEN. Next DOC-01b2b: implementation equations and remaining apparatus.
+
+DOC-01b2b1: EKG 39-state generated contact/voltage table and rectifier equations reviewed. Next transformer cpp and remaining apparatus. No runtime or factory validation.
