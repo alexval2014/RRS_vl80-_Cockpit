@@ -1,0 +1,31 @@
+# Межсекционные связи СМЕ
+
+[← Содержание](README.md) · [База знаний](../KNOWLEDGE_CORE/INDEX.md)
+
+Статус: INVENTORY. Наличие перечисленных файлов подтверждено на базовом SHA из оглавления; назначение по имени файла предварительное.
+
+## Навигация по исходникам
+
+- [.github/workflows/sme-regression.yml](../../.github/workflows/sme-regression.yml)
+- [cfg/vehicles/vl80s/joint-VL80SME-VL80SME.xml](../../cfg/vehicles/vl80s/joint-VL80SME-VL80SME.xml)
+- [docs/KLUB_05_4_SME_EPK_AUDIT_RU.md](../../docs/KLUB_05_4_SME_EPK_AUDIT_RU.md)
+- [docs/KLUB_05_5_SME_TRANSPORT_RU.md](../../docs/KLUB_05_5_SME_TRANSPORT_RU.md)
+- [joint-vl80-sme/CMakeLists.txt](../../joint-vl80-sme/CMakeLists.txt)
+- [joint-vl80-sme/include/joint-vl80-sme.h](../../joint-vl80-sme/include/joint-vl80-sme.h)
+- [joint-vl80-sme/src/joint-vl80-sme.cpp](../../joint-vl80-sme/src/joint-vl80-sme.cpp)
+- [tests/sme_transport_behavior.cpp](../../tests/sme_transport_behavior.cpp)
+- [vl80-equipment/include/vl80-sme-connector.h](../../vl80-equipment/include/vl80-sme-connector.h)
+- [vl80-equipment/include/vl80-sme-signals.h](../../vl80-equipment/include/vl80-sme-signals.h)
+- [vl80-equipment/include/vl80-sme-transport.h](../../vl80-equipment/include/vl80-sme-transport.h)
+- [vl80-equipment/src/vl80-sme-connector.cpp](../../vl80-equipment/src/vl80-sme-connector.cpp)
+- [vl80s/src/vl80s-init-sme.cpp](../../vl80s/src/vl80s-init-sme.cpp)
+- [vl80s/src/vl80s-step-aux-sme.cpp](../../vl80s/src/vl80s-step-aux-sme.cpp)
+- [vl80s/src/vl80s-step-brake-sme.cpp](../../vl80s/src/vl80s-step-brake-sme.cpp)
+- [vl80s/src/vl80s-step-sme.cpp](../../vl80s/src/vl80s-step-sme.cpp)
+- [vl80s/src/vl80s-step-traction-sme.cpp](../../vl80s/src/vl80s-step-traction-sme.cpp)
+
+## Карточки оборудования и алгоритмов
+
+OPEN — заполнить по исходникам и первичным техническим материалам. Не считать наличие файла доказательством реализации или приемки.
+
+[← Содержание](README.md)

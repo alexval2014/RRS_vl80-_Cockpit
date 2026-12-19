@@ -1,0 +1,22 @@
+# Пневматические тормоза
+
+[← Содержание](README.md) · [База знаний](../KNOWLEDGE_CORE/INDEX.md)
+
+Статус: INVENTORY. Наличие перечисленных файлов подтверждено на базовом SHA из оглавления; назначение по имени файла предварительное.
+
+## Навигация по исходникам
+
+- [cfg/vehicles/vl80s/bc-splitter.xml](../../cfg/vehicles/vl80s/bc-splitter.xml)
+- [cfg/vehicles/vl80s/brake-mech-bwd.xml](../../cfg/vehicles/vl80s/brake-mech-bwd.xml)
+- [cfg/vehicles/vl80s/brake-mech-fwd.xml](../../cfg/vehicles/vl80s/brake-mech-fwd.xml)
+- [vl80s/src/vl80s-init-brake-devices.cpp](../../vl80s/src/vl80s-init-brake-devices.cpp)
+- [vl80s/src/vl80s-init-brakes-control.cpp](../../vl80s/src/vl80s-init-brakes-control.cpp)
+- [vl80s/src/vl80s-init-brakes-equipment.cpp](../../vl80s/src/vl80s-init-brakes-equipment.cpp)
+- [vl80s/src/vl80s-step-brakes-control.cpp](../../vl80s/src/vl80s-step-brakes-control.cpp)
+- [vl80s/src/vl80s-step-brakes-equipment.cpp](../../vl80s/src/vl80s-step-brakes-equipment.cpp)
+
+## Карточки оборудования и алгоритмов
+
+OPEN — заполнить по исходникам и первичным техническим материалам. Не считать наличие файла доказательством реализации или приемки.
+
+[← Содержание](README.md)
