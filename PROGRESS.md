@@ -100,3 +100,5 @@ DOC-01b3b1: shields 215/216/223/224 source wire tables and keyboard behavior. Ne
 DOC-01b3b2: KM84 all 23 contact rows, 19 output equations, interlocks and absolute brake axis documented. Static gaps recorded; no code changes. Next DOC-01b3c: shields 225–229 and panels.
 
 DOC-01b3c1: shields 225–229, 27 wire equations extracted from source; keyboard and execution phase gaps recorded. Next DOC-01b3c2: relay panels 1–9. Documentation only.
+
+DOC-01b3c2: all nine panel CPP reviewed, 1/9 partial, 2–8 stubs; K119/K248 and missing E13 documented. Next DOC-01b3c3: panel headers 2–8 and consumer/alternative logic trace. Documentation only.
