@@ -1,0 +1,18 @@
+[
+  {
+    "operation": "check",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "operation": "apply",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "byte_comparison": "PASS",
+    "files": 242
+  }
+]

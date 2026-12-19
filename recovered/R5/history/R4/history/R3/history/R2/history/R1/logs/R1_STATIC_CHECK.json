@@ -1,0 +1,55 @@
+{
+  "status": "STATIC_CONTRACT_PASS",
+  "build_run": false,
+  "runtime_run": false,
+  "upstream_commit": "12bcc7490eab0010a8eb8355dcb4a839cf3b167b",
+  "upstream_vehicle_cpp_sha256": "1c5f48be40eee2fd0576774a6094743f5cc89a2f38645c643bb34e7f676b06bf",
+  "profiles": [
+    {
+      "profile": "vl80s",
+      "cabines_num": 1,
+      "upstream_slots": 2,
+      "guarded_slots": 2,
+      "cab1_index": 0,
+      "common_index": 1,
+      "required_controls": 57,
+      "cab1_controls": 57,
+      "missing_required": [],
+      "duplicate_ids": [],
+      "control_187": {
+        "ID": "187",
+        "Name": "БЗТС - задатчик тормозной силы",
+        "Type": "Switcher",
+        "value1": "0",
+        "NumPositions": "12",
+        "MinValue": "0",
+        "MaxValue": "11",
+        "PositionsNames": "1:20,2:22.7,3:25.5,4:28.2,5:30.9,6:33.6,7:36.4,8:39.1,9:41.8,10:44.5,11:47.3,12:50",
+        "ObjectNameCab1": "VL80_BZTS"
+      }
+    },
+    {
+      "profile": "vl80s-inactive",
+      "cabines_num": 1,
+      "upstream_slots": 2,
+      "guarded_slots": 2,
+      "cab1_index": 0,
+      "common_index": 1,
+      "required_controls": 57,
+      "cab1_controls": 57,
+      "missing_required": [],
+      "duplicate_ids": [],
+      "control_187": {
+        "ID": "187",
+        "Name": "БЗТС - задатчик тормозной силы",
+        "Type": "Switcher",
+        "value1": "0",
+        "NumPositions": "12",
+        "MinValue": "0",
+        "MaxValue": "11",
+        "PositionsNames": "1:20,2:22.7,3:25.5,4:28.2,5:30.9,6:33.6,7:36.4,8:39.1,9:41.8,10:44.5,11:47.3,12:50",
+        "ObjectNameCab1": "VL80_BZTS"
+      }
+    }
+  ]
+}

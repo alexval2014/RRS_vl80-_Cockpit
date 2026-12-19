@@ -1,0 +1,37 @@
+{
+  "base_archive": "RRS_VL80S_RECOVERY_CHECKPOINT.zip",
+  "base_sha256": "0d52d5da969d7351ae26820f30b5fdc5cf145ac6871043aa2b291b4e279b7770",
+  "project_files_before": 242,
+  "project_files_after": 242,
+  "changed_project_files": [
+    "cfg/vehicles/vl80s/vl80s-inactive-iocontroller.xml",
+    "vl80s/src/vl80s-step-controls.cpp"
+  ],
+  "unchanged_project_files": 240,
+  "added_project_files": [],
+  "removed_project_files": [],
+  "before_profiles": {
+    "vl80s": {
+      "cabines_num": 1,
+      "cab1_control_count": 57,
+      "control_187_present": true
+    },
+    "vl80s-inactive": {
+      "cabines_num": 1,
+      "cab1_control_count": 56,
+      "control_187_present": false
+    }
+  },
+  "file_hashes": [
+    {
+      "path": "cfg/vehicles/vl80s/vl80s-inactive-iocontroller.xml",
+      "before_sha256": "44204524e2d04ad440e4815fbbd70b153aeebf8b7d6de73031013dbd6c368c53",
+      "after_sha256": "441947694a90ca4ec29ebebfdf011dc45b38172ed4af3ef4947002c6437c785b"
+    },
+    {
+      "path": "vl80s/src/vl80s-step-controls.cpp",
+      "before_sha256": "276aaa068d23eb0ee60faff4816efc0da01b0414def64a7a0cf69268507591c5",
+      "after_sha256": "7b7a6f47373d5a24f29a7ff379e4a39f0f2c4fc94b7a242e23a785bd5b9c0bdf"
+    }
+  ]
+}
