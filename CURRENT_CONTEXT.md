@@ -382,3 +382,8 @@ Implementation e113f88c3d4a3b3e7a48cc2b022f37ae9d6c45ae: [control access 5067936
 ## STD-03d1 — PARTIAL WRITER AUDIT
 
 [Аудит приборов](docs/RRS_STD_03D_WRITER_AUDIT_RU.md): проверены активные writers ВЛ80С и ЭП1м, различия BC /1.0 vs /1.6, ток abs vs signed, KV2=98 (кандидат ЭП1м 19), валы 7/8 один источник. Следующий STD-03d2: безопасность, лампы, вспомогательные машины, звук; полная проверка потребителей OPEN. CSV кандидатов ещё требует коррекции. C++/XML не изменены, runtime NOT_RUN. R5/master/WT32 не затронуты.
+
+
+## STD-03d2 — STATIC PARTIAL
+
+Safety/lamp writer audit appended to docs/RRS_STD_03D_WRITER_AUDIT_RU.md. Legacy/OUT lamp and RB aliases confirmed by source, EP1m KLUB 181 bit encoding and 182 lamp number distinct, FR active readiness vs commented inverse, VU BRD trips vs commented fan states. EP1m module polarity and consumer audit OPEN. Next STD-03d3 auxiliary machines; AUX-R01 full model comparison deferred. No code changes, runtime NOT_RUN, CSV corrections pending. R5/master/WT32 untouched.
