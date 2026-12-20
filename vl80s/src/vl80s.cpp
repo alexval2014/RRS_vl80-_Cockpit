@@ -13,8 +13,8 @@ VL80s::VL80s(QObject *parent) : Vehicle(parent)
     analogSignal.resize(SIGNALS_NUM_TOTAL);
 
     // Один VL80s = одна секция ВЛ80С = одна кабина.
-    pressed_keys_by_cabine.resize(1);
-    pressed_keys_by_cabine.shrink_to_fit();
+    // Слоты управления создаёт Vehicle::initControlInputs по CabinesNum.
+    // Не создаём собственный контейнер клавиатурных команд.
 }
 
 //------------------------------------------------------------------------------

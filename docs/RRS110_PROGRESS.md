@@ -100,3 +100,7 @@ Migrated controlValue and native preflight to vc_inputs; preserved finite fallba
 ## RRS110-02.2-FIX01 — CI_PENDING
 
 Run 50628142765 FAIL: Qt slots macro expands test variable slots, causing compilation errors. Rename to slot_count only; no production change or weakened assertion. General regression 50628142780 PASS. Retry real container CI before acceptance. 02.3 inventory: 49 obsolete setControl calls in six calculation files; migration pending, no blanket nullptr replacement. Progress 8/63.
+
+## RRS110-02.3a — constructor migration / CI_PENDING
+
+Removed obsolete pressed_keys_by_cabine resize/shrink from VL80s constructor. Cabine slots are initialized by upstream Vehicle::initControlInputs; analogSignal sizing unchanged. No device controls removed. 02.2 FIX01 general regression 50628365245 PASS; specialized run 50628365244 pending at observation. Next verify specialized CI and migrate device calls individually. Progress 8/63.
