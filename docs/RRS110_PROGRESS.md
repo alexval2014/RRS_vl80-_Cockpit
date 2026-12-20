@@ -10,14 +10,14 @@
 ## Состояние
 
 - Инвентаризация исходной базы **STATIC_PASS**; реализация IN_PROGRESS. Проверки из прежних задач не переименованы в RRS110 PASS.
-- Следующий микроэтап: **RRS110-00.3** — независимые регрессионные тесты; 00.2 BLOCKED до получения SDK.
+- Следующий микроэтап: **RRS110-00.4** — исходная сборка devel; 00.2 ABI OPEN.
 - Полная сборка исторически DEFERRED; фактический комплект SDK и точная версия релизного бинарника пока OPEN. Не выдавать 1.10.0-devel SHA за официальный релиз без проверки.
 - KLUB-05.6d4c3c3b1, BI-01–05 и прочие параллельные задачи остаются в прежних статусах. R5, master, WT32 не изменять.
 - Исходники локомотива и кодек этой постановкой не изменены.
 
 | Группа | Микроэтапов | Состояние |
 |---|---:|---|
-| RRS110-00 | 4 | IN_PROGRESS (1/4) |
+| RRS110-00 | 4 | IN_PROGRESS (2/4) |
 | RRS110-01 | 5 | NOT_STARTED |
 | RRS110-02 | 4 | NOT_STARTED |
 | RRS110-03 | 4 | NOT_STARTED |
@@ -28,7 +28,7 @@
 | RRS110-08 | 5 | NOT_STARTED |
 | RRS110-09 | 11 | NOT_STARTED |
 | RRS110-10 | 4 | NOT_STARTED |
-| Всего | 63 | 1 выполнено (STATIC_PASS) |
+| Всего | 63 | 2 выполнено (00.1 STATIC_PASS; 00.3 PASS) |
 
 ## Журнал микроэтапов
 
@@ -41,6 +41,8 @@
 | RRS110-00.2 | aa2109ab5b97930714be8d59542a3323c846d9be | SOURCE_REVIEWED / BLOCKED: фактический SDK/ABI отсутствует | [SDK](RRS110_SDK_AUDIT.md) | 00.3 независимо; G0 OPEN |
 
 | RRS110-00.3 | 5e7b815e7c37a506127d70c7faca76dad6b8946d | IN_PROGRESS: новый CI, результаты PENDING | `.github/workflows/rrs110-regression.yml` | Проверить CI |
+
+| RRS110-00.3 | ecebd1fcccce0180de555de0259f3be0e3cba3c9 | PASS: 5 CTest + 5 C++ groups; known RT startup defect retained | [CI report](RRS110_REGRESSION_BASELINE.md) | 00.4 |
 
 ## Как продолжить
 

@@ -188,3 +188,7 @@ DOC-01b6g: интегральная последовательность РТ, �
 ## RRS110-00.3 — CI baseline pending
 
 Добавлен отдельный workflow `.github/workflows/rrs110-regression.yml`: пять CTest групп с Qt6 и пять дополнительных автономных C++ тестов. Ubuntu 24.04 — среда тестирования, не целевой ABI RRS. Старый SME workflow сохранён. Результат нового запуска PENDING; 00.3 IN_PROGRESS, G0 OPEN. Следующее действие — проверить jobs/logs, не переходить к 00.4 до фиксации результата. Цель v1.10.0-devel SHA 894087875ce9277236f5fa391154b148a6758da1.
+
+## RRS110-00.3 — PASS (standalone baseline)
+
+CI [50624890393](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50624890393), job 156210528838, tested SHA ecebd1fcccce0180de555de0259f3be0e3cba3c9. CTest 5/5, additional C++ 5/5. Qt 6.4.2, GCC 13.3.0, CMake 3.31.6, Python 3.12.3, Ubuntu 24.04. RT substitution characterization retains known startup defect. Artifact 17365945975. [Report](docs/RRS110_REGRESSION_BASELINE.md). Next 00.4: baseline build with pinned upstream v1.10.0-devel 894087875ce9277236f5fa391154b148a6758da1. G0 OPEN, SDK ABI/runtime NOT_RUN.
