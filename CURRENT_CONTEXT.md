@@ -387,3 +387,8 @@ Implementation e113f88c3d4a3b3e7a48cc2b022f37ae9d6c45ae: [control access 5067936
 ## STD-03d2 — STATIC PARTIAL
 
 Safety/lamp writer audit appended to docs/RRS_STD_03D_WRITER_AUDIT_RU.md. Legacy/OUT lamp and RB aliases confirmed by source, EP1m KLUB 181 bit encoding and 182 lamp number distinct, FR active readiness vs commented inverse, VU BRD trips vs commented fan states. EP1m module polarity and consumer audit OPEN. Next STD-03d3 auxiliary machines; AUX-R01 full model comparison deferred. No code changes, runtime NOT_RUN, CSV corrections pending. R5/master/WT32 untouched.
+
+
+## STD-03d3 — STATIC PARTIAL
+
+Auxiliary writer audit appended to docs/RRS_STD_03D_WRITER_AUDIT_RU.md. Confirmed command/power/ready/omega channels, cooling aliases, bypass priority and aggregate readiness. Fan loop bounds and physical units implementation remain OPEN. AUX-R01/AUDIO-01 deferred. Next STD-03d4 sound encoding. CSV corrections pending, no code changes, runtime NOT_RUN; R5/master/WT32 untouched.
