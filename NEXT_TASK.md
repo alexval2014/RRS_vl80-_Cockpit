@@ -226,3 +226,7 @@ Removed obsolete pressed_keys_by_cabine resize/shrink from VL80s constructor. Ca
 ## RRS110-02.2 — PASS
 
 FIX01 commit 4e225619ccae5bfd2d2b51c503d39e17012f47a5: real container CI 50628365244 SUCCESS; general regression 50628365245 SUCCESS. Extracted production preflight and both XML profiles passed. Full Vehicle runtime NOT_RUN. Completed 9/63. Current task 02.3, constructor patch a00388a27a67929804f0c17b14ebe387cb1bf699 awaiting regression; next migrate brake controls without silently disabling legacy-only functions.
+
+## RRS110-02.3b — IMPLEMENTED / CI_PENDING
+
+Brake lock 367, crane 395 and KVT254 now use one-argument Device::setControl(nullptr) after native stepControls. Removed obsolete analog/key fallback for these three devices only. Explicit runtime error for schema 0/non-native brake control rather than silently running with no controls; legacy profile migration remains OPEN. Pressure/flow/order and native KVT negative release range unchanged. Six hose/cock calls and geometry remain for later migration. Full compile/runtime NOT_RUN. Progress 9/63.

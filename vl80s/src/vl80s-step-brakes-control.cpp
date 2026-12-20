@@ -1,11 +1,16 @@
 #include    "vl80s.h"
 #include    "vl80-brake-interaction.h"
+#include <stdexcept>
 
 //------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------
 void VL80s::stepBrakesControl(double t, double dt)
 {
+    // Старый профиль не имеет источника команд в RRS devel.
+    if (!isIOControlEnabled())
+        throw std::runtime_error("VL80 brake controls require native schema 615");
+
     // Блокировочное устройство
     // TODO // Запрет на включение в неактивной кабине
     brake_lock->setFLpressure(main_reservoir->getPressure());
@@ -14,7 +19,8 @@ void VL80s::stepBrakesControl(double t, double dt)
     brake_lock->setCraneFLflow(brake_crane->getFLflow() + loco_crane->getFLflow());
     brake_lock->setCraneBPflow(brake_crane->getBPflow());
     brake_lock->setCraneBCflow(loco_crane->getBCflow());
-    brake_lock->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
+    // Команды УБТ уже применены в stepControls().
+    brake_lock->setControl(nullptr);
     brake_lock->step(t, dt);
 
     // Импульсная магистраль
@@ -43,21 +49,8 @@ void VL80s::stepBrakesControl(double t, double dt)
     brake_crane->setFLpressure(brake_lock->getCraneFLpressure());
     brake_crane->setBPpressure(brake_lock->getCraneBPpressure());
 
-    if (isIOControlEnabled())
-    {
-        brake_crane->setControl(nullptr, &control_signals);
-    }
-    else if (control_signals.analogSignal[CS_BRAKE_CRANE].is_active)
-    {
-        int brake_crane_pos = static_cast<int>(
-            control_signals.analogSignal[CS_BRAKE_CRANE].cur_value);
-        brake_crane->setHandlePosition(brake_crane_pos);
-        brake_crane->setControl(nullptr, &control_signals);
-    }
-    else
-    {
-        brake_crane->setControl(&pressed_keys, &control_signals);
-    }
+    // Положение рукоятки (и отпуск КВТ) задаёт stepControls().
+    brake_crane->setControl(nullptr);
     brake_crane->step(t, dt);
 
     // Кран вспомогательного тормоза
@@ -65,32 +58,8 @@ void VL80s::stepBrakesControl(double t, double dt)
     loco_crane->setBCpressure(brake_lock->getCraneBCpressure());
     loco_crane->setILpressure(impulse_line->getPressure());
 
-    if (isIOControlEnabled())
-    {
-        loco_crane->setControl(nullptr, &control_signals);
-    }
-    else if (control_signals.analogSignal[CS_LOCO_CRANE].is_active)
-    {
-        double pos = 0.0;
-
-        if (static_cast<bool>(control_signals.analogSignal[CS_RELEASE_VALVE].cur_value))
-        {
-            loco_crane->release(true);
-            pos = -1.0;
-        }
-        else
-        {
-            loco_crane->release(false);
-            pos = control_signals.analogSignal[CS_LOCO_CRANE].cur_value;
-        }
-
-        loco_crane->setHandlePosition(pos);
-        loco_crane->setControl(nullptr, &control_signals);
-    }
-    else
-    {
-        loco_crane->setControl(&pressed_keys, &control_signals);
-    }
+    // Положение рукоятки (и отпуск КВТ) задаёт stepControls().
+    loco_crane->setControl(nullptr);
     loco_crane->step(t, dt);
 
     // Магистраль тормозных цилиндров
