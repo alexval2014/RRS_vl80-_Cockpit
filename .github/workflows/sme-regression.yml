@@ -6,6 +6,8 @@ on:
       - 'tests/sme_transport_behavior.cpp'
       - 'tests/brake_latch_behavior.cpp'
       - 'tests/rt_substitution_request_behavior.cpp'
+      - 'tests/rt_preparation_behavior.cpp'
+      - 'vl80-equipment/include/vl80-rt-preparation.h'
       - 'vl80-equipment/include/vl80-rt-substitution-request.h'
       - 'vl80s/src/vl80s-step-rheostatic-brake.cpp'
       - 'vl80-equipment/include/vl80-brake-latch.h'
@@ -33,3 +35,7 @@ jobs:
         run: |
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ivl80-equipment/include tests/rt_substitution_request_behavior.cpp -o rt_substitution_test
           ./rt_substitution_test
+      - name: Compile and run RT preparation prototype
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ivl80-equipment/include tests/rt_preparation_behavior.cpp -o rt_preparation_test
+          ./rt_preparation_test
