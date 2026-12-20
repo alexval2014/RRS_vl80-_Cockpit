@@ -8,3 +8,7 @@ Pinned upstream 894087875ce9277236f5fa391154b148a6758da1.
 - Imported third_party/ep1m-klub/data/animations/ep1m/CAB1_KLUB_U.xml and CAB2_KLUB_U.xml use 144/145 and club-u-display, ModuleDir and ModuleConfigSubDir ep1m. Not evidence of active VL80S binding. Full display internal indices and publication OPEN.
 - tools/rrs-wire-reference/rrs_uncompressed_codec.py already uses uint32 count, MAX_SIGNALS=65536, MAX_FRAME_BYTES=18+8*MAX_SIGNALS, big-endian doubles, validates exact length, defaults to uncompressed request. 2400 within profile; actual tests not run here. C#/ESP32 clients not audited.
 - Next STD-04b2: full XML and display consumer inventory, reconcile installed beta resource availability; then STD-04c draft collision-free mapping. No final IDs or code changes. Runtime NOT_RUN.
+
+## STD-04b2a — resource inventory PARTIAL
+
+[RRS_STD_04B_RESOURCE_INVENTORY.csv](RRS_STD_04B_RESOURCE_INVENTORY.csv): 323 upstream VL60 animation XML paths, six XML contents checked, 317 PATH_ONLY. Both Cab1_Kran254 files use 58, both speedometer shaft files 39, Wheel-1/6 use 1/6. Pinned upstream is not installed beta; no claim of complete bindings. Next batch XML inspection and KLUB display internals. No resource or code changes.
