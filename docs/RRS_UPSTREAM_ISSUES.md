@@ -20,3 +20,11 @@ Pinned source: [implementation](https://github.com/maisvendoo/RRS/blob/894087875
 ### I03g.2 — UPSTREAM_CALLSITE_CONFIRMED
 
 Both [VL60k](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/addons/vl60/vl60k/src/vl60k-step-controls.cpp#L270-L279) and [VL60pk](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/addons/vl60/vl60pk/src/vl60pk-step-controls.cpp#L270-L279) use setExternalState(-1.0) at lines 271/277 for forward/backward FIX. The int parameter receives -1; absent legacy override, clamp produces 0, invoking edge-triggered reset rather than explicit fixation. Static contract mismatch confirmed; runtime impact NOT_RUN; author intent OPEN. Do not copy this path into VL80S. Comparison against current VL80S call site and XML remains pending. Candidate public uncoupleFix() is not approved yet. No production changes.
+
+### I03g.3 — EP1m cross-check
+
+Verified fork alexval2014/RRS_ep1m_Cockpit, branch devel-for-1.10.0, pinned HEAD 471ff31e087970f61b6f76b828763c627ea53248 (identical to author branch at verification). [EP1m controls](https://github.com/alexval2014/RRS_ep1m_Cockpit/blob/471ff31e087970f61b6f76b828763c627ea53248/ep1m/src/ep1m-step-controls.cpp#L278-L285) also pass -1.0 at lines 278/283 for FIX. stepCouplings sets force then steps rod and coupling; ep1m.cpp calls stepControls before stepCouplings. Same static mismatch against pinned RRS; runtime NOT_RUN. Author question remains OPEN. Do not copy -1 into VL80S.
+
+## RRS-UP-002 — EP1m SDK version declaration
+
+Status: AUTHOR_QUESTION, not confirmed defect. [Root CMakeLists.txt](https://github.com/alexval2014/RRS_ep1m_Cockpit/blob/471ff31e087970f61b6f76b828763c627ea53248/CMakeLists.txt) sets RRS_VERSION 1.9.0 even on devel-for-1.10.0; ep1m/CMakeLists.txt uses find_package(RRS ${RRS_VERSION} REQUIRED). Ask author whether this is intentional package compatibility or a stale version declaration. Actual package resolution/build NOT_RUN.
