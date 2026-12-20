@@ -97,3 +97,10 @@ flowchart TD
 - [Маслонасос 4ТТ-63/10 и защитные цепи](aux-oil-pump.md) — SOURCE_REVIEWED.
 
 - [Мотор-вентиляторы и компрессоры](aux-fans-compressors.md) — SOURCE_REVIEWED.
+
+
+## DOC-02b1 — электрические аппараты
+
+[Автономный расчётный стенд ЭКГ, ВУК, ПРА и РС](interactive/electrical.html) — скачать HTML и открыть локально.
+
+![ЭДС ЭКГ](charts/electrical/ekg-voltage.svg)

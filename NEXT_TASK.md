@@ -74,3 +74,8 @@ DOC-01b6e: BTR-171 resistance, energy, shunt faults and cooling documented; BTR-
 DOC-01b6f: generator equations, signed torque, energy and 1 Mohm stiffness risk documented; GEN-01–06 OPEN. Next DOC-01b6g: full RT sequence. Documentation only.
 
 DOC-02a: visual reference standard, six RT SVG diagrams, four analytical SVG charts, one offline HTML with four calculation panels, links in equipment cards. Static documentation; actual RRS build/run and factory verification OPEN. Next DOC-02b: retrofit earlier electrical/traction/pneumatic cards; DOC-01b6g and KLUB-05.6d4c3c remain pending.
+
+
+## DOC-02b1 — электрические аппараты
+
+Добавлены пять SVG (четыре графика и контактная матрица), автономный HTML и иллюстрации трёх карточек. Источник — существующие SOURCE_REVIEWED формулы и 39 строк ЭКГ. Браузерный просмотр и заводская сверка OPEN. Код не изменён. Следующий этап DOC-02b2 — трансформатор, токоприёмник и коммутационные аппараты.
