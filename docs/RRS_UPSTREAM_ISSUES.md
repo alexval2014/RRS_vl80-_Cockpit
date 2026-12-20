@@ -12,3 +12,7 @@
 - Вопрос автору: какой штатный контракт отдельной фиксации, корректен ли -1, требуется ли отдельная команда при наличии удерживаемого состояния 2?
 - Решение ВЛ80С: 166/167 пока не подключать; сохранить 164/165 и физику без изменений до выяснения контракта.
 - Связь: [NEXT_TASK](../NEXT_TASK.md), M01-I03g.
+
+### I03g.1 — SOURCE_REVIEWED
+
+Pinned source: [implementation](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/simulator/device/src/coupling-operating-rod.cpp), [header](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/simulator/device/include/coupling-operating-rod.h). `setExternalState` clamps to 0..2 after legacy keyboard override. With no override, -1 becomes reset (edge-triggered). Held 2 can fix or ignore force depending on calculated rod state. Public `uncoupleFix()` sets target UNCOUPLE_FIXED and ignore_coupling_force=true. VL60 call site still requires direct verification; runtime NOT_RUN. Keep 166/167 OPEN; no production change.
