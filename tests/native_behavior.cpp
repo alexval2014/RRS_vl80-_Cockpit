@@ -96,7 +96,9 @@ void testNative()
         good.validate();
         check(good.reached_hardware, "schema 615 with two slots must pass preflight");
         check(!good.native_controls_ready, "ready is set only after hardware initialization");
-        check(ids->size() == 57 && ids->count(187) == 1, "all 57 profile IDs including 187");
+        check(ids->size() == 60 && ids->count(187) == 1 &&
+              ids->count(133) == 1 && ids->count(134) == 1 && ids->count(135) == 1,
+              "all 60 profile IDs including 133/134/135 and 187");
         // Каждый отсутствующий обязательный вход должен прервать инициализацию.
         for (int id : *ids) {
             auto missing = makeNative(*ids);

@@ -272,3 +272,7 @@ Existing IDs 133 sand, 134 whistle, 135 horn are declared but absent from both X
 ## RRS110-02.3c3b — IMPLEMENTED / CI_PENDING
 
 Native Shield_228 commands 133/134/135 connected through stepControls and external-control mode; both XML profiles add momentary buttons Delete/Space/B with zero initial values. Required input contract expanded 57 to 60; legacy two-argument call replaced with setControl(nullptr). Electrical N014 and output equations unchanged. No animation names invented. Output consumer audit and release/power runtime tests remain OPEN; full compile NOT_RUN. Next verify CI and trace output consumers before accepting 02.3c3b. Progress 9/63.
+
+## M01-I01 / RRS110-02.3c3b-FIX — IMPLEMENTED / CI_PENDING
+
+Research: research/rrs110-m01/docs/research/RRS110-M01/RRS110_INSTANT_TASKS.md. Base 1ca0f4e0459ab96d31e8b2ac92e6d433942e6b88; upstream unchanged 894087875ce9277236f5fa391154b148a6758da1. Baseline CI 50637185810 failed in prepare_native_fragments.py (expected 57 unique controls); control access 50637185740 SUCCESS. Fixed remaining live count in generator and native_behavior.cpp, strengthened exact profile set equality and explicit 133/134/135 presence; updated tests README. Static extraction confirms 60 unique required IDs and exact equality with both XML profiles, buttons initial zero. Historical 57 counts retained as evidence. No production/physics changes. Next verify both CI on fix SHA, then M01-I02; progress 9/63.

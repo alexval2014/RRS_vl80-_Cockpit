@@ -12,10 +12,13 @@ from source_contract import PROJECT, check_profile, load_profile, read_contract,
 def prepare(project, output):
     contract = read_contract(project)
     require(contract["cab"] == 0, "CAB1 must be slot 0; common inputs use slot 1")
-    require(len(contract["required"]) == len(set(contract["required"])) == 57, "expected 57 unique controls")
+    require(len(contract["required"]) == len(set(contract["required"])) == 60, "expected 60 unique controls")
     require(contract["ids"]["CTRL_BRAKE_FORCE_SELECTOR"] == 187, "selector ID changed")
     profiles = [check_profile(*load_profile(name, project), contract["required"])
                 for name in ("vl80s", "vl80s-inactive")]
+    for profile in profiles:
+        require(set(profile["cab_inputs"]) == set(contract["required"]),
+                "profile IDs must exactly match required controls")
     output.mkdir(parents=True, exist_ok=True)
     (output / "native_guard.inc").write_text(
         "// Extracted from VL80s::initNativeControlInputs before hardware activation.\n"
