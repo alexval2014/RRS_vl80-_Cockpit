@@ -23,5 +23,5 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y qt6-base-dev
       - run: |
           python3 tests/rrs110_control_access_extract.py
-          g++ -std=c++17 -fPIC -Iupstream-rrs/simulator/vehicle/include -Iupstream-rrs/common-headers tests/rrs110_control_access.cpp $(pkg-config --cflags --libs Qt6Core) -o /tmp/control-access
+          g++ -std=c++17 -fPIC -Iupstream-rrs/simulator/vehicle/include -Iupstream-rrs/common-headers -Ivl80-equipment/include tests/rrs110_control_access.cpp $(pkg-config --cflags --libs Qt6Core) -o /tmp/control-access
           /tmp/control-access

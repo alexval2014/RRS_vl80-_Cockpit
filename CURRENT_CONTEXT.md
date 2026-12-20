@@ -236,3 +236,7 @@ CMake/dependency/install audit complete. Network SDK export absent; isolate opti
 ## RRS110-02.1 — IMPLEMENTED / CI_PENDING
 
 Migrated controlValue and native preflight to vc_inputs; preserved finite fallback and >0.5 threshold. Updated existing test double; added real upstream container fragment CI. 02.1 remains open until results; 02.2 initialization review follows. Other obsolete Vehicle references untouched.
+
+## RRS110-02.1 PASS / 02.2 CI_PENDING
+
+02.1 tested e5001fef: real upstream container run 50627939495 SUCCESS; regression 50627939447 SUCCESS. 02.2 adds extracted production preflight against actual container and both XML profiles. Full Vehicle initialization NOT_RUN. Next verify CI before 02.3.

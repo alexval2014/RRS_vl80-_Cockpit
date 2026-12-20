@@ -10,16 +10,16 @@
 ## Состояние
 
 - Инвентаризация исходной базы **STATIC_PASS**; реализация IN_PROGRESS. Проверки из прежних задач не переименованы в RRS110 PASS.
-- Следующий микроэтап: **RRS110-02.1** — адаптация Vehicle; G0 OPEN.
+- Следующий микроэтап: **RRS110-02.2** — проверка инициализации; G0 OPEN.
 - Полная сборка исторически DEFERRED; фактический комплект SDK и точная версия релизного бинарника пока OPEN. Не выдавать 1.10.0-devel SHA за официальный релиз без проверки.
 - KLUB-05.6d4c3c3b1, BI-01–05 и прочие параллельные задачи остаются в прежних статусах. R5, master, WT32 не изменять.
-- Исходники локомотива и кодек этой постановкой не изменены.
+- Исходники управления адаптированы в 02.1; кодек не изменён.
 
 | Группа | Микроэтапов | Состояние |
 |---|---:|---|
 | RRS110-00 | 4 | IN_PROGRESS (2/4) |
 | RRS110-01 | 5 | STATIC_PASS (5/5) |
-| RRS110-02 | 4 | NOT_STARTED |
+| RRS110-02 | 4 | IN_PROGRESS (1/4) |
 | RRS110-03 | 4 | NOT_STARTED |
 | RRS110-04 | 11 | NOT_STARTED |
 | RRS110-05 | 4 | NOT_STARTED |
@@ -28,7 +28,7 @@
 | RRS110-08 | 5 | NOT_STARTED |
 | RRS110-09 | 11 | NOT_STARTED |
 | RRS110-10 | 4 | NOT_STARTED |
-| Всего | 63 | 7 выполнено (00.1, 01.1–01.5 STATIC_PASS; 00.3 PASS) |
+| Всего | 63 | 8 выполнено (00.1, 01.1–01.5 STATIC_PASS; 00.3, 02.1 PASS) |
 
 ## Журнал микроэтапов
 
@@ -57,6 +57,8 @@
 | RRS110-01.4 | c031f546f0ce21e712913b3773ee3f901d3ebd4a | STATIC_PASS: principal electrical/safety API and callbacks | [Audit](RRS110_ELECTRICAL_API_AUDIT.md) | 01.5 |
 
 | RRS110-01.5 | c343fc0beb22d7a49f42f76ad9085277b3d67b57 | STATIC_PASS: CMake and packaging inventory | [Audit](RRS110_CMAKE_AUDIT.md) | 02.1 |
+
+| RRS110-02.1 | e5001fefcd73a13642f27f7df786249aa6e176ae | PASS: real container + regression | [CI](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50627939495) | 02.2 |
 
 ## Как продолжить
 
@@ -90,3 +92,7 @@ CMake/dependency/install audit complete. Network SDK export absent; isolate opti
 ## RRS110-02.1 — IMPLEMENTED / CI_PENDING
 
 Migrated controlValue and native preflight to vc_inputs; preserved finite fallback and >0.5 threshold. Updated existing test double; added real upstream container fragment CI. 02.1 remains open until results; 02.2 initialization review follows. Other obsolete Vehicle references untouched.
+
+## RRS110-02.1 PASS / 02.2 CI_PENDING
+
+02.1 tested e5001fef: real upstream container run 50627939495 SUCCESS; regression 50627939447 SUCCESS. 02.2 adds extracted production preflight against actual container and both XML profiles. Full Vehicle initialization NOT_RUN. Next verify CI before 02.3.
