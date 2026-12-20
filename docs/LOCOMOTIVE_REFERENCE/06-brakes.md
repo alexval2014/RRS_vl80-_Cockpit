@@ -26,3 +26,5 @@ OPEN — заполнить по исходникам и первичным те
 - [Кран вспомогательного тормоза №254](brake-crane-254.md) — SOURCE_REVIEWED.
 
 - [Устройство блокировки тормозов №367М](brake-lock-367.md) — SOURCE_REVIEWED.
+
+- [Исполнительное тормозное оборудование](brake-mechanics.md) — SOURCE_REVIEWED; ВР483 internal OPEN.

@@ -78,3 +78,5 @@ DOC-01b5c: krm395 seven positions, XML, flow equations and UBT coupling document
 DOC-01b5d: kvt254 equations, controls, impulse line and UBT coupling documented; BR254-01–05 OPEN. Next DOC-01b5e: brake lock 367. Documentation only.
 
 DOC-01b5e: UBT367M states, flow routing, pressure lock and traction integration documented; UBT-01–05 OPEN. Next DOC-01b5f: air distributor, brake cylinders and pressure relay. Documentation only.
+
+DOC-01b5f1: brake mechanics, BC splitter, RD304, local VR483 wiring and initial pressures documented; BRMECH-01–05 OPEN. Next DOC-01b5f2: internal VR483 model. Documentation only.
