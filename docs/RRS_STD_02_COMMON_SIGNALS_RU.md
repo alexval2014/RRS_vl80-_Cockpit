@@ -65,3 +65,33 @@ OUT физические величины сохраняются: 400/401 ско
 | CAB1_SIGLIGHT_PROPUSK | 20 | 300 |
 
 ЭП1м CAB1_SIGLIGHT_MAIN_SWITCH_OFF=124 — кандидат аналога ГВ, проверить полярность и условия. ЭП1м FAN_1..4_OFF=133,132,131,130 и COMPRESSOR_1/2_OFF=135/134 не тождественны командам или готовности ВЛ80С. ВЛ60 заголовок содержит пересекающиеся SME/EPB объявления 26..28; проверить профили и потребителей, не считать ошибкой runtime. Локомотивный светофор ВЛ80С: OUT 504 белый,505 красный,506 красно-жёлтый,507 жёлтый,508 зелёный; legacy 62,61,64,63,60 соответственно. КЛУБ 182 — код, не отдельная лампа. Лампы O/P/T legacy 44/45/46 требуют проверки назначения. Новые ID не назначены. Следующий этап: освещение.
+
+## RRS-STD-02h — освещение (HEADER_REVIEWED)
+
+| Кандидат имени | ЭП1м | ВЛ60 | ВЛ80С OUT |
+|---|---:|---:|---:|
+| SPOTLIGHT_FWD | 7 | 7 | — |
+| BUFFERLIGHT_FWD_L_WHITE | 8 | 8 | — |
+| BUFFERLIGHT_FWD_L_RED | 10 | 9 | — |
+| BUFFERLIGHT_FWD_R_WHITE | 9 | 10 | — |
+| BUFFERLIGHT_FWD_R_RED | 11 | 11 | — |
+| SPOTLIGHT_BWD | 207 | 107 | — |
+| BUFFERLIGHT_BWD_L_WHITE | 208 | 108 | — |
+| BUFFERLIGHT_BWD_L_RED | 210 | 109 | — |
+| BUFFERLIGHT_BWD_R_WHITE | 209 | 110 | — |
+| BUFFERLIGHT_BWD_R_RED | 211 | 111 | — |
+| CAB1_LIGHT_CABINE | 12 | 12 | — |
+| CAB1_LIGHT_DEVICES | 142 | 13 | — |
+| CAB1_TUMBLER_SPOTLIGHT_LOW | 75 | 62 | 446 |
+| CAB1_TUMBLER_SPOTLIGHT_HIGH | 76 | 61 | 447 |
+| CAB1_TOOGLE_BUFFERLIGHT_L | 63 | 88 | 463 (кандидат) |
+| CAB1_TOOGLE_BUFFERLIGHT_R | 64 | 89 | 462 (кандидат) |
+| CAB1_TOOGLE_BUFFERCOLOR_L | 62 | 92 | — |
+| CAB1_TOOGLE_BUFFERCOLOR_R | 65 | 93 | — |
+| CAB1_TUMBLER_SHASSIS_LIGHT | 74 | 86 | 465 |
+| CAB1_TOOGLE_DEVICES_LIGHT | 80 | 87 | 464 |
+| CAB1_TOOGLE_CAB_LIGHT_LOW | 77 | 83 | 467 |
+| CAB1_TOOGLE_CAB_LIGHT_HIGH | 78 | 84 | 466 |
+| CAB1_TOOGLE_CAB_LIGHT_GREEN | 79 | — | 474 |
+
+Дополнительные ВЛ80С OUT: 457 SIGNAL_LIGHTS, 472 DOCS_LIGHT1, 473 DOCS_LIGHT2. Не смешивать положение переключателя и фактическое свечение. ВЛ60 и ЭП1м меняют местами передние каналы 9/10; кандидат порядка — ЭП1м, но 7..11 уже частично заняты legacy ВЛ80С, перенос не утверждён. TAILLIGHT_LEFT/RIGHT требует проверки семантики. Не считать отсутствие прямого объявления отсутствием реализации. Далее звуки. Код не изменён.
