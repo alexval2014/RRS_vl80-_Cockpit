@@ -85,7 +85,7 @@ void VL80s::stepBrakesControl(double t, double dt)
 
     // Концевой кран импульсной магистрали сзади
     anglecock_il_bwd->setPipePressure(impulse_line->getPressure());
-    anglecock_il_bwd->setControl(&pressed_keys, &control_signals);
+    anglecock_il_bwd->setControl(nullptr); // Единственная команда — COMMON в stepControls.
     anglecock_il_bwd->step(t, dt);
 
     // Рукав импульсной магистрали сзади

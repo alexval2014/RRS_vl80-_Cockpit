@@ -33,9 +33,9 @@ class ProjectContractTests(unittest.TestCase):
     def test_common_slot_contract(self):
         for name in ("vl80s", "vl80s-inactive"):
             vehicle, io = load_profile(name)
-            self.assertEqual(self.contract["common_required"], list(range(141, 147)))
-            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {id: 0.0 for id in range(141, 147)})
-            for id, key in ((141, "KEY_F2"), (142, "KEY_F3"), (143, "KEY_F6"), (144, "KEY_F7"), (145, "KEY_F10"), (146, "KEY_F11")):
+            self.assertEqual(self.contract["common_required"], list(range(141, 147)) + [188])
+            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {id: 0.0 for id in (*range(141, 147), 188)})
+            for id, key in ((141, "KEY_F2"), (142, "KEY_F3"), (143, "KEY_F6"), (144, "KEY_F7"), (145, "KEY_F10"), (146, "KEY_F11"), (188, "KEY_9")):
                 with self.subTest(profile=name, control_id=id):
                     cock = next(n for n in io.findall("Control") if n.findtext("ID") == str(id))
                     self.assertEqual(cock.findtext("Type"), "Toggle")
@@ -56,6 +56,21 @@ class ProjectContractTests(unittest.TestCase):
                     ET.SubElement(node, "value1").text = "1"
                     with self.assertRaisesRegex(ValueError, "both slots"):
                         check_profile(vehicle, bad, self.contract["required"], self.contract["common_required"])
+
+    def test_il_topology_and_single_native_command_path(self):
+        header = (PROJECT / "vl80s/include/vl80s.h").read_text(encoding="utf-8")
+        init = (PROJECT / "vl80s/src/vl80s-init-brakes-control.cpp").read_text(encoding="utf-8")
+        step = (PROJECT / "vl80s/src/vl80s-step-brakes-control.cpp").read_text(encoding="utf-8")
+        controls = (PROJECT / "vl80s/src/vl80s-step-controls.cpp").read_text(encoding="utf-8")
+        self.assertEqual(self.contract["ids"]["CTRL_ANGLECOCK_IL_BWD"], 188)
+        self.assertEqual(init.count("backward_connectors.push_back(hose_il_bwd);"), 1)
+        self.assertNotIn("hose_il_fwd", header + init + step)
+        self.assertNotIn("anglecock_il_fwd", header + init + step + controls)
+        self.assertEqual(step.count("anglecock_il_bwd->setControl(nullptr);"), 1)
+        self.assertNotIn("anglecock_il_bwd->setControl(&pressed_keys", step)
+        self.assertEqual(controls.count("apply(CTRL_ANGLECOCK_IL_BWD, anglecock_il_bwd);"), 1)
+        # Команда рукава пока остаётся на прежнем пути.
+        self.assertIn("hose_il_bwd->setControl(&pressed_keys, &control_signals);", step)
 
     def test_selector_configuration_matches_between_profiles(self):
         profiles = [check_profile(*load_profile(name), self.contract["required"], self.contract["common_required"])

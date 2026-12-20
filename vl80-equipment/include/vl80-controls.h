@@ -107,6 +107,7 @@ enum VL80ControlID : std::uint16_t
     CTRL_S227_OILPUMP = 185, // Сохранённый орган поздней физической ветки
     CTRL_S227_LOW_OIL_TEMPERATURE = 186, // Сохранённый орган поздней физической ветки
     CTRL_BRAKE_FORCE_SELECTOR = 187, // Сохранённый орган поздней физической ветки
+    CTRL_ANGLECOCK_IL_BWD = 188, ///< Концевой кран ИМ назад; Toggle; 0/1; COMMON (VL80_SPECIFIC)
 };
 
 static constexpr std::uint16_t VL80_CTRL_COMMON_FIRST = 100;

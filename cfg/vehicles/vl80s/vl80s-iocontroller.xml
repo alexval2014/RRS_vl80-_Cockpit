@@ -616,4 +616,13 @@
     <KeyModOnName>Shift</KeyModOnName>
     <KeyModOffName>Ctrl</KeyModOffName>
   </Control>
+  <Control>
+    <ID>188</ID>
+    <Name>Концевой кран ИМ назад</Name>
+    <Type>Toggle</Type>
+    <value>0</value>
+    <KeyName>KEY_9</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
 </Config>

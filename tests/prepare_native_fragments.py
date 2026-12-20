@@ -14,7 +14,7 @@ def prepare(project, output):
     require(contract["cab"] == 0, "CAB1 must be slot 0; common inputs use slot 1")
     require(len(contract["required"]) == len(set(contract["required"])) == 60, "expected 60 unique controls")
     require(contract["ids"]["CTRL_BRAKE_FORCE_SELECTOR"] == 187, "selector ID changed")
-    require(set(contract["common_required"]) == set(range(141, 147)), "expected BP/FL/BC COMMON IDs")
+    require(set(contract["common_required"]) == set(range(141, 147)) | {188}, "expected BP/FL/BC/IL COMMON IDs")
     profiles = [check_profile(*load_profile(name, project), contract["required"], contract["common_required"])
                 for name in ("vl80s", "vl80s-inactive")]
     for profile in profiles:

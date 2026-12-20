@@ -36,7 +36,8 @@ void VL80s::initBrakeDevices(double p0, double pBP, double pFL)
     pant_reservoir->setY(0, min(0.5, pFL));
 
     // Состояние рукава и концевого крана импульсной магистрали сзади
-    if (hose_il_bwd->isLinked())
+    const bool il_bwd_linked = hose_il_bwd->isLinked();
+    if (il_bwd_linked)
     {
         hose_il_bwd->connect();
         anglecock_il_bwd->open();
@@ -125,5 +126,6 @@ void VL80s::initBrakeDevices(double p0, double pBP, double pFL)
         initClientInputSignal(COMMON, CTRL_ANGLECOCK_FL_BWD, fl_bwd_linked ? 1.0f : 0.0f);
         initClientInputSignal(COMMON, CTRL_ANGLECOCK_BC_FWD, bc_fwd_linked ? 1.0f : 0.0f);
         initClientInputSignal(COMMON, CTRL_ANGLECOCK_BC_BWD, bc_bwd_linked ? 1.0f : 0.0f);
+        initClientInputSignal(COMMON, CTRL_ANGLECOCK_IL_BWD, il_bwd_linked ? 1.0f : 0.0f);
     }
 }

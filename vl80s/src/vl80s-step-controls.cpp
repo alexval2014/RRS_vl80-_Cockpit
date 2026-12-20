@@ -52,6 +52,8 @@ void VL80s::applyAnglecockControls()
     apply(CTRL_ANGLECOCK_FL_BWD, anglecock_fl_bwd);
     apply(CTRL_ANGLECOCK_BC_FWD, anglecock_bc_fwd);
     apply(CTRL_ANGLECOCK_BC_BWD, anglecock_bc_bwd);
+    // Импульсная магистраль имеет только задний концевой кран.
+    apply(CTRL_ANGLECOCK_IL_BWD, anglecock_il_bwd);
 }
 
 void VL80s::stepControls(const double &t, const double &dt)
@@ -206,7 +208,7 @@ void VL80s::initNativeControlInputs()
     for (int id : required)
         if (!vc_inputs.contains(CAB1, id) || vc_inputs.contains(COMMON, id))
             throw std::runtime_error("VL80 native CAB1 map incomplete or ambiguous");
-    const int required_common[] = {CTRL_ANGLECOCK_BP_FWD, CTRL_ANGLECOCK_BP_BWD, CTRL_ANGLECOCK_FL_FWD, CTRL_ANGLECOCK_FL_BWD, CTRL_ANGLECOCK_BC_FWD, CTRL_ANGLECOCK_BC_BWD};
+    const int required_common[] = {CTRL_ANGLECOCK_BP_FWD, CTRL_ANGLECOCK_BP_BWD, CTRL_ANGLECOCK_FL_FWD, CTRL_ANGLECOCK_FL_BWD, CTRL_ANGLECOCK_BC_FWD, CTRL_ANGLECOCK_BC_BWD, CTRL_ANGLECOCK_IL_BWD};
     for (int id : required_common)
         if (!vc_inputs.contains(COMMON, id) || vc_inputs.contains(CAB1, id)
             || !std::isfinite(vc_inputs.getValue(COMMON, id)))
