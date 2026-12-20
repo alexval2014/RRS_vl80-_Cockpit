@@ -62,3 +62,22 @@ Schema 615: 60 CAB1, 6 COMMON (141–146). Все шесть кранов исп
 | 188 | COMMON = 1 | anglecock_il_bwd | Shift+9 / Ctrl+9 |
 
 Schema 615: 60 CAB1, 7 COMMON (141–146, 188). [Инициализация](../../vl80s/src/vl80s-init-brake-devices.cpp): существующий задний рукав ИМ подключается при `isLinked()`, кран получает ту же уставку и она публикуется как COMMON 188. Нет переднего крана и рукава ИМ; задний `hose_il_bwd` остаётся единственным IL-коннектором. Клавиши крана из [initBrakesControl](../../vl80s/src/vl80s-init-brakes-control.cpp) сохранены в обоих native XML (KEY_9, Shift/Ctrl). [applyAnglecockControls](../../vl80s/src/vl80s-step-controls.cpp) обрабатывает 188 наравне с шестью предыдущими кранами; отсутствующий, двойной или нечисловой вход не меняет уставку. [stepBrakesControl](../../vl80s/src/vl80s-step-brakes-control.cpp) отключает второй путь управления только краном ИМ. Рукав ИМ (клавиша 0), геометрия, потоки и ODE не изменены. Значение 188 — команда, не физическая обратная связь. Локальный фрагментный тест: 33173 проверки и 128 комбинаций сцепления с двойниками; CI [50649372026](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50649372026) подтвердил 33173 проверки / 128 комбинаций с upstream контейнером; baseline [50649372065](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50649372065) PASS 6/6 CTest и дополнительные проверки. Полный RRS/live OPEN.
+
+
+## M01-I04 — аудит команд рукавов (частичный)
+
+Цель — RRS 1.10.0 BETA. По сообщению автора предоставлена сборка RRS-1.10.0-beta_05.12.2026.7z с новым ЭП1М; сторонний модуль сопряжения уже управляет локомотивом. Бинарники не исследованы, соответствие SHA не установлено. После релиза предусмотрена отдельная сверка RRS110-RELEASE-SYNC.
+
+Эталон ЭП1М 471ff31e087970f61b6f76b828763c627ea53248, ep1m/src/ep1m-step-controls.cpp:271–274: setExternalState(round(value)) для FL/BP. Ядро 894087875ce9277236f5fa391154b148a6758da1, simulator/device/src/pneumo-hose.cpp: 0 disconnect/fix, 1 neutral, 2 unfix/connect. Не считать команды физической обратной связью. Требуется проверить обработку удержания/отпускания и конфликтов до интеграции.
+
+| Рукав | Клавиша (Shift соединение, Ctrl разъединение) | Источник init |
+|---|---|---|
+| BP fwd | F1 | vl80s-init-brakes-equipment.cpp:66–73 |
+| BP bwd | F4 | vl80s-init-brakes-equipment.cpp:75–81 |
+| FL fwd | F5 | vl80s-init-pneumo-supply.cpp:81–88 |
+| FL bwd | F8 | vl80s-init-pneumo-supply.cpp:90–96 |
+| BC fwd | F9 | vl80s-init-brakes-control.cpp:78–85 |
+| BC bwd | F12 | vl80s-init-brakes-control.cpp:87–93 |
+| IL bwd | 0 | vl80s-init-brakes-control.cpp:53–61 |
+
+Все семь пока используют legacy setControl в соответствующих step-функциях. План: сверить существующие ControlID и оба XML, затем перенести Switcher с нейтралью 1, сохранить топологию и порядок пневматических вычислений. Геометрический API setCoord/setShiftSide требует отдельной сверки. 166/167 FIX отложены до уточнения контракта (RRS-UP-001), 164/165 не менять. SOURCE_REVIEWED_PARTIAL; production changes/tests NOT_RUN; progress 9/63.
