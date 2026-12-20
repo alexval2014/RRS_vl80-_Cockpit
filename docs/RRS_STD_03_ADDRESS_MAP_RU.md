@@ -72,3 +72,8 @@ STD-03a: проверены все числовые присваивания ч�
 ## RRS-STD-03b/c — CANDIDATE_MAP_COMPLETE / SEMANTIC_VALIDATION_OPEN
 
 База документации STD-03b `389b82f5c3f30dda0f35acbebcb67a905e321dbe`, STD-03c `9471c2f4822b77f54e887df7fc914453142a7584`. Рабочая ветка RRS_vl80_Cockpit. [Legacy](RRS_STD_03_LEGACY_SEMANTIC_MAP.csv): 161 строк, 98 кандидатов ЭП1м, 58 ВЛ60, 5 без кандидата. [OUT](RRS_STD_03_OUT_SEMANTIC_MAP.csv): 813 строк, 18 групп, 43 связанных ЭП1м, 15 ВЛ60, 755 сохранить с открытым исследованием. Все 974 исходных ID покрыты, OUT+1000 уникальны в 1400..2379. Это предварительная классификация по заголовкам, не доказанная эквивалентность; FinalID пуст. Следующий STD-03d: проверить writers, шкалы, кабины, неоднозначные соответствия и алиасы, затем SDK и потребителей STD-04. Не считать 755 уникальными для ВЛ80С. C++/XML не изменены, сборка/runtime NOT_RUN. R5/master/WT32 не затронуты. AUX-R01/AUDIO-01 отложены. Medium для семантического аудита.
+
+
+## STD-03d5 — RECONCILED PARTIAL / STD-04 NEXT
+
+Updated 50 legacy and 49 OUT rows from STD-03d1..4 evidence (commits 72167395e67606472cc30c54857e964ef72ac165, cb0cfdb5c01d292b6bc3002be14c68a2a2435ef4). Coverage remains 161+813; final IDs empty. FORMAT_MATCH means writer format only, not full compatibility. KV2=98 candidate EP1m 19; KV1=99 separate; fan LOW/HIGH not assigned; raw pressures and packed sounds distinct. Remaining candidate rows are not verified. Next STD-04a: inspect pinned RRS SDK signal capacity, serialization, bounds and TCP consumers before selecting address range; STD-04b resource bindings and collisions. No C++/XML changes, runtime NOT_RUN. R5/master/WT32 untouched. AUX-R01/AUDIO-01 deferred.
