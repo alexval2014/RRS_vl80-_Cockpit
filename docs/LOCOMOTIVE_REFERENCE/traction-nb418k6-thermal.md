@@ -1,6 +1,12 @@
 # НБ-418К6 — тепловая модель и износ
 [← Тяга](04-traction.md) · [Электромагнитная модель](traction-nb418k6.md)
 
+![Пять тепловых узлов](diagrams/traction/nb418-thermal.svg)
+
+![Условный ресурс щёток](charts/traction/nb418-brush.svg)
+
+График ресурса использует фиксированный множитель m; реальный алгоритм меняет его по нагрузке, температуре, коммутации и износу. Не прогноз обслуживания.
+
 DOC-01b4b — SOURCE_REVIEWED, база 0c060c60e1a6b0d5fa83b2a9fc76124e97a1e84e. Не заводская верификация.
 Источники: [DCMotor CPP](../../vl80-equipment/src/dc-motor.cpp), [header](../../vl80-equipment/include/dc-motor.h), [XML](../../cfg/vehicles/vl80s/NB-418K6.xml), [тепловой цикл](../../vl80s/src/vl80s-step-thermal.cpp).
 
