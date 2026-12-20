@@ -83,8 +83,8 @@ enum VL80ControlID : std::uint16_t
     CTRL_TUMBLER_P_ALSN_CHECK = 161,  ///< Проверка АЛСН; Toggle; 0/1; COMMON_OPTIONAL
     CTRL_TUMBLER_P_RESERVE1 = 162,  ///< Резервный тумблер 1; Toggle; 0/1; RESERVED
     CTRL_TUMBLER_P_RESERVE2 = 163,  ///< Резервный тумблер 2; Toggle; 0/1; RESERVED
-    CTRL_OPER_ROD_FWD = 164,  ///< Расцепной рычаг передний; Switcher; -1..1; COMMON_VL60_COMPAT
-    CTRL_OPER_ROD_BWD = 165,  ///< Расцепной рычаг задний; Switcher; -1..1; COMMON_VL60_COMPAT
+    CTRL_OPER_ROD_FWD = 164,  ///< Расцепной рычаг передний; Switcher; 0..2 (0 сброс, 1 нейтраль, 2 расцепить); COMMON_VL60_COMPAT
+    CTRL_OPER_ROD_BWD = 165,  ///< Расцепной рычаг задний; Switcher; 0..2 (0 сброс, 1 нейтраль, 2 расцепить); COMMON_VL60_COMPAT
     CTRL_OPER_ROD_FIX_FWD = 166,  ///< Фиксация расцепного рычага переднего; Toggle; 0/1; COMMON_VL60_COMPAT
     CTRL_OPER_ROD_FIX_BWD = 167,  ///< Фиксация расцепного рычага заднего; Toggle; 0/1; COMMON_VL60_COMPAT
     CTRL_KM_BRAKE_SHAFT = 168,  ///< Тормозной вал КМ-84; Axis; 0.0..1.0; VL80_SPECIFIC

@@ -103,6 +103,27 @@ void VL80s::applyShutoffControls()
     apply(CTRL_SHUTOFF_AD_PAIR, shutoff_ad_bp, shutoff_ad_il);
 }
 
+// 164/165 — команды, а не физическое положение рычага (getRodState: 0..4).
+// При запуске ни кнопка сброса, ни кнопка расцепления не удерживаются.
+void VL80s::initOperatingRodControls()
+{
+    initClientInputSignal(COMMON, CTRL_OPER_ROD_FWD, 1.0f);
+    initClientInputSignal(COMMON, CTRL_OPER_ROD_BWD, 1.0f);
+}
+
+int VL80s::operatingRodCommand(int id) const
+{
+    // Невалидная команда трактуется как отпускание, а не как удержание
+    // расцепления (удержание может фиксировать рычаг и обходить натяжение).
+    if (!native_controls_ready || vc_inputs.size() != 2
+        || !vc_inputs.contains(COMMON, id) || vc_inputs.contains(CAB1, id))
+        return 1;
+    const float value = vc_inputs.getValue(COMMON, id);
+    if (value == 0.0f) return 0;
+    if (value == 2.0f) return 2;
+    return 1; // Нейтраль, включая NaN/Inf, дробные и вне диапазона.
+}
+
 void VL80s::stepControls(const double &t, const double &dt)
 {
     (void)t;
@@ -256,12 +277,13 @@ void VL80s::initNativeControlInputs()
     for (int id : required)
         if (!vc_inputs.contains(CAB1, id) || vc_inputs.contains(COMMON, id))
             throw std::runtime_error("VL80 native CAB1 map incomplete or ambiguous");
-    const int required_common[] = {CTRL_ANGLECOCK_BP_FWD, CTRL_ANGLECOCK_BP_BWD, CTRL_ANGLECOCK_FL_FWD, CTRL_ANGLECOCK_FL_BWD, CTRL_ANGLECOCK_BC_FWD, CTRL_ANGLECOCK_BC_BWD, CTRL_ANGLECOCK_IL_BWD, CTRL_SHUTOFF_PANT, CTRL_SHUTOFF_AD_PAIR};
+    const int required_common[] = {CTRL_ANGLECOCK_BP_FWD, CTRL_ANGLECOCK_BP_BWD, CTRL_ANGLECOCK_FL_FWD, CTRL_ANGLECOCK_FL_BWD, CTRL_ANGLECOCK_BC_FWD, CTRL_ANGLECOCK_BC_BWD, CTRL_ANGLECOCK_IL_BWD, CTRL_SHUTOFF_PANT, CTRL_SHUTOFF_AD_PAIR, CTRL_OPER_ROD_FWD, CTRL_OPER_ROD_BWD};
     for (int id : required_common)
         if (!vc_inputs.contains(COMMON, id) || vc_inputs.contains(CAB1, id)
             || !std::isfinite(vc_inputs.getValue(COMMON, id)))
             throw std::runtime_error("VL80 native COMMON map incomplete or ambiguous");
     initShutoffControls();
+    initOperatingRodControls();
     shield_223->setExternalControl(true);
     shield_224->setExternalControl(true);
     shield_225->setExternalControl(true);

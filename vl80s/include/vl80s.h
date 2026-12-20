@@ -703,6 +703,8 @@ private:
     void applyAnglecockControls();
     void initShutoffControls();
     void applyShutoffControls();
+    void initOperatingRodControls();
+    int operatingRodCommand(int id) const;
 
     /// Нормализованный OUT-слой для внешних клиентов
     void stepNormalizedOutput();

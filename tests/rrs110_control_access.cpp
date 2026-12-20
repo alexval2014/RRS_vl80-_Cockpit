@@ -24,6 +24,35 @@ struct Hose {
     bool isLinked() const { return linked; }
     void connect() { connected = true; }
 };
+// Двойники отслеживают порядок вызовов, не имитируют физику SA3.
+struct OperatingRod {
+    int phase = 0, command = -99;
+    double force = 0, output = 0;
+    void setCouplingForce(double f) { phase = 1; force = f; }
+    void setControl(std::nullptr_t) {
+        if (phase != 1) throw std::runtime_error("rod: force before control");
+        phase = 2;
+    }
+    void setExternalState(int c) {
+        if (phase != 2) throw std::runtime_error("rod: disable legacy before command");
+        phase = 3; command = c;
+    }
+    void step(double, double) {
+        if (phase != 3) throw std::runtime_error("rod: command before step");
+        phase = 4;
+    }
+    double getOperatingState() const {
+        if (phase != 4) throw std::runtime_error("rod: step before output");
+        return output;
+    }
+};
+struct Coupling {
+    double force = 0, state = 0;
+    bool stepped = false;
+    double getCurrentForce() const { return force; }
+    void setCouplingOperatingState(double s) { state = s; stepped = false; }
+    void step(double, double) { stepped = true; }
+};
 struct VL80s {
     static constexpr int COMMON = 1;
     // Явная карта: 188 не является следующим ID после 146.
@@ -49,6 +78,14 @@ struct VL80s {
     void applyAnglecockControls();
     void initShutoffControls();
     void applyShutoffControls();
+    void initOperatingRodControls();
+    int operatingRodCommand(int id) const;
+    OperatingRod rod_fwd{}, rod_bwd{};
+    OperatingRod *oper_rod_fwd = &rod_fwd, *oper_rod_bwd = &rod_bwd;
+    Coupling cfwd{}, cbwd{};
+    Coupling *coupling_fwd = &cfwd, *coupling_bwd = &cbwd;
+    double F_fwd = 0, F_bwd = 0;
+    void stepCouplings(double t, double dt);
     void initClientInputSignal(int slot, int id, float value) {
         if (slot != COMMON) throw std::runtime_error("wrong init slot");
         vc_inputs.setValue(slot, id, value);
@@ -63,6 +100,7 @@ struct VL80s {
     bool controlBool(int id, bool fallback = false) const;
 };
 #include "generated_control_access.inc"
+#include "generated_coupling_step.inc"
 struct Guard {
     static constexpr int COMMON = 1;
     static constexpr int CAB1 = 0;
@@ -253,7 +291,86 @@ void testShutoffs() {
     check(m.ad_bp.target && m.ad_il.target && m.ad_bp.commands == 1 && m.ad_il.commands == 1);
     std::cout << "PASS: " << checks << " shutoff assertions, 8 startup combinations\n";
 }
+void testOperatingRods() {
+    unsigned checks = 0;
+    auto check = [&](bool ok) {
+        ++checks;
+        if (!ok) throw std::runtime_error("COMMON operating rod mismatch");
+    };
+    auto prepare = [](VL80s &m) {
+        m.vc_inputs.setCabinesNumber(2);
+        for (int id : common_ids) m.vc_inputs.addInput(1, id, vehicle_control_signal_t{});
+    };
+    VL80s m;
+    prepare(m);
+    // Даже если XML/контейнер содержал крайние команды, запуск публикует отпускание.
+    m.vc_inputs.setValue(1, 164, 0.f);
+    m.vc_inputs.setValue(1, 165, 2.f);
+    m.initOperatingRodControls();
+    check(m.vc_inputs.getValue(1, 164) == 1.f && m.vc_inputs.getValue(1, 165) == 1.f);
+    check(m.rod_fwd.command == -99 && m.rod_bwd.command == -99);
+    m.cfwd.force = 345;
+    m.cbwd.force = -678;
+    m.rod_fwd.output = -.25; // arbitrary simulated actuator output
+    m.rod_bwd.output = -.75;
+    for (int fwd = 0; fwd <= 2; ++fwd) {
+        for (int bwd = 0; bwd <= 2; ++bwd) {
+            m.vc_inputs.setValue(1, 164, float(fwd));
+            m.vc_inputs.setValue(1, 165, float(bwd));
+            m.F_fwd = 10; m.F_bwd = 20;
+            m.stepCouplings(1, .01);
+            check(m.rod_fwd.command == fwd && m.rod_bwd.command == bwd);
+            check(m.rod_fwd.force == 345 && m.rod_bwd.force == -678);
+            check(m.cfwd.state == -.25 && m.cbwd.state == -.75);
+            check(m.cfwd.stepped && m.cbwd.stepped);
+            check(m.F_fwd == 355 && m.F_bwd == -658);
+        }
+    }
+    // Удержание не преобразуется в одиночный импульс; отпускание передаётся.
+    for (int c : {2, 2, 2, 1, 0, 0, 1}) {
+        m.vc_inputs.setValue(1, 164, float(c));
+        m.stepCouplings(2, .01);
+        check(m.rod_fwd.command == c);
+    }
+    for (int id : {164, 165}) {
+        const int other = id == 164 ? 165 : 164;
+        for (float v : {-1.f, .49f, .5f, 1.5f, 2.01f, 3.f,
+                        std::numeric_limits<float>::max(),
+                        std::numeric_limits<float>::quiet_NaN(),
+                        std::numeric_limits<float>::infinity(),
+                        -std::numeric_limits<float>::infinity()}) {
+            m.vc_inputs.setValue(1, id, v);
+            m.vc_inputs.setValue(1, other, 2.f);
+            m.stepCouplings(3, .01);
+            check(m.operatingRodCommand(id) == 1 && m.operatingRodCommand(other) == 2);
+            check((id == 164 ? m.rod_fwd : m.rod_bwd).command == 1);
+        }
+        // Конфликт слотов: только затронутый рычаг отпускается.
+        VL80s duplicate;
+        prepare(duplicate);
+        duplicate.vc_inputs.addInput(0, id, vehicle_control_signal_t{});
+        duplicate.vc_inputs.setValue(1, id, 2.f);
+        duplicate.vc_inputs.setValue(1, other, 2.f);
+        duplicate.stepCouplings(3, .01);
+        check(duplicate.operatingRodCommand(id) == 1 && duplicate.operatingRodCommand(other) == 2);
+        VL80s missing;
+        missing.vc_inputs.setCabinesNumber(2);
+        missing.vc_inputs.addInput(1, other, vehicle_control_signal_t{});
+        missing.vc_inputs.setValue(1, other, 2.f);
+        missing.stepCouplings(3, .01);
+        check(missing.operatingRodCommand(id) == 1 && missing.operatingRodCommand(other) == 2);
+    }
+    m.native_controls_ready = false;
+    m.stepCouplings(4, .01);
+    check(m.rod_fwd.command == 1 && m.rod_bwd.command == 1);
+    m.native_controls_ready = true;
+    m.vc_inputs.setCabinesNumber(3);
+    m.stepCouplings(4, .01);
+    check(m.rod_fwd.command == 1 && m.rod_bwd.command == 1);
+    std::cout << "PASS: " << checks << " operating rod assertions, 9 command combinations\n";
+}
 int main() {
+    testOperatingRods();
     testShutoffs();
     testAnglecocks();
     testGuard();

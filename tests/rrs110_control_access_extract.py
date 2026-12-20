@@ -12,7 +12,7 @@ profiles = [check_profile(*load_profile(n), c["required"], c["common_required"])
 assert len(set(c["required"])) == 60
 pathlib.Path("tests/generated_native_profiles.inc").write_text("const std::vector<std::vector<int>> profiles = {" + ",".join("{" + ",".join(map(str, sorted(p["cab_inputs"]))) + "}" for p in profiles) + "};", encoding="utf-8")
 
-assert sorted(c["common_required"]) == list(range(141, 147)) + [188, 190, 191]
+assert sorted(c["common_required"]) == list(range(141, 147)) + [164, 165, 188, 190, 191]
 pathlib.Path("tests/generated_native_profiles.inc").open("a", encoding="utf-8").write(
     "const std::vector<int> common_ids = {" + ",".join(map(str, sorted(profiles[0]["common_inputs"]))) + "};\n")
 # Выполняем реальный фрагмент начальной установки BP/FL/BC/IL после формирования состава.
@@ -20,3 +20,8 @@ init = pathlib.Path("vl80s/src/vl80s-init-brake-devices.cpp").read_text(encoding
 start = init.index("    const bool il_bwd_linked")
 end = init.rfind("}")
 pathlib.Path("tests/generated_anglecock_init.inc").write_text(init[start:end], encoding="utf-8")
+
+# Расцепные рычаги: реальный шаг с порядком force → command → step → coupling.
+coupling = pathlib.Path("vl80s/src/vl80s-step-couplings.cpp").read_text(encoding="utf-8")
+start = coupling.index("void VL80s::stepCouplings(")
+pathlib.Path("tests/generated_coupling_step.inc").write_text(coupling[start:], encoding="utf-8")

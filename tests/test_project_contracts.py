@@ -33,8 +33,8 @@ class ProjectContractTests(unittest.TestCase):
     def test_common_slot_contract(self):
         for name in ("vl80s", "vl80s-inactive"):
             vehicle, io = load_profile(name)
-            self.assertEqual(self.contract["common_required"], list(range(141, 147)) + [188, 190, 191])
-            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {id: 0.0 for id in (*range(141, 147), 188, 190, 191)})
+            self.assertEqual(self.contract["common_required"], list(range(141, 147)) + [188, 190, 191, 164, 165])
+            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {**{id: 0.0 for id in (*range(141, 147), 188, 190, 191)}, 164: 1.0, 165: 1.0})
             for id, key in ((141, "KEY_F2"), (142, "KEY_F3"), (143, "KEY_F6"), (144, "KEY_F7"), (145, "KEY_F10"), (146, "KEY_F11"), (188, "KEY_9"), (190, "KEY_Backslash"), (191, "KEY_Period")):
                 with self.subTest(profile=name, control_id=id):
                     cock = next(n for n in io.findall("Control") if n.findtext("ID") == str(id))
@@ -56,6 +56,34 @@ class ProjectContractTests(unittest.TestCase):
                     ET.SubElement(node, "value1").text = "1"
                     with self.assertRaisesRegex(ValueError, "both slots"):
                         check_profile(vehicle, bad, self.contract["required"], self.contract["common_required"])
+
+    def test_operating_rod_profile_and_routing(self):
+        for name in ("vl80s", "vl80s-inactive"):
+            vehicle, io = load_profile(name)
+            for id, key in ((164, "KEY_X"), (165, "KEY_C")):
+                node = next(n for n in io.findall("Control") if n.findtext("ID") == str(id))
+                for field, value in (("Type", "Switcher"), ("NumPositions", "3"),
+                                     ("MinValue", "0"), ("MaxValue", "2"), ("value", "1.0"),
+                                     ("SpringReturnLow", "0"), ("SpringReturnHigh", "2"),
+                                     ("KeyNameInc", key), ("KeyNameDec", key),
+                                     ("KeyModIncName", "Shift"), ("KeyModDecName", "Ctrl")):
+                    self.assertEqual(node.findtext(field), value)
+                self.assertIsNone(node.find("value1"))
+                for other in io.findall("Control"):
+                    if other is not node:
+                        for f in ("KeyName", "KeyNameInc", "KeyNameDec"):
+                            self.assertNotEqual(other.findtext(f), key)
+                bad = copy.deepcopy(io)
+                bad.remove(next(n for n in bad.findall("Control") if n.findtext("ID") == str(id)))
+                with self.assertRaisesRegex(ValueError, "common controls"):
+                    check_profile(vehicle, bad, self.contract["required"], self.contract["common_required"])
+            self.assertFalse(any(n.findtext("ID") in ("166", "167") for n in io.findall("Control")))
+        step = (PROJECT / "vl80s/src/vl80s-step-couplings.cpp").read_text(encoding="utf-8")
+        for end, name in (("fwd", "FWD"), ("bwd", "BWD")):
+            self.assertIn(f"oper_rod_{end}->setControl(nullptr);", step)
+            self.assertIn(f"oper_rod_{end}->setExternalState(operatingRodCommand(CTRL_OPER_ROD_{name}));", step)
+        self.assertNotIn("pressed_keys", step)
+        self.assertNotIn("CTRL_OPER_ROD_FIX", step)
 
     def test_shutoff_equipment_startup_and_single_command_path(self):
         for name, expected in (("vl80s", "0"), ("vl80s-inactive", "1")):

@@ -4,6 +4,7 @@ on:
     branches: [RRS_vl80_Cockpit]
     paths:
       - 'vl80s/src/vl80s-step-controls.cpp'
+      - 'vl80s/src/vl80s-step-couplings.cpp'
       - 'vl80s/src/vl80s-init-brake-devices.cpp'
       - 'vl80s/src/vl80s-step-brakes-equipment.cpp'
       - 'vl80s/src/vl80s-step-pneumo-supply.cpp'
