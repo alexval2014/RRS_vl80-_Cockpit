@@ -44,6 +44,8 @@
 
 | RRS110-00.3 | ecebd1fcccce0180de555de0259f3be0e3cba3c9 | PASS: 5 CTest + 5 C++ groups; known RT startup defect retained | [CI report](RRS110_REGRESSION_BASELINE.md) | 00.4 |
 
+| RRS110-00.4 | af14f91c11a81eb851745ea58ab0731d1ec25df0 | IN_PROGRESS: pinned upstream source build CI pending | `.github/workflows/rrs110-upstream-build.yml` | Проверить CI |
+
 ## Как продолжить
 
 В текущем чате: `далее RRS110`. В новом чате использовать шаблон раздела 7 плана, проверив ветку и этот файл.

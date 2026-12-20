@@ -1,0 +1,47 @@
+name: RRS110 upstream baseline build
+on:
+  workflow_dispatch:
+  push:
+    branches: [RRS_vl80_Cockpit]
+    paths:
+      - '.github/workflows/rrs110-upstream-build.yml'
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: maisvendoo/RRS
+          ref: 894087875ce9277236f5fa391154b148a6758da1
+          path: upstream-rrs
+          persist-credentials: false
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y qt6-base-dev liblz4-dev
+      - name: Record environment
+        run: |
+          git rev-parse HEAD
+          git -C upstream-rrs rev-parse HEAD
+          g++ --version
+          cmake --version
+          pkg-config --modversion Qt6Core
+      - name: Configure unmodified VL80S
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "${RUNNER_TEMP}/rrs110-evidence"
+          cmake -S . -B "${RUNNER_TEMP}/rrs110-full" -DRRS_SOURCE_DIR="$PWD/upstream-rrs" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DVL80_ENABLE_KLUB=OFF 2>&1 | tee "${RUNNER_TEMP}/rrs110-evidence/configure.log"
+      - name: Compile baseline without fixes
+        shell: bash
+        run: |
+          set -o pipefail
+          cmake --build "${RUNNER_TEMP}/rrs110-full" --parallel 2 -- -k 2>&1 | tee "${RUNNER_TEMP}/rrs110-evidence/build.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rrs110-upstream-baseline
+          path: ${{ runner.temp }}/rrs110-evidence/
+          if-no-files-found: warn
