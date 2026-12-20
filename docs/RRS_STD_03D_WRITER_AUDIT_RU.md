@@ -27,3 +27,25 @@
 | 44,45,46 | — | — | writer отсутствует в stepSignalsOutput; глобальное отсутствие не доказано |
 
 Коррекция предыдущей карты: KV2=98 является кандидатом ЭП1м 19, KV1=99 не является этим сигналом. Legacy 193 отсутствует; прежний перенос не доказывает отсутствие внешних потребителей. КЛУБ ЭП1м публикует давления ТМ/УР непосредственно, без шкалы стрелок. Никаких окончательных ID. Следующий STD-03d2: безопасность, лампы, вспомогательные машины и звуковое кодирование; проверить остальные writers и потребителей. Сборка/runtime NOT_RUN.
+
+
+## STD-03d2 — safety and lamps (STATIC PARTIAL)
+
+Sources: [safety output](../vl80s/src/vl80s-safety-output.cpp), [legacy output](../vl80s/src/vl80s-signals.cpp), pinned EP1m process signals above. Active code only.
+
+| Legacy VL80S | OUT | EP1m | Finding |
+|---|---|---|---|
+| 62,61,64,63,60 | 504..508 | KLUB 182 related only | same respective lamp getters in VL80S; KLUB getLampNum is not five lamp flags |
+| 50,51 | 509 | — | same getStatePSS |
+| — | 510,511 | 28,29 | same isKey/isKeyOn getters, EP1m per cab |
+| — | 512..516 | — | preserve power, whistle flag, emergency contact and two flows independently |
+| 4,5,6 | 517,518,519 | 101,103,102 | VL80S same rb_state/rbp_state/rbs_state; EP1m tumbler states per cab, input processing equivalence OPEN |
+| 43 | — | 124 | VL80S getLampState vs EP1m SM_GV; polarity not proved |
+| 48 FR | — | — | active phase_splitter->isReady, NOT old commented isNotReady |
+| 57 TR | — | — | inverse transformer_cooling_interlock_ok |
+| 53 RP | — | — | OR of four RP trips |
+| 55 RZ_RKZ | — | — | isGroundTrip |
+| 58,59 VU | — | — | BRD trips, NOT fan readiness from commented code |
+| 56 TD | — | 136..141 related only | any LK open OR any RP trip; not individual EP1m fast-switch lamps |
+
+EP1m KLUB 181 = isKeyOn(CAB1)+2*isKeyOn(CAB2); representable values 0,1,2,3; 3 is arithmetic possibility, not proven reachable. Do not equate to 511. KLUB 144/145 both Ucc>=49 in checked writer; 182=getLampNum, 183 constant 1. No claim of live integration. EP1m FAN_4_OFF and WHEELSLIP are constant zero in checked writer; FAN1..3_OFF from SM_V1..3, compressor OFF from SM_MK1/2. Actual lamp module polarity and EPK contact semantics still OPEN. EP1m low-frequency lamp uses msud output is_MV_low_freq; follow up in AUX-R01. Preserve all diagnostic channels; no final IDs. Next STD-03d3 auxiliary machines. Runtime NOT_RUN.
