@@ -40,6 +40,8 @@
 
 | RRS110-00.2 | aa2109ab5b97930714be8d59542a3323c846d9be | SOURCE_REVIEWED / BLOCKED: фактический SDK/ABI отсутствует | [SDK](RRS110_SDK_AUDIT.md) | 00.3 независимо; G0 OPEN |
 
+| RRS110-00.3 | 5e7b815e7c37a506127d70c7faca76dad6b8946d | IN_PROGRESS: новый CI, результаты PENDING | `.github/workflows/rrs110-regression.yml` | Проверить CI |
+
 ## Как продолжить
 
 В текущем чате: `далее RRS110`. В новом чате использовать шаблон раздела 7 плана, проверив ветку и этот файл.

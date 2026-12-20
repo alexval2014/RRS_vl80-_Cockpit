@@ -1,0 +1,65 @@
+name: RRS110 baseline regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [RRS_vl80_Cockpit]
+    paths:
+      - '.github/workflows/rrs110-regression.yml'
+      - 'tests/**'
+      - 'tools/rrs-wire-reference/**'
+      - 'tools/rrs-vl80-tcp-probe/**'
+      - 'vl80-equipment/**'
+      - 'vl80s/**'
+      - 'vl80-iocontroller/**'
+      - 'cfg/**'
+      - 'joint-vl80-sme/**'
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt for standalone wire tests
+        run: sudo apt-get update && sudo apt-get install -y qt6-base-dev
+      - name: Record environment
+        run: |
+          git rev-parse HEAD
+          g++ --version
+          cmake --version
+          python3 --version
+          pkg-config --modversion Qt6Core
+      - name: Configure standalone tests
+        run: cmake -S tests -B "${RUNNER_TEMP}/rrs110-build" -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
+      - name: Build standalone tests
+        run: cmake --build "${RUNNER_TEMP}/rrs110-build" --parallel 2
+      - name: Run five registered tests and reject skipped tests
+        run: |
+          cd "${RUNNER_TEMP}/rrs110-build"
+          ctest --output-on-failure --output-junit results.xml
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("results.xml").getroot()
+          cases = root.findall(".//testcase")
+          expected = {"vl80_sme_transport_behavior", "vl80_project_contracts", "vl80_python_wire_codec", "vl80_native_behavior", "vl80_qt_wire_behavior"}
+          assert expected <= {c.attrib["name"] for c in cases}, "Missing baseline tests"
+          assert all(c.find("skipped") is None and c.find("failure") is None and c.find("error") is None and c.get("status", "run") == "run" for c in cases), "Incomplete baseline"
+          PY
+      - name: Run additional brake and RT tests
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in brake_latch rt_substitution_request rt_preparation rt_shadow_adapter rt_shadow_cycle; do
+            g++ -std=c++17 -Wall -Wextra -pedantic -Ivl80-equipment/include "tests/${name}_behavior.cpp" -o "${RUNNER_TEMP}/${name}"
+            "${RUNNER_TEMP}/${name}"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rrs110-baseline-ctest
+          path: |
+            ${{ runner.temp }}/rrs110-build/results.xml
+            ${{ runner.temp }}/rrs110-build/Testing/Temporary/LastTest.log
+          if-no-files-found: warn
