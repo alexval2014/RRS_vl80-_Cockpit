@@ -98,11 +98,11 @@ void VL80s::stepBrakesControl(double t, double dt)
 
     // Концевые краны магистрали тормозных цилиндров
     anglecock_bc_fwd->setPipePressure(bc_line->getInputPressure());
-    anglecock_bc_fwd->setControl(&pressed_keys, &control_signals);
+    anglecock_bc_fwd->setControl(nullptr); // Единственная команда — COMMON в stepControls.
     anglecock_bc_fwd->step(t, dt);
 
     anglecock_bc_bwd->setPipePressure(bc_line->getInputPressure());
-    anglecock_bc_bwd->setControl(&pressed_keys, &control_signals);
+    anglecock_bc_bwd->setControl(nullptr); // Единственная команда — COMMON в stepControls.
     anglecock_bc_bwd->step(t, dt);
 
     // Рукава магистрали тормозных цилиндров

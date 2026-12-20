@@ -47,7 +47,8 @@ void VL80s::initBrakeDevices(double p0, double pBP, double pFL)
     }
 
     // Состояние рукавов и концевых кранов магистрали тормозных цилиндров
-    if (hose_bc_fwd->isLinked())
+    const bool bc_fwd_linked = hose_bc_fwd->isLinked();
+    if (bc_fwd_linked)
     {
         hose_bc_fwd->connect();
         anglecock_bc_fwd->open();
@@ -57,7 +58,8 @@ void VL80s::initBrakeDevices(double p0, double pBP, double pFL)
         anglecock_bc_fwd->close();
     }
 
-    if (hose_bc_bwd->isLinked())
+    const bool bc_bwd_linked = hose_bc_bwd->isLinked();
+    if (bc_bwd_linked)
     {
         hose_bc_bwd->connect();
         anglecock_bc_bwd->open();
@@ -68,7 +70,8 @@ void VL80s::initBrakeDevices(double p0, double pBP, double pFL)
     }
 
     // Состояние рукавов и концевых кранов питательной магистрали
-    if (hose_fl_fwd->isLinked())
+    const bool fl_fwd_linked = hose_fl_fwd->isLinked();
+    if (fl_fwd_linked)
     {
         hose_fl_fwd->connect();
         anglecock_fl_fwd->open();
@@ -78,7 +81,8 @@ void VL80s::initBrakeDevices(double p0, double pBP, double pFL)
         anglecock_fl_fwd->close();
     }
 
-    if (hose_fl_bwd->isLinked())
+    const bool fl_bwd_linked = hose_fl_bwd->isLinked();
+    if (fl_bwd_linked)
     {
         hose_fl_bwd->connect();
         anglecock_fl_bwd->open();
@@ -117,5 +121,9 @@ void VL80s::initBrakeDevices(double p0, double pBP, double pFL)
     {
         initClientInputSignal(COMMON, CTRL_ANGLECOCK_BP_FWD, bp_fwd_linked ? 1.0f : 0.0f);
         initClientInputSignal(COMMON, CTRL_ANGLECOCK_BP_BWD, bp_bwd_linked ? 1.0f : 0.0f);
+        initClientInputSignal(COMMON, CTRL_ANGLECOCK_FL_FWD, fl_fwd_linked ? 1.0f : 0.0f);
+        initClientInputSignal(COMMON, CTRL_ANGLECOCK_FL_BWD, fl_bwd_linked ? 1.0f : 0.0f);
+        initClientInputSignal(COMMON, CTRL_ANGLECOCK_BC_FWD, bc_fwd_linked ? 1.0f : 0.0f);
+        initClientInputSignal(COMMON, CTRL_ANGLECOCK_BC_BWD, bc_bwd_linked ? 1.0f : 0.0f);
     }
 }

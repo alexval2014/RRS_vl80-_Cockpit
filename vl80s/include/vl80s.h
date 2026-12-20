@@ -700,7 +700,7 @@ private:
 
     /// Применить команды нового IOController к аппаратам кабины
     void stepControls(const double &t, const double &dt);
-    void applyBpAnglecockControls();
+    void applyAnglecockControls();
 
     /// Нормализованный OUT-слой для внешних клиентов
     void stepNormalizedOutput();

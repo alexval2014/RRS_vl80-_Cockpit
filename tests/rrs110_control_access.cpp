@@ -4,6 +4,7 @@
 #include <limits>
 #include <stdexcept>
 #include <iostream>
+#include <array>
 // Заменяем только исполнительные устройства; контейнер входов — upstream RRS.
 struct PneumoAngleCock {
     bool target = false;
@@ -17,17 +18,28 @@ struct Hose {
 };
 struct VL80s {
     static constexpr int COMMON = 1;
-    PneumoAngleCock fwd, bwd;
-    PneumoAngleCock *anglecock_bp_fwd = &fwd, *anglecock_bp_bwd = &bwd;
-    Hose hf, hb;
-    Hose *hose_bp_fwd = &hf, *hose_bp_bwd = &hb;
-    void applyBpAnglecockControls();
+    // Порядок массивов соответствует ControlID 141..146.
+    std::array<PneumoAngleCock, 6> cocks{};
+    std::array<Hose, 6> hoses{};
+    PneumoAngleCock *anglecock_bp_fwd = &cocks[0];
+    Hose *hose_bp_fwd = &hoses[0];
+    PneumoAngleCock *anglecock_bp_bwd = &cocks[1];
+    Hose *hose_bp_bwd = &hoses[1];
+    PneumoAngleCock *anglecock_fl_fwd = &cocks[2];
+    Hose *hose_fl_fwd = &hoses[2];
+    PneumoAngleCock *anglecock_fl_bwd = &cocks[3];
+    Hose *hose_fl_bwd = &hoses[3];
+    PneumoAngleCock *anglecock_bc_fwd = &cocks[4];
+    Hose *hose_bc_fwd = &hoses[4];
+    PneumoAngleCock *anglecock_bc_bwd = &cocks[5];
+    Hose *hose_bc_bwd = &hoses[5];
+    void applyAnglecockControls();
     void initClientInputSignal(int slot, int id, float value) {
         if (slot != COMMON) throw std::runtime_error("wrong init slot");
         vc_inputs.setValue(slot, id, value);
     }
-    void initBp() {
-#include "generated_bp_init.inc"
+    void initAnglecocks() {
+#include "generated_anglecock_init.inc"
     }
     static constexpr int CAB1 = 0;
     bool native_controls_ready = true;
@@ -73,44 +85,79 @@ void testGuard() {
         run(2,615,-1,true,false);
     }
 }
-void testBp() {
-    auto check = [](bool ok) { if (!ok) throw std::runtime_error("BP command mismatch"); };
-    for (int mask = 0; mask < 4; ++mask) {
+void testAnglecocks() {
+    unsigned checks = 0;
+    auto check = [&](bool ok) {
+        ++checks;
+        if (!ok) throw std::runtime_error("COMMON anglecock command mismatch");
+    };
+    // Полная таблица независимых начальных состояний шести рукавов.
+    for (unsigned mask = 0; mask < 64; ++mask) {
         VL80s m;
         m.vc_inputs.setCabinesNumber(2);
         for (int id : common_ids) m.vc_inputs.addInput(1, id, vehicle_control_signal_t{});
-        m.hf.linked = (mask & 1) != 0;
-        m.hb.linked = (mask & 2) != 0;
-        m.initBp();
-        check(m.fwd.target == m.hf.linked && m.bwd.target == m.hb.linked);
-        check(m.hf.connected == m.hf.linked && m.hb.connected == m.hb.linked);
-        check(m.vc_inputs.getValue(1, 141) == float(m.hf.linked));
-        check(m.vc_inputs.getValue(1, 142) == float(m.hb.linked));
-        m.applyBpAnglecockControls();
-        check(m.fwd.target == m.hf.linked && m.bwd.target == m.hb.linked);
-        for (float v : {0.f, .5f, .51f, 1.f}) {
-            m.vc_inputs.setValue(1, 141, v);
-            m.vc_inputs.setValue(1, 142, 1.f-v);
-            m.applyBpAnglecockControls();
-            check(m.fwd.target == (v > .5f));
-            check(m.bwd.target == (1.f-v > .5f));
+        for (unsigned i = 0; i < 6; ++i) m.hoses[i].linked = (mask & (1u << i)) != 0;
+        m.initAnglecocks();
+        for (unsigned i = 0; i < 6; ++i) {
+            check(m.cocks[i].target == m.hoses[i].linked);
+            check(m.hoses[i].connected == m.hoses[i].linked);
+            check(m.vc_inputs.getValue(1, 141 + i) == float(m.hoses[i].linked));
         }
-        m.vc_inputs.setValue(1, 141, std::numeric_limits<float>::quiet_NaN());
-        m.vc_inputs.setValue(1, 142, std::numeric_limits<float>::infinity());
-        m.applyBpAnglecockControls();
-        check(m.fwd.target && !m.bwd.target);
-        m.vc_inputs.addInput(0, 141, vehicle_control_signal_t{});
-        m.vc_inputs.setValue(1, 141, 0.f);
-        m.applyBpAnglecockControls();
-        check(m.fwd.target); // двойное назначение не меняет уставку
+        m.applyAnglecockControls();
+        for (unsigned i = 0; i < 6; ++i) check(m.cocks[i].target == m.hoses[i].linked);
+        // По одному изменяем команды каждого крана; соседние уставки неизменны.
+        for (unsigned i = 0; i < 6; ++i) {
+            for (float v : {0.f, .5f, .51f, 1.f}) {
+                m.vc_inputs.setValue(1, 141 + i, v);
+                m.applyAnglecockControls();
+                for (unsigned j = 0; j < 6; ++j)
+                    check(m.cocks[j].target == (i == j ? v > .5f : m.hoses[j].linked));
+            }
+            for (float v : {std::numeric_limits<float>::quiet_NaN(),
+                            std::numeric_limits<float>::infinity(),
+                            -std::numeric_limits<float>::infinity()}) {
+                m.vc_inputs.setValue(1, 141 + i, v);
+                m.applyAnglecockControls();
+                check(m.cocks[i].target);
+            }
+            m.vc_inputs.setValue(1, 141 + i, float(m.hoses[i].linked));
+            m.applyAnglecockControls();
+        }
+        // Любой двойной ID не меняет уже установленную команду.
+        for (unsigned i = 0; i < 6; ++i) {
+            m.vc_inputs.addInput(0, 141 + i, vehicle_control_signal_t{});
+            m.vc_inputs.setValue(1, 141 + i, float(!m.hoses[i].linked));
+            m.applyAnglecockControls();
+            check(m.cocks[i].target == m.hoses[i].linked);
+        }
         m.native_controls_ready = false;
-        m.vc_inputs.setValue(1, 142, 1.f);
-        m.applyBpAnglecockControls();
-        check(!m.bwd.target);
+        for (unsigned i = 0; i < 6; ++i) {
+            m.vc_inputs.setValue(1, 141 + i, float(!m.hoses[i].linked));
+        }
+        m.applyAnglecockControls();
+        for (unsigned i = 0; i < 6; ++i) check(m.cocks[i].target == m.hoses[i].linked);
     }
+    // Отсутствующий ID не превращается в команду закрытия.
+    VL80s missing;
+    missing.vc_inputs.setCabinesNumber(2);
+    for (auto &cock : missing.cocks) cock.open();
+    missing.applyAnglecockControls();
+    for (auto &cock : missing.cocks) check(cock.target);
+    // Legacy startup: механические команды есть, публикации COMMON нет.
+    VL80s legacy;
+    legacy.native_controls_ready = false;
+    legacy.vc_inputs.setCabinesNumber(2);
+    for (int id : common_ids) legacy.vc_inputs.addInput(1, id, vehicle_control_signal_t{});
+    for (auto &hose : legacy.hoses) hose.linked = true;
+    legacy.initAnglecocks();
+    for (unsigned i = 0; i < 6; ++i) {
+        check(legacy.cocks[i].target && legacy.hoses[i].connected);
+        check(legacy.vc_inputs.getValue(1, 141 + i) == 0.f);
+    }
+    std::cout << "PASS: " << checks << " anglecock assertions, 64 startup combinations\n";
 }
 int main() {
-    testBp();
+    testAnglecocks();
     testGuard();
     VL80s m;
     auto check = [](bool ok) { if (!ok) throw std::runtime_error("control access mismatch"); };

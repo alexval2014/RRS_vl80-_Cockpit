@@ -6,6 +6,8 @@ on:
       - 'vl80s/src/vl80s-step-controls.cpp'
       - 'vl80s/src/vl80s-init-brake-devices.cpp'
       - 'vl80s/src/vl80s-step-brakes-equipment.cpp'
+      - 'vl80s/src/vl80s-step-pneumo-supply.cpp'
+      - 'vl80s/src/vl80s-step-brakes-control.cpp'
       - 'tests/rrs110_control_access*'
       - 'tests/source_contract.py'
       - 'tests/prepare_native_fragments.py'

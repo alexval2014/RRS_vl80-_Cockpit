@@ -33,26 +33,29 @@ class ProjectContractTests(unittest.TestCase):
     def test_common_slot_contract(self):
         for name in ("vl80s", "vl80s-inactive"):
             vehicle, io = load_profile(name)
-            self.assertEqual(self.contract["common_required"], [141, 142])
-            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {141: 0.0, 142: 0.0})
-            node = next(n for n in io.findall("Control") if n.findtext("ID") == "141")
-            for id, key in ((141, "KEY_F2"), (142, "KEY_F3")):
-                cock = next(n for n in io.findall("Control") if n.findtext("ID") == str(id))
-                self.assertEqual(cock.findtext("Type"), "Toggle")
-                self.assertEqual(cock.findtext("KeyName"), key)
-                self.assertEqual(cock.findtext("KeyModOnName"), "Shift")
-                self.assertEqual(cock.findtext("KeyModOffName"), "Ctrl")
-            bad = copy.deepcopy(io)
-            bad.remove(next(n for n in bad.findall("Control") if n.findtext("ID") == "142"))
-            with self.assertRaisesRegex(ValueError, "common controls"):
-                check_profile(vehicle, bad, self.contract["required"], self.contract["common_required"])
-            node.find("value").text = "nan"
-            with self.assertRaisesRegex(ValueError, "non-finite common"):
-                check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])
-            node.find("value").text = "1"
-            ET.SubElement(node, "value1").text = "1"
-            with self.assertRaisesRegex(ValueError, "both slots"):
-                check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])
+            self.assertEqual(self.contract["common_required"], list(range(141, 147)))
+            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {id: 0.0 for id in range(141, 147)})
+            for id, key in ((141, "KEY_F2"), (142, "KEY_F3"), (143, "KEY_F6"), (144, "KEY_F7"), (145, "KEY_F10"), (146, "KEY_F11")):
+                with self.subTest(profile=name, control_id=id):
+                    cock = next(n for n in io.findall("Control") if n.findtext("ID") == str(id))
+                    self.assertEqual(cock.findtext("Type"), "Toggle")
+                    self.assertEqual(cock.findtext("KeyName"), key)
+                    self.assertEqual(cock.findtext("KeyModOnName"), "Shift")
+                    self.assertEqual(cock.findtext("KeyModOffName"), "Ctrl")
+                    self.assertEqual(sum(n.findtext("KeyName") == key for n in io.findall("Control")), 1)
+                    bad = copy.deepcopy(io)
+                    node = next(n for n in bad.findall("Control") if n.findtext("ID") == str(id))
+                    bad.remove(node)
+                    with self.assertRaisesRegex(ValueError, "common controls"):
+                        check_profile(vehicle, bad, self.contract["required"], self.contract["common_required"])
+                    bad.append(node)
+                    node.find("value").text = "nan"
+                    with self.assertRaisesRegex(ValueError, "non-finite common"):
+                        check_profile(vehicle, bad, self.contract["required"], self.contract["common_required"])
+                    node.find("value").text = "1"
+                    ET.SubElement(node, "value1").text = "1"
+                    with self.assertRaisesRegex(ValueError, "both slots"):
+                        check_profile(vehicle, bad, self.contract["required"], self.contract["common_required"])
 
     def test_selector_configuration_matches_between_profiles(self):
         profiles = [check_profile(*load_profile(name), self.contract["required"], self.contract["common_required"])

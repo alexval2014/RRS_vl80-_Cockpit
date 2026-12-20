@@ -29,7 +29,7 @@ bool VL80s::controlBool(int id, bool fallback) const
 
 // Общие входы относятся к секции, а не к активной кабине.
 // Недостоверная команда не изменяет предыдущую уставку крана.
-void VL80s::applyBpAnglecockControls()
+void VL80s::applyAnglecockControls()
 {
     if (!native_controls_ready || vc_inputs.size() != 2)
         return;
@@ -48,6 +48,10 @@ void VL80s::applyBpAnglecockControls()
     };
     apply(CTRL_ANGLECOCK_BP_FWD, anglecock_bp_fwd);
     apply(CTRL_ANGLECOCK_BP_BWD, anglecock_bp_bwd);
+    apply(CTRL_ANGLECOCK_FL_FWD, anglecock_fl_fwd);
+    apply(CTRL_ANGLECOCK_FL_BWD, anglecock_fl_bwd);
+    apply(CTRL_ANGLECOCK_BC_FWD, anglecock_bc_fwd);
+    apply(CTRL_ANGLECOCK_BC_BWD, anglecock_bc_bwd);
 }
 
 void VL80s::stepControls(const double &t, const double &dt)
@@ -58,7 +62,7 @@ void VL80s::stepControls(const double &t, const double &dt)
     if (!isIOControlEnabled())
         return;
 
-    applyBpAnglecockControls();
+    applyAnglecockControls();
 
     // Щиток 228 — кнопки без фиксации.
     shield_228->setButtonState(Shield_228::TUMBLER_SAND, controlBool(CTRL_SAND_BUTTON));
@@ -202,7 +206,7 @@ void VL80s::initNativeControlInputs()
     for (int id : required)
         if (!vc_inputs.contains(CAB1, id) || vc_inputs.contains(COMMON, id))
             throw std::runtime_error("VL80 native CAB1 map incomplete or ambiguous");
-    const int required_common[] = {CTRL_ANGLECOCK_BP_FWD, CTRL_ANGLECOCK_BP_BWD};
+    const int required_common[] = {CTRL_ANGLECOCK_BP_FWD, CTRL_ANGLECOCK_BP_BWD, CTRL_ANGLECOCK_FL_FWD, CTRL_ANGLECOCK_FL_BWD, CTRL_ANGLECOCK_BC_FWD, CTRL_ANGLECOCK_BC_BWD};
     for (int id : required_common)
         if (!vc_inputs.contains(COMMON, id) || vc_inputs.contains(CAB1, id)
             || !std::isfinite(vc_inputs.getValue(COMMON, id)))

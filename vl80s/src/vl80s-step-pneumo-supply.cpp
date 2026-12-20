@@ -122,10 +122,10 @@ void VL80s::stepPneumoSupply(double t, double dt)
 
     // Концевые краны питательной магистрали
     anglecock_fl_fwd->setPipePressure(main_reservoir->getPressure());
-    anglecock_fl_fwd->setControl(&pressed_keys, &control_signals);
+    anglecock_fl_fwd->setControl(nullptr); // Единственная команда — COMMON в stepControls.
     anglecock_fl_fwd->step(t, dt);
     anglecock_fl_bwd->setPipePressure(main_reservoir->getPressure());
-    anglecock_fl_bwd->setControl(&pressed_keys, &control_signals);
+    anglecock_fl_bwd->setControl(nullptr); // Единственная команда — COMMON в stepControls.
     anglecock_fl_bwd->step(t, dt);
 
     // Рукава питательной магистрали

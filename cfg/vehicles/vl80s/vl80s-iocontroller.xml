@@ -580,4 +580,40 @@
     <KeyModOnName>Shift</KeyModOnName>
     <KeyModOffName>Ctrl</KeyModOffName>
   </Control>
+  <Control>
+    <ID>143</ID>
+    <Name>Концевой кран ПМ вперёд</Name>
+    <Type>Toggle</Type>
+    <value>0</value>
+    <KeyName>KEY_F6</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
+  <Control>
+    <ID>144</ID>
+    <Name>Концевой кран ПМ назад</Name>
+    <Type>Toggle</Type>
+    <value>0</value>
+    <KeyName>KEY_F7</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
+  <Control>
+    <ID>145</ID>
+    <Name>Концевой кран ТЦ вперёд</Name>
+    <Type>Toggle</Type>
+    <value>0</value>
+    <KeyName>KEY_F10</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
+  <Control>
+    <ID>146</ID>
+    <Name>Концевой кран ТЦ назад</Name>
+    <Type>Toggle</Type>
+    <value>0</value>
+    <KeyName>KEY_F11</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
 </Config>

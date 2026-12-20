@@ -12,11 +12,11 @@ profiles = [check_profile(*load_profile(n), c["required"], c["common_required"])
 assert len(set(c["required"])) == 60
 pathlib.Path("tests/generated_native_profiles.inc").write_text("const std::vector<std::vector<int>> profiles = {" + ",".join("{" + ",".join(map(str, sorted(p["cab_inputs"]))) + "}" for p in profiles) + "};", encoding="utf-8")
 
-assert sorted(c["common_required"]) == [141, 142]
+assert sorted(c["common_required"]) == list(range(141, 147))
 pathlib.Path("tests/generated_native_profiles.inc").open("a", encoding="utf-8").write(
     "const std::vector<int> common_ids = {" + ",".join(map(str, sorted(profiles[0]["common_inputs"]))) + "};\n")
-# Выполняем реальный фрагмент начальной установки BP после формирования состава.
+# Выполняем реальный фрагмент начальной установки BP/FL/BC после формирования состава.
 init = pathlib.Path("vl80s/src/vl80s-init-brake-devices.cpp").read_text(encoding="utf-8")
-start = init.index("    const bool bp_fwd_linked")
+start = init.index("    const bool bc_fwd_linked")
 end = init.rfind("}")
-pathlib.Path("tests/generated_bp_init.inc").write_text(init[start:end], encoding="utf-8")
+pathlib.Path("tests/generated_anglecock_init.inc").write_text(init[start:end], encoding="utf-8")
