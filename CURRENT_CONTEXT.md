@@ -196,3 +196,7 @@ CI [50624890393](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/5
 ## RRS110-00.4 — baseline build PENDING
 
 Добавлен `.github/workflows/rrs110-upstream-build.yml`, pinned upstream v1.10.0-devel 894087875ce9277236f5fa391154b148a6758da1. Ubuntu 24.04, source mode, KLUB OFF (базовый профиль), без исправлений production. Configure/build logs сохраняются даже при ошибках. Windows/Debian/EP1m control/KLUB ON/runtime NOT_RUN. Следующее действие: прочитать CI и классифицировать ошибки, G0 OPEN.
+
+## RRS110-00.4 — Linux baseline captured / BUILD_FAIL
+
+Run [50625122095](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50625122095), tested SHA 99d8dd9db51c2b970c7df1e2eca1731d2c84c410, upstream 894087875ce9277236f5fa391154b148a6758da1. Configure PASS; compile FAIL; artifact upload PASS. 48 compiler diagnostics captured. Old control API and pneumatic hose/cock geometry API. KLUB OFF; Windows/Debian/EP1M control and runtime NOT_RUN. Baseline evidence captured; 00.4 PARTIAL (platform checks pending), G0 OPEN. Next independent RRS110-01.1 API inventory; no production fixes yet.

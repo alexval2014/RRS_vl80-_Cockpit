@@ -10,7 +10,7 @@
 ## Состояние
 
 - Инвентаризация исходной базы **STATIC_PASS**; реализация IN_PROGRESS. Проверки из прежних задач не переименованы в RRS110 PASS.
-- Следующий микроэтап: **RRS110-00.4** — исходная сборка devel; 00.2 ABI OPEN.
+- Следующий микроэтап: **RRS110-01.1** — аудит API; 00.4 PARTIAL, G0 OPEN.
 - Полная сборка исторически DEFERRED; фактический комплект SDK и точная версия релизного бинарника пока OPEN. Не выдавать 1.10.0-devel SHA за официальный релиз без проверки.
 - KLUB-05.6d4c3c3b1, BI-01–05 и прочие параллельные задачи остаются в прежних статусах. R5, master, WT32 не изменять.
 - Исходники локомотива и кодек этой постановкой не изменены.
@@ -45,6 +45,8 @@
 | RRS110-00.3 | ecebd1fcccce0180de555de0259f3be0e3cba3c9 | PASS: 5 CTest + 5 C++ groups; known RT startup defect retained | [CI report](RRS110_REGRESSION_BASELINE.md) | 00.4 |
 
 | RRS110-00.4 | af14f91c11a81eb851745ea58ab0731d1ec25df0 | IN_PROGRESS: pinned upstream source build CI pending | `.github/workflows/rrs110-upstream-build.yml` | Проверить CI |
+
+| RRS110-00.4 | 99d8dd9db51c2b970c7df1e2eca1731d2c84c410 | PARTIAL: Linux configure PASS, compile FAIL; other platforms NOT_RUN | [Build report](RRS110_UPSTREAM_BUILD_BASELINE.md) | 01.1 |
 
 ## Как продолжить
 
