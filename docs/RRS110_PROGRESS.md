@@ -140,3 +140,7 @@ Base 5d00eba521db153761692eaf2118e6a0bdd1bdf5. Baseline regression 50638456813 S
 ## M01-I01 — CI evidence / M01-I02 started
 
 General regression 50638456813 SUCCESS on 5d00eba521db153761692eaf2118e6a0bdd1bdf5; control access 50638913565 SUCCESS on 319206c8da8bb572bee37b81c47a232694eb4733 (workflow filter and documentation only). Same-SHA dual CI not observed; no production differences between these commits. I02 static Shield_228 equations confirmed: N014 gates E36 sand, N178 whistle, E57 horn; actual device unit and downstream audit remain OPEN. Progress 9/63. No physics changes.
+
+## M01-I02 — isolated contact test / CI_PENDING
+
+Added CTest compiling actual shield-228.cpp with explicit ElectricModule/Trigger dependency doubles. All eight combinations, hold/release, zero supply, restoration, invalid index and external mode guard. Not real SDK scheduler, not downstream horn/sand, not 157/158 independence. No production edits. Next verify CI and downstream audit. Progress 9/63.

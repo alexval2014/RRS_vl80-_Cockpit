@@ -103,3 +103,10 @@ if(TARGET Qt6::Core)
 else()
   vl80_unavailable(vl80_qt_wire_behavior "Qt6::Core is unavailable; no real Qt comparison performed")
 endif()
+
+# Actual shield source, isolated SDK dependency doubles.
+add_executable(vl80_shield228_behavior shield228_behavior.cpp "${_project_root}/vl80-equipment/src/shield-228.cpp")
+target_include_directories(vl80_shield228_behavior PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/shield228_stubs" "${_project_root}/vl80-equipment/include")
+target_compile_features(vl80_shield228_behavior PRIVATE cxx_std_17)
+set_target_properties(vl80_shield228_behavior PROPERTIES AUTOMOC OFF)
+add_test(NAME vl80_shield228_behavior COMMAND vl80_shield228_behavior)
