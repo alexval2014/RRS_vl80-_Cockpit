@@ -73,7 +73,8 @@ void VL80s::stepSignalsOutput(double t, double dt)
     analogSignal[KRAN395_RUK] = static_cast<float>(brake_crane->getHandlePosition());
     // Положение рукоятки КВТ
     analogSignal[KRAN254_RUK] = static_cast<float>(loco_crane->getHandlePosition());
-    analogSignal[KRAN254_SHIFT] = static_cast<float>(loco_crane->getHandleShift());
+    // Сверхотпуск крана 254 уже опубликован в stepNormalizedOutput()
+    // по OUT_VL80_KVT254_HANDLE_SHIFT (431); legacy 193 больше не пишем.
 /*
     analogSignal[STRELKA_AMP1] = static_cast<float>(motor[TED1]->getIa() / 1500.0);
     analogSignal[STRELKA_AMP2] = static_cast<float>(motor[TED6]->getIa() / 1500.0);
