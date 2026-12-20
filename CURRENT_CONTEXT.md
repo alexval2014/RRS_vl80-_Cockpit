@@ -248,3 +248,7 @@ Run 50628142765 FAIL: Qt slots macro expands test variable slots, causing compil
 ## RRS110-02.3a — constructor migration / CI_PENDING
 
 Removed obsolete pressed_keys_by_cabine resize/shrink from VL80s constructor. Cabine slots are initialized by upstream Vehicle::initControlInputs; analogSignal sizing unchanged. No device controls removed. 02.2 FIX01 general regression 50628365245 PASS; specialized run 50628365244 pending at observation. Next verify specialized CI and migrate device calls individually. Progress 8/63.
+
+## RRS110-02.2 — PASS
+
+FIX01 commit 4e225619ccae5bfd2d2b51c503d39e17012f47a5: real container CI 50628365244 SUCCESS; general regression 50628365245 SUCCESS. Extracted production preflight and both XML profiles passed. Full Vehicle runtime NOT_RUN. Completed 9/63. Current task 02.3, constructor patch a00388a27a67929804f0c17b14ebe387cb1bf699 awaiting regression; next migrate brake controls without silently disabling legacy-only functions.
