@@ -208,3 +208,7 @@ Pinned upstream 894087875ce9277236f5fa391154b148a6758da1. Matrix in docs/RRS110_
 ## RRS110-01.2 — IOController STATIC_PASS
 
 Native IOController signatures, four XML types, one cab per section, GET_MODULE and Linux link verified. Report docs/RRS110_IOCONTROLLER_API_AUDIT.md. Runtime lifecycle, animations, mouse/key behavior and rejected commands remain NOT_RUN; no production edits. Next 01.3; G0/G1 OPEN.
+
+## RRS110-01.3 — PARTIAL source audit
+
+Device, Timer, coupling, brake crane, loco crane, hose and anglecock headers checked against pinned devel. EP1M front/rear spatial basis verified. Report docs/RRS110_DEVICE_API_AUDIT.md. Factory/config, Joint and wheelset detailed inventory still OPEN; next continue 01.3. No production changes or coefficient changes.

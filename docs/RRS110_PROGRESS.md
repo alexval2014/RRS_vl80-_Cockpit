@@ -56,3 +56,7 @@
 
 В текущем чате: `далее RRS110`. В новом чате использовать шаблон раздела 7 плана, проверив ветку и этот файл.
 После каждого этапа заполнять строку журнала и текущий указатель, не заменять непроверенное на PASS. При BLOCKED указать конкретное условие возобновления, независимую задачу если допустима, и не повышать gate. История прежних проектов/задач остаётся в CURRENT_CONTEXT.md и NEXT_TASK.md.
+
+## RRS110-01.3 — PARTIAL source audit
+
+Device, Timer, coupling, brake crane, loco crane, hose and anglecock headers checked against pinned devel. EP1M front/rear spatial basis verified. Report docs/RRS110_DEVICE_API_AUDIT.md. Factory/config, Joint and wheelset detailed inventory still OPEN; next continue 01.3. No production changes or coefficient changes.
