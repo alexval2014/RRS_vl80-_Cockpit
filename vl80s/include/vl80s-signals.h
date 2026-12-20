@@ -84,8 +84,8 @@ enum
     STRELKA_AMP2 = 97,
     STRELKA_KV1 = 99,
     STRELKA_KV2 = 98,
-
-    KRAN254_SHIFT = 193,
+    // Сверхотпуск крана 254 публикуется только в OUT_VL80_KVT254_HANDLE_SHIFT (431).
+    // Legacy SignalID 193 освобождён под общий контракт дисплея КЛУБ-У.
 
     WHEEL_1 = 194,
     WHEEL_2 = 195,
