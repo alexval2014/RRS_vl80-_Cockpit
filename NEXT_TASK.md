@@ -278,3 +278,7 @@ Added independent exact COMMON set and finite value validation, rejects dual-slo
 ## M01-I03a — CI PASS
 
 Both workflows SUCCESS on 10804fdc821bcb9668020e2778adcf0c42d47a98: baseline 50642205671, control access 50642205593. COMMON validator accepted at test scope; production BP mapping remains OPEN. DOC-03 offline wiki deferred until main migration complete by user decision. Next I03b. Progress 9/63.
+
+## M01-I03b — startup evidence
+
+Pinned RRS 89408787 PneumoAngleCock::isOpened reports calculated state, not ref_state; default BP XML IsOpened=1. VL80s::initBrakeDevices in vl80s/src/vl80s-init-brake-devices.cpp explicitly overrides BP targets according to hose isLinked(), independently for both ends. Initialize COMMON 141/142 from that same link-derived command after existing open/close branches, not from isOpened before integration. Preserve existing pressure, hose and ODE behavior. Verify upstream lifecycle and COMMON publication before accepting runtime. Production mapping and tests OPEN; progress 9/63.
