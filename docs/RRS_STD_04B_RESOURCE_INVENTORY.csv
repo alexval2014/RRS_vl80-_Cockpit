@@ -295,9 +295,9 @@ data/animations/vl60/FL_fwd_Hose_end_2.xml,,PATH_ONLY
 data/animations/vl60/FL_fwd_Hose_rotate_down.xml,,PATH_ONLY
 data/animations/vl60/FL_fwd_Hose_rotate_head_up.xml,,PATH_ONLY
 data/animations/vl60/FL_fwd_Hose_rotate_side.xml,,PATH_ONLY
-data/animations/vl60/GV.xml,,PATH_ONLY
-data/animations/vl60/Pant1_action.xml,,PATH_ONLY
-data/animations/vl60/Pant2_action.xml,,PATH_ONLY
+data/animations/vl60/GV.xml,100,XML_READ
+data/animations/vl60/Pant1_action.xml,101,XML_READ
+data/animations/vl60/Pant2_action.xml,102,XML_READ
 data/animations/vl60/SA-3_bwd_Body.xml,,PATH_ONLY
 data/animations/vl60/SA-3_bwd_Lock.xml,,PATH_ONLY
 data/animations/vl60/SA-3_bwd_LockKeeper.xml,,PATH_ONLY
@@ -317,8 +317,8 @@ data/animations/vl60/SpotLight_low2.xml,,PATH_ONLY
 data/animations/vl60/Spotlight_bwd.xml,,PATH_ONLY
 data/animations/vl60/Spotlight_fwd.xml,,PATH_ONLY
 data/animations/vl60/Wheel-1.xml,1,XML_READ
-data/animations/vl60/Wheel-2.xml,,PATH_ONLY
-data/animations/vl60/Wheel-3.xml,,PATH_ONLY
-data/animations/vl60/Wheel-4.xml,,PATH_ONLY
-data/animations/vl60/Wheel-5.xml,,PATH_ONLY
+data/animations/vl60/Wheel-2.xml,2,XML_READ
+data/animations/vl60/Wheel-3.xml,3,XML_READ
+data/animations/vl60/Wheel-4.xml,4,XML_READ
+data/animations/vl60/Wheel-5.xml,5,XML_READ
 data/animations/vl60/Wheel-6.xml,6,XML_READ
