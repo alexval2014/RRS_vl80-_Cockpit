@@ -220,3 +220,7 @@ Factory, Joint, wheel/brake and config inventory completed. IL legacy Length/Shi
 ## RRS110-01.4 — PARTIAL
 
 ALSN, SpeedMap, profile, sound, ProtectiveDevice and selected local electrical class contracts inspected. Report docs/RRS110_ELECTRICAL_API_AUDIT.md. Remaining EPK, topology registration, KLUB build, local callback order and other electrical classes inventory OPEN; continue 01.4. No source changes.
+
+## RRS110-01.4 — continued PARTIAL
+
+AutoTrainStop, Pantograph, Device::pressed_keys, Vehicle::addRailwayConnector, VL80S safety init/step, main step order and KLUB CMake inspected. Preserve classic authority and KLUB shadow; do not remove Device keyboard support indiscriminately. Remaining per-class inventory and upstream callback implementation review OPEN. No production changes.
