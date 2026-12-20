@@ -1,0 +1,14 @@
+SignalID,Path
+1,data/animations/vl60/Wheel-1.xml
+2,data/animations/vl60/Wheel-2.xml
+3,data/animations/vl60/Wheel-3.xml
+4,data/animations/vl60/Wheel-4.xml
+5,data/animations/vl60/Wheel-5.xml
+6,data/animations/vl60/Wheel-6.xml
+39,data/animations/vl60/Cab1_Val_prSkor-1.xml
+39,data/animations/vl60/Cab1_Val_prSkor-2.xml
+58,data/animations/vl60/Cab1_Kran254-MainOs.xml
+58,data/animations/vl60/Cab1_Kran254-ruk.xml
+100,data/animations/vl60/GV.xml
+101,data/animations/vl60/Pant1_action.xml
+102,data/animations/vl60/Pant2_action.xml
