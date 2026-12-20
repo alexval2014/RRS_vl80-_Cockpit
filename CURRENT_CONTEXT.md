@@ -392,3 +392,8 @@ Safety/lamp writer audit appended to docs/RRS_STD_03D_WRITER_AUDIT_RU.md. Legacy
 ## STD-03d3 — STATIC PARTIAL
 
 Auxiliary writer audit appended to docs/RRS_STD_03D_WRITER_AUDIT_RU.md. Confirmed command/power/ready/omega channels, cooling aliases, bypass priority and aggregate readiness. Fan loop bounds and physical units implementation remain OPEN. AUX-R01/AUDIO-01 deferred. Next STD-03d4 sound encoding. CSV corrections pending, no code changes, runtime NOT_RUN; R5/master/WT32 untouched.
+
+
+## STD-03d4 — STATIC PARTIAL
+
+Sound audit appended to docs/RRS_STD_03D_WRITER_AUDIT_RU.md: packed float contract, active vs commented writers, low/high fan pairs, rolling bands, zero vs canonical off, brightness offset observation. Player/resources OPEN. Next STD-03d5 reconcile candidate CSV and evidence. AUX-R01/AUDIO-01 deferred. No code changes, runtime NOT_RUN; R5/master/WT32 untouched.
