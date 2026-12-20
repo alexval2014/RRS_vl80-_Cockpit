@@ -28,3 +28,5 @@ OPEN — заполнить по исходникам и первичным те
 - [Устройство блокировки тормозов №367М](brake-lock-367.md) — SOURCE_REVIEWED.
 
 - [Исполнительное тормозное оборудование](brake-mechanics.md) — SOURCE_REVIEWED; ВР483 internal OPEN.
+
+- [Воздухораспределитель №483](brake-air-distributor-483.md) — SOURCE_REVIEWED.
