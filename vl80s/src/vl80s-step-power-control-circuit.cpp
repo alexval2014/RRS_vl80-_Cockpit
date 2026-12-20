@@ -38,19 +38,19 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
                  valve_kep6->getCurrent();
 
     shield_210->setLoadCurrent(Icc);
-    shield_210->setControl(&pressed_keys, &control_signals);
+    shield_210->setControl(nullptr);
     shield_210->step(t, dt);
 
     // Панель автоматов (щиток 215)
     shield_215->setInputVoltage(Shield_215::N0, shield_210->getOutputVoltage(Shield_210::N0));
     shield_215->setInputVoltage(Shield_215::N119, shield_210->getOutputVoltage(Shield_210::N119));
     shield_215->setInputVoltage(Shield_215::N113, battery->getVoltage());
-    shield_215->setControl(&pressed_keys, &control_signals);
+    shield_215->setControl(nullptr);
     shield_215->step(t, dt);
 
     // Панель автоматов (щиток 216)
     shield_216->setInputVoltage(Shield_216::N0, shield_210->getOutputVoltage(Shield_210::N0));
-    shield_216->setControl(&pressed_keys, &control_signals);
+    shield_216->setControl(nullptr);
     shield_216->step(t, dt);
 
     // Щиток 223 (дальний "рояль")
@@ -103,7 +103,7 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
 
     // Щиток 229
     shield_229->setInputVoltage(Shield_229::N014, shield_215->getOutputVoltage(Shield_215::N014));
-    shield_229->setControl(&pressed_keys, &control_signals);
+    shield_229->setControl(nullptr);
     shield_229->step(t, dt);
 
     // Контроллер машиниста
@@ -140,34 +140,34 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
 
     panel_1->setInputVoltage(Panel_1::E28_IN, U_E38 * static_cast<double>(pvu1->getState()));
     panel_1->setInputVoltage(Panel_1::E35_IN, sme_bwd->getSignal(SME_E35_IN));
-    panel_1->setControl(&pressed_keys, &control_signals);
+    panel_1->setControl(nullptr);
     panel_1->step(t, dt);
 
     // Панель 2
-    panel_2->setControl(&pressed_keys, &control_signals);
+    panel_2->setControl(nullptr);
     panel_2->step(t, dt);
 
-    panel_3->setControl(&pressed_keys, &control_signals);
+    panel_3->setControl(nullptr);
     panel_3->step(t, dt);
 
-    panel_4->setControl(&pressed_keys, &control_signals);
+    panel_4->setControl(nullptr);
     panel_4->step(t, dt);
 
-    panel_5->setControl(&pressed_keys, &control_signals);
+    panel_5->setControl(nullptr);
     panel_5->step(t, dt);
 
-    panel_6->setControl(&pressed_keys, &control_signals);
+    panel_6->setControl(nullptr);
     panel_6->step(t, dt);
 
-    panel_7->setControl(&pressed_keys, &control_signals);
+    panel_7->setControl(nullptr);
     panel_7->step(t, dt);
 
-    panel_8->setControl(&pressed_keys, &control_signals);
+    panel_8->setControl(nullptr);
     panel_8->step(t, dt);
 
     double U_E37 = max(sme_bwd->getSignal(SME_E37_IN), panel_1->getOutputVoltage(Panel_1::E28_OUT));
     panel_9->setInputVoltage(Panel_9::E37, U_E37);
     panel_9->setInputVoltage(Panel_9::E16, shield_223->getOutputVoltage(Shield_223::E16));
-    panel_9->setControl(&pressed_keys, &control_signals);
+    panel_9->setControl(nullptr);
     panel_9->step(t, dt);
 }
