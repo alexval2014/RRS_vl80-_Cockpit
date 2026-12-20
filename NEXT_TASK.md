@@ -198,3 +198,7 @@ ALSN, SpeedMap, profile, sound, ProtectiveDevice and selected local electrical c
 ## RRS110-01.4 — continued PARTIAL
 
 AutoTrainStop, Pantograph, Device::pressed_keys, Vehicle::addRailwayConnector, VL80S safety init/step, main step order and KLUB CMake inspected. Preserve classic authority and KLUB shadow; do not remove Device keyboard support indiscriminately. Remaining per-class inventory and upstream callback implementation review OPEN. No production changes.
+
+## RRS110-01.4 — STATIC_PASS (API inventory)
+
+Device callback implementation, ElectricModule wrapper and remaining principal electrical classes inspected. Preserve calculation order, local pantograph physics and classic EPK authority. Detailed per-device behavioral verification remains 04/09; KLUB ON NOT_RUN. Next 01.5 CMake audit; G0/G1 OPEN. No production changes.

@@ -10,7 +10,7 @@
 ## Состояние
 
 - Инвентаризация исходной базы **STATIC_PASS**; реализация IN_PROGRESS. Проверки из прежних задач не переименованы в RRS110 PASS.
-- Следующий микроэтап: **RRS110-01.4** — аудит API; 00.4 PARTIAL, G0 OPEN.
+- Следующий микроэтап: **RRS110-01.5** — аудит CMake; 00.4 PARTIAL, G0 OPEN.
 - Полная сборка исторически DEFERRED; фактический комплект SDK и точная версия релизного бинарника пока OPEN. Не выдавать 1.10.0-devel SHA за официальный релиз без проверки.
 - KLUB-05.6d4c3c3b1, BI-01–05 и прочие параллельные задачи остаются в прежних статусах. R5, master, WT32 не изменять.
 - Исходники локомотива и кодек этой постановкой не изменены.
@@ -18,7 +18,7 @@
 | Группа | Микроэтапов | Состояние |
 |---|---:|---|
 | RRS110-00 | 4 | IN_PROGRESS (2/4) |
-| RRS110-01 | 5 | IN_PROGRESS (3/5) |
+| RRS110-01 | 5 | IN_PROGRESS (4/5) |
 | RRS110-02 | 4 | NOT_STARTED |
 | RRS110-03 | 4 | NOT_STARTED |
 | RRS110-04 | 11 | NOT_STARTED |
@@ -28,7 +28,7 @@
 | RRS110-08 | 5 | NOT_STARTED |
 | RRS110-09 | 11 | NOT_STARTED |
 | RRS110-10 | 4 | NOT_STARTED |
-| Всего | 63 | 5 выполнено (00.1, 01.1–01.3 STATIC_PASS; 00.3 PASS) |
+| Всего | 63 | 6 выполнено (00.1, 01.1–01.4 STATIC_PASS; 00.3 PASS) |
 
 ## Журнал микроэтапов
 
@@ -54,6 +54,8 @@
 
 | RRS110-01.3 | 842f566d82cfc3660ad9f17864a37707c682d427 | STATIC_PASS: device/factory/Joint/wheel/config inventory | [Audit](RRS110_DEVICE_API_AUDIT.md) | 01.4 |
 
+| RRS110-01.4 | c031f546f0ce21e712913b3773ee3f901d3ebd4a | STATIC_PASS: principal electrical/safety API and callbacks | [Audit](RRS110_ELECTRICAL_API_AUDIT.md) | 01.5 |
+
 ## Как продолжить
 
 В текущем чате: `далее RRS110`. В новом чате использовать шаблон раздела 7 плана, проверив ветку и этот файл.
@@ -74,3 +76,7 @@ ALSN, SpeedMap, profile, sound, ProtectiveDevice and selected local electrical c
 ## RRS110-01.4 — continued PARTIAL
 
 AutoTrainStop, Pantograph, Device::pressed_keys, Vehicle::addRailwayConnector, VL80S safety init/step, main step order and KLUB CMake inspected. Preserve classic authority and KLUB shadow; do not remove Device keyboard support indiscriminately. Remaining per-class inventory and upstream callback implementation review OPEN. No production changes.
+
+## RRS110-01.4 — STATIC_PASS (API inventory)
+
+Device callback implementation, ElectricModule wrapper and remaining principal electrical classes inspected. Preserve calculation order, local pantograph physics and classic EPK authority. Detailed per-device behavioral verification remains 04/09; KLUB ON NOT_RUN. Next 01.5 CMake audit; G0/G1 OPEN. No production changes.
