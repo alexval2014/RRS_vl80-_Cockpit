@@ -83,7 +83,7 @@ Schema 615: 60 CAB1, 7 COMMON (141–146, 188). [Инициализация](../
 Все семь пока используют legacy setControl в соответствующих step-функциях. План: сверить существующие ControlID и оба XML, затем перенести Switcher с нейтралью 1, сохранить топологию и порядок пневматических вычислений. Геометрический API setCoord/setShiftSide требует отдельной сверки. 166/167 FIX отложены до уточнения контракта (RRS-UP-001), 164/165 не менять. SOURCE_REVIEWED_PARTIAL; production changes/tests NOT_RUN; progress 9/63.
 
 
-## M01-I04 — штатное управление семьью рукавами (реализовано, CI_PENDING)
+## M01-I04 — штатное управление семьью рукавами (CI PASS)
 
 | ControlID | Рукав | Клавиша |
 |---|---|---|
@@ -99,4 +99,6 @@ Schema 615: 60 CAB1, 7 COMMON (141–146, 188). [Инициализация](../
 
 [Адаптер](../../vl80s/src/vl80s-step-controls.cpp) принимает только точные 0/1/2 из COMMON без дубля CAB1, невалидные данные → 1. Перед каждым существующим шагом рукава отключён legacy Device key pointer и передана команда в `PneumoHose::setExternalState`. В [upstream](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/simulator/device/src/pneumo-hose.cpp) нейтраль очищает prev_command, но не ожидающие флаги; preStep потребляет и очищает последние. Поэтому команда подаётся ровно один раз непосредственно перед шагом, не заранее из stepControls. Удержание/повторное нажатие реализуются upstream, без собственной защёлки. Потоки, геометрия, давление, связи и ODE не изменены. Устаревший корректный крайний вход сам по себе не обнаруживается; свежесть транспорта, live TCP/клавиатура, Joint и полноценная пневматика OPEN. Геометрический API setCoord/setShiftSide требует отдельной миграции.
 
-Локальная регрессия: 5859 утверждений / 128 сочетаний начальных связей с двойниками, 20 Python проверок XML/маршрутов, существующие проверки PASS. CI на реальном контейнере ожидается.
+Локальная регрессия: 5859 утверждений / 128 сочетаний начальных связей с двойниками, 20 Python проверок XML/маршрутов, существующие проверки PASS. CI на реальном контейнере пройден.
+
+**CI PASS M01-I04:** [control access 50679362560](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362560) — 5859 hose assertions / 128 initial combinations with actual upstream container and actuator doubles; [baseline 50679362518](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362518) — 6/6 CTest; [SME 50679362583](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362583) — SUCCESS. Полная сборка и реальные Joint/TCP/пневматика NOT_RUN.

@@ -111,7 +111,7 @@ PASS: совпадение всех ID с заголовками; XML ID/type/va
 [stepCouplings](../../vl80s/src/vl80s-step-couplings.cpp) сохраняет порядок: сила соответствующей сцепки → setControl(nullptr) → setExternalState → шаг рычага → getOperatingState → шаг автосцепки → суммирование сил. [operatingRodCommand](../../vl80s/src/vl80s-step-controls.cpp) принимает только точные 0/1/2 из COMMON без дубля CAB1; недостоверное значение означает отпускание (1), не продолжение удержания. Зависший валидный 2 здесь не распознаётся; живые TCP/keyboard и актуальность пакета OPEN. Механический getRodState() 0..4 и getOperatingState() не заменяют команды. Геометрия, физика и конфигурация сцепок не изменены. Локальный тест 100 утверждений с двойниками; [CI 50655302739](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50655302739) PASS с upstream контейнером, [baseline 50655302715](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50655302715) и [SME 50655302820](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50655302820) SUCCESS. Полная физическая модель и live OPEN.
 
 
-### M01-I04 — рукава (реализовано, CI_PENDING)
+### M01-I04 — рукава (CI PASS)
 
 | ControlID | Слот | Устройство | Соединить/разъединить |
 |---|---|---|---|
@@ -123,4 +123,6 @@ PASS: совпадение всех ID с заголовками; XML ID/type/va
 | 154 | 1 | Рукав ТЦ задний | Shift+F12 / Ctrl+F12 |
 | 189 | 1 | Рукав ИМ задний | Shift+0 / Ctrl+0 |
 
-Switcher: 0 разъединение/закрепление, 1 нейтраль, 2 снять с подвеса/соединить. XML `value=1.0`, пружинный возврат; это команды, не обратная связь. Схема 615: 60 CAB1 + 18 COMMON в обоих профилях. См. [пневматические соединения](pneumo-intersection.md#m01-i04--штатное-управление-семью-рукавами-реализовано-ci_pending).
+Switcher: 0 разъединение/закрепление, 1 нейтраль, 2 снять с подвеса/соединить. XML `value=1.0`, пружинный возврат; это команды, не обратная связь. Схема 615: 60 CAB1 + 18 COMMON в обоих профилях. См. [пневматические соединения](pneumo-intersection.md).
+
+**CI PASS M01-I04:** [control access 50679362560](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362560) — 5859 hose assertions / 128 initial combinations with actual upstream container and actuator doubles; [baseline 50679362518](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362518) — 6/6 CTest; [SME 50679362583](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362583) — SUCCESS. Полная сборка и реальные Joint/TCP/пневматика NOT_RUN.
