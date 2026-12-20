@@ -397,3 +397,8 @@ Auxiliary writer audit appended to docs/RRS_STD_03D_WRITER_AUDIT_RU.md. Confirme
 ## STD-03d4 — STATIC PARTIAL
 
 Sound audit appended to docs/RRS_STD_03D_WRITER_AUDIT_RU.md: packed float contract, active vs commented writers, low/high fan pairs, rolling bands, zero vs canonical off, brightness offset observation. Player/resources OPEN. Next STD-03d5 reconcile candidate CSV and evidence. AUX-R01/AUDIO-01 deferred. No code changes, runtime NOT_RUN; R5/master/WT32 untouched.
+
+
+## STD-03d5 — RECONCILED PARTIAL / STD-04 NEXT
+
+Updated 50 legacy and 49 OUT rows from STD-03d1..4 evidence (commits 72167395e67606472cc30c54857e964ef72ac165, cb0cfdb5c01d292b6bc3002be14c68a2a2435ef4). Coverage remains 161+813; final IDs empty. FORMAT_MATCH means writer format only, not full compatibility. KV2=98 candidate EP1m 19; KV1=99 separate; fan LOW/HIGH not assigned; raw pressures and packed sounds distinct. Remaining candidate rows are not verified. Next STD-04a: inspect pinned RRS SDK signal capacity, serialization, bounds and TCP consumers before selecting address range; STD-04b resource bindings and collisions. No C++/XML changes, runtime NOT_RUN. R5/master/WT32 untouched. AUX-R01/AUDIO-01 deferred.
