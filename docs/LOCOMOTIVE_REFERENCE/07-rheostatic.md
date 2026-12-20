@@ -47,3 +47,5 @@ OPEN — заполнить по исходникам и первичным те
 - [Тормозные переключатели 49/50](rt-brake-switch.md) — SOURCE_REVIEWED; BSW-01–05 OPEN.
 
 - [Контакторы возбуждения 46/47](rt-excitation-contactors.md) — SOURCE_REVIEWED; EXC-01–06 OPEN.
+
+- [БТР-171 и К31–34](rt-brake-resistors.md) — SOURCE_REVIEWED; BTR-01–06 OPEN.
