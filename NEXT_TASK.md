@@ -186,3 +186,7 @@ Native IOController signatures, four XML types, one cab per section, GET_MODULE 
 ## RRS110-01.3 — PARTIAL source audit
 
 Device, Timer, coupling, brake crane, loco crane, hose and anglecock headers checked against pinned devel. EP1M front/rear spatial basis verified. Report docs/RRS110_DEVICE_API_AUDIT.md. Factory/config, Joint and wheelset detailed inventory still OPEN; next continue 01.3. No production changes or coefficient changes.
+
+## RRS110-01.3 — STATIC_PASS (inventory)
+
+Factory, Joint, wheel/brake and config inventory completed. IL legacy Length/ShiftSide/ShiftCoord not consumed by new loaders; geometry and config migration required in 04.2. No dimensions invented. Runtime/factory loading and port orientation NOT_RUN. Next 01.4; G0/G1 OPEN.

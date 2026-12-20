@@ -10,7 +10,7 @@
 ## Состояние
 
 - Инвентаризация исходной базы **STATIC_PASS**; реализация IN_PROGRESS. Проверки из прежних задач не переименованы в RRS110 PASS.
-- Следующий микроэтап: **RRS110-01.3** — аудит API; 00.4 PARTIAL, G0 OPEN.
+- Следующий микроэтап: **RRS110-01.4** — аудит API; 00.4 PARTIAL, G0 OPEN.
 - Полная сборка исторически DEFERRED; фактический комплект SDK и точная версия релизного бинарника пока OPEN. Не выдавать 1.10.0-devel SHA за официальный релиз без проверки.
 - KLUB-05.6d4c3c3b1, BI-01–05 и прочие параллельные задачи остаются в прежних статусах. R5, master, WT32 не изменять.
 - Исходники локомотива и кодек этой постановкой не изменены.
@@ -18,7 +18,7 @@
 | Группа | Микроэтапов | Состояние |
 |---|---:|---|
 | RRS110-00 | 4 | IN_PROGRESS (2/4) |
-| RRS110-01 | 5 | IN_PROGRESS (2/5) |
+| RRS110-01 | 5 | IN_PROGRESS (3/5) |
 | RRS110-02 | 4 | NOT_STARTED |
 | RRS110-03 | 4 | NOT_STARTED |
 | RRS110-04 | 11 | NOT_STARTED |
@@ -28,7 +28,7 @@
 | RRS110-08 | 5 | NOT_STARTED |
 | RRS110-09 | 11 | NOT_STARTED |
 | RRS110-10 | 4 | NOT_STARTED |
-| Всего | 63 | 4 выполнено (00.1, 01.1–01.2 STATIC_PASS; 00.3 PASS) |
+| Всего | 63 | 5 выполнено (00.1, 01.1–01.3 STATIC_PASS; 00.3 PASS) |
 
 ## Журнал микроэтапов
 
@@ -52,6 +52,8 @@
 
 | RRS110-01.2 | 3a746d4dd5f185942278d885e5c68527acda841a | STATIC_PASS: IOController API, XML types, baseline link | [Audit](RRS110_IOCONTROLLER_API_AUDIT.md) | 01.3 |
 
+| RRS110-01.3 | 842f566d82cfc3660ad9f17864a37707c682d427 | STATIC_PASS: device/factory/Joint/wheel/config inventory | [Audit](RRS110_DEVICE_API_AUDIT.md) | 01.4 |
+
 ## Как продолжить
 
 В текущем чате: `далее RRS110`. В новом чате использовать шаблон раздела 7 плана, проверив ветку и этот файл.
@@ -60,3 +62,7 @@
 ## RRS110-01.3 — PARTIAL source audit
 
 Device, Timer, coupling, brake crane, loco crane, hose and anglecock headers checked against pinned devel. EP1M front/rear spatial basis verified. Report docs/RRS110_DEVICE_API_AUDIT.md. Factory/config, Joint and wheelset detailed inventory still OPEN; next continue 01.3. No production changes or coefficient changes.
+
+## RRS110-01.3 — STATIC_PASS (inventory)
+
+Factory, Joint, wheel/brake and config inventory completed. IL legacy Length/ShiftSide/ShiftCoord not consumed by new loaders; geometry and config migration required in 04.2. No dimensions invented. Runtime/factory loading and port orientation NOT_RUN. Next 01.4; G0/G1 OPEN.
