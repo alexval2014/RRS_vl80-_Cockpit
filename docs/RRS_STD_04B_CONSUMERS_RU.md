@@ -12,3 +12,8 @@ Pinned upstream 894087875ce9277236f5fa391154b148a6758da1.
 ## STD-04b2a — resource inventory PARTIAL
 
 [RRS_STD_04B_RESOURCE_INVENTORY.csv](RRS_STD_04B_RESOURCE_INVENTORY.csv): 323 upstream VL60 animation XML paths, six XML contents checked, 317 PATH_ONLY. Both Cab1_Kran254 files use 58, both speedometer shaft files 39, Wheel-1/6 use 1/6. Pinned upstream is not installed beta; no claim of complete bindings. Next batch XML inspection and KLUB display internals. No resource or code changes.
+
+
+## STD-04b2b — PARTIAL
+
+Verified all six VL60 wheel XML IDs 1..6 and roof GV/Pant1/Pant2 IDs 100/101/102. EP1m roof candidates 200/201/202. Inventory 13/323 XML read, 310 PATH_ONLY; reverse index docs/RRS_STD_04B_REVERSE_BINDINGS.csv contains 13 verified bindings only. Imported KLUB display reads EP1m constants directly including SIGNAL_TIME 206 outside 144..199; ALSN 0 white,1 red,2 red-yellow,3 yellow,4 green, FB controls additional green indications. Full display data transfer and installed beta resources OPEN. Next batch cab instruments and switches. No C++/XML changes, runtime NOT_RUN, R5/master/WT32 untouched.
