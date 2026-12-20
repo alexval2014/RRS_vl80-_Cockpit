@@ -60,3 +60,5 @@ DOC-01b5f2: VR483 internal equations, all coefficients and algebraic flow balanc
 DOC-01b5g: seven hose/cock pairs, four lines, initialization and local flow routing documented. Upstream geometry API differs from local legacy calls; PN-SME-01–04 OPEN. Next DOC-01b5h: pneumatic/rheostatic brake interaction. Documentation only.
 
 DOC-01b5h: brake interaction thresholds, latch, flows, SME and diagnostics documented; BI-01–05 OPEN. Next DOC-01b6: detailed rheostatic power circuit and BURT reference. Documentation only; KLUB-05.6d4c3c remains pending.
+
+DOC-01b6a: BURT125 XML, controller equations, shunt and integration documented; BURT-01–05 OPEN. Next DOC-01b6b: VUV60 excitation. Documentation only.
