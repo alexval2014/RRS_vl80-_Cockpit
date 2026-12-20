@@ -84,3 +84,5 @@ DOC-01b5f1: brake mechanics, BC splitter, RD304, local VR483 wiring and initial 
 DOC-01b5f2: VR483 internal equations, all coefficients and algebraic flow balance documented; VR483-01–04 OPEN. Next DOC-01b5g: inter-section pneumatic connections. Documentation only.
 
 DOC-01b5g: seven hose/cock pairs, four lines, initialization and local flow routing documented. Upstream geometry API differs from local legacy calls; PN-SME-01–04 OPEN. Next DOC-01b5h: pneumatic/rheostatic brake interaction. Documentation only.
+
+DOC-01b5h: brake interaction thresholds, latch, flows, SME and diagnostics documented; BI-01–05 OPEN. Next DOC-01b6: detailed rheostatic power circuit and BURT reference. Documentation only; KLUB-05.6d4c3c remains pending.

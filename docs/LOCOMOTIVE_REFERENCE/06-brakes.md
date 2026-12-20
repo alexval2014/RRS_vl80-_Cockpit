@@ -30,3 +30,5 @@ OPEN — заполнить по исходникам и первичным те
 - [Исполнительное тормозное оборудование](brake-mechanics.md) — SOURCE_REVIEWED; ВР483 internal OPEN.
 
 - [Воздухораспределитель №483](brake-air-distributor-483.md) — SOURCE_REVIEWED.
+
+- [Взаимодействие РТ и пневматики](brake-interaction.md) — SOURCE_REVIEWED; BI-01–05 OPEN.
