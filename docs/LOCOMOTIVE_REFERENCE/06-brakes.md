@@ -22,3 +22,5 @@ OPEN — заполнить по исходникам и первичным те
 [← Содержание](README.md)
 
 - [Кран машиниста №395](brake-crane-395.md) — SOURCE_REVIEWED.
+
+- [Кран вспомогательного тормоза №254](brake-crane-254.md) — SOURCE_REVIEWED.
