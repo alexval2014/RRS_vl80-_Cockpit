@@ -65,7 +65,7 @@ def read_contract(project=PROJECT):
             "preflight": preflight, "td": td}
 
 
-def check_profile(vehicle, io, required):
+def check_profile(vehicle, io, required, common_required=()):
     """Проверяем данные, которые RRS загрузит в карту первой кабины через value1."""
     require(vehicle.findtext("Settings/NativeControlSchema") == "615", "schema must be 615")
     cabs = int(io.findtext("Common/CabinesNum"))
@@ -76,6 +76,11 @@ def check_profile(vehicle, io, required):
            for node in io.findall("Control") if node.find("value1") is not None}
     require(set(required) <= set(cab), "missing value1 controls")
     require(all(math.isfinite(value) for value in cab.values()), "non-finite initial value")
+    common = {int(node.findtext("ID")): float(node.findtext("value"))
+              for node in io.findall("Control") if node.find("value") is not None}
+    require(not (set(cab) & set(common)), "control registered in both slots")
+    require(set(common) == set(common_required), "unexpected or missing common controls")
+    require(all(math.isfinite(value) for value in common.values()), "non-finite common value")
     selectors = [node for node in io.findall("Control") if node.findtext("ID") == "187"]
     require(len(selectors) == 1, "ControlID 187 must occur once")
     fields = {child.tag: child.text for child in selectors[0]}
@@ -85,7 +90,7 @@ def check_profile(vehicle, io, required):
     require(float(fields.get("MinValue", "nan")) == 0
             and float(fields.get("MaxValue", "nan")) == 11, "187 range must be 0..11")
     require(fields.get("ObjectNameCab1") == "VL80_BZTS", "187 cab object changed")
-    return {"slots": cabs + 1, "cab_inputs": cab, "selector": fields}
+    return {"slots": cabs + 1, "cab_inputs": cab, "common_inputs": common, "selector": fields}
 
 
 def load_profile(name, project=PROJECT):

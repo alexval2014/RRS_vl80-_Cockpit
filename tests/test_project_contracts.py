@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from source_contract import (PROJECT, TD_WRITE, check_profile, code_only,
@@ -28,6 +29,25 @@ class ProjectContractTests(unittest.TestCase):
                 profile = check_profile(*load_profile(name), self.contract["required"])
                 self.assertEqual(profile["slots"], 2)
                 self.assertEqual(set(profile["cab_inputs"]), set(self.contract["required"]))
+
+    def test_common_slot_contract(self):
+        for name in ("vl80s", "vl80s-inactive"):
+            vehicle, io = load_profile(name)
+            self.assertEqual(check_profile(vehicle, io, self.contract["required"])["common_inputs"], {})
+            # Synthetic extension: no production XML or device behavior implied.
+            node = ET.SubElement(io, "Control")
+            ET.SubElement(node, "ID").text = "141"
+            ET.SubElement(node, "value").text = "1"
+            self.assertEqual(check_profile(vehicle, io, self.contract["required"], (141,))["common_inputs"], {141: 1.0})
+            with self.assertRaisesRegex(ValueError, "common controls"):
+                check_profile(vehicle, io, self.contract["required"], (141, 142))
+            node.find("value").text = "nan"
+            with self.assertRaisesRegex(ValueError, "non-finite common"):
+                check_profile(vehicle, io, self.contract["required"], (141,))
+            node.find("value").text = "1"
+            ET.SubElement(node, "value1").text = "1"
+            with self.assertRaisesRegex(ValueError, "both slots"):
+                check_profile(vehicle, io, self.contract["required"], (141,))
 
     def test_selector_configuration_matches_between_profiles(self):
         profiles = [check_profile(*load_profile(name), self.contract["required"])
