@@ -10,7 +10,7 @@
 ## Состояние
 
 - Инвентаризация исходной базы **STATIC_PASS**; реализация IN_PROGRESS. Проверки из прежних задач не переименованы в RRS110 PASS.
-- Следующий микроэтап: **RRS110-01.5** — аудит CMake; 00.4 PARTIAL, G0 OPEN.
+- Следующий микроэтап: **RRS110-02.1** — адаптация Vehicle; G0 OPEN.
 - Полная сборка исторически DEFERRED; фактический комплект SDK и точная версия релизного бинарника пока OPEN. Не выдавать 1.10.0-devel SHA за официальный релиз без проверки.
 - KLUB-05.6d4c3c3b1, BI-01–05 и прочие параллельные задачи остаются в прежних статусах. R5, master, WT32 не изменять.
 - Исходники локомотива и кодек этой постановкой не изменены.
@@ -18,7 +18,7 @@
 | Группа | Микроэтапов | Состояние |
 |---|---:|---|
 | RRS110-00 | 4 | IN_PROGRESS (2/4) |
-| RRS110-01 | 5 | IN_PROGRESS (4/5) |
+| RRS110-01 | 5 | STATIC_PASS (5/5) |
 | RRS110-02 | 4 | NOT_STARTED |
 | RRS110-03 | 4 | NOT_STARTED |
 | RRS110-04 | 11 | NOT_STARTED |
@@ -28,7 +28,7 @@
 | RRS110-08 | 5 | NOT_STARTED |
 | RRS110-09 | 11 | NOT_STARTED |
 | RRS110-10 | 4 | NOT_STARTED |
-| Всего | 63 | 6 выполнено (00.1, 01.1–01.4 STATIC_PASS; 00.3 PASS) |
+| Всего | 63 | 7 выполнено (00.1, 01.1–01.5 STATIC_PASS; 00.3 PASS) |
 
 ## Журнал микроэтапов
 
@@ -56,6 +56,8 @@
 
 | RRS110-01.4 | c031f546f0ce21e712913b3773ee3f901d3ebd4a | STATIC_PASS: principal electrical/safety API and callbacks | [Audit](RRS110_ELECTRICAL_API_AUDIT.md) | 01.5 |
 
+| RRS110-01.5 | c343fc0beb22d7a49f42f76ad9085277b3d67b57 | STATIC_PASS: CMake and packaging inventory | [Audit](RRS110_CMAKE_AUDIT.md) | 02.1 |
+
 ## Как продолжить
 
 В текущем чате: `далее RRS110`. В новом чате использовать шаблон раздела 7 плана, проверив ветку и этот файл.
@@ -80,3 +82,7 @@ AutoTrainStop, Pantograph, Device::pressed_keys, Vehicle::addRailwayConnector, V
 ## RRS110-01.4 — STATIC_PASS (API inventory)
 
 Device callback implementation, ElectricModule wrapper and remaining principal electrical classes inspected. Preserve calculation order, local pantograph physics and classic EPK authority. Detailed per-device behavioral verification remains 04/09; KLUB ON NOT_RUN. Next 01.5 CMake audit; G0/G1 OPEN. No production changes.
+
+## RRS110-01.5 — STATIC_PASS
+
+CMake/dependency/install audit complete. Network SDK export absent; isolate optional probe in 05/07. Preserve pinned source build, verify installed SDK, Windows outputs, staged resources and KLUB ON. G1 static inventory complete, G0 OPEN; next 02.1 Vehicle adaptation. No production changes.

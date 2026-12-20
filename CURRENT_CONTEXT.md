@@ -228,3 +228,7 @@ AutoTrainStop, Pantograph, Device::pressed_keys, Vehicle::addRailwayConnector, V
 ## RRS110-01.4 — STATIC_PASS (API inventory)
 
 Device callback implementation, ElectricModule wrapper and remaining principal electrical classes inspected. Preserve calculation order, local pantograph physics and classic EPK authority. Detailed per-device behavioral verification remains 04/09; KLUB ON NOT_RUN. Next 01.5 CMake audit; G0/G1 OPEN. No production changes.
+
+## RRS110-01.5 — STATIC_PASS
+
+CMake/dependency/install audit complete. Network SDK export absent; isolate optional probe in 05/07. Preserve pinned source build, verify installed SDK, Windows outputs, staged resources and KLUB ON. G1 static inventory complete, G0 OPEN; next 02.1 Vehicle adaptation. No production changes.
