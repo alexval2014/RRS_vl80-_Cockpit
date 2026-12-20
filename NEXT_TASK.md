@@ -150,3 +150,7 @@ DOC-01b6g: интегральная последовательность РТ, �
 ## RRS110 — активная очередь
 
 RRS110-00.1 STATIC_PASS. Следующий ID RRS110-00.2: проверить комплект SDK и точную версию релиза по плану. [Манифест](docs/RRS110_BASELINE.md). G0 OPEN; старые задачи не закрывать.
+
+## RRS110-00.2 — SOURCE_REVIEWED / BLOCKED
+
+[Аудит SDK](docs/RRS110_SDK_AUDIT.md): RRS upstream 1.9.4, CMake 3.29, GCC/MinGW >=13.1 Windows, Qt6; network не экспортируется проверенным CMake. Фактический SDK/ABI OPEN. Следующий независимый этап 00.3, G0 OPEN; 00.2 не закрыт. Код не изменён.
