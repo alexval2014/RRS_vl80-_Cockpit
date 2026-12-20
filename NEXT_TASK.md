@@ -44,3 +44,5 @@ DOC-01b4d2: oil pump, TRT153/155, K133/R247 equations and interlocks documented;
 DOC-01b4d3: RRS ACMotorFan/ACMotorCompressor and local KB-1V, auxiliary SME documented. AUX-MOTOR-01–05 OPEN. Next DOC-01b5a: pneumatic supply, reservoirs and pressure regulation. Documentation only.
 
 DOC-01b5a: reservoirs, pressure regulator and FL balance documented; PN-SUP-01–04 OPEN. Next DOC-01b5b: control pneumatic circuit, PVU1/7, KEP6 and VZ. Documentation only.
+
+DOC-01b5b: pneumatic control circuit, PVU settings, reducer, shutoff and electrovalves documented; PN-CTRL-01–05 OPEN. Next DOC-01b5c: driver's brake valve 395. Documentation only.

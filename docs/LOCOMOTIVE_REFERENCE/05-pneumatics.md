@@ -31,3 +31,5 @@ OPEN — заполнить по исходникам и первичным те
 [← Содержание](README.md)
 
 - [Главные резервуары и питательная магистраль](pneumo-supply.md) — SOURCE_REVIEWED.
+
+- [Пневматические цепи управления](pneumo-control.md) — SOURCE_REVIEWED.
