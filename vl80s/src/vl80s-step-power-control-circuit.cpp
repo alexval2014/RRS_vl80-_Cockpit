@@ -59,7 +59,7 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
     shield_223->setInputVoltage(Shield_223::N011, shield_215->getOutputVoltage(Shield_215::N011));
     shield_223->setInputVoltage(Shield_223::SME_E16, 0.0); // !!! СМЕ ДОБАВИТЬ !!!
     shield_223->setInputVoltage(Shield_223::SME_E17, 0.0); // !!! СМЕ ДОБАВИТЬ !!!
-    shield_223->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
+    shield_223->setControl(nullptr);
     shield_223->step(t, dt);
 
     // Щиток 224 (ближний "рояль")
@@ -67,7 +67,7 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
     shield_224->setInputVoltage(Shield_224::N09, shield_215->getOutputVoltage(Shield_215::N09));
     shield_224->setInputVoltage(Shield_224::N010, shield_215->getOutputVoltage(Shield_215::N010));
     shield_224->setInputVoltage(Shield_224::N014, shield_215->getOutputVoltage(Shield_215::N014));
-    shield_224->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
+    shield_224->setControl(nullptr);
     shield_224->step(t, dt);
 
     // Щиток 225 ("рояль" помошника)
@@ -75,14 +75,14 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
     shield_225->setInputVoltage(Shield_225::N013, shield_215->getOutputVoltage(Shield_215::N013));
     shield_225->setInputVoltage(Shield_225::N014, shield_215->getOutputVoltage(Shield_215::N014));
     shield_225->setInputVoltage(Shield_225::N033, shield_216->getOutputVoltage(Shield_216::N033));
-    shield_225->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
+    shield_225->setControl(nullptr);
     shield_225->step(t, dt);
 
     // Щиток 226
     shield_226->setInputVoltage(Shield_226::N010, shield_215->getOutputVoltage(Shield_215::N010));
     shield_226->setInputVoltage(Shield_226::N512, 0.0); // !!! ЗАДАТЬ ПОСЛЕ РЕАЛИЗАЦИИ ВНЕШНЕЙ ЦЕПИ !!!
     shield_226->setInputVoltage(Shield_226::N514, 0.0); // !!! ЗАДАТЬ ПОСЛЕ РЕАЛИЗАЦИИ ВНЕШНЕЙ ЦЕПИ !!!
-    shield_226->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
+    shield_226->setControl(nullptr);
     shield_226->step(t, dt);
 
     // Щиток 227
@@ -93,7 +93,7 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
     shield_227->setInputVoltage(Shield_227::N505, 0.0); // !!! ЗАДАТЬ ПОСЛЕ РЕАЛИЗАЦИИ ВНЕШНЕЙ ЦЕПИ !!!
     shield_227->setInputVoltage(Shield_227::N101, 0.0); // !!! ЗАДАТЬ ПОСЛЕ РЕАЛИЗАЦИИ ВНЕШНЕЙ ЦЕПИ !!!
     shield_227->setInputVoltage(Shield_227::N66, shield_210->getOutputVoltage(Shield_210::N66));
-    shield_227->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
+    shield_227->setControl(nullptr);
     shield_227->step(t, dt);
 
     // Щиток 228
@@ -125,11 +125,11 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
             km->setReversHandlePos(REVERS_POS_0);
             km->insertReversHandle(false);
         }
-        km->setControl(nullptr, &control_signals);
+        km->setControl(nullptr);
     }
     else
     {
-        km->setControl(isIOControlEnabled() ? nullptr : &pressed_keys, &control_signals);
+        km->setControl(nullptr);
     }
     km->step(t, dt);
 

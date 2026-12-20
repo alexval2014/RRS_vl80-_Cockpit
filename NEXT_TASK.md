@@ -230,3 +230,7 @@ FIX01 commit 4e225619ccae5bfd2d2b51c503d39e17012f47a5: real container CI 5062836
 ## RRS110-02.3b — IMPLEMENTED / CI_PENDING
 
 Brake lock 367, crane 395 and KVT254 now use one-argument Device::setControl(nullptr) after native stepControls. Removed obsolete analog/key fallback for these three devices only. Explicit runtime error for schema 0/non-native brake control rather than silently running with no controls; legacy profile migration remains OPEN. Pressure/flow/order and native KVT negative release range unchanged. Six hose/cock calls and geometry remain for later migration. Full compile/runtime NOT_RUN. Progress 9/63.
+
+## RRS110-02.3c1 — IMPLEMENTED / CI_PENDING
+
+Migrated seven call sites for shields 223–227 and KM84 to Device::setControl(nullptr); existing stepControls direct commands and SME reverser interlock preserved. Remaining 14 calls in shields 210/215/216/228/229 and panels 1–9 require individual audit; no blanket disabling. Prior brake patch regression 50628736680 PASS, full compile NOT_RUN. Progress 9/63. Next inspect remaining device key handlers and map missing commands.
