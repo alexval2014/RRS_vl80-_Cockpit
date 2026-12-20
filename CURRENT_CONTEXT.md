@@ -417,3 +417,8 @@ Updated 50 legacy and 49 OUT rows from STD-03d1..4 evidence (commits 72167395e67
 ## STD-04b2a — PARTIAL
 
 323 VL60 animation XML paths inventoried in docs/RRS_STD_04B_RESOURCE_INVENTORY.csv; six bindings checked, 317 PATH_ONLY. Next STD-04b2b batch XML binding extraction and KLUB display internals. Installed beta resources OPEN. No code/resource changes, runtime NOT_RUN; R5/master/WT32 untouched.
+
+
+## STD-04b2b — PARTIAL
+
+Verified all six VL60 wheel XML IDs 1..6 and roof GV/Pant1/Pant2 IDs 100/101/102. EP1m roof candidates 200/201/202. Inventory 13/323 XML read, 310 PATH_ONLY; reverse index docs/RRS_STD_04B_REVERSE_BINDINGS.csv contains 13 verified bindings only. Imported KLUB display reads EP1m constants directly including SIGNAL_TIME 206 outside 144..199; ALSN 0 white,1 red,2 red-yellow,3 yellow,4 green, FB controls additional green indications. Full display data transfer and installed beta resources OPEN. Next batch cab instruments and switches. No C++/XML changes, runtime NOT_RUN, R5/master/WT32 untouched.
