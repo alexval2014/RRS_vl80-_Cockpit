@@ -41,3 +41,5 @@ OPEN — заполнить по исходникам и первичным те
 - [Взаимодействие РТ и пневматики](brake-interaction.md) — SOURCE_REVIEWED; BI-01–05 OPEN.
 
 - [БУРТ-125](rt-burt125.md) — SOURCE_REVIEWED; BURT-01–05 OPEN.
+
+- [ВУВ-60](rt-vuv60.md) — SOURCE_REVIEWED; VUV-01–05 OPEN.
