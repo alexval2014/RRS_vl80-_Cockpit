@@ -2,6 +2,12 @@
 
 [Электрические цепи](02-electrical.md) · [Оглавление](README.md)
 
+![Функциональный тракт](diagrams/electrical/pantograph.svg)
+
+![Скорость подъёма](charts/electrical/pantograph-speed.svg)
+
+График относится к подъёму вдали от цели, не к полному циклу движения; при давлении ниже порога действует отдельная ветвь опускания.
+
 SOURCE_REVIEWED, база 5332735f86a25c9765c2f9fd558b5fc218d51f20. [CPP](../../vl80-equipment/src/pantograph_new.cpp) · [H](../../vl80-equipment/include/pantograph_new.h) · [XML](../../cfg/vehicles/vl80s/pantograph.xml).
 
 Состояния: давление p (МПа), высота H (м). Qc=(p−pc)Kc; dp/dt=−Qc/Vc. Vc=0.01 м³, Kc=0.01, Pmin=0.35 МПа, Pnom=0.5 МПа. Hdown=5.1 м, Hup=7 м, eps=0.05 м. При p>Pmin скорость v=vnom*(p−Pmin)/(Pnom−Pmin), dH/dt=v*cut(Href−H,−eps,eps)/eps. Иначе dH/dt=−vnom*(Pmin−p)/Pmin*min(H−Hdown,eps)/eps. Напряжение и частота выдаются только при is_contact. Ток публикуется отдельным выходом. 

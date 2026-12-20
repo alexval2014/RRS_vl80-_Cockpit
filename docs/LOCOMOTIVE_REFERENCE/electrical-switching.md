@@ -2,6 +2,10 @@
 
 [Электрические цепи](02-electrical.md) · [Оглавление](README.md)
 
+![Цепь разрешения](diagrams/electrical/switching.svg)
+
+Внутренняя динамика ProtectiveDevice не исследована; показаны только подтверждённые внешние связи.
+
 SOURCE_REVIEWED для ЛК и PowerUnit, база 5332735f86a25c9765c2f9fd558b5fc218d51f20.
 
 ## Линейный контактор
