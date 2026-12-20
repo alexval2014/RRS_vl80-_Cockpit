@@ -50,3 +50,5 @@ DOC-01b5b: pneumatic control circuit, PVU settings, reducer, shutoff and electro
 DOC-01b5c: krm395 seven positions, XML, flow equations and UBT coupling documented; BR395-01–05 OPEN. Next DOC-01b5d: loco brake valve 254. Documentation only.
 
 DOC-01b5d: kvt254 equations, controls, impulse line and UBT coupling documented; BR254-01–05 OPEN. Next DOC-01b5e: brake lock 367. Documentation only.
+
+DOC-01b5e: UBT367M states, flow routing, pressure lock and traction integration documented; UBT-01–05 OPEN. Next DOC-01b5f: air distributor, brake cylinders and pressure relay. Documentation only.

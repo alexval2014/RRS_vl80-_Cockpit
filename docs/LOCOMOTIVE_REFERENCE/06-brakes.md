@@ -24,3 +24,5 @@ OPEN — заполнить по исходникам и первичным те
 - [Кран машиниста №395](brake-crane-395.md) — SOURCE_REVIEWED.
 
 - [Кран вспомогательного тормоза №254](brake-crane-254.md) — SOURCE_REVIEWED.
+
+- [Устройство блокировки тормозов №367М](brake-lock-367.md) — SOURCE_REVIEWED.
