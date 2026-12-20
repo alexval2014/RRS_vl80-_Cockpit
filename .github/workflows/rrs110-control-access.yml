@@ -5,6 +5,13 @@ on:
     paths:
       - 'vl80s/src/vl80s-step-controls.cpp'
       - 'tests/rrs110_control_access*'
+      - 'tests/source_contract.py'
+      - 'tests/prepare_native_fragments.py'
+      - 'tests/native_behavior.cpp'
+      - 'tests/test_project_contracts.py'
+      - 'cfg/vehicles/vl80s/*.xml'
+      - 'vl80-equipment/include/vl80-controls.h'
+      - 'vl80s/include/vl80s.h'
       - '.github/workflows/rrs110-control-access.yml'
   workflow_dispatch:
 permissions:
