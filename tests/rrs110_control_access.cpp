@@ -27,10 +27,10 @@ struct Guard {
 void testGuard() {
     auto check = [](bool ok) { if (!ok) throw std::runtime_error("native preflight mismatch"); };
     for (const auto &ids : profiles) {
-        auto run = [&](int slots, int schema, int missing, bool common, bool expected) {
+        auto run = [&](int slot_count, int schema, int missing, bool common, bool expected) {
             Guard g;
             g.native_control_schema = schema;
-            g.vc_inputs.setCabinesNumber(slots);
+            g.vc_inputs.setCabinesNumber(slot_count);
             for (int id : ids)
                 if (id != missing) g.vc_inputs.addInput(common ? 1 : 0, id, vehicle_control_signal_t{});
             bool threw = false;
@@ -40,7 +40,7 @@ void testGuard() {
         };
         run(2,615,-1,false,true);
         for (int id : ids) run(2,615,id,false,false);
-        for (int slots : {0,1,3}) run(slots,615,-1,false,false);
+        for (int slot_count : {0,1,3}) run(slot_count,615,-1,false,false);
         for (int schema : {-1,614,616,0}) run(2,schema,-1,false,false);
         run(2,615,-1,true,false);
     }

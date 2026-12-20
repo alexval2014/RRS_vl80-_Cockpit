@@ -96,3 +96,7 @@ Migrated controlValue and native preflight to vc_inputs; preserved finite fallba
 ## RRS110-02.1 PASS / 02.2 CI_PENDING
 
 02.1 tested e5001fef: real upstream container run 50627939495 SUCCESS; regression 50627939447 SUCCESS. 02.2 adds extracted production preflight against actual container and both XML profiles. Full Vehicle initialization NOT_RUN. Next verify CI before 02.3.
+
+## RRS110-02.2-FIX01 — CI_PENDING
+
+Run 50628142765 FAIL: Qt slots macro expands test variable slots, causing compilation errors. Rename to slot_count only; no production change or weakened assertion. General regression 50628142780 PASS. Retry real container CI before acceptance. 02.3 inventory: 49 obsolete setControl calls in six calculation files; migration pending, no blanket nullptr replacement. Progress 8/63.
