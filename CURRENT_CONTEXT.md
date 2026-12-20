@@ -429,3 +429,8 @@ Verified all six VL60 wheel XML IDs 1..6 and roof GV/Pant1/Pant2 IDs 100/101/102
 VL60 cab1 XML verified: controller 53, reversor 51, speed 38, CU pressure 40, FL 48, BC 47, BP 49, ER 50. Inventory 21/323 XML read; 302 PATH_ONLY. Reverse index updated. EP1m preferred; physical scales and per-cab semantics must be preserved.
 
 KLUB acceptance requirement agreed with developer: exact equality of EPK state 181 (1 or 2) gives exclusive active display mode; state 3 satisfies neither. This is consistent with intended single active cab, not a confirmed upstream defect. Display power 144/145 separate. Investigate actual computational authority, EPK electrical/pneumatic interlocks and loss of inter-section connection before integration; inactive cab must not spuriously intervene, but never suppress legitimate safety braking. Do not infer actual interlock from display code. No code/resource changes, runtime NOT_RUN. Next cab electrical gauges and brake handles; R5/master/WT32 untouched.
+
+
+## STD-04b2d — PARTIAL
+
+Verified VL60 cab1 XML: Kluch_367=54, Kran395-ruk=57, Kran_kombin=56, Amp1=44, Amp2=45, kV_engine=43, kV_input=42, selsin=46. Inventory 29/323 XML read, 294 PATH_ONLY; reverse index refreshed. EP1m candidates 23 (key presence, not automatically equivalent to rotation), 24 (key position), 26 (395),25 (combined),18 (engine current, not both VL80S meters),19 (line voltage). Preserve distinct signed currents and raw diagnostic values; EKG selsin VL60 candidate, no EP1m equivalent established. XML ID verification only, keypoint/scale and installed beta validation OPEN. Next cab switches/lamps or automated bulk extraction. No code/resource changes, runtime NOT_RUN, R5/master/WT32 untouched.
