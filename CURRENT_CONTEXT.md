@@ -292,3 +292,7 @@ Added CTest compiling actual shield-228.cpp with explicit ElectricModule/Trigger
 ## M01-I02 — isolated UNIT_PASS / downstream OPEN
 
 CI 50640345813 SUCCESS on e3477f479ee87405b23161a1e3168f90e252b1a5; CTest 6/6 including actual shield228 source with dependency doubles. Static routing: 133/134/135 target Shield_228; 157/158 target Shield_225 independently. N014 from Shield_215. No active downstream horn/sand connection established in reviewed power, traction, pneumo and sound paths; horn publication commented. Real SDK scheduler and end-to-end effects OPEN, not new physics. Next M01-I03: inventory common slots and client compatibility before adding IDs; no silent schema changes. Progress 9/63.
+
+## M01-I03 — approved schema extension / implementation OPEN
+
+User decision: retain schema 615, preserve 60 CAB1 inputs, extend COMMON slot 1 using XML value (not value1). WT32-ETH01 client will be rewritten for native RRS 1.10.0 later; do not modify its branch. Approved allocation: 188 IL cock, 189 IL hose, 190 pant shutoff, 191 paired KN8/KN20, 192/193 SME fwd/bwd, 194–199 reserved. Existing 141–146, 149–154, 164–167 retained; 166/167 semantics remain OPEN. First implement BP 141/142 with actual initial isOpened, open/close, slot validation and tests; no legacy dual command. This records approval only, no runtime or CI evidence. Progress 9/63.
