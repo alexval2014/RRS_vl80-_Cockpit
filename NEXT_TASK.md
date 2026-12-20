@@ -242,3 +242,7 @@ Inspected actual stepKeysControl bodies in shields 210/215/216/228/229 and panel
 ## RRS110-02.3c3a — PKЕ-251 device API / CI_PENDING
 
 Existing IDs 133 sand, 134 whistle, 135 horn are declared but absent from both XML profiles. 157/158 are separate shield225 commands. Added explicit Shield_228::setButtonState and external-control mode guarding legacy key handler; default legacy behavior unchanged. N014 supply and N178/E57/E36 outputs unchanged. Not yet connected to Vehicle: next audit output consumers, extend both XML profiles and 57-ID test contract to 60, then wire native commands and test release/power behavior. No invented animation names. Progress 9/63.
+
+## RRS110-02.3c3b — IMPLEMENTED / CI_PENDING
+
+Native Shield_228 commands 133/134/135 connected through stepControls and external-control mode; both XML profiles add momentary buttons Delete/Space/B with zero initial values. Required input contract expanded 57 to 60; legacy two-argument call replaced with setControl(nullptr). Electrical N014 and output equations unchanged. No animation names invented. Output consumer audit and release/power runtime tests remain OPEN; full compile NOT_RUN. Next verify CI and trace output consumers before accepting 02.3c3b. Progress 9/63.

@@ -18,8 +18,8 @@ class ProjectContractTests(unittest.TestCase):
     def test_cab_zero_and_required_control_187(self):
         self.assertEqual(self.contract["cab"], 0)
         self.assertEqual(self.contract["ids"]["CTRL_BRAKE_FORCE_SELECTOR"], 187)
-        self.assertEqual(len(self.contract["required"]), 57)
-        self.assertEqual(len(set(self.contract["required"])), 57)
+        self.assertEqual(len(self.contract["required"]), 60)
+        self.assertEqual(len(set(self.contract["required"])), 60)
         self.assertIn(187, self.contract["required"])
 
     def test_both_referenced_profiles_have_two_slots_and_complete_cab_map(self):

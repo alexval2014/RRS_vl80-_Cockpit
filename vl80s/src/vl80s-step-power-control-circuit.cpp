@@ -98,7 +98,7 @@ void VL80s::stepPowerControlCircuit(double t, double dt)
 
     // Щиток 228
     shield_228->setInputVoltage(Shield_228::N014, shield_215->getOutputVoltage(Shield_215::N014));
-    shield_228->setControl(&pressed_keys, &control_signals);
+    shield_228->setControl(nullptr);
     shield_228->step(t, dt);
 
     // Щиток 229

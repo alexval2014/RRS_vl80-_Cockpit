@@ -542,4 +542,25 @@
     <PositionsNames>1:20,2:22.7,3:25.5,4:28.2,5:30.9,6:33.6,7:36.4,8:39.1,9:41.8,10:44.5,11:47.3,12:50</PositionsNames>
     <ObjectNameCab1>VL80_BZTS</ObjectNameCab1>
   </Control>
+  <Control>
+    <ID>133</ID>
+    <Name>Песок</Name>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_Delete</KeyName>
+  </Control>
+  <Control>
+    <ID>134</ID>
+    <Name>Свисток</Name>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_Space</KeyName>
+  </Control>
+  <Control>
+    <ID>135</ID>
+    <Name>Тифон</Name>
+    <Type>Button</Type>
+    <value1>0.0</value1>
+    <KeyName>KEY_B</KeyName>
+  </Control>
 </Config>
