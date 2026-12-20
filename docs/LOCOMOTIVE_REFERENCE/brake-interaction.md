@@ -2,6 +2,12 @@
 [← Тормоза](06-brakes.md) · [РТ](07-rheostatic.md)
 DOC-01b5h — SOURCE_REVIEWED, база f65e1675c165f48e7923caf00befca6916bef693.
 [CPP](../../vl80-equipment/src/vl80-brake-interaction.cpp), [H](../../vl80-equipment/include/vl80-brake-interaction.h), [Latch](../../vl80-equipment/include/vl80-brake-latch.h), [XML](../../cfg/vehicles/vl80s/brake-interaction-vl80s.xml), [RT](../../vl80s/src/vl80s-step-rheostatic-brake.cpp), [SME](../../vl80s/src/vl80s-step-brake-sme.cpp), [outputs](../../vl80s/src/vl80s-brake-interaction-output.cpp).
+## Пороги блокировок
+
+![Границы ВУП1 и ВУП2](charts/pneumatics/vup-thresholds.svg)
+
+График отображает пары порогов, а не зависимость между ВУП1 и ВУП2. [Расчётный стенд состояний](interactive/pneumatics.html). Риск BI-02 (восстановление отпуска при ЭПВ1) остаётся OPEN.
+
 ## Уставки
 ВУП1 размыкается BP<=.275, замыкается BP>=.290 МПа. ВУП2 размыкается BC>=.140, замыкается BC<=.050. Оба начально замкнуты. BC берётся на входе разветвителя, не максимум ТЦ. Цель ЭПВ1=.165 МПа, коэффициенты наполнения .004 и выпуска .003 — численные, не паспортные.
 ## Логика

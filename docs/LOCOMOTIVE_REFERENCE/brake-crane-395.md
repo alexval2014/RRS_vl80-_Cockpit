@@ -2,6 +2,12 @@
 [← Тормоза](06-brakes.md) · [Пневматика](05-pneumatics.md)
 DOC-01b5c — SOURCE_REVIEWED. База 683ebcb0fe0ea54d84769b42c40285a1ec8d6fb0. [Init](../../vl80s/src/vl80s-init-brakes-control.cpp), [Step](../../vl80s/src/vl80s-step-brakes-control.cpp).
 [RRS source](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/simulator/krm395/src/krm395.cpp), [XML](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/cfg/devices/krm395.xml).
+## Наглядный расчёт
+
+![Сравнение Va, V, VI по разрядке УР](charts/pneumatics/crane395-equalizing-reservoir.svg)
+
+График показывает отдельные значения скорости разрядки УР при `e = 0,5 МПа`; это не кривая давления ТМ во времени. [Изменить давление в стенде](interactive/pneumatics.html).
+
 ## Положения
 | Индекс | Положение | Действие | Alt+ |
 |---:|---|---|---:|

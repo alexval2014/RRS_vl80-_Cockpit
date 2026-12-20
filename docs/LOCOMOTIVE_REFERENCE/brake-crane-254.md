@@ -2,6 +2,12 @@
 [← Тормоза](06-brakes.md) · [395](brake-crane-395.md)
 DOC-01b5d — SOURCE_REVIEWED. База 49ace6293c1bed9e465287ab8f22e4f8a9ca147e.
 [RRS source](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/simulator/kvt254/src/kvt254.cpp), [XML](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/cfg/devices/kvt254.xml), [init](../../vl80s/src/vl80s-init-brakes-control.cpp), [step](../../vl80s/src/vl80s-step-brakes-control.cpp).
+## Наглядная характеристика
+
+![Задание крана 254 по позиции рукоятки](charts/pneumatics/crane254-setpoint.svg)
+
+Ручное задание `p_handle`; действительный регулятор использует `max(p_handle,p3)`, что не равно гарантированному давлению ТЦ. [Интерактивный расчёт](interactive/pneumatics.html).
+
 ## Управление
 Нормированная позиция clamp(pos,-.03,1). Независимый отпуск отрицательная позиция или is_release. Alt+8/9/0/Minus/Equals задают 0/.325/.5/.75/1, давления 0/.13/.20/.30/.40 МПа. Leftbracket уменьшает, Rightbracket увеличивает со скоростью pos_duration=1/с (default); отпуск отрицательной позиции возвращает в 0 при отсутствии is_release. Звуковые канавки 0,.325,.5,.752,1 отличаются от командных ступеней; getPositionNumber используется только для звука.
 ## XML

@@ -2,6 +2,14 @@
 [← Пневматика](05-pneumatics.md) · [Компрессоры](aux-fans-compressors.md)
 DOC-01b5a — SOURCE_REVIEWED. База 0c590eb02430382917aab8132ff9c322437ebf36. [Параметры](../../vl80s/include/vl80s.h), [инициализация](../../vl80s/src/vl80s-init-pneumo-supply.cpp), [цикл](../../vl80s/src/vl80s-step-pneumo-supply.cpp).
 Ядро: [Reservoir](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/simulator/device/src/reservoir.cpp), [PressureRegulator](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/simulator/device/src/pressure-regulator.cpp), [XML](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/cfg/devices/pressure-regulator.xml).
+## Наглядная модель
+
+![Схема пневмоснабжения](diagrams/pneumatics/supply-overview.svg)
+
+![Пороги управления компрессором](charts/pneumatics/compressor-hysteresis.svg)
+
+Это схематическое изображение порогов, а не временная осциллограмма. Точное граничное поведение `Hysteresis` ещё OPEN. [Интерактивный расчёт утечки](interactive/pneumatics.html).
+
 ## Объёмы на секцию
 | Резервуар | м³ | k утечки |
 |---|---:|---:|
