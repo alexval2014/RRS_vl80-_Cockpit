@@ -142,3 +142,5 @@ Qt-тест также не подтверждает правильность э
 ## M01-I03f — COMMON 164/165
 
 Оба native XML: 60 CAB1 / 11 COMMON. Извлечённые initOperatingRodControls, operatingRodCommand и stepCouplings выполняются с двойниками OperatingRod/Coupling; CI применяет реальный upstream контейнер. 100 утверждений: запуск в нейтрали без команды аппарату, 9 сочетаний команд, независимость, удержание/отпускание, отсутствие/дубль ID, NaN/Inf/дробь/вне диапазона, native disabled и wrong slot count, актуальная сила до команды, шаг рычага перед передачей положения, неизменность суммирования сил. Не моделирует внутреннюю динамику OperatingRod/SA3 или передачу через Joint; они остаются upstream. XML тесты проверяют 0/1/2, spring return, Shift/Ctrl+X/C, отсутствие 166/167.
+
+CI [50655302739](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50655302739) подтвердил 100/117/33173 проверок с pinned upstream контейнером; baseline 50655302715 SUCCESS (6/6 CTest), SME 50655302820 SUCCESS.
