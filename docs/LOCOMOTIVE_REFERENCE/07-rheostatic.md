@@ -49,3 +49,5 @@ OPEN — заполнить по исходникам и первичным те
 - [Контакторы возбуждения 46/47](rt-excitation-contactors.md) — SOURCE_REVIEWED; EXC-01–06 OPEN.
 
 - [БТР-171 и К31–34](rt-brake-resistors.md) — SOURCE_REVIEWED; BTR-01–06 OPEN.
+
+- [Генераторный режим НБ-418К6](rt-generator-nb418k6.md) — SOURCE_REVIEWED; GEN-01–06 OPEN.
