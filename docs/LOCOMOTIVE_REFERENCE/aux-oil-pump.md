@@ -1,6 +1,12 @@
 # Маслонасос 4ТТ-63/10, ТРТ-121 и управление охлаждением
 [← Электрические цепи](02-electrical.md) · [ФР](aux-phase-splitter.md) · [Трансформатор](electrical-transformer.md)
 
+![Управление насосом](diagrams/auxiliary/pump-interlock.svg)
+
+![Расход масла](charts/auxiliary/pump-flow.svg)
+
+Обороты заданы независимо; график не решает баланс моментов. [Расчётный стенд](interactive/auxiliary.html).
+
 DOC-01b4d2 — SOURCE_REVIEWED, база ee8e2b18f459ab557cbf681a5851dc2d292af870.
 Источники: [насос](../../vl80-equipment/src/vl80-oil-pump.cpp), [XML](../../cfg/vehicles/vl80s/oil-pump-4tt-63-10.xml), [ТРТ](../../vl80-equipment/src/vl80-thermal-relay-trt.cpp), [параметры ТРТ](../../vl80-equipment/include/vl80-thermal-relay-trt.h), [управление](../../vl80-equipment/src/vl80-transformer-cooling-control.cpp), [цикл](../../vl80s/src/vl80s-step-aux-machines.cpp).
 

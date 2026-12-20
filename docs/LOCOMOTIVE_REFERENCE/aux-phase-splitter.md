@@ -1,6 +1,12 @@
 # Вспомогательная сеть и фазорасщепитель НБ-455А
 [← Электрические цепи](02-electrical.md) · [Тяга](04-traction.md)
 
+![Шина ОСН](diagrams/auxiliary/power-bus.svg)
+
+![Момент ФР](charts/auxiliary/phase-splitter.svg)
+
+Кривые при заданном напряжении и включённом самоподхвате. [Расчётный стенд](interactive/auxiliary.html).
+
 DOC-01b4d1 — SOURCE_REVIEWED, база ce966bd313d25c8e5e42c8ef3e8008625a7c7f14.
 Источники: [инициализация](../../vl80s/src/vl80s-init-aux-machines.cpp), [цикл](../../vl80s/src/vl80s-step-aux-machines.cpp), [ФР](../../vl80-equipment/src/vl80-phase-splitter.cpp), [XML](../../cfg/vehicles/vl80s/phase-splitter-vl80s.xml).
 

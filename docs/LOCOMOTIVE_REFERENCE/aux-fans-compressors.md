@@ -1,5 +1,11 @@
 # Мотор-вентиляторы и компрессоры
 [← Электрические цепи](02-electrical.md) · [Пневматика](05-pneumatics.md) · [ФР](aux-phase-splitter.md)
+![Момент МВ](charts/auxiliary/fan-torque.svg)
+
+![Поток МК](charts/auxiliary/compressor-flow.svg)
+
+Кривая двигателя не включает точку s=0 (особенность исходной формулы). QFL оставлен в единицах ядра, без неподтверждённого пересчёта.
+
 DOC-01b4d3 — SOURCE_REVIEWED. База локомотива a69a7b06fae770fda8b6c15241d26da169f803cd; исследованная ревизия RRS 894087875ce9277236f5fa391154b148a6758da1, фактический SDK сборки проверить.
 Источники: [МВ XML](../../cfg/vehicles/vl80s/motor-fan-vl80s.xml), [RRS МВ](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/simulator/device/src/motor-fan-ac.cpp), [RRS МК](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/simulator/device/src/motor-compressor-ac.cpp), [МК XML](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/cfg/devices/motor-compressor-ac.xml).
 ## Динамика
