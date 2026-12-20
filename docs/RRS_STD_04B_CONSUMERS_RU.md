@@ -1,0 +1,10 @@
+# STD-04b1 — consumer audit, STATIC PARTIAL
+
+Pinned upstream 894087875ce9277236f5fa391154b148a6758da1.
+- viewer/include/ProcAnimation.h: signed int32 signal_id; viewer/src/ProcAnimation.cpp:52 checks pointer, nonnegative ID and vector size. No 1400 cap here.
+- viewer/IO-controller/src/io-controller.cpp:60..71 forwards feedback vector; 324..330 parses XML SignalID as int; control-handler.cpp checks signal_id < feedback_signals->size(). ControlID uint16 separate. Other specialized consumers OPEN.
+- sound-manager/src/sound-manager.cpp:115..121 parses int then size_t; VehiclesHandler.cpp:255..257 checks vector bounds.
+- Current cfg/vehicles/vl80s/vl80s.xml selects SoundDir vl60 and AnimationsConfigDir vl60k. Local data/sounds/vl80/sounds.xml empty Config. Do not edit upstream shared vl60 resources. Pinned upstream data/sounds/vl60/sounds.xml uses old IDs including 200..255,260..295,300+. Need dedicated VL80S pack, inventory actual installed beta resources (old OSGT vs current GLTF, vl60k vs vl60). Prior removal of 193 not proven safe for installed resources.
+- Imported third_party/ep1m-klub/data/animations/ep1m/CAB1_KLUB_U.xml and CAB2_KLUB_U.xml use 144/145 and club-u-display, ModuleDir and ModuleConfigSubDir ep1m. Not evidence of active VL80S binding. Full display internal indices and publication OPEN.
+- tools/rrs-wire-reference/rrs_uncompressed_codec.py already uses uint32 count, MAX_SIGNALS=65536, MAX_FRAME_BYTES=18+8*MAX_SIGNALS, big-endian doubles, validates exact length, defaults to uncompressed request. 2400 within profile; actual tests not run here. C#/ESP32 clients not audited.
+- Next STD-04b2: full XML and display consumer inventory, reconcile installed beta resource availability; then STD-04c draft collision-free mapping. No final IDs or code changes. Runtime NOT_RUN.
