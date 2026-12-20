@@ -33,9 +33,9 @@ class ProjectContractTests(unittest.TestCase):
     def test_common_slot_contract(self):
         for name in ("vl80s", "vl80s-inactive"):
             vehicle, io = load_profile(name)
-            self.assertEqual(self.contract["common_required"], list(range(141, 147)) + [188])
-            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {id: 0.0 for id in (*range(141, 147), 188)})
-            for id, key in ((141, "KEY_F2"), (142, "KEY_F3"), (143, "KEY_F6"), (144, "KEY_F7"), (145, "KEY_F10"), (146, "KEY_F11"), (188, "KEY_9")):
+            self.assertEqual(self.contract["common_required"], list(range(141, 147)) + [188, 190, 191])
+            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {id: 0.0 for id in (*range(141, 147), 188, 190, 191)})
+            for id, key in ((141, "KEY_F2"), (142, "KEY_F3"), (143, "KEY_F6"), (144, "KEY_F7"), (145, "KEY_F10"), (146, "KEY_F11"), (188, "KEY_9"), (190, "KEY_Backslash"), (191, "KEY_Period")):
                 with self.subTest(profile=name, control_id=id):
                     cock = next(n for n in io.findall("Control") if n.findtext("ID") == str(id))
                     self.assertEqual(cock.findtext("Type"), "Toggle")
@@ -56,6 +56,22 @@ class ProjectContractTests(unittest.TestCase):
                     ET.SubElement(node, "value1").text = "1"
                     with self.assertRaisesRegex(ValueError, "both slots"):
                         check_profile(vehicle, bad, self.contract["required"], self.contract["common_required"])
+
+    def test_shutoff_equipment_startup_and_single_command_path(self):
+        for name, expected in (("vl80s", "0"), ("vl80s-inactive", "1")):
+            vehicle, _ = load_profile(name)
+            self.assertEqual(vehicle.findtext("Settings/ShutoffValveADBPpos"), expected)
+            self.assertEqual(vehicle.findtext("Settings/ShutoffValveADILpos"), expected)
+        control = (PROJECT / "vl80s/src/vl80s-step-controls.cpp").read_text(encoding="utf-8")
+        self.assertIn("initShutoffControls();", control)
+        self.assertIn("applyShutoffControls();", control)
+        self.assertIn("apply(CTRL_SHUTOFF_AD_PAIR, shutoff_ad_bp, shutoff_ad_il);", control)
+        for file, valves in (("vl80s-step-pneumo-supply.cpp", ("shutoff_pant",)),
+                             ("vl80s-step-brakes-equipment.cpp", ("shutoff_ad_bp", "shutoff_ad_il"))):
+            source = (PROJECT / "vl80s/src" / file).read_text(encoding="utf-8")
+            for valve in valves:
+                self.assertEqual(source.count(valve + "->setControl(nullptr);"), 1)
+                self.assertNotIn(valve + "->setControl(&pressed_keys", source)
 
     def test_il_topology_and_single_native_command_path(self):
         header = (PROJECT / "vl80s/include/vl80s.h").read_text(encoding="utf-8")

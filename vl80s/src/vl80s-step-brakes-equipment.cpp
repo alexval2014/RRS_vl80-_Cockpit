@@ -23,13 +23,13 @@ void VL80s::stepBrakesEquipment(double t, double dt)
     // Разобщительный кран воздухораспределителя и тормозной магистрали
     shutoff_ad_bp->setPipePressure(brakepipe->getPressure());
     shutoff_ad_bp->setDeviceFlow(air_dist->getBPflow());
-    shutoff_ad_bp->setControl(&pressed_keys, &control_signals);
+    shutoff_ad_bp->setControl(nullptr); // COMMON 191.
     shutoff_ad_bp->step(t, dt);
 
     // Разобщительный кран воздухораспределителя и импульсной магистрали
     shutoff_ad_il->setPipePressure(impulse_line->getPressure());
     shutoff_ad_il->setDeviceFlow(air_dist->getBCflow());
-    shutoff_ad_il->setControl(&pressed_keys, &control_signals);
+    shutoff_ad_il->setControl(nullptr); // COMMON 191.
     shutoff_ad_il->step(t, dt);
 
     // Воздухораспределитель

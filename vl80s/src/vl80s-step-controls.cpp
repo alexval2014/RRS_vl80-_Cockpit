@@ -56,6 +56,53 @@ void VL80s::applyAnglecockControls()
     apply(CTRL_ANGLECOCK_IL_BWD, anglecock_il_bwd);
 }
 
+// У разобщительных кранов isOpened() возвращает состояние Trigger,
+// поэтому начальную команду можно брать непосредственно из оборудования.
+void VL80s::initShutoffControls()
+{
+    const bool bp_open = shutoff_ad_bp->isOpened();
+    const bool il_open = shutoff_ad_il->isOpened();
+    // Единый Toggle не способен представить два разных положения.
+    // Не публикуем фиктивное значение и не изменяем ни один кран.
+    if (bp_open != il_open)
+        throw std::runtime_error(bp_open
+            ? "VL80 COMMON 191 startup mismatch: KN8/KN20 pair: AD-BP open, AD-IL closed"
+            : "VL80 COMMON 191 startup mismatch: KN8/KN20 pair: AD-BP closed, AD-IL open");
+
+    initClientInputSignal(COMMON, CTRL_SHUTOFF_PANT, shutoff_pant->isOpened() ? 1.0f : 0.0f);
+    initClientInputSignal(COMMON, CTRL_SHUTOFF_AD_PAIR, bp_open ? 1.0f : 0.0f);
+}
+
+void VL80s::applyShutoffControls()
+{
+    if (!native_controls_ready || vc_inputs.size() != 2)
+        return;
+
+    // Один валидированный вход управляет всей группой; при ошибке
+    // не меняем ни один из исполнительных аппаратов.
+    const auto apply = [this](int id, PneumoShutoffValve *first, PneumoShutoffValve *second = nullptr)
+    {
+        if (!vc_inputs.contains(COMMON, id) || vc_inputs.contains(CAB1, id))
+            return;
+        const float value = vc_inputs.getValue(COMMON, id);
+        if (!std::isfinite(value))
+            return;
+        const bool open = value > 0.5f;
+        if (open)
+        {
+            first->open();
+            if (second) second->open();
+        }
+        else
+        {
+            first->close();
+            if (second) second->close();
+        }
+    };
+    apply(CTRL_SHUTOFF_PANT, shutoff_pant);
+    apply(CTRL_SHUTOFF_AD_PAIR, shutoff_ad_bp, shutoff_ad_il);
+}
+
 void VL80s::stepControls(const double &t, const double &dt)
 {
     (void)t;
@@ -65,6 +112,7 @@ void VL80s::stepControls(const double &t, const double &dt)
         return;
 
     applyAnglecockControls();
+    applyShutoffControls();
 
     // Щиток 228 — кнопки без фиксации.
     shield_228->setButtonState(Shield_228::TUMBLER_SAND, controlBool(CTRL_SAND_BUTTON));
@@ -208,11 +256,12 @@ void VL80s::initNativeControlInputs()
     for (int id : required)
         if (!vc_inputs.contains(CAB1, id) || vc_inputs.contains(COMMON, id))
             throw std::runtime_error("VL80 native CAB1 map incomplete or ambiguous");
-    const int required_common[] = {CTRL_ANGLECOCK_BP_FWD, CTRL_ANGLECOCK_BP_BWD, CTRL_ANGLECOCK_FL_FWD, CTRL_ANGLECOCK_FL_BWD, CTRL_ANGLECOCK_BC_FWD, CTRL_ANGLECOCK_BC_BWD, CTRL_ANGLECOCK_IL_BWD};
+    const int required_common[] = {CTRL_ANGLECOCK_BP_FWD, CTRL_ANGLECOCK_BP_BWD, CTRL_ANGLECOCK_FL_FWD, CTRL_ANGLECOCK_FL_BWD, CTRL_ANGLECOCK_BC_FWD, CTRL_ANGLECOCK_BC_BWD, CTRL_ANGLECOCK_IL_BWD, CTRL_SHUTOFF_PANT, CTRL_SHUTOFF_AD_PAIR};
     for (int id : required_common)
         if (!vc_inputs.contains(COMMON, id) || vc_inputs.contains(CAB1, id)
             || !std::isfinite(vc_inputs.getValue(COMMON, id)))
             throw std::runtime_error("VL80 native COMMON map incomplete or ambiguous");
+    initShutoffControls();
     shield_223->setExternalControl(true);
     shield_224->setExternalControl(true);
     shield_225->setExternalControl(true);

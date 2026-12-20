@@ -701,6 +701,8 @@ private:
     /// Применить команды нового IOController к аппаратам кабины
     void stepControls(const double &t, const double &dt);
     void applyAnglecockControls();
+    void initShutoffControls();
+    void applyShutoffControls();
 
     /// Нормализованный OUT-слой для внешних клиентов
     void stepNormalizedOutput();

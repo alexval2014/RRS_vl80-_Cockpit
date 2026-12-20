@@ -43,7 +43,7 @@ def read_contract(project=PROJECT):
     signature = "void VL80s::initNativeControlInputs()"
     require(controls.count(signature) == 1, "Expected one native initializer")
     start = controls.index("{", controls.index(signature)) + 1
-    boundary = "shield_223->setExternalControl(true);"
+    boundary = "initShutoffControls();"
     require(controls.count(boundary) == 1, "Native preflight boundary changed")
     end = controls.index(boundary, start)
     preflight = controls[start:end]

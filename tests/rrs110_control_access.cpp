@@ -5,11 +5,19 @@
 #include <stdexcept>
 #include <iostream>
 #include <array>
+#include <string>
 // Заменяем только исполнительные устройства; контейнер входов — upstream RRS.
 struct PneumoAngleCock {
     bool target = false;
     void open() { target = true; }
     void close() { target = false; }
+};
+struct PneumoShutoffValve {
+    bool target = false;
+    unsigned commands = 0;
+    bool isOpened() const { return target; }
+    void open() { ++commands; target = true; }
+    void close() { ++commands; target = false; }
 };
 struct Hose {
     bool linked = false, connected = false;
@@ -36,7 +44,11 @@ struct VL80s {
     Hose *hose_bc_bwd = &hoses[5];
     PneumoAngleCock *anglecock_il_bwd = &cocks[6];
     Hose *hose_il_bwd = &hoses[6];
+    PneumoShutoffValve pant{}, ad_bp{}, ad_il{};
+    PneumoShutoffValve *shutoff_pant = &pant, *shutoff_ad_bp = &ad_bp, *shutoff_ad_il = &ad_il;
     void applyAnglecockControls();
+    void initShutoffControls();
+    void applyShutoffControls();
     void initClientInputSignal(int slot, int id, float value) {
         if (slot != COMMON) throw std::runtime_error("wrong init slot");
         vc_inputs.setValue(slot, id, value);
@@ -159,7 +171,90 @@ void testAnglecocks() {
     }
     std::cout << "PASS: " << checks << " anglecock assertions, 128 startup combinations\n";
 }
+void testShutoffs() {
+    unsigned checks = 0;
+    auto check = [&](bool ok) {
+        ++checks;
+        if (!ok) throw std::runtime_error("COMMON shutoff command mismatch");
+    };
+    auto prepare = [](VL80s &m) {
+        m.vc_inputs.setCabinesNumber(2);
+        for (int id : common_ids) m.vc_inputs.addInput(1, id, vehicle_control_signal_t{});
+    };
+    // Все комбинации реального положения оборудования: 4 согласованных, 4 конфликтных.
+    for (unsigned mask = 0; mask < 8; ++mask) {
+        VL80s m;
+        prepare(m);
+        const bool pant = (mask & 1u) != 0, bp = (mask & 2u) != 0, il = (mask & 4u) != 0;
+        m.pant.target = pant;
+        m.ad_bp.target = bp;
+        m.ad_il.target = il;
+        // Противоположные заглушки XML позволяют отличить публикацию от чтения XML.
+        m.vc_inputs.setValue(1, 190, float(!pant));
+        m.vc_inputs.setValue(1, 191, float(!bp));
+        bool threw = false;
+        try { m.initShutoffControls(); }
+        catch (const std::runtime_error &err) {
+            threw = true;
+            const std::string msg = err.what();
+            check(msg.find("COMMON 191 startup mismatch") != std::string::npos);
+            check(msg.find(bp ? "AD-BP open, AD-IL closed" : "AD-BP closed, AD-IL open") != std::string::npos);
+        }
+        check(threw == (bp != il));
+        check(m.pant.target == pant && m.ad_bp.target == bp && m.ad_il.target == il);
+        check(m.pant.commands == 0 && m.ad_bp.commands == 0 && m.ad_il.commands == 0);
+        if (threw) {
+            check(m.vc_inputs.getValue(1, 190) == float(!pant));
+            check(m.vc_inputs.getValue(1, 191) == float(!bp));
+            continue;
+        }
+        check(m.vc_inputs.getValue(1, 190) == float(pant));
+        check(m.vc_inputs.getValue(1, 191) == float(bp));
+        m.applyShutoffControls();
+        check(m.pant.target == pant && m.ad_bp.target == bp && m.ad_il.target == il);
+        for (float v : {0.f, .5f, .51f, 1.f, -1.f}) {
+            m.vc_inputs.setValue(1, 190, v);
+            m.applyShutoffControls();
+            check(m.pant.target == (v > .5f) && m.ad_bp.target == bp && m.ad_il.target == il);
+        }
+        for (float v : {0.f, .5f, .51f, 1.f}) {
+            m.vc_inputs.setValue(1, 191, v);
+            m.applyShutoffControls();
+            check(!m.pant.target && m.ad_bp.target == (v > .5f) && m.ad_il.target == (v > .5f));
+        }
+    }
+    // Для недостоверного 191 сохраняются даже разные предыдущие состояния.
+    for (int id : {190, 191}) {
+        for (int mode = 0; mode < 7; ++mode) {
+            VL80s m;
+            m.vc_inputs.setCabinesNumber(mode == 5 ? 3 : 2);
+            if (mode != 0) m.vc_inputs.addInput(1, id, vehicle_control_signal_t{});
+            if (mode == 1) m.vc_inputs.addInput(0, id, vehicle_control_signal_t{});
+            if (mode >= 1) m.vc_inputs.setValue(1, id,
+                mode == 2 ? std::numeric_limits<float>::quiet_NaN() :
+                mode == 3 ? std::numeric_limits<float>::infinity() :
+                mode == 4 ? -std::numeric_limits<float>::infinity() : 1.f);
+            m.native_controls_ready = mode != 6;
+            m.pant.target = false;
+            m.ad_bp.target = false;
+            m.ad_il.target = true;
+            m.applyShutoffControls();
+            check(!m.pant.target && !m.ad_bp.target && m.ad_il.target);
+            check(m.pant.commands == 0 && m.ad_bp.commands == 0 && m.ad_il.commands == 0);
+        }
+    }
+    // При валидной команде 191 оба крана получают её даже после ручного рассогласования.
+    VL80s m;
+    prepare(m);
+    m.ad_bp.target = true;
+    m.ad_il.target = false;
+    m.vc_inputs.setValue(1, 191, 1.f);
+    m.applyShutoffControls();
+    check(m.ad_bp.target && m.ad_il.target && m.ad_bp.commands == 1 && m.ad_il.commands == 1);
+    std::cout << "PASS: " << checks << " shutoff assertions, 8 startup combinations\n";
+}
 int main() {
+    testShutoffs();
     testAnglecocks();
     testGuard();
     VL80s m;

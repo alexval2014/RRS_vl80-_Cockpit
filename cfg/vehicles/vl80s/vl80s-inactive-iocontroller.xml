@@ -627,4 +627,23 @@
     <KeyModOnName>Shift</KeyModOnName>
     <KeyModOffName>Ctrl</KeyModOffName>
   </Control>
+  <!-- Начальные значения 190/191 публикуются из оборудования в initNativeControlInputs. -->
+  <Control>
+    <ID>190</ID>
+    <Name>Разобщительный кран токоприёмников</Name>
+    <Type>Toggle</Type>
+    <value>0</value>
+    <KeyName>KEY_Backslash</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
+  <Control>
+    <ID>191</ID>
+    <Name>Разобщительные краны КН8/КН20</Name>
+    <Type>Toggle</Type>
+    <value>0</value>
+    <KeyName>KEY_Period</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
 </Config>

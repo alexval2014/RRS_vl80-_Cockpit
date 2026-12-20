@@ -52,7 +52,7 @@ void VL80s::stepPneumoSupply(double t, double dt)
     double Q_aux_pant = K_aux_pant * (shutoff_pant->getPressureToDevice() - pant_reservoir->getPressure());
     shutoff_pant->setPipePressure(pneumoreducer_pant->getOutPressure());
     shutoff_pant->setDeviceFlow(-Q_aux_pant);
-    shutoff_pant->setControl(&pressed_keys, &control_signals);
+    shutoff_pant->setControl(nullptr); // COMMON 190.
     shutoff_pant->step(t, dt);
 
     // Резервуар токоприемника
