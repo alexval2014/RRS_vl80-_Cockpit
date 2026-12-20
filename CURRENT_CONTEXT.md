@@ -60,3 +60,5 @@ DOC-01b3c3: panel headers 2–8 verified stubs; auxiliary functional mapping, di
 DOC-01b4a: local DCMotor electromagnetic equations, XML precedence, four field stages, cold/hot steady ratios, motor output and upstream Device Euler/preStep discrepancy documented (NB-MOTOR-01–05). No code change; actual SDK, factory and runtime OPEN. Next DOC-01b4b: detailed five-node thermal/brush/collector model and cooling.
 
 DOC-01b4b: five-node NB-418K6 thermal equations, cooling routing, brush/collector wear and diagnostics documented; NB-THERM-01–05 OPEN. Documentation only. Next DOC-01b4c: remaining thermal apparatus and protection consumers.
+
+DOC-01b4c: apparatus thermal model documented, THERM-01–06 OPEN (legacy TED outputs, outlet estimate, aggregate scope, interlocks, aftercool, validation). Next DOC-01b4d: auxiliary machines and thermal relay consumers. Documentation only.

@@ -36,3 +36,5 @@
 [← Содержание](README.md)
 
 - [НБ-418К6 — тепловая модель и износ](traction-nb418k6-thermal.md) — SOURCE_REVIEWED, испытания OPEN.
+
+- [Тепловые модели ВУК, ПРА, РС, БТР](traction-thermal-apparatus.md) — SOURCE_REVIEWED.
