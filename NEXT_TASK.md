@@ -66,3 +66,5 @@ DOC-01b6a: BURT125 XML, controller equations, shunt and integration documented; 
 DOC-01b6b: VUV60 RL equations, XML, analytical checks and master/follower integration documented; VUV-01–05 OPEN. Next DOC-01b6c: brake switches. Documentation only.
 
 DOC-01b6c: brake switches 49/50 state machine, timing and power ownership documented; BSW-01–05 OPEN. Next DOC-01b6d: excitation contactors. Documentation only.
+
+DOC-01b6d: excitation contactors 46/47, permissions, pair feedback and brake LK chain documented; EXC-01–06 OPEN. Next DOC-01b6e: BTR-171 and shunting. Documentation only.

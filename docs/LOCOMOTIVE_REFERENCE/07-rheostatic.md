@@ -45,3 +45,5 @@ OPEN — заполнить по исходникам и первичным те
 - [ВУВ-60](rt-vuv60.md) — SOURCE_REVIEWED; VUV-01–05 OPEN.
 
 - [Тормозные переключатели 49/50](rt-brake-switch.md) — SOURCE_REVIEWED; BSW-01–05 OPEN.
+
+- [Контакторы возбуждения 46/47](rt-excitation-contactors.md) — SOURCE_REVIEWED; EXC-01–06 OPEN.
