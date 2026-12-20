@@ -156,3 +156,7 @@ User decision: retain schema 615, preserve 60 CAB1 inputs, extend COMMON slot 1 
 ## M01-I03a — COMMON profile validator / CI_PENDING
 
 Added independent exact COMMON set and finite value validation, rejects dual-slot ID; synthetic tests for both profiles, missing ID, NaN and dual slot. Current production COMMON remains empty. Next implement actual BP pair and extend runtime preflight and generated fixtures. No physics changes; progress 9/63.
+
+## M01-I03a — CI PASS
+
+Both workflows SUCCESS on 10804fdc821bcb9668020e2778adcf0c42d47a98: baseline 50642205671, control access 50642205593. COMMON validator accepted at test scope; production BP mapping remains OPEN. DOC-03 offline wiki deferred until main migration complete by user decision. Next I03b. Progress 9/63.
