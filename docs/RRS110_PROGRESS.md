@@ -10,7 +10,7 @@
 ## Состояние
 
 - Инвентаризация исходной базы **STATIC_PASS**; реализация IN_PROGRESS. Проверки из прежних задач не переименованы в RRS110 PASS.
-- Следующий микроэтап: **RRS110-01.1** — аудит API; 00.4 PARTIAL, G0 OPEN.
+- Следующий микроэтап: **RRS110-01.2** — продолжение аудита API; 00.4 PARTIAL, G0 OPEN.
 - Полная сборка исторически DEFERRED; фактический комплект SDK и точная версия релизного бинарника пока OPEN. Не выдавать 1.10.0-devel SHA за официальный релиз без проверки.
 - KLUB-05.6d4c3c3b1, BI-01–05 и прочие параллельные задачи остаются в прежних статусах. R5, master, WT32 не изменять.
 - Исходники локомотива и кодек этой постановкой не изменены.
@@ -18,7 +18,7 @@
 | Группа | Микроэтапов | Состояние |
 |---|---:|---|
 | RRS110-00 | 4 | IN_PROGRESS (2/4) |
-| RRS110-01 | 5 | NOT_STARTED |
+| RRS110-01 | 5 | IN_PROGRESS (1/5) |
 | RRS110-02 | 4 | NOT_STARTED |
 | RRS110-03 | 4 | NOT_STARTED |
 | RRS110-04 | 11 | NOT_STARTED |
@@ -28,7 +28,7 @@
 | RRS110-08 | 5 | NOT_STARTED |
 | RRS110-09 | 11 | NOT_STARTED |
 | RRS110-10 | 4 | NOT_STARTED |
-| Всего | 63 | 2 выполнено (00.1 STATIC_PASS; 00.3 PASS) |
+| Всего | 63 | 3 выполнено (00.1, 01.1 STATIC_PASS; 00.3 PASS) |
 
 ## Журнал микроэтапов
 
@@ -47,6 +47,8 @@
 | RRS110-00.4 | af14f91c11a81eb851745ea58ab0731d1ec25df0 | IN_PROGRESS: pinned upstream source build CI pending | `.github/workflows/rrs110-upstream-build.yml` | Проверить CI |
 
 | RRS110-00.4 | 99d8dd9db51c2b970c7df1e2eca1731d2c84c410 | PARTIAL: Linux configure PASS, compile FAIL; other platforms NOT_RUN | [Build report](RRS110_UPSTREAM_BUILD_BASELINE.md) | 01.1 |
+
+| RRS110-01.1 | 1d84c925c9b8578adea259c05c2c9f621bc2d4eb | STATIC_PASS: Vehicle/container matrix | [Audit](RRS110_VEHICLE_API_AUDIT.md) | 01.2 |
 
 ## Как продолжить
 

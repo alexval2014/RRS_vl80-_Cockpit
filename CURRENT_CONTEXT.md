@@ -200,3 +200,7 @@ CI [50624890393](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/5
 ## RRS110-00.4 — Linux baseline captured / BUILD_FAIL
 
 Run [50625122095](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50625122095), tested SHA 99d8dd9db51c2b970c7df1e2eca1731d2c84c410, upstream 894087875ce9277236f5fa391154b148a6758da1. Configure PASS; compile FAIL; artifact upload PASS. 48 compiler diagnostics captured. Old control API and pneumatic hose/cock geometry API. KLUB OFF; Windows/Debian/EP1M control and runtime NOT_RUN. Baseline evidence captured; 00.4 PARTIAL (platform checks pending), G0 OPEN. Next independent RRS110-01.1 API inventory; no production fixes yet.
+
+## RRS110-01.1 — Vehicle/container STATIC_PASS
+
+Pinned upstream 894087875ce9277236f5fa391154b148a6758da1. Matrix in docs/RRS110_VEHICLE_API_AUDIT.md. Preserve fallback and >0.5f threshold; use vc_inputs.contains/getValue/size. Old keyboard members absent from active Vehicle API; equipment migration separately audited, no fake compatibility fields. No production changes. Next RRS110-01.2. G0/G1 OPEN; 00.4 PARTIAL.
