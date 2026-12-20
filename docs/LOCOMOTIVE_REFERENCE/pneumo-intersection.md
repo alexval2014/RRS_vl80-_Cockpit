@@ -1,0 +1,31 @@
+# Межсекционные пневматические соединения
+[← Пневматика](05-pneumatics.md) · [СМЕ](08-sme.md)
+DOC-01b5g — SOURCE_REVIEWED (локальная топология); совместимость SDK и joint OPEN.
+[Инициализация](../../vl80s/src/vl80s-init-brake-devices.cpp), [ТМ](../../vl80s/src/vl80s-step-brakes-equipment.cpp), [ИМ/ТЦ](../../vl80s/src/vl80s-step-brakes-control.cpp), [ПМ](../../vl80s/src/vl80s-step-pneumo-supply.cpp).
+## Топология
+FL/BP/BC имеют передний и задний рукава, IL только задний. Всего 7 пар кран/рукав на секцию. FL связан с ГР, BP с резервуаром ТМ, BC с входом разветвителя, IL с резервуаром ИМ. initBrakeDevices для каждого рукава при isLinked вызывает connect и open, иначе close. Это команды, не подтверждение фактического соединения. FL/BP начальные давления задаются явно; IL/BC здесь не инициализируются явно.
+```mermaid
+graph LR
+ A[Секция A] --- FL[ПМ FL]
+ A --- BP[ТМ BP]
+ A --- BC[ТЦ BC]
+ A --- IL[ИМ IL только зад]
+ FL --- B[Секция B]
+ BP --- B
+ BC --- B
+ IL --- B
+```
+Схема условна для пары задними торцами; не доказывает соединение IL в произвольной тройке.
+## Порядок
+Каждая магистраль получает getFlow рукава через setHoseFlow крана, суммирует getFlowToPipe с местными потоками, интегрирует давление, затем передаёт новое давление крану, step крана, передаёт pressureToHose и flowCoeff рукаву, step рукава. Координата train_coord ± dir*(length/2-shiftCoord), shiftSide из крана. ТМ: местные потоки ВР, УБТ, ЭПК; ИМ: ВР если разрешён, 254, КЭБ/ЭПВ1; BC: УБТ; FL: компрессор и потребители. Потоки сопряжены с задержками, порядок joint в ядре OPEN.
+## Локальная IL конфигурация
+[Кран](../../cfg/vehicles/vl80s/pneumo-anglecock-IL.xml): IsOpened1, SwitchTime .2, kPipe .8, kAtm .1, K_sound2.5, ShiftSide -.3 м, ShiftCoord .4 м, Order1 Euler 1. [Рукав](../../cfg/vehicles/vl80s/pneumo-hose-IL.xml): Name IL, Order0, K_sound1.5, Length .71 м.
+## Сравнение с upstream RRS
+[Кран](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/simulator/device/src/pneumo-anglecock.cpp): при HANDLE_POS<.05 закрыт, иначе открыт; Qpipe=Qhose при открытом иначе 0; pressureToHose=p либо 0; k=min(kPipe,.5*Vpipe/dt)*HANDLE_POS либо kAtm. dpos/dt=sign(delta)/SwitchTime при abs(delta)>.05 иначе 20*delta/SwitchTime. Ограничение k в stepKeysControl.
+[Рукав](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/simulator/device/src/pneumo-hose.cpp): getFlow при is_linked читает вход joint, иначе -k*p. В этой ревизии геометрия RootPosition/MiddleLength/HeadLength, состояния FREE/DO_CONNECT/CONNECTED/DO_FIX/FIXED и ODE углов. Локальный ВЛ80С вызывает старые setCoord/setShiftSide, XML IL использует Length и Order0, upstream loader этих полей геометрии не читает. Поэтому нельзя считать upstream реализацию точным контрактом установленного SDK RRS1.10.0. Требуется отдельная сверка версии; формула joint пока не исследована.
+## OPEN
+PN-SME-01: совместимость API и XML с фактическим SDK, версия joint.
+PN-SME-02: проверить топологию IL в двух/трёх секциях и ориентацию; задний рукав только один.
+PN-SME-03: проверить баланс потоков joint, порядок вызовов, разрыв под давлением, закрытый кран и задержки.
+PN-SME-04: проверить начальные состояния IL/BC и подтверждение соединения.
+Код не изменён; сборка, заводская сверка и динамические испытания OPEN.

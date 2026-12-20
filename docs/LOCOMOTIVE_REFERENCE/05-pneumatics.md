@@ -33,3 +33,5 @@ OPEN — заполнить по исходникам и первичным те
 - [Главные резервуары и питательная магистраль](pneumo-supply.md) — SOURCE_REVIEWED.
 
 - [Пневматические цепи управления](pneumo-control.md) — SOURCE_REVIEWED.
+
+- [Межсекционные пневматические соединения](pneumo-intersection.md) — локальная топология SOURCE_REVIEWED, SDK/joint OPEN.
