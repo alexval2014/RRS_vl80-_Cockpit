@@ -190,3 +190,7 @@ Device, Timer, coupling, brake crane, loco crane, hose and anglecock headers che
 ## RRS110-01.3 — STATIC_PASS (inventory)
 
 Factory, Joint, wheel/brake and config inventory completed. IL legacy Length/ShiftSide/ShiftCoord not consumed by new loaders; geometry and config migration required in 04.2. No dimensions invented. Runtime/factory loading and port orientation NOT_RUN. Next 01.4; G0/G1 OPEN.
+
+## RRS110-01.4 — PARTIAL
+
+ALSN, SpeedMap, profile, sound, ProtectiveDevice and selected local electrical class contracts inspected. Report docs/RRS110_ELECTRICAL_API_AUDIT.md. Remaining EPK, topology registration, KLUB build, local callback order and other electrical classes inventory OPEN; continue 01.4. No source changes.
