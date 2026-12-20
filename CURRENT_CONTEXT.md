@@ -280,3 +280,7 @@ Research: research/rrs110-m01/docs/research/RRS110-M01/RRS110_INSTANT_TASKS.md. 
 ## M01-I01 — regression PASS / CI trigger fix
 
 Base 5d00eba521db153761692eaf2118e6a0bdd1bdf5. Baseline regression 50638456813 SUCCESS. Control access not triggered by I01 test-only changes; extend workflow path filters to shared contract, XML profiles and headers. No production changes. Both CI required before I02. Progress 9/63.
+
+## M01-I01 — CI evidence / M01-I02 started
+
+General regression 50638456813 SUCCESS on 5d00eba521db153761692eaf2118e6a0bdd1bdf5; control access 50638913565 SUCCESS on 319206c8da8bb572bee37b81c47a232694eb4733 (workflow filter and documentation only). Same-SHA dual CI not observed; no production differences between these commits. I02 static Shield_228 equations confirmed: N014 gates E36 sand, N178 whistle, E57 horn; actual device unit and downstream audit remain OPEN. Progress 9/63. No physics changes.
