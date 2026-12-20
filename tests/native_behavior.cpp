@@ -25,12 +25,17 @@ struct InputMap {
     std::set<int> ids;
     bool contains(int id) const { return ids.count(id) != 0; }
 };
+struct InputContainer : std::vector<InputMap> {
+    bool contains(std::size_t cab, int id) const {
+        return cab < size() && (*this)[cab].contains(id);
+    }
+};
 struct NativeHarness {
     static constexpr int CAB1 = actual_cab_index;
     int native_control_schema = 615;
     bool native_controls_ready = true; // Проверяем сброс ранее выставленного флага.
     bool reached_hardware = false;
-    std::vector<InputMap> control_inputs;
+    InputContainer vc_inputs;
     void validate()
     {
 #include "native_guard.inc"
@@ -41,8 +46,8 @@ struct NativeHarness {
 NativeHarness makeNative(const std::set<int> &ids, int count = 2)
 {
     NativeHarness model;
-    model.control_inputs.resize(static_cast<std::size_t>(count));
-    if (count > 0) model.control_inputs[0].ids = ids;
+    model.vc_inputs.resize(static_cast<std::size_t>(count));
+    if (count > 0) model.vc_inputs[0].ids = ids;
     return model;
 }
 
@@ -95,7 +100,7 @@ void testNative()
         // Каждый отсутствующий обязательный вход должен прервать инициализацию.
         for (int id : *ids) {
             auto missing = makeNative(*ids);
-            missing.control_inputs[0].ids.erase(id);
+            missing.vc_inputs[0].ids.erase(id);
             checkRejected(missing, "missing ControlID " + std::to_string(id));
         }
         for (int count : {0, 1, 3}) {
@@ -108,11 +113,11 @@ void testNative()
             checkRejected(bad, "wrong schema");
         }
         auto commonOnly = makeNative({});
-        commonOnly.control_inputs[1].ids = *ids;
+        commonOnly.vc_inputs[1].ids = *ids;
         checkRejected(commonOnly, "common slot cannot replace first-cab controls");
         auto missing187 = makeNative(*ids);
-        missing187.control_inputs[0].ids.erase(187);
-        missing187.control_inputs[1].ids.insert(187);
+        missing187.vc_inputs[0].ids.erase(187);
+        missing187.vc_inputs[1].ids.insert(187);
         checkRejected(missing187, "187 in common slot is insufficient");
         for (int count : {0, 1, 2, 3}) {
             auto legacy = makeNative({}, count);

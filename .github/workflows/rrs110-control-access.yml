@@ -1,0 +1,27 @@
+name: RRS110 control access
+on:
+  push:
+    branches: [RRS_vl80_Cockpit]
+    paths:
+      - 'vl80s/src/vl80s-step-controls.cpp'
+      - 'tests/rrs110_control_access*'
+      - '.github/workflows/rrs110-control-access.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  control-access:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: maisvendoo/RRS
+          ref: 894087875ce9277236f5fa391154b148a6758da1
+          path: upstream-rrs
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y qt6-base-dev
+      - run: |
+          python3 tests/rrs110_control_access_extract.py
+          g++ -std=c++17 -fPIC -Iupstream-rrs/simulator/vehicle/include -Iupstream-rrs/common-headers tests/rrs110_control_access.cpp $(pkg-config --cflags --libs Qt6Core) -o /tmp/control-access
+          /tmp/control-access

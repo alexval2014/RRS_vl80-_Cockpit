@@ -206,3 +206,7 @@ Device callback implementation, ElectricModule wrapper and remaining principal e
 ## RRS110-01.5 — STATIC_PASS
 
 CMake/dependency/install audit complete. Network SDK export absent; isolate optional probe in 05/07. Preserve pinned source build, verify installed SDK, Windows outputs, staged resources and KLUB ON. G1 static inventory complete, G0 OPEN; next 02.1 Vehicle adaptation. No production changes.
+
+## RRS110-02.1 — IMPLEMENTED / CI_PENDING
+
+Migrated controlValue and native preflight to vc_inputs; preserved finite fallback and >0.5 threshold. Updated existing test double; added real upstream container fragment CI. 02.1 remains open until results; 02.2 initialization review follows. Other obsolete Vehicle references untouched.

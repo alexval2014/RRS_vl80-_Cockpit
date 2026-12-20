@@ -11,14 +11,14 @@ bool VL80s::isNativeControlInputsActive() const { return native_controls_ready; 
 
 float VL80s::controlValue(int id, float fallback) const
 {
-    if (!native_controls_ready || control_inputs.size() <= CAB1)
+    if (!native_controls_ready || vc_inputs.size() <= CAB1)
         return fallback;
 
-    auto it = control_inputs[CAB1].find(id);
-    if (it == control_inputs[CAB1].end())
+    // Отсутствующий ID отличается от зарегистрированного нулевого значения.
+    if (!vc_inputs.contains(CAB1, id))
         return fallback;
 
-    const float value = it.value().value;
+    const float value = vc_inputs.getValue(CAB1, id);
     return std::isfinite(value) ? value : fallback;
 }
 
@@ -162,15 +162,15 @@ void VL80s::initNativeControlInputs()
 {
     native_controls_ready = false;
     if (native_control_schema == 0) return; // Явный старый профиль.
-    // RRS 1.10 (12bcc749): Vehicle::initControlInputs создаёт CabinesNum + 1
+    // RRS v1.10.0-devel (89408787): Vehicle::initControlInputs создаёт CabinesNum + 1
     // слотов. У секции ВЛ80С одна кабина: [CAB1 = 0] принимает value1,
     // а последний слот [1] предназначен для общих входов value.
     // Поэтому для обоих профилей секции ожидаются ровно два слота.
-    if (native_control_schema != 615 || control_inputs.size() != 2)
+    if (native_control_schema != 615 || vc_inputs.size() != 2)
         throw std::runtime_error("VL80 native schema/cab mismatch");
     const int required[] = {CTRL_TUMBLER_PNT, CTRL_TUMBLER_PNT1, CTRL_TUMBLER_PNT2, CTRL_MAIN_SWITCH_ON, CTRL_RETURN_PROTECTION, CTRL_TUMBLER_CU, CTRL_TUMBLER_SPOT_LOW, CTRL_TUMBLER_SPOT_HIGH, CTRL_TUMBLER_AUX_MACHINES, CTRL_TUMBLER_FR, CTRL_TUMBLER_MK, CTRL_TUMBLER_MV1, CTRL_TUMBLER_MV2, CTRL_TUMBLER_MV3, CTRL_TUMBLER_MV4, CTRL_SIGNAL_LIGHTS, CTRL_TUMBLER_AUTOSAND, CTRL_TUMBLER_LOCO_SIGNALING, CTRL_TUMBLER_P_ALSN_CHECK, CTRL_TUMBLER_BUF_LIGHT_R, CTRL_TUMBLER_BUF_LIGHT_L, CTRL_TUMBLER_LIGHT_DEVICES, CTRL_TUMBLER_P_SHASSIS_LIGHT, CTRL_TUMBLER_CAB_LIGHT_HIGH, CTRL_TUMBLER_CAB_LIGHT_LOW, CTRL_TUMBLER_P_CAB_HEAT, CTRL_TUMBLER_CAB_HEAT_3, CTRL_TUMBLER_DOCS_LIGHT1, CTRL_TUMBLER_DOCS_LIGHT2, CTRL_TUMBLER_GREEN_LIGHT, CTRL_REVERS_INSERTION, CTRL_REVERS_POSITION, CTRL_KM_MAIN_POSITION, CTRL_KM_BRAKE_SHAFT, CTRL_KRM_395, CTRL_KVT_254, CTRL_COMBINE_KRAN, CTRL_TUMBLER_P_WHISTLE, CTRL_TUMBLER_P_TIFON, CTRL_AUX_COMPRESSOR, CTRL_LOCK_367_INSERTION, CTRL_BRAKE_LOCK_STATE, CTRL_EPK_INSERTION, CTRL_KEY_EPK, CTRL_RB_BUTTON, CTRL_RBP_BUTTON, CTRL_RBS_BUTTON, CTRL_S226_COMPRESSOR, CTRL_S226_FAN2, CTRL_S226_FAN4, CTRL_S227_WITHOUT_PHASE_SPLITTER, CTRL_S227_PHASE_SPLITTER, CTRL_S227_FAN1, CTRL_S227_FAN3, CTRL_S227_OILPUMP, CTRL_S227_LOW_OIL_TEMPERATURE, CTRL_BRAKE_FORCE_SELECTOR};
     for (int id : required)
-        if (!control_inputs[CAB1].contains(id))
+        if (!vc_inputs.contains(CAB1, id))
             throw std::runtime_error("VL80 native map incomplete");
     shield_223->setExternalControl(true);
     shield_224->setExternalControl(true);
