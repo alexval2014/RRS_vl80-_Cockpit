@@ -3,6 +3,7 @@
 #include "dc-motor.h"
 #include "vl80-brake-resistor.h"
 #include "vl80-brake-interaction.h"
+#include "vl80-rt-substitution-request.h"
 #include "vl80-fault-model.h"
 #include "vl80-brake-switch.h"
 #include "vl80-burt125.h"
@@ -119,10 +120,6 @@ bool VL80s::stepRheostaticBrake(const double &t,
         (local_rt_source ? brake_rt_ack_valid && epk->isKeyOn() :
          brake_pair_role == 2 && !km->isReversHandle() &&
          sme_bwd->getSignal(SME_BRAKE_CMD_TTL) == 1.0);
-    if (brake_requested && brake_cmd_position >= BRAKE_POS_PT &&
-        !pair_permission_now)
-        pneumatic_substitution_request = true;
-
     // Этап 6.6: ВУП1 / ВУП2 / КЭБ / ЭПВ1.
     const bool emergency_brake_request =
         (brake_crane->getHandlePosition() >= 6.0) ||
@@ -133,11 +130,11 @@ bool VL80s::stepRheostaticBrake(const double &t,
     // Clear the electrical request on explicit release even if the power
     // circuit has already returned to traction. The pneumatic latch owns
     // recovery and still checks pressure and emergency conditions.
-    if (brake_cmd_valid && brake_cmd_position == BRAKE_POS_0 &&
-        !brake_rt_lost_demand)
-        pneumatic_substitution_request = false;
-    if (brake_rt_lost_demand)
-        pneumatic_substitution_request = true;
+    pneumatic_substitution_request = vl80_brake::substitutionBeforePowerStep(
+        pneumatic_substitution_request, brake_requested,
+        brake_cmd_position >= BRAKE_POS_PT, pair_permission_now,
+        brake_cmd_valid && brake_cmd_position == BRAKE_POS_0,
+        brake_rt_lost_demand);
     brake_interaction->setRheostaticRequested(brake_requested || brake_rt_lost_demand);
     brake_interaction->setRheostaticActive(rheostatic_mode_active);
     brake_interaction->setElectricalSubstitutionRequest(pneumatic_substitution_request);
@@ -652,12 +649,10 @@ bool VL80s::stepRheostaticBrake(const double &t,
             lk->getState();
     }
 
-    pneumatic_substitution_request = brake_rt_lost_demand ||
-        ((brake_cmd_position >= BRAKE_POS_PT) &&
-        (!rt_permission || !pair_excitation_contactors ||
-         !all_brake_lk_closed ||
-         rt_protection_trip ||
-         brake_remote_protection_trip));
+    pneumatic_substitution_request = vl80_brake::substitutionAfterPowerStep(
+        brake_rt_lost_demand, brake_cmd_position >= BRAKE_POS_PT,
+        rt_permission, pair_excitation_contactors, all_brake_lk_closed,
+        rt_protection_trip, brake_remote_protection_trip);
 
     // Повторная оценка с результатом текущего силового шага.
     brake_interaction->setRheostaticActive(rheostatic_mode_active);

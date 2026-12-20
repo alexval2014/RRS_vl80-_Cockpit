@@ -5,6 +5,9 @@ on:
     paths:
       - 'tests/sme_transport_behavior.cpp'
       - 'tests/brake_latch_behavior.cpp'
+      - 'tests/rt_substitution_request_behavior.cpp'
+      - 'vl80-equipment/include/vl80-rt-substitution-request.h'
+      - 'vl80s/src/vl80s-step-rheostatic-brake.cpp'
       - 'vl80-equipment/include/vl80-brake-latch.h'
       - 'vl80-equipment/src/vl80-brake-interaction.cpp'
       - 'vl80-equipment/include/vl80-sme-*.h'
@@ -26,3 +29,7 @@ jobs:
         run: |
           g++ -std=c++17 -Wall -Wextra -pedantic -Ivl80-equipment/include tests/brake_latch_behavior.cpp -o brake_latch_test
           ./brake_latch_test
+      - name: Compile and run RT substitution characterization
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ivl80-equipment/include tests/rt_substitution_request_behavior.cpp -o rt_substitution_test
+          ./rt_substitution_test
