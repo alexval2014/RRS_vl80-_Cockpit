@@ -178,3 +178,7 @@ Run [50625122095](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/
 ## RRS110-01.1 — Vehicle/container STATIC_PASS
 
 Pinned upstream 894087875ce9277236f5fa391154b148a6758da1. Matrix in docs/RRS110_VEHICLE_API_AUDIT.md. Preserve fallback and >0.5f threshold; use vc_inputs.contains/getValue/size. Old keyboard members absent from active Vehicle API; equipment migration separately audited, no fake compatibility fields. No production changes. Next RRS110-01.2. G0/G1 OPEN; 00.4 PARTIAL.
+
+## RRS110-01.2 — IOController STATIC_PASS
+
+Native IOController signatures, four XML types, one cab per section, GET_MODULE and Linux link verified. Report docs/RRS110_IOCONTROLLER_API_AUDIT.md. Runtime lifecycle, animations, mouse/key behavior and rejected commands remain NOT_RUN; no production edits. Next 01.3; G0/G1 OPEN.
