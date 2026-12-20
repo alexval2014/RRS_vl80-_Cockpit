@@ -238,3 +238,7 @@ Migrated seven call sites for shields 223–227 and KM84 to Device::setControl(n
 ## RRS110-02.3c2 — partial implementation / CI_PENDING
 
 Inspected actual stepKeysControl bodies in shields 210/215/216/228/229 and panels 1–9. All empty except 228 (Space whistle, B horn, Delete sand). Migrated 13 empty-handler call sites to one-argument setControl(nullptr), preserving electrical calculations. Shield 228 intentionally unchanged pending direct button mapping and output routing audit; 229 empty handler does not establish functional sand support. Real reference docs/LOCOMOTIVE_REFERENCE/real-vl80s-sources.md. Prior 02.3c1 regression 50628930079 PASS. Full compile NOT_RUN. Progress 9/63.
+
+## RRS110-02.3c3a — PKЕ-251 device API / CI_PENDING
+
+Existing IDs 133 sand, 134 whistle, 135 horn are declared but absent from both XML profiles. 157/158 are separate shield225 commands. Added explicit Shield_228::setButtonState and external-control mode guarding legacy key handler; default legacy behavior unchanged. N014 supply and N178/E57/E36 outputs unchanged. Not yet connected to Vehicle: next audit output consumers, extend both XML profiles and 57-ID test contract to 60, then wire native commands and test release/power behavior. No invented animation names. Progress 9/63.

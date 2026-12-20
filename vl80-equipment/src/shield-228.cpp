@@ -80,8 +80,17 @@ void Shield_228::load_config(CfgReader &cfg)
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
+void Shield_228::setButtonState(size_t idx, bool pressed)
+{
+    if (idx >= tumbler.size()) return;
+    if (pressed) tumbler[idx].set();
+    else tumbler[idx].reset();
+}
+
 void Shield_228::stepKeysControl(double t, double dt)
 {
+    // При внешнем управлении состояние кнопок задаёт модель.
+    if (external_control) return;
     if (getKeyState(KEY_Space))
     {
         tumbler[TUMBLER_SVISTOK].set();

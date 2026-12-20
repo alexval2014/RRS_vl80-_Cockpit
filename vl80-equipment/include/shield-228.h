@@ -50,7 +50,11 @@ public:
         return static_cast<float>(tumbler[idx].getState());
     }
 
+    void setExternalControl(bool enabled) { external_control = enabled; }
+    void setButtonState(size_t idx, bool pressed);
+
 private:
+    bool external_control = false;
 
     // Тумблеры на щитке
     std::array<Trigger, TUMBLERS_NUM> tumbler;
