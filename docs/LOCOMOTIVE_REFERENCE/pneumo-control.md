@@ -2,6 +2,10 @@
 [← Пневматика](05-pneumatics.md) · [ПМ](pneumo-supply.md) · [Токоприёмник](electrical-pantograph.md)
 DOC-01b5b — SOURCE_REVIEWED (локальная схема, редуктор и вентили RRS); база 7e5292c3038d7ac94759fd97dc8c6626f3968b84.
 [Инициализация](../../vl80s/src/vl80s-init-pneumo-supply.cpp), [цикл](../../vl80s/src/vl80s-step-pneumo-supply.cpp).
+![Пневматический тракт и электрические команды ВЗ, КЭП6 и К135](diagrams/pneumatics/control-air.svg)
+
+Схема выделяет подачу воздуха, измерение давления и электрические команды. Уставки указаны в МПа. Вход КЭП6 по СМЕ относится к заднему порту; подробная формула ниже.
+
 ## ПВУ
 | XML | p_min МПа | p_max МПа | IsNormalOFF |
 |---|---:|---:|---:|
