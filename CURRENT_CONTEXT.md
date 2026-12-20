@@ -402,3 +402,8 @@ Sound audit appended to docs/RRS_STD_03D_WRITER_AUDIT_RU.md: packed float contra
 ## STD-03d5 — RECONCILED PARTIAL / STD-04 NEXT
 
 Updated 50 legacy and 49 OUT rows from STD-03d1..4 evidence (commits 72167395e67606472cc30c54857e964ef72ac165, cb0cfdb5c01d292b6bc3002be14c68a2a2435ef4). Coverage remains 161+813; final IDs empty. FORMAT_MATCH means writer format only, not full compatibility. KV2=98 candidate EP1m 19; KV1=99 separate; fan LOW/HIGH not assigned; raw pressures and packed sounds distinct. Remaining candidate rows are not verified. Next STD-04a: inspect pinned RRS SDK signal capacity, serialization, bounds and TCP consumers before selecting address range; STD-04b resource bindings and collisions. No C++/XML changes, runtime NOT_RUN. R5/master/WT32 untouched. AUX-R01/AUDIO-01 deferred.
+
+
+## STD-04a — STATIC PARTIAL
+
+[SDK capacity audit](docs/RRS_STD_04A_SDK_CAPACITY_RU.md): dynamic vector, uint32 count, full vector serialization, LZ4 framing, viewer sound bounds. 2400 plausible, not approved; QDataStream default double precision expected, beta capture OPEN. Next STD-04b animation/IO/resource/TCP consumers and bounds; runtime NOT_RUN. No C++/XML changes; R5/master/WT32 untouched.
