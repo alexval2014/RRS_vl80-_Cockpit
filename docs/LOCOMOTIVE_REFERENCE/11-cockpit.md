@@ -4,6 +4,10 @@
 
 Статус: INVENTORY. Наличие перечисленных файлов подтверждено на базовом SHA из оглавления; назначение по имени файла предварительное.
 
+## Адресный реестр
+
+[Полный реестр ControlID и SignalID](cockpit-address-map.md) · [CSV входов](tables/cockpit-controls.csv) · [CSV выходов](tables/cockpit-signals.csv) · [Интерактивный поиск (скачать HTML)](interactive/cockpit-register.html).
+
 ## Два слоя выходов пульта — SOURCE_REVIEWED (статически)
 
 ![Публикация legacy-сигналов и нормализованных OUT](diagrams/control/cockpit-output.svg)
