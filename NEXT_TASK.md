@@ -72,3 +72,5 @@ DOC-01b6d: excitation contactors 46/47, permissions, pair feedback and brake LK 
 DOC-01b6e: BTR-171 resistance, energy, shunt faults and cooling documented; BTR-01–06 OPEN. Next DOC-01b6f: NB-418K6 generator mode. Documentation only.
 
 DOC-01b6f: generator equations, signed torque, energy and 1 Mohm stiffness risk documented; GEN-01–06 OPEN. Next DOC-01b6g: full RT sequence. Documentation only.
+
+DOC-02a: visual reference standard, six RT SVG diagrams, four analytical SVG charts, one offline HTML with four calculation panels, links in equipment cards. Static documentation; actual RRS build/run and factory verification OPEN. Next DOC-02b: retrofit earlier electrical/traction/pneumatic cards; DOC-01b6g and KLUB-05.6d4c3c remain pending.

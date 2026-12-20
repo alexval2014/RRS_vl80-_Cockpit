@@ -2,6 +2,12 @@
 [← Реостатное торможение](07-rheostatic.md)
 DOC-01b6c — SOURCE_REVIEWED, база ff33c35c190ad55e43197551853597ca62631e16.
 [CPP](../../vl80-equipment/src/vl80-brake-switch.cpp), [H](../../vl80-equipment/include/vl80-brake-switch.h), [XML](../../cfg/vehicles/vl80s/brake-switch-49-50.xml), [инициализация](../../vl80s/src/vl80s-init-rheostatic-brake.cpp), [интеграция](../../vl80s/src/vl80s-step-rheostatic-brake.cpp).
+## Наглядная схема
+
+![Автомат тормозных переключателей](diagrams/rheostatic/brake-switch.svg)
+
+Схема программной модели, не заводская монтажная схема.
+
 ## Автомат
 Один объект для 49/50, начально TRACTION=0, brake_request=false, power_circuit_deenergized=false, elapsed=0. SwitchTime=.40 с, численная задержка, не паспорт. preStep/ODE пустые.
 | Состояние | Условие | Следующее |

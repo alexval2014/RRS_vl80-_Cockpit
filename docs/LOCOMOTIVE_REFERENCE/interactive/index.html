@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ВЛ80С · расчётные стенды РТ</title>
+<style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#f2f5f9;color:#18324a;margin:0}main{max-width:1000px;margin:auto;padding:20px}h1{font-size:clamp(24px,4vw,36px)}h2{margin-top:0}section{background:white;border:1px solid #cbd5e1;border-radius:12px;padding:20px;margin:18px 0}label{display:block;margin:12px 0}input[type=range]{width:100%;accent-color:#1466a6}select,input[type=number]{font:inherit;padding:5px;max-width:100%}output{font-weight:bold;font-variant-numeric:tabular-nums}svg{width:100%;height:auto;display:block}a{color:#1466a6}.note{color:#50657b;font-size:14px}.result{padding:10px;background:#e2effd;border-radius:8px}nav{display:flex;flex-wrap:wrap;gap:14px}</style></head>
+<body><main><h1>Реостатное торможение · расчётные стенды</h1><p>Аналитические иллюстрации программных моделей. Не заводские характеристики, не результат запуска RRS. Работают локально без сети.</p>
+<nav><a href="#burt">БУРТ-125</a><a href="#vuv">ВУВ-60</a><a href="#btr">БТР-171</a><a href="#gen">НБ-418К6</a></nav>
+<section id="burt"><h2>БУРТ-125 · уставка и токовый порог</h2><label>Скорость, км/ч: <output id="speedO"></output><input id="speed" type="range" min="0" max="110" value="90"></label><label>Селектор силы, позиция: <output id="selO"></output><input id="sel" type="range" min="0" max="11" value="5"></label><label>Уровень Т: <output id="levelO"></output><input id="level" type="range" min="0" max="1" step=".01" value=".5"></label><div class="result" id="burtR"></div><svg id="burtPlot" viewBox="0 0 720 230" role="img" aria-label="Порог тока якоря по скорости"></svg><p class="note">Порог Ia изменяет u, но не обрезает измеренный ток. PI-регулятор в этом стенде не моделируется.</p></section>
+<section id="vuv"><h2>ВУВ-60 · переходный процесс</h2><label>Uac, В: <output id="vacO"></output><input id="vac" type="range" min="0" max="210" value="175"></label><label>Команда u: <output id="uO"></output><input id="u" type="range" min="0" max="1" step=".001" value=".441"></label><div class="result" id="vuvR"></div><svg id="vuvPlot" viewBox="0 0 720 230" role="img" aria-label="Ток возбуждения по времени"></svg><p class="note">I(0)=0, постоянные R=0,0632 Ом и L=0,01264 Гн; непрерывное аналитическое решение без дискретного ограничения 1300 А.</p></section>
+<section id="btr"><h2>БТР-171 · нагрев одного блока</h2><label>Ток, А: <output id="ampsO"></output><input id="amps" type="range" min="0" max="1000" value="830"></label><label>Сопротивление <select id="res"><option value=".98">Без шунта — 0,98 Ом</option><option value=".53">С шунтом — 0,53 Ом</option></select></label><label>Обдув <select id="fan"><option value="1">Номинальный</option><option value="0">Нет</option></select></label><div class="result" id="btrR"></div><svg id="btrPlot" viewBox="0 0 720 230" role="img" aria-label="Температура БТР по времени"></svg><p class="note">C=112000 Дж/К, UA=70+2200·f Вт/К, Ta=20 °C. Без обдува линейная экстраполяция не отражает реальное разрушение блока.</p></section>
+<section id="gen"><h2>НБ-418К6 · устойчивость интегрирования якоря</h2><label>R внешнее <select id="ext"><option value=".98">0,98 Ом</option><option value=".53">0,53 Ом</option><option value="1000000">1 МОм (разомкнутый ЛК)</option></select></label><label>Внешний шаг, мс <input id="dt" type="number" min=".000001" max="1000" step="any" value="10"></label><label>Число подшагов <input id="n" type="number" min="1" max="1024" step="1" value="8"></label><div class="result" id="genR"></div><p class="note">Линейная часть RL, постоянные коэффициенты; Euler и классический RK4. Не утверждает, какой solver реально использован SDK RRS.</p></section>
+</main><script>
+"use strict";
+const el=id=>document.getElementById(id), val=id=>Number(el(id).value), fmt=(v,n=2)=>Number(v).toLocaleString("ru-RU",{maximumFractionDigits:n});
+const samples=(end,f)=>Array.from({length:101},(_,i)=>[i*end/100,f(i*end/100)]);
+// Общий SVG-график: сетка, подписи единиц и полилиния. Все данные локальные.
+function plot(id,pts,xmax,ymax,xunit,yunit,marker){
+ const X=x=>85+605*x/xmax,Y=y=>180-145*y/ymax;
+ let s='<rect width="720" height="230" rx="8" fill="#f3f6fa"/>';
+ for(let i=0;i<=5;i++){const x=i*xmax/5,y=i*ymax/5;s+='<path d="M85 '+Y(y)+'H690 M'+X(x)+' 35V180" stroke="#d7e1eb" fill="none"/><text x="74" y="'+(Y(y)+4)+'" text-anchor="end">'+fmt(y,1)+'</text><text x="'+X(x)+'" y="199" text-anchor="middle">'+fmt(x,2)+'</text>'}
+ s+='<g font-size="13"><text x="85" y="22">'+yunit+'</text><text x="385" y="220" text-anchor="middle">'+xunit+'</text></g><polyline fill="none" stroke="#1466a6" stroke-width="3" points="'+pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>';
+ if(marker)s+='<circle cx="'+X(marker[0])+'" cy="'+Y(marker[1])+'" r="5" fill="#bd6226"/>';
+ el(id).innerHTML=s;
+}
+function currentLimit(v){return v<=85?830:v>=95?300:830-53*(v-85)}
+function update(){
+ for(const id of ["speed","sel","level","vac","u","amps"])el(id+"O").textContent=fmt(val(id),3);
+ const speed=val("speed"),limit=currentLimit(speed);
+ el("burtR").textContent="Уставка: "+fmt(110*(1-val("level")))+" км/ч · Fmax: "+fmt(20+30*val("sel")/11)+" тс · порог Ia: "+fmt(limit)+" А";
+ plot("burtPlot",[[0,830],[85,830],[95,300],[110,300]],110,1000,"Скорость, км/ч","Ia, А",[speed,limit]);
+ const udc=2*Math.SQRT2/Math.PI*val("vac")*val("u"),iss=udc/.0632;
+ el("vuvR").textContent="Udc = "+fmt(udc)+" В · I∞ = "+fmt(iss)+" А (без clamp) · τ = 0,2 с";
+ plot("vuvPlot",samples(1,t=>iss*(1-Math.exp(-t/.2))),1,Math.max(1500,Math.ceil(iss/500)*500),"Время, с","If, А");
+ const power=val("amps")**2*val("res"),g=70+2200*val("fan"),temp=t=>20+power/g*(-Math.expm1(-g*t/112000));
+ el("btrR").textContent="P = "+fmt(power/1000,3)+" кВт · T(120 с) = "+fmt(temp(120))+" °C · τ = "+fmt(112000/g)+" с";
+ plot("btrPlot",samples(120,temp),120,Math.max(100,Math.ceil(temp(120)/100)*100),"Время, с","T, °C");
+ const dt=val("dt"),n=val("n");
+ if(!el("dt").checkValidity()||!el("n").checkValidity()||!Number.isFinite(dt)||!Number.isInteger(n)||dt<=0||n<1){el("genR").textContent="Введите положительный шаг и целое число подшагов в указанных пределах.";return}
+ const tau=.00458/(.0229+val("ext")),h=dt/1000/n,z=-h/tau,euler=1+z,rk4=1+z+z*z/2+z**3/6+z**4/24;
+ el("genR").textContent="τ = "+fmt(tau*1e6,6)+" мкс · h/τ = "+fmt(-z,6)+" · |Euler| = "+fmt(Math.abs(euler),5)+" ("+(Math.abs(euler)<1?"устойчив":"нет затухания")+") · |RK4| = "+fmt(Math.abs(rk4),5)+" ("+(Math.abs(rk4)<1?"устойчив":"нет затухания")+")";
+}
+document.addEventListener("input",update);document.addEventListener("change",update);update();
+</script></body></html>

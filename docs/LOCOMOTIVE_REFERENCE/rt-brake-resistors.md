@@ -2,6 +2,18 @@
 [← Реостатное торможение](07-rheostatic.md) · [БУРТ](rt-burt125.md) · [Тепловые модели](traction-thermal-apparatus.md)
 DOC-01b6e — SOURCE_REVIEWED, база 3d4416c4321a367899422040c533098200403ecf.
 [CPP](../../vl80-equipment/src/vl80-brake-resistor.cpp) · [H](../../vl80-equipment/include/vl80-brake-resistor.h) · [XML](../../cfg/vehicles/vl80s/brake-resistor-vl80s.xml) · [тепловой XML](../../cfg/vehicles/vl80s/thermal-BTR-171.xml) · [РТ](../../vl80s/src/vl80s-step-rheostatic-brake.cpp) · [отказы](../../vl80-equipment/src/vl80-fault-model.cpp).
+## Наглядная схема
+
+![Резисторы и тепловой узел](diagrams/rheostatic/brake-resistors.svg)
+
+Схема программной модели, не заводская монтажная схема.
+
+![Расчётная характеристика](charts/rheostatic/btr-power.svg)
+
+![Нагрев БТР](charts/rheostatic/btr-temperature.svg)
+
+[Расчётный стенд (HTML, скачать и открыть локально)](interactive/index.html#btr)
+
 ## Электрическая модель
 4 блока на секцию. R=.98 Ом без шунта, .53 Ом с шунтом; OPEN=1e6 Ом, SHORT=.01 Ом. Fault имеет приоритет над шунтом. Температура хранится, но не влияет на R. preStep P=I²R, stepDiscrete при dt>0 E+=P*dt, ODE пустая. Начальные I/P/E=0,T=20. XML загружает только два сопротивления. При 830 А P=675122/365117 Вт, U=813.4/439.9 В. Для восьми одинаковых токов P=5400976/2920936 Вт. Это арифметические точки, не паспортные пределы. При постоянной ЭДС и пренебрежении внутренним сопротивлением отношение токов .98/.53=1.849; реальный ток определяется ODE двигателя, БУРТ и защитами.
 ## Интеграция

@@ -2,6 +2,14 @@
 [← РТ](07-rheostatic.md) · [ТЭД](traction-nb418k6.md) · [БТР](rt-brake-resistors.md)
 DOC-01b6f — SOURCE_REVIEWED, база cb3e5e51da383e7530a9864f1d9f8d4e9ac2d29b.
 [CPP](../../vl80-equipment/src/dc-motor.cpp) · [H](../../vl80-equipment/include/dc-motor.h) · [РТ](../../vl80s/src/vl80s-step-rheostatic-brake.cpp).
+## Наглядная схема
+
+![Генераторный режим](diagrams/rheostatic/generator.svg)
+
+Схема программной модели, не заводская монтажная схема.
+
+[Расчётный стенд (HTML, скачать и открыть локально)](interactive/index.html#gen)
+
 ## Уравнения
 INDEPENDENT, direction=1, Ua=0, omega=(88/21)*wheel_omega. Y0=Ia (signed), Y1=If. preStep устанавливает внешний If=max(0,command), dIf/dt=0; без внешнего источника dIf/dt=(Uf-Rf*If)/max(Lf,1e-7). E=omega*Ce*Phi(If), M=.9867*Ia*Ce*Phi(If). dIa/dt=(-E-(Ra+Rext)*Ia-Vbrush*sign(Ia))/max(La,1e-7); brush drop=0 при abs(Ia)<1e-9. Ra20=.0229 Ом, La=.00458 Гн, Ce110.727. При положительной omega установившийся Ia отрицательный, M отрицательный; при отрицательной omega наоборот. При фиксированных E и Vbrush и abs(E)>Vbrush, Ia_ss=-sign(E)*(abs(E)-Vbrush)/(Ra+Rext). При малой ЭДС разрыв sign требует отдельной проверки.
 ## Численная устойчивость

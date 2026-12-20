@@ -2,6 +2,12 @@
 [← Реостатное торможение](07-rheostatic.md) · [ВУВ](rt-vuv60.md) · [49/50](rt-brake-switch.md)
 DOC-01b6d — SOURCE_REVIEWED, база 177da6b8cbff1e66f0b052a7951a05965788482b.
 [Класс](../../vl80-equipment/src/vl80-line-contactor.cpp), [H](../../vl80-equipment/include/vl80-line-contactor.h), [init](../../vl80s/src/vl80s-init-rheostatic-brake.cpp), [step](../../vl80s/src/vl80s-step-rheostatic-brake.cpp), [СМЕ](../../vl80s/src/vl80s-step-brake-sme.cpp).
+## Наглядная схема
+
+![Логика контакторов возбуждения](diagrams/rheostatic/excitation-contactors.svg)
+
+Схема программной модели, не заводская монтажная схема.
+
 ## Модель
 Два экземпляра VL80LineContactor, без отдельного XML, request=false, reclose=false, fault=NORMAL. preStep: FAIL_OPEN сбрасывает Trigger; WELDED_CLOSED устанавливает; иначе !request сбрасывает; уже замкнутый сохраняется; открытый замыкается при reclose_allowed. ODE и load_config пусты. Нет времени срабатывания, тока катушки, дуги, отдельных вспомогательных контактов. В РТ setCommand(request,true). Возможность отказов класса не доказывает подключение инъекции отказов 46/47.
 ## Разрешение

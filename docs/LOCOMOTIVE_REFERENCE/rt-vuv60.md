@@ -2,6 +2,16 @@
 [← Реостатное торможение](07-rheostatic.md) · [БУРТ](rt-burt125.md)
 DOC-01b6b — SOURCE_REVIEWED, база 84b32dd91e4323861ccd44b4cc2a33f8dbd3ebb0.
 [CPP](../../vl80-equipment/src/vl80-vuv60.cpp), [H](../../vl80-equipment/include/vl80-vuv60.h), [XML](../../cfg/vehicles/vl80s/VUV-60.xml), [интеграция](../../vl80s/src/vl80s-step-rheostatic-brake.cpp).
+## Наглядная схема
+
+![Распределение тока возбуждения](diagrams/rheostatic/vuv60.svg)
+
+Схема программной модели, не заводская монтажная схема.
+
+![Расчётная характеристика](charts/rheostatic/vuv-current.svg)
+
+[Расчётный стенд (HTML, скачать и открыть локально)](interactive/index.html#vuv)
+
 ## Параметры и уравнения
 XML и defaults: Uac175 В, R=.0632 Ом (8*.0079), L=.01264 Гн (8*.00158), limit1300 А, Order1 SubStepNum4 Solver rk4. L инженерная оценка. tau=L/R=.2 с. preStep ограничивает Y[0] в 0..1300; Udc=enabled*(2sqrt(2)/pi)*max(0,Uac)*control; control=cut(input,0,1). dI/dt=(Udc-R*I)/max(L,1e-6). getFieldCurrent возвращает Y[0] после интегрирования, без дополнительного clamp. При выключении Udc=0, ток экспоненциально спадает в идеальной непрерывной модели.
 При 175 В Udc_max=157.555 В, Isteady=2492.96 А без ограничений; для 1100 А U=69.52 В, u≈.44124; для 1300 А U=82.16 В, u≈.52147. Pcu=I²R: 76.472 кВт при1100 А, 106.808 кВт при1300 А; W=.5LI²=7647.2/10680.8 Дж. Это аналитические оценки, не выходы класса. При постоянном u и без clamp I(t)=Isteady+(I0-Isteady)*exp(-t/.2); 63.21% за .2с, 95.02% за .6с. 

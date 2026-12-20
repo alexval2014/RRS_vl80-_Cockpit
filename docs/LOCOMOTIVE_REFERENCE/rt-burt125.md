@@ -2,6 +2,16 @@
 [← Реостатное торможение](07-rheostatic.md)
 DOC-01b6a — SOURCE_REVIEWED. База 4b76fdbf579a9827de96360373b6301faa00f19d.
 [CPP](../../vl80-equipment/src/vl80-burt125.cpp) · [H](../../vl80-equipment/include/vl80-burt125.h) · [XML](../../cfg/vehicles/vl80s/BURT-125.xml) · [Интеграция](../../vl80s/src/vl80s-step-rheostatic-brake.cpp).
+## Наглядная схема
+
+![Регулирование тормозной силы](diagrams/rheostatic/burt125.svg)
+
+Схема программной модели, не заводская монтажная схема.
+
+![Расчётная характеристика](charts/rheostatic/burt-current-limit.svg)
+
+[Расчётный стенд (HTML, скачать и открыть локально)](interactive/index.html#burt)
+
 ## Параметры
 XML совпадает с defaults: Vmax110 км/ч, ПТ12 тс, ramp1.5 с; шунт on<35, off>40 км/ч, delay1 с, derate .65; Ia830→300 А линейно 85→95 км/ч, If1100 А; Kp14000 Н/(км/ч), Ki1800 Н/(км/ч)/с, force rate6e-6, Ia rate .006, If rate .004. PI параметры не паспортные.
 ## Алгоритм
