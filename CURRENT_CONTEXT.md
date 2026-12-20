@@ -412,3 +412,8 @@ Updated 50 legacy and 49 OUT rows from STD-03d1..4 evidence (commits 72167395e67
 ## STD-04b1 — STATIC PARTIAL
 
 [Consumer audit](docs/RRS_STD_04B_CONSUMERS_RU.md): animation/IO/sound bounds checked, reference codec supports variable count up to 65536, current shared vl60 sound and vl60k animation resources require dedicated VL80S pack. Imported KLUB XML 144/145 not active integration proof. Next STD-04b2 full XML/display inventory and installed beta resources. No code changes, runtime NOT_RUN, R5/master/WT32 untouched.
+
+
+## STD-04b2a — PARTIAL
+
+323 VL60 animation XML paths inventoried in docs/RRS_STD_04B_RESOURCE_INVENTORY.csv; six bindings checked, 317 PATH_ONLY. Next STD-04b2b batch XML binding extraction and KLUB display internals. Installed beta resources OPEN. No code/resource changes, runtime NOT_RUN; R5/master/WT32 untouched.
