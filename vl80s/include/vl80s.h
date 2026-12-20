@@ -694,11 +694,13 @@ private:
     enum
     {
         CAB1 = 0,
-        CABS_NUM = 1
+        CABS_NUM = 1,
+        COMMON = CABS_NUM
     };
 
     /// Применить команды нового IOController к аппаратам кабины
     void stepControls(const double &t, const double &dt);
+    void applyBpAnglecockControls();
 
     /// Нормализованный OUT-слой для внешних клиентов
     void stepNormalizedOutput();

@@ -563,4 +563,23 @@
     <value1>0.0</value1>
     <KeyName>KEY_B</KeyName>
   </Control>
+  <!-- Общие органы секции. value — слот COMMON; ноль до initBrakeDevices. -->
+  <Control>
+    <ID>141</ID>
+    <Name>Концевой кран ТМ вперёд</Name>
+    <Type>Toggle</Type>
+    <value>0</value>
+    <KeyName>KEY_F2</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
+  <Control>
+    <ID>142</ID>
+    <Name>Концевой кран ТМ назад</Name>
+    <Type>Toggle</Type>
+    <value>0</value>
+    <KeyName>KEY_F3</KeyName>
+    <KeyModOnName>Shift</KeyModOnName>
+    <KeyModOffName>Ctrl</KeyModOffName>
+  </Control>
 </Config>

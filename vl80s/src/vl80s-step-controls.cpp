@@ -27,6 +27,29 @@ bool VL80s::controlBool(int id, bool fallback) const
     return controlValue(id, fallback ? 1.0f : 0.0f) > 0.5f;
 }
 
+// Общие входы относятся к секции, а не к активной кабине.
+// Недостоверная команда не изменяет предыдущую уставку крана.
+void VL80s::applyBpAnglecockControls()
+{
+    if (!native_controls_ready || vc_inputs.size() != 2)
+        return;
+
+    const auto apply = [this](int id, PneumoAngleCock *cock)
+    {
+        if (!vc_inputs.contains(COMMON, id) || vc_inputs.contains(CAB1, id))
+            return;
+        const float value = vc_inputs.getValue(COMMON, id);
+        if (!std::isfinite(value))
+            return;
+        if (value > 0.5f)
+            cock->open();
+        else
+            cock->close();
+    };
+    apply(CTRL_ANGLECOCK_BP_FWD, anglecock_bp_fwd);
+    apply(CTRL_ANGLECOCK_BP_BWD, anglecock_bp_bwd);
+}
+
 void VL80s::stepControls(const double &t, const double &dt)
 {
     (void)t;
@@ -34,6 +57,8 @@ void VL80s::stepControls(const double &t, const double &dt)
 
     if (!isIOControlEnabled())
         return;
+
+    applyBpAnglecockControls();
 
     // Щиток 228 — кнопки без фиксации.
     shield_228->setButtonState(Shield_228::TUMBLER_SAND, controlBool(CTRL_SAND_BUTTON));
@@ -175,8 +200,13 @@ void VL80s::initNativeControlInputs()
         throw std::runtime_error("VL80 native schema/cab mismatch");
     const int required[] = {CTRL_TUMBLER_PNT, CTRL_TUMBLER_PNT1, CTRL_TUMBLER_PNT2, CTRL_MAIN_SWITCH_ON, CTRL_RETURN_PROTECTION, CTRL_TUMBLER_CU, CTRL_TUMBLER_SPOT_LOW, CTRL_TUMBLER_SPOT_HIGH, CTRL_TUMBLER_AUX_MACHINES, CTRL_TUMBLER_FR, CTRL_TUMBLER_MK, CTRL_TUMBLER_MV1, CTRL_TUMBLER_MV2, CTRL_TUMBLER_MV3, CTRL_TUMBLER_MV4, CTRL_SIGNAL_LIGHTS, CTRL_TUMBLER_AUTOSAND, CTRL_TUMBLER_LOCO_SIGNALING, CTRL_TUMBLER_P_ALSN_CHECK, CTRL_TUMBLER_BUF_LIGHT_R, CTRL_TUMBLER_BUF_LIGHT_L, CTRL_TUMBLER_LIGHT_DEVICES, CTRL_TUMBLER_P_SHASSIS_LIGHT, CTRL_TUMBLER_CAB_LIGHT_HIGH, CTRL_TUMBLER_CAB_LIGHT_LOW, CTRL_TUMBLER_P_CAB_HEAT, CTRL_TUMBLER_CAB_HEAT_3, CTRL_TUMBLER_DOCS_LIGHT1, CTRL_TUMBLER_DOCS_LIGHT2, CTRL_TUMBLER_GREEN_LIGHT, CTRL_REVERS_INSERTION, CTRL_REVERS_POSITION, CTRL_KM_MAIN_POSITION, CTRL_KM_BRAKE_SHAFT, CTRL_KRM_395, CTRL_KVT_254, CTRL_COMBINE_KRAN, CTRL_TUMBLER_P_WHISTLE, CTRL_TUMBLER_P_TIFON, CTRL_AUX_COMPRESSOR, CTRL_LOCK_367_INSERTION, CTRL_BRAKE_LOCK_STATE, CTRL_EPK_INSERTION, CTRL_KEY_EPK, CTRL_RB_BUTTON, CTRL_RBP_BUTTON, CTRL_RBS_BUTTON, CTRL_S226_COMPRESSOR, CTRL_S226_FAN2, CTRL_S226_FAN4, CTRL_S227_WITHOUT_PHASE_SPLITTER, CTRL_S227_PHASE_SPLITTER, CTRL_S227_FAN1, CTRL_S227_FAN3, CTRL_S227_OILPUMP, CTRL_S227_LOW_OIL_TEMPERATURE, CTRL_BRAKE_FORCE_SELECTOR, CTRL_SAND_BUTTON, CTRL_WHISTLE_BUTTON, CTRL_TIFON_BUTTON};
     for (int id : required)
-        if (!vc_inputs.contains(CAB1, id))
-            throw std::runtime_error("VL80 native map incomplete");
+        if (!vc_inputs.contains(CAB1, id) || vc_inputs.contains(COMMON, id))
+            throw std::runtime_error("VL80 native CAB1 map incomplete or ambiguous");
+    const int required_common[] = {CTRL_ANGLECOCK_BP_FWD, CTRL_ANGLECOCK_BP_BWD};
+    for (int id : required_common)
+        if (!vc_inputs.contains(COMMON, id) || vc_inputs.contains(CAB1, id)
+            || !std::isfinite(vc_inputs.getValue(COMMON, id)))
+            throw std::runtime_error("VL80 native COMMON map incomplete or ambiguous");
     shield_223->setExternalControl(true);
     shield_224->setExternalControl(true);
     shield_225->setExternalControl(true);

@@ -51,6 +51,9 @@ def read_contract(project=PROJECT):
     required_match = re.search(r"const int required\[\]\s*=\s*\{([^}]+)\}", preflight)
     require(required_match is not None, "Missing native required list")
     required_names = re.findall(r"\bCTRL_\w+", required_match.group(1))
+    common_match = re.search(r"const int required_common\[\]\s*=\s*\{([^}]+)\}", preflight)
+    require(common_match is not None, "Missing native COMMON required list")
+    common_names = re.findall(r"\bCTRL_\w+", common_match.group(1))
     cab_match = re.search(r"\bCAB1\s*=\s*(\d+)", header)
     require(cab_match is not None, "Missing CAB1 constant")
     signals = code_only((project / "vl80s/src/vl80s-signals.cpp").read_text(encoding="utf-8"))
@@ -62,6 +65,7 @@ def read_contract(project=PROJECT):
     td = signals[td_start:td_end]
     return {"cab": int(cab_match.group(1)), "ids": ids,
             "required": [ids[name] for name in required_names],
+            "common_required": [ids[name] for name in common_names],
             "preflight": preflight, "td": td}
 
 

@@ -26,31 +26,36 @@ class ProjectContractTests(unittest.TestCase):
     def test_both_referenced_profiles_have_two_slots_and_complete_cab_map(self):
         for name in ("vl80s", "vl80s-inactive"):
             with self.subTest(profile=name):
-                profile = check_profile(*load_profile(name), self.contract["required"])
+                profile = check_profile(*load_profile(name), self.contract["required"], self.contract["common_required"])
                 self.assertEqual(profile["slots"], 2)
                 self.assertEqual(set(profile["cab_inputs"]), set(self.contract["required"]))
 
     def test_common_slot_contract(self):
         for name in ("vl80s", "vl80s-inactive"):
             vehicle, io = load_profile(name)
-            self.assertEqual(check_profile(vehicle, io, self.contract["required"])["common_inputs"], {})
-            # Synthetic extension: no production XML or device behavior implied.
-            node = ET.SubElement(io, "Control")
-            ET.SubElement(node, "ID").text = "141"
-            ET.SubElement(node, "value").text = "1"
-            self.assertEqual(check_profile(vehicle, io, self.contract["required"], (141,))["common_inputs"], {141: 1.0})
+            self.assertEqual(self.contract["common_required"], [141, 142])
+            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {141: 0.0, 142: 0.0})
+            node = next(n for n in io.findall("Control") if n.findtext("ID") == "141")
+            for id, key in ((141, "KEY_F2"), (142, "KEY_F3")):
+                cock = next(n for n in io.findall("Control") if n.findtext("ID") == str(id))
+                self.assertEqual(cock.findtext("Type"), "Toggle")
+                self.assertEqual(cock.findtext("KeyName"), key)
+                self.assertEqual(cock.findtext("KeyModOnName"), "Shift")
+                self.assertEqual(cock.findtext("KeyModOffName"), "Ctrl")
+            bad = copy.deepcopy(io)
+            bad.remove(next(n for n in bad.findall("Control") if n.findtext("ID") == "142"))
             with self.assertRaisesRegex(ValueError, "common controls"):
-                check_profile(vehicle, io, self.contract["required"], (141, 142))
+                check_profile(vehicle, bad, self.contract["required"], self.contract["common_required"])
             node.find("value").text = "nan"
             with self.assertRaisesRegex(ValueError, "non-finite common"):
-                check_profile(vehicle, io, self.contract["required"], (141,))
+                check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])
             node.find("value").text = "1"
             ET.SubElement(node, "value1").text = "1"
             with self.assertRaisesRegex(ValueError, "both slots"):
-                check_profile(vehicle, io, self.contract["required"], (141,))
+                check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])
 
     def test_selector_configuration_matches_between_profiles(self):
-        profiles = [check_profile(*load_profile(name), self.contract["required"])
+        profiles = [check_profile(*load_profile(name), self.contract["required"], self.contract["common_required"])
                     for name in ("vl80s", "vl80s-inactive")]
         self.assertEqual(profiles[0]["selector"], profiles[1]["selector"])
 
@@ -58,20 +63,20 @@ class ProjectContractTests(unittest.TestCase):
         vehicle, io = load_profile("vl80s-inactive")
         io.remove(next(node for node in io.findall("Control") if node.findtext("ID") == "187"))
         with self.assertRaisesRegex(ValueError, "missing value1"):
-            check_profile(vehicle, io, self.contract["required"])
+            check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])
 
     def test_common_value_cannot_replace_cab_value1(self):
         vehicle, io = load_profile("vl80s-inactive")
         node = next(node for node in io.findall("Control") if node.findtext("ID") == "187")
         node.find("value1").tag = "value"
         with self.assertRaisesRegex(ValueError, "missing value1"):
-            check_profile(vehicle, io, self.contract["required"])
+            check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])
 
     def test_duplicate_control_id_is_rejected(self):
         vehicle, io = load_profile("vl80s")
         io.append(copy.deepcopy(next(node for node in io.findall("Control") if node.findtext("ID") == "187")))
         with self.assertRaisesRegex(ValueError, "duplicate"):
-            check_profile(vehicle, io, self.contract["required"])
+            check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])
 
     def test_wrong_cab_count_is_rejected(self):
         for count in ("0", "2"):
@@ -79,7 +84,7 @@ class ProjectContractTests(unittest.TestCase):
                 vehicle, io = load_profile("vl80s")
                 io.find("Common/CabinesNum").text = count
                 with self.assertRaises(ValueError):
-                    check_profile(vehicle, io, self.contract["required"])
+                    check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])
 
     def test_invalid_selector_parameters_are_rejected(self):
         for field, value in (("Type", "Toggle"), ("value1", "1"),
@@ -90,7 +95,7 @@ class ProjectContractTests(unittest.TestCase):
                 node = next(node for node in io.findall("Control") if node.findtext("ID") == "187")
                 node.find(field).text = value
                 with self.assertRaises(ValueError):
-                    check_profile(vehicle, io, self.contract["required"])
+                    check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])
 
     def test_nonfinite_profile_value_is_rejected(self):
         for text in ("nan", "inf", "-inf"):
@@ -98,7 +103,7 @@ class ProjectContractTests(unittest.TestCase):
                 vehicle, io = load_profile("vl80s")
                 io.find("Control/value1").text = text
                 with self.assertRaisesRegex(ValueError, "non-finite"):
-                    check_profile(vehicle, io, self.contract["required"])
+                    check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])
 
     def test_single_td_writer_in_production_tree(self):
         writers = []

@@ -8,6 +8,15 @@ pathlib.Path("tests/generated_control_access.inc").write_text(p[a:b], encoding="
 from source_contract import read_contract, load_profile, check_profile
 c = read_contract()
 pathlib.Path("tests/generated_native_guard.inc").write_text(c["preflight"], encoding="utf-8")
-profiles = [check_profile(*load_profile(n), c["required"]) for n in ("vl80s", "vl80s-inactive")]
+profiles = [check_profile(*load_profile(n), c["required"], c["common_required"]) for n in ("vl80s", "vl80s-inactive")]
 assert len(set(c["required"])) == 60
 pathlib.Path("tests/generated_native_profiles.inc").write_text("const std::vector<std::vector<int>> profiles = {" + ",".join("{" + ",".join(map(str, sorted(p["cab_inputs"]))) + "}" for p in profiles) + "};", encoding="utf-8")
+
+assert sorted(c["common_required"]) == [141, 142]
+pathlib.Path("tests/generated_native_profiles.inc").open("a", encoding="utf-8").write(
+    "const std::vector<int> common_ids = {" + ",".join(map(str, sorted(profiles[0]["common_inputs"]))) + "};\n")
+# Выполняем реальный фрагмент начальной установки BP после формирования состава.
+init = pathlib.Path("vl80s/src/vl80s-init-brake-devices.cpp").read_text(encoding="utf-8")
+start = init.index("    const bool bp_fwd_linked")
+end = init.rfind("}")
+pathlib.Path("tests/generated_bp_init.inc").write_text(init[start:end], encoding="utf-8")

@@ -14,7 +14,8 @@ def prepare(project, output):
     require(contract["cab"] == 0, "CAB1 must be slot 0; common inputs use slot 1")
     require(len(contract["required"]) == len(set(contract["required"])) == 60, "expected 60 unique controls")
     require(contract["ids"]["CTRL_BRAKE_FORCE_SELECTOR"] == 187, "selector ID changed")
-    profiles = [check_profile(*load_profile(name, project), contract["required"])
+    require(set(contract["common_required"]) == {141, 142}, "expected BP COMMON IDs")
+    profiles = [check_profile(*load_profile(name, project), contract["required"], contract["common_required"])
                 for name in ("vl80s", "vl80s-inactive")]
     for profile in profiles:
         require(set(profile["cab_inputs"]) == set(contract["required"]),
@@ -31,6 +32,7 @@ def prepare(project, output):
     for name, profile in zip(("active", "inactive"), profiles):
         fixture += "const std::set<int> " + name + "_ids = {"
         fixture += ", ".join(map(str, sorted(profile["cab_inputs"]))) + "};\n"
+    fixture += "const std::set<int> common_ids = {" + ", ".join(map(str, sorted(profiles[0]["common_inputs"]))) + "};\n"
     (output / "profile_inputs.inc").write_text(fixture, encoding="utf-8")
 
 

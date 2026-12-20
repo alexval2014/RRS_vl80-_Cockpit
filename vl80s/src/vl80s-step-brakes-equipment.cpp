@@ -61,10 +61,11 @@ void VL80s::stepBrakesEquipment(double t, double dt)
 
     // Концевые краны тормозной магистрали
     anglecock_bp_fwd->setPipePressure(brakepipe->getPressure());
-    anglecock_bp_fwd->setControl(&pressed_keys, &control_signals);
+    // Команда уже применена в stepControls; исключаем второй источник.
+    anglecock_bp_fwd->setControl(nullptr);
     anglecock_bp_fwd->step(t, dt);
     anglecock_bp_bwd->setPipePressure(brakepipe->getPressure());
-    anglecock_bp_bwd->setControl(&pressed_keys, &control_signals);
+    anglecock_bp_bwd->setControl(nullptr);
     anglecock_bp_bwd->step(t, dt);
 
     // Рукава тормозной магистрали

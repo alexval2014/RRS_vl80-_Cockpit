@@ -120,3 +120,7 @@ Qt-тест также не подтверждает правильность э
 ## KLUB-05.5 — тест транспорта СМЕ
 
 `vl80_sme_transport_behavior` (CTest) — изолированный C++17 тест общих производственных функций заголовка vl80-sme-transport.h. Без SDK/Qt: `g++ -std=c++17 -Wall -Wextra -Werror -pedantic tests/sme_transport_behavior.cpp -Ivl80-equipment/include -o /tmp/sme_transport && /tmp/sme_transport` из корня проекта. Фактически 563 проверок PASS в Linux; Windows и реальный планировщик Vehicle/Joint не проверены. См. docs/KLUB_05_5_SME_TRANSPORT_RU.md.
+
+## M01-I03b — COMMON BP
+
+`prepare_native_fragments.py` и `native_behavior.cpp` проверяют 60 CAB1 и 2 COMMON (141/142), включая отсутствие, дублирование между слотами и нечисловой вход. `rrs110_control_access_extract.py` извлекает также реальную стартовую ветку BP и командный метод; `rrs110_control_access.cpp` проверяет четыре сочетания сцепления, независимость крана, пороги и отказ изменения при NaN/Inf, конфликте и выключенном native. CI компилирует с реальным upstream контейнером, но с двойниками исполнительных устройств. Полная модель, TCP и динамика НЕ проверены этими тестами.

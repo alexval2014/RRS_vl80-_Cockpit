@@ -2,6 +2,8 @@
 // Ограничение: это изолированная проверка условий, не экземпляр Vehicle/RRS.
 #include <vl80-controls.h>
 #include <array>
+#include <cmath>
+#include <map>
 #include <iostream>
 #include <set>
 #include <stdexcept>
@@ -23,15 +25,22 @@ void check(bool condition, const std::string &message)
 // используемому QMap. Qt, оборудование и initClientInputSignal здесь не запускаются.
 struct InputMap {
     std::set<int> ids;
+    std::map<int, float> values;
     bool contains(int id) const { return ids.count(id) != 0; }
 };
 struct InputContainer : std::vector<InputMap> {
     bool contains(std::size_t cab, int id) const {
         return cab < size() && (*this)[cab].contains(id);
     }
+    float getValue(std::size_t cab, int id) const {
+        const auto &values = at(cab).values;
+        auto it = values.find(id);
+        return it == values.end() ? 0.f : it->second;
+    }
 };
 struct NativeHarness {
     static constexpr int CAB1 = actual_cab_index;
+    static constexpr int COMMON = 1;
     int native_control_schema = 615;
     bool native_controls_ready = true; // Проверяем сброс ранее выставленного флага.
     bool reached_hardware = false;
@@ -48,6 +57,7 @@ NativeHarness makeNative(const std::set<int> &ids, int count = 2)
     NativeHarness model;
     model.vc_inputs.resize(static_cast<std::size_t>(count));
     if (count > 0) model.vc_inputs[0].ids = ids;
+    if (count > 1) model.vc_inputs[1].ids = common_ids;
     return model;
 }
 
@@ -99,6 +109,20 @@ void testNative()
         check(ids->size() == 60 && ids->count(187) == 1 &&
               ids->count(133) == 1 && ids->count(134) == 1 && ids->count(135) == 1,
               "all 60 profile IDs including 133/134/135 and 187");
+        for (int id : common_ids) {
+            auto missing = makeNative(*ids);
+            missing.vc_inputs[1].ids.erase(id);
+            checkRejected(missing, "missing COMMON " + std::to_string(id));
+            auto duplicate = makeNative(*ids);
+            duplicate.vc_inputs[0].ids.insert(id);
+            checkRejected(duplicate, "duplicate COMMON in CAB1");
+            auto badValue = makeNative(*ids);
+            badValue.vc_inputs[1].values[id] = std::nanf("");
+            checkRejected(badValue, "nonfinite COMMON");
+        }
+        auto duplicateCab = makeNative(*ids);
+        duplicateCab.vc_inputs[1].ids.insert(187);
+        checkRejected(duplicateCab, "duplicate CAB1 in COMMON");
         // Каждый отсутствующий обязательный вход должен прервать инициализацию.
         for (int id : *ids) {
             auto missing = makeNative(*ids);

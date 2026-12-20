@@ -1,4 +1,5 @@
 #include    "vl80s.h"
+#include <vl80-controls.h>
 
 //------------------------------------------------------------------------
 //
@@ -88,7 +89,8 @@ void VL80s::initBrakeDevices(double p0, double pBP, double pFL)
     }
 
     // Состояние рукавов и концевых кранов тормозной магистрали
-    if (hose_bp_fwd->isLinked())
+    const bool bp_fwd_linked = hose_bp_fwd->isLinked();
+    if (bp_fwd_linked)
     {
         hose_bp_fwd->connect();
         anglecock_bp_fwd->open();
@@ -98,7 +100,8 @@ void VL80s::initBrakeDevices(double p0, double pBP, double pFL)
         anglecock_bp_fwd->close();
     }
 
-    if (hose_bp_bwd->isLinked())
+    const bool bp_bwd_linked = hose_bp_bwd->isLinked();
+    if (bp_bwd_linked)
     {
         hose_bp_bwd->connect();
         anglecock_bp_bwd->open();
@@ -106,5 +109,13 @@ void VL80s::initBrakeDevices(double p0, double pBP, double pFL)
     else
     {
         anglecock_bp_bwd->close();
+    }
+
+    // После формирования состава публикуем именно установленную уставку.
+    // isOpened() отражает физическое положение, которое ещё может не отработать.
+    if (native_controls_ready)
+    {
+        initClientInputSignal(COMMON, CTRL_ANGLECOCK_BP_FWD, bp_fwd_linked ? 1.0f : 0.0f);
+        initClientInputSignal(COMMON, CTRL_ANGLECOCK_BP_BWD, bp_bwd_linked ? 1.0f : 0.0f);
     }
 }
