@@ -66,3 +66,5 @@ DOC-01b4c: apparatus thermal model documented, THERM-01–06 OPEN (legacy TED ou
 DOC-01b4d1: phase splitter, auxiliary bus, fan latches and OSN equivalent documented; AUX-01–05 OPEN. Next DOC-01b4d2: oil pump and TRT/control interlocks. Documentation only.
 
 DOC-01b4d2: oil pump, TRT153/155, K133/R247 equations and interlocks documented; PUMP-01–06 OPEN. Next DOC-01b4d3: motor fans and compressor, auxiliary protection outputs. Documentation only.
+
+DOC-01b4d3: RRS ACMotorFan/ACMotorCompressor and local KB-1V, auxiliary SME documented. AUX-MOTOR-01–05 OPEN. Next DOC-01b5a: pneumatic supply, reservoirs and pressure regulation. Documentation only.

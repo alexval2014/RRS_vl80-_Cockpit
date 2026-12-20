@@ -95,3 +95,5 @@ flowchart TD
 - [Фазорасщепитель и вспомогательная сеть](aux-phase-splitter.md) — SOURCE_REVIEWED.
 
 - [Маслонасос 4ТТ-63/10 и защитные цепи](aux-oil-pump.md) — SOURCE_REVIEWED.
+
+- [Мотор-вентиляторы и компрессоры](aux-fans-compressors.md) — SOURCE_REVIEWED.
