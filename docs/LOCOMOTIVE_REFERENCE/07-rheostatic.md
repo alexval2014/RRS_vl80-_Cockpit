@@ -43,3 +43,5 @@ OPEN — заполнить по исходникам и первичным те
 - [БУРТ-125](rt-burt125.md) — SOURCE_REVIEWED; BURT-01–05 OPEN.
 
 - [ВУВ-60](rt-vuv60.md) — SOURCE_REVIEWED; VUV-01–05 OPEN.
+
+- [Тормозные переключатели 49/50](rt-brake-switch.md) — SOURCE_REVIEWED; BSW-01–05 OPEN.
