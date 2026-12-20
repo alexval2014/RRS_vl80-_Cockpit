@@ -185,6 +185,10 @@ void VL80s::updateBrakeSME()
         }
     }
 
+    // Номер принятого источника только для теневой диагностики.
+    brake_rt_observed_session = session_active ? brake_rt_session :
+        static_cast<std::uint32_t>(received_session);
+
     // A missing frame is not an explicit release. Retain substitution demand
     // until a valid zero command is received (or local cab takes control).
     if (brake_cmd_valid && brake_cmd_position == BRAKE_POS_0)

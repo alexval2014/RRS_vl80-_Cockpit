@@ -142,13 +142,70 @@ bool VL80s::stepRheostaticBrake(const double &t,
     brake_interaction->setBrakeCommandZero(!brake_requested && !brake_rt_lost_demand);
     brake_interaction->evaluate();
 
+    // Теневая диагностика: физические признаки отдельно от прежней
+    // защёлки. Сроки НЕ назначены; никакой обратной связи в управление.
+    const auto shadow_snapshot = [&]() {
+        vl80_brake::RtShadowSnapshot s;
+        using vl80_brake::RtSource;
+        s.source = brake_pair_role == 1 ? RtSource::Master :
+                   brake_pair_role == 2 ? RtSource::Follower : RtSource::None;
+        s.session = brake_rt_observed_session;
+        s.command_valid = brake_cmd_valid;
+        s.position = brake_cmd_position;
+        s.pair_present = sme_bwd->isConnected() &&
+            sme_bwd->getSignal(SME_RT_PAIR_PORT) == 1.0;
+        s.source_permitted = s.source == RtSource::Master ? km->isReversHandle() :
+            s.source == RtSource::Follower && !km->isReversHandle() &&
+            s.pair_present && sme_bwd->getSignal(SME_BRAKE_CMD_TTL) == 1.0;
+        s.actual_ack = s.source == RtSource::Master ?
+            s.pair_present && brake_rt_ack_valid &&
+            sme_bwd->getSignal(SME_RT_PAIR_ACK) == 1.0 &&
+            sme_bwd->getSignal(SME_RT_ACK_SESSION) == double(s.session) :
+            s.source == RtSource::Follower && s.source_permitted && brake_cmd_valid;
+        s.master_key = epk->isKeyOn();
+        s.lost_demand = brake_rt_lost_demand;
+        s.emergency = emergency_brake_request;
+        s.gv_on = main_switch->getState();
+        s.vup1_closed = brake_interaction->isVUP1Closed();
+        s.vup2_closed = brake_interaction->isVUP2Closed();
+        s.protection_trip = rt_protection_trip || brake_remote_protection_trip;
+        s.aux_permitted = brakepipe->getPressure() > 0.28 &&
+            (oil_pump_command || low_oil_temp_bypass) &&
+            fan_command[FAN3_IDX] && fan_command[FAN4_IDX] &&
+            (s.source != RtSource::Master || fan_command[FAN2_IDX]);
+        s.ekg_zero = main_controller->isZeroPosition();
+        s.switch_brake = brake_switch->isBrakePosition();
+        s.excitation_closed = s.source == RtSource::Master ?
+            excitation_contactor[0]->getState() && excitation_contactor[1]->getState() :
+            brake_cmd_excitation_contactors;
+        s.brake_motor_mode = rheostatic_motor_mode;
+        s.all_lk_closed = true;
+        for (auto *lk : line_contactor) {
+            s.all_lk_closed = s.all_lk_closed && lk->getState();
+            s.apparatus_fault = s.apparatus_fault ||
+                lk->getFaultMode() != VL80LineContactor::FAULT_NORMAL;
+        }
+        if (s.source == RtSource::Master)
+            for (auto *k : excitation_contactor)
+                s.apparatus_fault = s.apparatus_fault ||
+                    k->getFaultMode() != VL80LineContactor::FAULT_NORMAL;
+        s.legacy_request = pneumatic_substitution_request;
+        s.legacy_latch = brake_interaction->isSubstitutionLatched();
+        s.gv_return = traction_cmd_gv_return;
+        return s;
+    };
+    // До сброса защит; на всех выходах — повторный снимок.
+    brake_rt_shadow.beginStep(shadow_snapshot());
+
     const bool owns_power_circuit =
         brake_requested ||
         !brake_switch->isTractionPosition() ||
         rheostatic_motor_mode;
 
-    if (!owns_power_circuit)
+    if (!owns_power_circuit) {
+        brake_rt_shadow.endStep(shadow_snapshot());
         return false;
+    }
 
     resetRheostaticProtectionIfAllowed();
 
@@ -265,6 +322,7 @@ bool VL80s::stepRheostaticBrake(const double &t,
             rheostatic_mode_active = false;
         }
 
+        brake_rt_shadow.endStep(shadow_snapshot());
         return true;
     }
 
@@ -280,6 +338,7 @@ bool VL80s::stepRheostaticBrake(const double &t,
             Q_a[i + 1] = 0.0;
         }
 
+        brake_rt_shadow.endStep(shadow_snapshot());
         return true;
     }
 
@@ -660,5 +719,6 @@ bool VL80s::stepRheostaticBrake(const double &t,
     brake_interaction->setEmergencyRequest(emergency_brake_request);
     brake_interaction->evaluate();
 
+    brake_rt_shadow.endStep(shadow_snapshot());
     return true;
 }

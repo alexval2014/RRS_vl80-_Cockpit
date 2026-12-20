@@ -35,6 +35,7 @@
 #include    <power-unit.h>
 
 #include    <vl80-sme-connector.h>
+#include    <vl80-rt-shadow-adapter.h>
 
 class VL80SafetyDevice;
 class VL80SL2M;
@@ -571,6 +572,9 @@ private:
     /// 0=нет пары, 1=ведущая, 2=ведомая
     int brake_pair_role = 0;
     unsigned int brake_rt_session = 0;
+    // Только теневые снимки; не участвуют в разрешении РТ.
+    std::uint32_t brake_rt_observed_session = 0;
+    vl80_brake::RtShadowAdapter brake_rt_shadow;
     bool brake_rt_session_active = false;
     bool brake_rt_ack_valid = false;
     bool brake_rt_lost_demand = false;
