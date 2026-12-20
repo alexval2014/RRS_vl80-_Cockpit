@@ -8,6 +8,8 @@ on:
       - 'tests/rt_substitution_request_behavior.cpp'
       - 'tests/rt_preparation_behavior.cpp'
       - 'tests/rt_shadow_adapter_behavior.cpp'
+      - 'tests/rt_shadow_cycle_behavior.cpp'
+      - 'vl80-equipment/include/vl80-rt-shadow-cycle.h'
       - 'vl80-equipment/include/vl80-rt-shadow-adapter.h'
       - 'vl80s/include/vl80s.h'
       - 'vl80s/src/vl80s-step-brake-sme.cpp'
@@ -47,3 +49,8 @@ jobs:
         run: |
           g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ivl80-equipment/include tests/rt_shadow_adapter_behavior.cpp -o rt_shadow_test
           ./rt_shadow_test
+
+      - name: Compile and run RT shadow cycle regression
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ivl80-equipment/include tests/rt_shadow_cycle_behavior.cpp -o rt_shadow_cycle_test
+          ./rt_shadow_cycle_test
