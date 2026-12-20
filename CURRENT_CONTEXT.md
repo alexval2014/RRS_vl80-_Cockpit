@@ -422,3 +422,10 @@ Updated 50 legacy and 49 OUT rows from STD-03d1..4 evidence (commits 72167395e67
 ## STD-04b2b — PARTIAL
 
 Verified all six VL60 wheel XML IDs 1..6 and roof GV/Pant1/Pant2 IDs 100/101/102. EP1m roof candidates 200/201/202. Inventory 13/323 XML read, 310 PATH_ONLY; reverse index docs/RRS_STD_04B_REVERSE_BINDINGS.csv contains 13 verified bindings only. Imported KLUB display reads EP1m constants directly including SIGNAL_TIME 206 outside 144..199; ALSN 0 white,1 red,2 red-yellow,3 yellow,4 green, FB controls additional green indications. Full display data transfer and installed beta resources OPEN. Next batch cab instruments and switches. No C++/XML changes, runtime NOT_RUN, R5/master/WT32 untouched.
+
+
+## STD-04b2c — PARTIAL
+
+VL60 cab1 XML verified: controller 53, reversor 51, speed 38, CU pressure 40, FL 48, BC 47, BP 49, ER 50. Inventory 21/323 XML read; 302 PATH_ONLY. Reverse index updated. EP1m preferred; physical scales and per-cab semantics must be preserved.
+
+KLUB acceptance requirement agreed with developer: exact equality of EPK state 181 (1 or 2) gives exclusive active display mode; state 3 satisfies neither. This is consistent with intended single active cab, not a confirmed upstream defect. Display power 144/145 separate. Investigate actual computational authority, EPK electrical/pneumatic interlocks and loss of inter-section connection before integration; inactive cab must not spuriously intervene, but never suppress legitimate safety braking. Do not infer actual interlock from display code. No code/resource changes, runtime NOT_RUN. Next cab electrical gauges and brake handles; R5/master/WT32 untouched.
