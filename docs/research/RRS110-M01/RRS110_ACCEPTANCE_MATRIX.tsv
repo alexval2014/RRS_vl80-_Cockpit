@@ -1,0 +1,28 @@
+id	gate	metric	method	acceptance	baseline_status
+A01	G2a	Native preflight count	both XML and real upstream container	60 existing CAB1 IDs unique, same active/inactive; shared separately	CI_FAIL_GENERAL
+A02	G2a	Shield228 input and contact	press/release power tests	133/134/135 route independently; output off at zero supply; actual contacts not command echo	STATIC_WIRED_NOT_RUN
+A03	G2b	Pneumatic commands	profile registry and real SDK unit	correct slot, actual initial cock state, hose neutral 1, finite, 0/1/2	OPEN
+A04	G2b	Control ID uniqueness	registry and XML automated scan	100..187 unchanged, new IDs documented approved, correct common schema	OPEN
+A05	G2c	Old APIs	static scan and pinned build	0 remaining obsolete Vehicle two-argument calls/geometry calls in buildable code	21_CALLS_14_GEOMETRY_OPEN
+A06	G2c	Config provenance	actual Device loader logs	correct Name, paths, solver/order, measured geometry or explicitly limited surrogate	OPEN
+A07	G2c	Hose geometry	unit transform and real Joint	7 ports, rear basis flipped, straight/curve/reversed, no false connectivity	NOT_RUN
+A08	G2c	Flow conservation and isolation	actual pressure/flow traces	closed cock isolates; pressure/flow directions correct; no coefficients changed	NOT_RUN
+A09	G2c	Rod semantics	SDK unit+coupling	0 reset/1 neutral/2 uncouple, force gates, 166/167 fix explicitly resolved	OPEN
+A10	G2c	SME commands	actual connector and Joint	accepted connect/disconnect pulse and neutral without replay	NOT_RUN
+A11	G6	SME routing and timing	actual RRS schedule 1-4 sections	counts, pair orientation, conflicts, disconnect clearing, no route reflection, no spontaneous traction/RT	UNIT_PREVIOUS_ONLY
+A12	G6	RT loss and session	actual disconnect/reconnect and pressure trace	no false ACK/release, substitution behaviour, stale cases explicit	OPEN
+A13	G4a	Wire enum/offsets	pinned source and independent bytes	30=23+8N,39=20,40=5,41=8+8N,42=5 payload	STATIC
+A14	G4a	Positive wire vectors	Qt producer/consumer	all 8 positives exact bytes; LZ4 envelope roundtrip	QT_NOT_RUN
+A15	G4b	Invalid vectors	new codec	all 5 negative reject; no malformed sends; R3 isolated	SYNTHETIC_5_NEGATIVE_PASS
+A16	G4b	Stream framing	fake server	fragmentation concat counts lengths timeout late replies correct	NOT_RUN
+A17	G4b	Client safety and owner lifecycle	fake server and explicit arbitration tests	read-only no 30/42, no replay, no global reset while another owner	OPEN
+A18	G3	Linux clean build	pinned SDK OFF/ON independent	configure link tests package; exact SHA evidence	BASELINE_FAIL
+A19	G3	Windows clean build	pinned SDK OFF/ON independent	VS2022 or compiler actually supported by SDK; independent logs	NOT_RUN
+A20	G3	Install/resource loading	clean RRS instance	module factory and actual cfg/audio/animation load, no old DLL/SO	NOT_RUN
+A21	G5	Live read-only TCP	loopback isolated simulator	TYPE39/41 trace, selected vehicle, 1400 finite signal values, flags 0/1, latency/quality	NOT_RUN
+A22	G5	Live command	isolated explicitly enabled simulator	one reversible command plus press/release; actual feedback; no assumed ACK	NOT_RUN
+A23	G6	Classic safety	functional scenario in simulator	ALSN EPK RB, brake authority, protection intact, no KLUB authority	NOT_RUN
+A24	G6	Electrical and brake groups	actual model trace	KM84, 395/254, 367, GV, fans, traction, RT and interlocks stable	NOT_RUN
+A25	G6	Viewer and outputs	live feedback mapping	1400 indices, units, no stale/NaN substitution, active/inactive and resources verified	NOT_RUN
+A26	G6	KLUB shadow OFF/ON	build and runtime both modes	power profile ALSN, no classic authority changes	NOT_RUN
+A27	G7	Release	full evidence review and user approval	all gates satisfied or explicit known limitation, R5 archived unchanged	OPEN
