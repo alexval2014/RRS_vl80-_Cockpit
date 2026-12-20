@@ -33,8 +33,8 @@ class ProjectContractTests(unittest.TestCase):
     def test_common_slot_contract(self):
         for name in ("vl80s", "vl80s-inactive"):
             vehicle, io = load_profile(name)
-            self.assertEqual(self.contract["common_required"], list(range(141, 147)) + [188, 190, 191, 164, 165])
-            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {**{id: 0.0 for id in (*range(141, 147), 188, 190, 191)}, 164: 1.0, 165: 1.0})
+            self.assertEqual(self.contract["common_required"], list(range(141, 147)) + [188, 190, 191, 164, 165] + list(range(149, 155)) + [189])
+            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {**{id: 0.0 for id in (*range(141, 147), 188, 190, 191)}, **{id: 1.0 for id in (164, 165, *range(149, 155), 189)}})
             for id, key in ((141, "KEY_F2"), (142, "KEY_F3"), (143, "KEY_F6"), (144, "KEY_F7"), (145, "KEY_F10"), (146, "KEY_F11"), (188, "KEY_9"), (190, "KEY_Backslash"), (191, "KEY_Period")):
                 with self.subTest(profile=name, control_id=id):
                     cock = next(n for n in io.findall("Control") if n.findtext("ID") == str(id))
@@ -85,6 +85,50 @@ class ProjectContractTests(unittest.TestCase):
         self.assertNotIn("pressed_keys", step)
         self.assertNotIn("CTRL_OPER_ROD_FIX", step)
 
+    def test_hose_profile_and_routing(self):
+        mapping = ((149, "KEY_F1", "BP_FWD"), (150, "KEY_F4", "BP_BWD"), (151, "KEY_F5", "FL_FWD"), (152, "KEY_F8", "FL_BWD"), (153, "KEY_F9", "BC_FWD"), (154, "KEY_F12", "BC_BWD"), (189, "KEY_0", "IL_BWD"))
+        for profile in ("vl80s", "vl80s-inactive"):
+            vehicle, io = load_profile(profile)
+            for id, key, name in mapping:
+                self.assertEqual(self.contract["ids"]["CTRL_HOSE_" + name], id)
+                node = next(n for n in io.findall("Control") if n.findtext("ID") == str(id))
+                for field, value in (("Type", "Switcher"), ("NumPositions", "3"),
+                                     ("MinValue", "0"), ("MaxValue", "2"), ("value", "1.0"),
+                                     ("SpringReturnLow", "0"), ("SpringReturnHigh", "2"),
+                                     ("KeyNameInc", key), ("KeyNameDec", key),
+                                     ("KeyModIncName", "Shift"), ("KeyModDecName", "Ctrl")):
+                    self.assertEqual(node.findtext(field), value)
+                self.assertIsNone(node.find("value1"))
+                for other in io.findall("Control"):
+                    if other is not node:
+                        for f in ("KeyName", "KeyNameInc", "KeyNameDec"):
+                            self.assertNotEqual(other.findtext(f), key)
+                bad = copy.deepcopy(io)
+                bad_node = next(n for n in bad.findall("Control") if n.findtext("ID") == str(id))
+                bad.remove(bad_node)
+                with self.assertRaisesRegex(ValueError, "common controls"):
+                    check_profile(vehicle, bad, self.contract["required"], self.contract["common_required"])
+                bad.append(bad_node)
+                bad_node.find("value").text = "nan"
+                with self.assertRaisesRegex(ValueError, "non-finite common"):
+                    check_profile(vehicle, bad, self.contract["required"], self.contract["common_required"])
+                bad_node.find("value").text = "1"
+                ET.SubElement(bad_node, "value1").text = "1"
+                with self.assertRaisesRegex(ValueError, "both slots"):
+                    check_profile(vehicle, bad, self.contract["required"], self.contract["common_required"])
+        controls = (PROJECT / "vl80s/src/vl80s-step-controls.cpp").read_text(encoding="utf-8")
+        self.assertIn("initHoseControls();", controls)
+        self.assertIn("hose->setControl(nullptr);\n    hose->setExternalState(hoseCommand(id));", controls)
+        steps = "\n".join((PROJECT / "vl80s/src" / filename).read_text(encoding="utf-8")
+                          for filename in ("vl80s-step-brakes-equipment.cpp",
+                                           "vl80s-step-pneumo-supply.cpp",
+                                           "vl80s-step-brakes-control.cpp"))
+        for id, key, name in mapping:
+            hose = "hose_" + name.lower()
+            self.assertEqual(steps.count(f"applyHoseControl(CTRL_HOSE_{name}, {hose});\n    {hose}->step(t, dt);"), 1)
+            self.assertNotIn(hose + "->setControl(", steps)
+        self.assertEqual(steps.count("applyHoseControl("), 7)
+
     def test_shutoff_equipment_startup_and_single_command_path(self):
         for name, expected in (("vl80s", "0"), ("vl80s-inactive", "1")):
             vehicle, _ = load_profile(name)
@@ -113,8 +157,8 @@ class ProjectContractTests(unittest.TestCase):
         self.assertEqual(step.count("anglecock_il_bwd->setControl(nullptr);"), 1)
         self.assertNotIn("anglecock_il_bwd->setControl(&pressed_keys", step)
         self.assertEqual(controls.count("apply(CTRL_ANGLECOCK_IL_BWD, anglecock_il_bwd);"), 1)
-        # Команда рукава пока остаётся на прежнем пути.
-        self.assertIn("hose_il_bwd->setControl(&pressed_keys, &control_signals);", step)
+        self.assertIn("applyHoseControl(CTRL_HOSE_IL_BWD, hose_il_bwd);", step)
+        self.assertNotIn("hose_il_bwd->setControl(&pressed_keys", step)
 
     def test_selector_configuration_matches_between_profiles(self):
         profiles = [check_profile(*load_profile(name), self.contract["required"], self.contract["common_required"])

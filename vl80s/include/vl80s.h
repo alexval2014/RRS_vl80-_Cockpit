@@ -705,6 +705,9 @@ private:
     void applyShutoffControls();
     void initOperatingRodControls();
     int operatingRodCommand(int id) const;
+    void initHoseControls();
+    int hoseCommand(int id) const;
+    void applyHoseControl(int id, PneumoHose *hose);
 
     /// Нормализованный OUT-слой для внешних клиентов
     void stepNormalizedOutput();

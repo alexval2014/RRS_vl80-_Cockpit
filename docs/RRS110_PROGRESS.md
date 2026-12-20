@@ -10,7 +10,7 @@
 ## Состояние
 
 - Инвентаризация исходной базы **STATIC_PASS**; реализация IN_PROGRESS. Проверки из прежних задач не переименованы в RRS110 PASS.
-- Следующий микроэтап: **RRS110-02.2** — проверка инициализации; G0 OPEN.
+- Текущий микроэтап: **RRS110-02.3 / M01-I04** — семь рукавов реализованы, CI_PENDING; G0 OPEN. Накопительный результат 9/63, см. последние записи.
 - Полная сборка исторически DEFERRED; фактический комплект SDK и точная версия релизного бинарника пока OPEN. Не выдавать 1.10.0-devel SHA за официальный релиз без проверки.
 - KLUB-05.6d4c3c3b1, BI-01–05 и прочие параллельные задачи остаются в прежних статусах. R5, master, WT32 не изменять.
 - Исходники управления адаптированы в 02.1; кодек не изменён.
@@ -208,3 +208,8 @@ Base 52cc60f4a63e807b2ef36c7b86f32a200a498846; pinned upstream v1.10.0-devel 894
 ## M01-I03f — CI PASS (operating rod scope)
 
 All three push workflows SUCCESS on e82e99737ba133853cd3e814ce9d3543a61f79de: [control access 50655302739](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50655302739), job 156305787309, logs confirm 100 rod assertions / 9 command combinations, 117 shutoff / 8 startup combinations and 33173 anglecock / 128 combinations with actual pinned upstream Qt container and actuator doubles; [baseline 50655302715](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50655302715), job 156305787493, 6/6 CTest and extra brake/RT regression PASS; [SME 50655302820](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50655302820), job 156305787748, 567 SME and 12/207/70/46/14 brake/RT checks PASS. Schema 615: 60 CAB1, 11 COMMON. Accepted only at isolated/static scope; actual RRS full build, SA3 physical dynamics, Joint and live TCP/key behavior NOT_RUN. Next separate 166/167 FIX semantic audit: do not copy VL60's -1 argument (clamped to reset); check whether separate control duplicates held 2 and whether a distinct feature is needed. No change to 166/167 accepted here. I04 hose commands later; progress 9/63. R5/master/WT32 untouched; use Medium if FIX contract ambiguous.
+
+
+## M01-I04 — IMPLEMENTED / CI_PENDING
+
+Base fe9ed7c957a45ca7e82712033337d606281cae67; upstream RRS v1.10.0-devel 894087875ce9277236f5fa391154b148a6758da1 (HEAD checked). Schema 615, 60 CAB1, 18 COMMON (141–146, 149–154, 164/165, 188–191). Seven hose commands, 189 rear IL only, in both native XML profiles. Switcher 0 disconnect/fix, 1 neutral/release, 2 unfix/connect; spring return 0/2→1; Shift/Ctrl+F1/F4/F5/F8/F9/F12/0 as original. Native startup publishes neutral independent of actual link/connect state. Missing/duplicate/nonfinite/fractional/out-of-range input, native disabled or wrong slot count → 1. applyHoseControl calls setControl(nullptr) then setExternalState immediately before each hose step; upstream preStep consumes pending flags and owns hold/release behavior. No new physical connection, pressure, flow, topology, geometry or ODE logic; 166/167 remain unregistered (RRS-UP-001). Local selective checkout: 5859 hose / 128 link combinations, 100 rod, 117 shutoff, 33173 cock assertions (container and actuator doubles); 1013 native preflight/TD, 20 XML/source contract, 37 Python codec, 12/207/70/46/14/567 brake/RT/SME PASS. Actual pinned Qt container and complete baseline CI PENDING; full RRS build, Joint, runtime keyboard/TCP/flow NOT_RUN. Stale valid endpoint command and geometry API migration remain OPEN. Next verify CI, then separate geometry API and remaining native control audit. Progress 9/63 until 02.3 acceptance. R5/master/WT32 untouched.

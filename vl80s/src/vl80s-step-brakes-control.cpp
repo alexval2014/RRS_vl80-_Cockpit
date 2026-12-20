@@ -1,4 +1,5 @@
 #include    "vl80s.h"
+#include <vl80-controls.h>
 #include    "vl80-brake-interaction.h"
 #include <stdexcept>
 
@@ -93,7 +94,7 @@ void VL80s::stepBrakesControl(double t, double dt)
     hose_il_bwd->setFlowCoeff(anglecock_il_bwd->getFlowCoeff());
     hose_il_bwd->setCoord(train_coord - dir * (length / 2.0 - anglecock_il_bwd->getShiftCoord()));
     hose_il_bwd->setShiftSide(anglecock_il_bwd->getShiftSide());
-    hose_il_bwd->setControl(&pressed_keys, &control_signals);
+    applyHoseControl(CTRL_HOSE_IL_BWD, hose_il_bwd);
     hose_il_bwd->step(t, dt);
 
     // Концевые краны магистрали тормозных цилиндров
@@ -110,13 +111,13 @@ void VL80s::stepBrakesControl(double t, double dt)
     hose_bc_fwd->setFlowCoeff(anglecock_bc_fwd->getFlowCoeff());
     hose_bc_fwd->setCoord(train_coord + dir * (length / 2.0 - anglecock_bc_fwd->getShiftCoord()));
     hose_bc_fwd->setShiftSide(anglecock_bc_fwd->getShiftSide());
-    hose_bc_fwd->setControl(&pressed_keys, &control_signals);
+    applyHoseControl(CTRL_HOSE_BC_FWD, hose_bc_fwd);
     hose_bc_fwd->step(t, dt);
 
     hose_bc_bwd->setPressure(anglecock_bc_bwd->getPressureToHose());
     hose_bc_bwd->setFlowCoeff(anglecock_bc_bwd->getFlowCoeff());
     hose_bc_bwd->setCoord(train_coord - dir * (length / 2.0 - anglecock_bc_bwd->getShiftCoord()));
     hose_bc_bwd->setShiftSide(anglecock_bc_bwd->getShiftSide());
-    hose_bc_bwd->setControl(&pressed_keys, &control_signals);
+    applyHoseControl(CTRL_HOSE_BC_BWD, hose_bc_bwd);
     hose_bc_bwd->step(t, dt);
 }

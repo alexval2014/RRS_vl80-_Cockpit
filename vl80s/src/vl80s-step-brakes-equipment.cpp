@@ -1,4 +1,5 @@
 #include    "vl80s.h"
+#include <vl80-controls.h>
 
 //------------------------------------------------------------------------
 //
@@ -73,12 +74,12 @@ void VL80s::stepBrakesEquipment(double t, double dt)
     hose_bp_fwd->setFlowCoeff(anglecock_bp_fwd->getFlowCoeff());
     hose_bp_fwd->setCoord(train_coord + dir * (length / 2.0 - anglecock_bp_fwd->getShiftCoord()));
     hose_bp_fwd->setShiftSide(anglecock_bp_fwd->getShiftSide());
-    hose_bp_fwd->setControl(&pressed_keys, &control_signals);
+    applyHoseControl(CTRL_HOSE_BP_FWD, hose_bp_fwd);
     hose_bp_fwd->step(t, dt);
     hose_bp_bwd->setPressure(anglecock_bp_bwd->getPressureToHose());
     hose_bp_bwd->setFlowCoeff(anglecock_bp_bwd->getFlowCoeff());
     hose_bp_bwd->setCoord(train_coord - dir * (length / 2.0 - anglecock_bp_bwd->getShiftCoord()));
     hose_bp_bwd->setShiftSide(anglecock_bp_bwd->getShiftSide());
-    hose_bp_bwd->setControl(&pressed_keys, &control_signals);
+    applyHoseControl(CTRL_HOSE_BP_BWD, hose_bp_bwd);
     hose_bp_bwd->step(t, dt);
 }

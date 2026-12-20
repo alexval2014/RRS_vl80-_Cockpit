@@ -21,9 +21,20 @@ struct PneumoShutoffValve {
 };
 struct Hose {
     bool linked = false, connected = false;
+    int phase = 0, command = -99;
+    void setControl(std::nullptr_t) { phase = 1; }
+    void setExternalState(int c) {
+        if (phase != 1) throw std::runtime_error("hose: disable legacy before command");
+        phase = 2; command = c;
+    }
+    void step(double, double) {
+        if (phase != 2) throw std::runtime_error("hose: command before step");
+        phase = 0;
+    }
     bool isLinked() const { return linked; }
     void connect() { connected = true; }
 };
+using PneumoHose = Hose;
 // Двойники отслеживают порядок вызовов, не имитируют физику SA3.
 struct OperatingRod {
     int phase = 0, command = -99;
@@ -80,6 +91,9 @@ struct VL80s {
     void applyShutoffControls();
     void initOperatingRodControls();
     int operatingRodCommand(int id) const;
+    void initHoseControls();
+    int hoseCommand(int id) const;
+    void applyHoseControl(int id, PneumoHose *hose);
     OperatingRod rod_fwd{}, rod_bwd{};
     OperatingRod *oper_rod_fwd = &rod_fwd, *oper_rod_bwd = &rod_bwd;
     Coupling cfwd{}, cbwd{};
@@ -369,7 +383,95 @@ void testOperatingRods() {
     check(m.rod_fwd.command == 1 && m.rod_bwd.command == 1);
     std::cout << "PASS: " << checks << " operating rod assertions, 9 command combinations\n";
 }
+void testHoses() {
+    constexpr std::array<int, 7> ids = {149, 150, 151, 152, 153, 154, 189};
+    unsigned checks = 0;
+    auto check = [&](bool ok) {
+        ++checks;
+        if (!ok) throw std::runtime_error("COMMON hose command mismatch");
+    };
+    auto prepare = [&](VL80s &m) {
+        m.vc_inputs.setCabinesNumber(2);
+        for (int id : common_ids) m.vc_inputs.addInput(1, id, vehicle_control_signal_t{});
+    };
+    auto tick = [&](VL80s &m) {
+        for (unsigned i = 0; i < ids.size(); ++i) {
+            m.applyHoseControl(ids[i], &m.hoses[i]);
+            m.hoses[i].step(1, .01);
+        }
+    };
+    // Все варианты начальной связности; публикация нейтрали не соединяет
+    // и не разъединяет ни одного рукава, не меняет ни одного крана.
+    for (unsigned mask = 0; mask < (1u << ids.size()); ++mask) {
+        VL80s m;
+        prepare(m);
+        for (unsigned i = 0; i < ids.size(); ++i) {
+            m.hoses[i].linked = (mask & (1u << i)) != 0;
+            m.vc_inputs.setValue(1, ids[i], i % 2 ? 0.f : 2.f);
+        }
+        m.initAnglecocks();
+        m.initHoseControls();
+        for (unsigned i = 0; i < ids.size(); ++i) {
+            check(m.vc_inputs.getValue(1, ids[i]) == 1.f);
+            check(m.hoses[i].command == -99);
+        }
+        tick(m);
+        for (unsigned i = 0; i < ids.size(); ++i) {
+            check(m.hoses[i].command == 1);
+            check(m.hoses[i].linked == ((mask & (1u << i)) != 0));
+            check(m.hoses[i].connected == m.hoses[i].linked);
+            check(m.cocks[i].target == m.hoses[i].linked);
+        }
+    }
+    VL80s m;
+    prepare(m);
+    m.initHoseControls();
+    for (unsigned i = 0; i < ids.size(); ++i) {
+        // Удержание, отпускание, повторное нажатие: без собственного latch.
+        for (int c : {2, 2, 1, 0, 0, 1, 2, 1}) {
+            m.vc_inputs.setValue(1, ids[i], float(c));
+            tick(m);
+            for (unsigned j = 0; j < ids.size(); ++j)
+                check(m.hoses[j].command == (i == j ? c : 1));
+        }
+        for (float v : {-1.f, .5f, 1.5f, 2.01f, 3.f,
+                        std::numeric_limits<float>::max(),
+                        std::numeric_limits<float>::quiet_NaN(),
+                        std::numeric_limits<float>::infinity(),
+                        -std::numeric_limits<float>::infinity()}) {
+            m.vc_inputs.setValue(1, ids[i], v);
+            tick(m);
+            check(m.hoses[i].command == 1);
+        }
+        m.vc_inputs.setValue(1, ids[i], 1.f);
+        VL80s duplicate;
+        prepare(duplicate);
+        duplicate.initHoseControls();
+        duplicate.vc_inputs.addInput(0, ids[i], vehicle_control_signal_t{});
+        duplicate.vc_inputs.setValue(1, ids[i], 2.f);
+        const unsigned other = (i + 1) % ids.size();
+        duplicate.vc_inputs.setValue(1, ids[other], 2.f);
+        tick(duplicate);
+        check(duplicate.hoses[i].command == 1 && duplicate.hoses[other].command == 2);
+        VL80s missing;
+        missing.vc_inputs.setCabinesNumber(2);
+        missing.vc_inputs.addInput(1, ids[other], vehicle_control_signal_t{});
+        missing.vc_inputs.setValue(1, ids[other], 2.f);
+        tick(missing);
+        check(missing.hoses[i].command == 1 && missing.hoses[other].command == 2);
+    }
+    for (int id : ids) m.vc_inputs.setValue(1, id, 2.f);
+    m.native_controls_ready = false;
+    tick(m);
+    for (const auto &hose : m.hoses) check(hose.command == 1);
+    m.native_controls_ready = true;
+    m.vc_inputs.setCabinesNumber(3);
+    tick(m);
+    for (const auto &hose : m.hoses) check(hose.command == 1);
+    std::cout << "PASS: " << checks << " hose assertions, 128 startup combinations\n";
+}
 int main() {
+    testHoses();
     testOperatingRods();
     testShutoffs();
     testAnglecocks();

@@ -1,4 +1,5 @@
 #include    "vl80s.h"
+#include <vl80-controls.h>
 #include    <vl80-sme-signals.h>
 
 //------------------------------------------------------------------------
@@ -133,12 +134,12 @@ void VL80s::stepPneumoSupply(double t, double dt)
     hose_fl_fwd->setFlowCoeff(anglecock_fl_fwd->getFlowCoeff());
     hose_fl_fwd->setCoord(train_coord + dir * (length / 2.0 - anglecock_fl_fwd->getShiftCoord()));
     hose_fl_fwd->setShiftSide(anglecock_fl_fwd->getShiftSide());
-    hose_fl_fwd->setControl(&pressed_keys, &control_signals);
+    applyHoseControl(CTRL_HOSE_FL_FWD, hose_fl_fwd);
     hose_fl_fwd->step(t, dt);
     hose_fl_bwd->setPressure(anglecock_fl_bwd->getPressureToHose());
     hose_fl_bwd->setFlowCoeff(anglecock_fl_bwd->getFlowCoeff());
     hose_fl_bwd->setCoord(train_coord - dir * (length / 2.0 - anglecock_fl_bwd->getShiftCoord()));
     hose_fl_bwd->setShiftSide(anglecock_fl_bwd->getShiftSide());
-    hose_fl_bwd->setControl(&pressed_keys, &control_signals);
+    applyHoseControl(CTRL_HOSE_FL_BWD, hose_fl_bwd);
     hose_fl_bwd->step(t, dt);
 }

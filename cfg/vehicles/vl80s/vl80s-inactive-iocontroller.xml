@@ -680,4 +680,123 @@
     <DecAction>Сбросить и закрепить рычаг</DecAction>
     <IncAction>Расцепить, при удержании зафиксировать</IncAction>
   </Control>
+  <Control>
+    <ID>149</ID>
+    <Name>Рукав ТМ передний</Name>
+    <Type>Switcher</Type>
+    <NumPositions>3</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>2</MaxValue>
+    <value>1.0</value>
+    <SpringReturnLow>0</SpringReturnLow>
+    <SpringReturnHigh>2</SpringReturnHigh>
+    <KeyNameInc>KEY_F1</KeyNameInc>
+    <KeyModIncName>Shift</KeyModIncName>
+    <KeyNameDec>KEY_F1</KeyNameDec>
+    <KeyModDecName>Ctrl</KeyModDecName>
+    <DecAction>Разъединить или закрепить на подвесе</DecAction>
+    <IncAction>Снять с подвеса или соединить</IncAction>
+  </Control>
+  <Control>
+    <ID>150</ID>
+    <Name>Рукав ТМ задний</Name>
+    <Type>Switcher</Type>
+    <NumPositions>3</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>2</MaxValue>
+    <value>1.0</value>
+    <SpringReturnLow>0</SpringReturnLow>
+    <SpringReturnHigh>2</SpringReturnHigh>
+    <KeyNameInc>KEY_F4</KeyNameInc>
+    <KeyModIncName>Shift</KeyModIncName>
+    <KeyNameDec>KEY_F4</KeyNameDec>
+    <KeyModDecName>Ctrl</KeyModDecName>
+    <DecAction>Разъединить или закрепить на подвесе</DecAction>
+    <IncAction>Снять с подвеса или соединить</IncAction>
+  </Control>
+  <Control>
+    <ID>151</ID>
+    <Name>Рукав ПМ передний</Name>
+    <Type>Switcher</Type>
+    <NumPositions>3</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>2</MaxValue>
+    <value>1.0</value>
+    <SpringReturnLow>0</SpringReturnLow>
+    <SpringReturnHigh>2</SpringReturnHigh>
+    <KeyNameInc>KEY_F5</KeyNameInc>
+    <KeyModIncName>Shift</KeyModIncName>
+    <KeyNameDec>KEY_F5</KeyNameDec>
+    <KeyModDecName>Ctrl</KeyModDecName>
+    <DecAction>Разъединить или закрепить на подвесе</DecAction>
+    <IncAction>Снять с подвеса или соединить</IncAction>
+  </Control>
+  <Control>
+    <ID>152</ID>
+    <Name>Рукав ПМ задний</Name>
+    <Type>Switcher</Type>
+    <NumPositions>3</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>2</MaxValue>
+    <value>1.0</value>
+    <SpringReturnLow>0</SpringReturnLow>
+    <SpringReturnHigh>2</SpringReturnHigh>
+    <KeyNameInc>KEY_F8</KeyNameInc>
+    <KeyModIncName>Shift</KeyModIncName>
+    <KeyNameDec>KEY_F8</KeyNameDec>
+    <KeyModDecName>Ctrl</KeyModDecName>
+    <DecAction>Разъединить или закрепить на подвесе</DecAction>
+    <IncAction>Снять с подвеса или соединить</IncAction>
+  </Control>
+  <Control>
+    <ID>153</ID>
+    <Name>Рукав ТЦ передний</Name>
+    <Type>Switcher</Type>
+    <NumPositions>3</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>2</MaxValue>
+    <value>1.0</value>
+    <SpringReturnLow>0</SpringReturnLow>
+    <SpringReturnHigh>2</SpringReturnHigh>
+    <KeyNameInc>KEY_F9</KeyNameInc>
+    <KeyModIncName>Shift</KeyModIncName>
+    <KeyNameDec>KEY_F9</KeyNameDec>
+    <KeyModDecName>Ctrl</KeyModDecName>
+    <DecAction>Разъединить или закрепить на подвесе</DecAction>
+    <IncAction>Снять с подвеса или соединить</IncAction>
+  </Control>
+  <Control>
+    <ID>154</ID>
+    <Name>Рукав ТЦ задний</Name>
+    <Type>Switcher</Type>
+    <NumPositions>3</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>2</MaxValue>
+    <value>1.0</value>
+    <SpringReturnLow>0</SpringReturnLow>
+    <SpringReturnHigh>2</SpringReturnHigh>
+    <KeyNameInc>KEY_F12</KeyNameInc>
+    <KeyModIncName>Shift</KeyModIncName>
+    <KeyNameDec>KEY_F12</KeyNameDec>
+    <KeyModDecName>Ctrl</KeyModDecName>
+    <DecAction>Разъединить или закрепить на подвесе</DecAction>
+    <IncAction>Снять с подвеса или соединить</IncAction>
+  </Control>
+  <Control>
+    <ID>189</ID>
+    <Name>Рукав ИМ задний</Name>
+    <Type>Switcher</Type>
+    <NumPositions>3</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>2</MaxValue>
+    <value>1.0</value>
+    <SpringReturnLow>0</SpringReturnLow>
+    <SpringReturnHigh>2</SpringReturnHigh>
+    <KeyNameInc>KEY_0</KeyNameInc>
+    <KeyModIncName>Shift</KeyModIncName>
+    <KeyNameDec>KEY_0</KeyNameDec>
+    <KeyModDecName>Ctrl</KeyModDecName>
+    <DecAction>Разъединить или закрепить на подвесе</DecAction>
+    <IncAction>Снять с подвеса или соединить</IncAction>
+  </Control>
 </Config>

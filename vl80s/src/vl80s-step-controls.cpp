@@ -124,6 +124,40 @@ int VL80s::operatingRodCommand(int id) const
     return 1; // Нейтраль, включая NaN/Inf, дробные и вне диапазона.
 }
 
+// Команда рукава не является фактическим состоянием соединения.
+// Начальное соединение по-прежнему определяется штатной топологией.
+void VL80s::initHoseControls()
+{
+    initClientInputSignal(COMMON, CTRL_HOSE_BP_FWD, 1.0f);
+    initClientInputSignal(COMMON, CTRL_HOSE_BP_BWD, 1.0f);
+    initClientInputSignal(COMMON, CTRL_HOSE_FL_FWD, 1.0f);
+    initClientInputSignal(COMMON, CTRL_HOSE_FL_BWD, 1.0f);
+    initClientInputSignal(COMMON, CTRL_HOSE_BC_FWD, 1.0f);
+    initClientInputSignal(COMMON, CTRL_HOSE_BC_BWD, 1.0f);
+    initClientInputSignal(COMMON, CTRL_HOSE_IL_BWD, 1.0f);
+}
+
+int VL80s::hoseCommand(int id) const
+{
+    // Только точные команды 0/2; отсутствующий, конфликтный или
+    // недостоверный вход означает нейтраль (отпускание).
+    if (!native_controls_ready || vc_inputs.size() != 2
+        || !vc_inputs.contains(COMMON, id) || vc_inputs.contains(CAB1, id))
+        return 1;
+    const float value = vc_inputs.getValue(COMMON, id);
+    if (value == 0.0f) return 0;
+    if (value == 2.0f) return 2;
+    return 1;
+}
+
+void VL80s::applyHoseControl(int id, PneumoHose *hose)
+{
+    // Вызывать непосредственно перед шагом данного рукава:
+    // upstream preStep потребляет накопленные команды соединения/разъединения.
+    hose->setControl(nullptr);
+    hose->setExternalState(hoseCommand(id));
+}
+
 void VL80s::stepControls(const double &t, const double &dt)
 {
     (void)t;
@@ -277,13 +311,14 @@ void VL80s::initNativeControlInputs()
     for (int id : required)
         if (!vc_inputs.contains(CAB1, id) || vc_inputs.contains(COMMON, id))
             throw std::runtime_error("VL80 native CAB1 map incomplete or ambiguous");
-    const int required_common[] = {CTRL_ANGLECOCK_BP_FWD, CTRL_ANGLECOCK_BP_BWD, CTRL_ANGLECOCK_FL_FWD, CTRL_ANGLECOCK_FL_BWD, CTRL_ANGLECOCK_BC_FWD, CTRL_ANGLECOCK_BC_BWD, CTRL_ANGLECOCK_IL_BWD, CTRL_SHUTOFF_PANT, CTRL_SHUTOFF_AD_PAIR, CTRL_OPER_ROD_FWD, CTRL_OPER_ROD_BWD};
+    const int required_common[] = {CTRL_ANGLECOCK_BP_FWD, CTRL_ANGLECOCK_BP_BWD, CTRL_ANGLECOCK_FL_FWD, CTRL_ANGLECOCK_FL_BWD, CTRL_ANGLECOCK_BC_FWD, CTRL_ANGLECOCK_BC_BWD, CTRL_ANGLECOCK_IL_BWD, CTRL_SHUTOFF_PANT, CTRL_SHUTOFF_AD_PAIR, CTRL_OPER_ROD_FWD, CTRL_OPER_ROD_BWD, CTRL_HOSE_BP_FWD, CTRL_HOSE_BP_BWD, CTRL_HOSE_FL_FWD, CTRL_HOSE_FL_BWD, CTRL_HOSE_BC_FWD, CTRL_HOSE_BC_BWD, CTRL_HOSE_IL_BWD};
     for (int id : required_common)
         if (!vc_inputs.contains(COMMON, id) || vc_inputs.contains(CAB1, id)
             || !std::isfinite(vc_inputs.getValue(COMMON, id)))
             throw std::runtime_error("VL80 native COMMON map incomplete or ambiguous");
     initShutoffControls();
     initOperatingRodControls();
+    initHoseControls();
     shield_223->setExternalControl(true);
     shield_224->setExternalControl(true);
     shield_225->setExternalControl(true);
