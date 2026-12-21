@@ -5,6 +5,7 @@
 #include    <vl80-line-contactor.h>
 #include    <relay.h>
 #include    <vl80-brake-switch.h>
+#include    <vl80-apparatus-sound.h>
 #include    <vl80-thermal-relay-trt.h>
 #include    <vl80-protection-unit.h>
 #include    <vl80-oil-pump.h>
@@ -167,20 +168,9 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     // Observe actual apparatus states; first observation is silent.
     auto apparatusSound = [this](size_t idx, bool available, bool state) -> float
     {
-        if (!available)
-        {
-            apparatus_sound_initialized[idx] = false;
-            return 0.0f;
-        }
-        auto &edge = apparatus_sound_edges[idx];
-        if (!apparatus_sound_initialized[idx])
-        {
-            edge.setInitState(state);
-            apparatus_sound_initialized[idx] = true;
-            return 0.0f;
-        }
-        state ? edge.set() : edge.reset();
-        return edge.getSoundSignal(Trigger::CHANGE_SOUND);
+        return vl80_audio::observeApparatus(apparatus_sound_edges[idx],
+                                           apparatus_sound_initialized[idx],
+                                           available, state);
     };
     analogSignal[SOUND_CONTACTOR31] = apparatusSound(0, true, low_speed_contactor[0]);
     analogSignal[SOUND_CONTACTOR32] = apparatusSound(1, true, low_speed_contactor[1]);
@@ -199,6 +189,14 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_PROTECTION_BRD61] = apparatusSound(13, traction_protection != nullptr, traction_protection && traction_protection->isBRDTrip(0));
     analogSignal[SOUND_PROTECTION_BRD62] = apparatusSound(14, traction_protection != nullptr, traction_protection && traction_protection->isBRDTrip(1));
     analogSignal[SOUND_PROTECTION_RZ88] = apparatusSound(15, traction_protection != nullptr, traction_protection && traction_protection->isGroundTrip());
+
+    // Latched protections in this section; not the remote summary or commands.
+    analogSignal[SOUND_PROTECTION_RPT1] = apparatusSound(16, true, rpt_trip[0]);
+    analogSignal[SOUND_PROTECTION_RPT2] = apparatusSound(17, true, rpt_trip[1]);
+    analogSignal[SOUND_PROTECTION_RPT3] = apparatusSound(18, true, rpt_trip[2]);
+    analogSignal[SOUND_PROTECTION_RPT4] = apparatusSound(19, true, rpt_trip[3]);
+    analogSignal[SOUND_PROTECTION_RTV1] = apparatusSound(20, true, rtv1_trip);
+    analogSignal[SOUND_PROTECTION_RTV2] = apparatusSound(21, true, rtv2_trip);
 
     // Native pneumatic events and actual atmospheric flow.
     analogSignal[SOUND_ANGLECOCK_FL_FWD_OPEN_SOUND] = anglecock_fl_fwd ? anglecock_fl_fwd->getSoundSignal(PneumoAngleCock::OPEN_SOUND) : 0.0f;

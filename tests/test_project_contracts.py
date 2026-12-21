@@ -495,5 +495,26 @@ class ProjectContractTests(unittest.TestCase):
                 idx += 1
         self.assertEqual(idx,1638)
 
+    def test_rt_protection_sound_contract(self):
+        header = code_only((PROJECT / "vl80s/include/vl80s-signals.h").read_text(encoding="utf-8"))
+        out = code_only((PROJECT / "vl80-equipment/include/vl80-out-signals.h").read_text(encoding="utf-8"))
+        src = code_only((PROJECT / "vl80s/src/vl80s-sounds.cpp").read_text(encoding="utf-8"))
+        owner = code_only((PROJECT / "vl80s/include/vl80s.h").read_text(encoding="utf-8"))
+        states = [(f"RPT{i+1}", f"rpt_trip[{i}]") for i in range(4)]
+        states += [("RTV1", "rtv1_trip"), ("RTV2", "rtv2_trip")]
+        self.assertIn("std::array<Trigger, 22> apparatus_sound_edges", owner)
+        self.assertIn("std::array<bool, 22> apparatus_sound_initialized", owner)
+        self.assertIn("vl80_audio::observeApparatus(apparatus_sound_edges[idx]", src)
+        for offset, (relay, state) in enumerate(states):
+            name = f"SOUND_PROTECTION_{relay}"
+            idx = 1638 + offset
+            self.assertRegex(header, rf"\b{name}\s*=\s*{idx}\b")
+            self.assertEqual(len(re.findall(rf"\b\w+\s*=\s*{idx}\b", header)), 1)
+            self.assertNotRegex(out, rf"=\s*{idx}\b")
+            self.assertEqual(len(re.findall(rf"analogSignal\[{name}\]\s*=", src)), 1)
+            self.assertIn(f"analogSignal[{name}] = apparatusSound({16+offset}, true, {state});", src)
+        slots = re.findall(r"=\s*apparatusSound\((\d+),", src)
+        self.assertEqual(sorted(map(int, slots)), list(range(22)))
+
 if __name__ == "__main__":
     unittest.main()

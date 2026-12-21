@@ -17,6 +17,10 @@ on:
       - 'cfg/vehicles/vl80s/*.xml'
       - 'vl80-equipment/include/vl80-controls.h'
       - 'vl80s/include/vl80s.h'
+      - 'vl80s/src/vl80s-sounds.cpp'
+      - 'vl80s/include/vl80s-signals.h'
+      - 'vl80-equipment/include/vl80-apparatus-sound.h'
+      - 'tests/apparatus_sound_behavior.cpp'
       - '.github/workflows/rrs110-control-access.yml'
   workflow_dispatch:
 permissions:
@@ -37,3 +41,7 @@ jobs:
           python3 tests/rrs110_control_access_extract.py
           g++ -std=c++17 -fPIC -Iupstream-rrs/simulator/vehicle/include -Iupstream-rrs/common-headers -Ivl80-equipment/include tests/rrs110_control_access.cpp $(pkg-config --cflags --libs Qt6Core) -o /tmp/control-access
           /tmp/control-access
+      - name: Test native Trigger sound mirrors
+        run: |
+          g++ -std=c++17 -fPIC -Wall -Wextra -Iupstream-rrs/simulator/device/include -Iupstream-rrs/common-headers -Ivl80-equipment/include tests/apparatus_sound_behavior.cpp upstream-rrs/simulator/device/src/trigger.cpp $(pkg-config --cflags --libs Qt6Core) -o /tmp/apparatus-sound
+          /tmp/apparatus-sound

@@ -555,8 +555,8 @@ private:
         low_speed_contactor = {false, false, false, false};
 
     // Audio-only mirrors: initialize silently, never drive power circuits.
-    std::array<Trigger, 16> apparatus_sound_edges;
-    std::array<bool, 16> apparatus_sound_initialized{};
+    std::array<Trigger, 22> apparatus_sound_edges;
+    std::array<bool, 22> apparatus_sound_initialized{};
 
     int brake_force_selector_pos = 0;
 
