@@ -47,6 +47,7 @@ protected:
 
 #include    <vl80-sme-connector.h>
 #include    <vl80-rt-shadow-adapter.h>
+#include    <vl80-apparatus-sound.h>
 
 class VL80SafetyDevice;
 class VL80SL2M;
@@ -557,6 +558,8 @@ private:
     // Audio-only mirrors: initialize silently, never drive power circuits.
     std::array<Trigger, 22> apparatus_sound_edges;
     std::array<bool, 22> apparatus_sound_initialized{};
+    // Per-section audio-only START/STOP counters, independent of physics.
+    std::array<vl80_audio::AuxiliaryPowerSound, 6> auxiliary_power_sound{};
 
     int brake_force_selector_pos = 0;
 

@@ -461,4 +461,33 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
         phase_splitter->getSoundSignal();
     analogSignal[SOUND_OIL_PUMP] = oil_pump ? oil_pump->getSoundSignal() : 0.0f;
 
+    // START/STOP are independent event counters; retain existing LOOP signals.
+    auto publishAuxPower = [this](size_t idx, bool available, bool powered,
+                                  size_t start_id, size_t stop_id)
+    {
+        auto &audio = auxiliary_power_sound[idx];
+        audio.observe(available, powered);
+        analogSignal[start_id] = audio.startSignal();
+        analogSignal[stop_id] = audio.stopSignal();
+    };
+    publishAuxPower(0, motor_fans[FAN1_IDX] != nullptr,
+                    motor_fans[FAN1_IDX] && motor_fans[FAN1_IDX]->isPowered(),
+                    SOUND_FAN1_START, SOUND_FAN1_STOP);
+    publishAuxPower(1, motor_fans[FAN2_IDX] != nullptr,
+                    motor_fans[FAN2_IDX] && motor_fans[FAN2_IDX]->isPowered(),
+                    SOUND_FAN2_START, SOUND_FAN2_STOP);
+    publishAuxPower(2, motor_fans[FAN3_IDX] != nullptr,
+                    motor_fans[FAN3_IDX] && motor_fans[FAN3_IDX]->isPowered(),
+                    SOUND_FAN3_START, SOUND_FAN3_STOP);
+    publishAuxPower(3, motor_fans[FAN4_IDX] != nullptr,
+                    motor_fans[FAN4_IDX] && motor_fans[FAN4_IDX]->isPowered(),
+                    SOUND_FAN4_START, SOUND_FAN4_STOP);
+    publishAuxPower(4, motor_compressor != nullptr,
+                    motor_compressor && motor_compressor->isPowered(),
+                    SOUND_COMPR_START, SOUND_COMPR_STOP);
+    publishAuxPower(5, phase_splitter != nullptr,
+                    phase_splitter && phase_splitter->isPowered(),
+                    SOUND_PHASESPLITTER_START, SOUND_PHASESPLITTER_STOP);
+
+
 }
