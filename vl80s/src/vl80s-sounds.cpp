@@ -479,6 +479,10 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_PHASESPLITTER] =
         phase_splitter->getSoundSignal();
     analogSignal[SOUND_OIL_PUMP] = oil_pump ? oil_pump->getSoundSignal() : 0.0f;
+    // Actual motor supply transitions; retain native rotor-speed LOOP.
+    oil_pump_sound_edges.observe(oil_pump != nullptr, oil_pump && oil_pump->isPowered());
+    analogSignal[SOUND_OIL_PUMP_START] = oil_pump_sound_edges.startSignal();
+    analogSignal[SOUND_OIL_PUMP_STOP] = oil_pump_sound_edges.stopSignal();
 
     // START/STOP are independent event counters; retain existing LOOP signals.
     auto publishAuxPower = [this](size_t idx, bool available, bool powered,

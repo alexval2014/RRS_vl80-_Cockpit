@@ -562,6 +562,7 @@ private:
     std::array<vl80_audio::AuxiliaryPowerSound, 6> auxiliary_power_sound{};
     std::array<vl80_audio::AuxiliaryPowerSound, 2> horn_sound_edges{};
     vl80_audio::WheelClatterBand wheel_clatter_band;
+    vl80_audio::AuxiliaryPowerSound oil_pump_sound_edges;
 
     int brake_force_selector_pos = 0;
 
