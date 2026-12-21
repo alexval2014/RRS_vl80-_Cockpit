@@ -271,3 +271,6 @@ Implementation/test SHA 855224e: control access run 50810155009 job 156805913284
 
 ## M01-I02 downstream audit — partial
 Verified shield228 actual preStep N014 × button -> N178 whistle, E57 horn, E36 sand; stepControls routes three native buttons, power-control circuit feeds N014 from shield215 and disables legacy. No consumers found in inspected step-power-control-circuit, step-pneumo-supply, step-sme, step-aux-machines, step-safety-devices, step-brakes-equipment, step-traction, signals/output or vl80s.h (EPK whistle is unrelated). Directory listing via fetch_file failed; exhaustive branch inventory not yet obtained. Do not infer absence across repository or invent pneumatic/sound consumers. Next obtain branch file inventory via CI scan of source/config, compare R5 and EP1M; preserve existing physical logic. I02 remains partial.
+
+## I02 — downstream inventory CI_PENDING
+26dd20f extends existing inventory workflow to scan source/config/resource names for shield228 N178/E57/E36 and horn/whistle/sand aliases. Read-only scan; no production changes. Next inspect workflow log, compare exact R5 and EP1M sources. No claim of exhaustive results before CI.
