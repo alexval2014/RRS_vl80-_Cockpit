@@ -471,3 +471,11 @@ CI VERIFIED (static contracts and isolated controls only), tested commit `cf46be
 ## DOC upkeep — I05 checkpoint and fault/protection reference
 
 Reviewed individual diffs of 11 commits through `68e5568e0dccc5dbcce66cfb37a36407de839609`; [thematic history](docs/LOCOMOTIVE_REFERENCE/CHANGE_HISTORY.md) and [XML chapter](docs/LOCOMOTIVE_REFERENCE/14-config.md) now reflect rear IL spatial migration and provisional 710 mm geometry. The [fault/protection chapter](docs/LOCOMOTIVE_REFERENCE/15-faults.md) distinguishes injection, latched protection and OUT diagnostics; source review only, no live or factory validation. Next documentation backfill: safety/KLUB and TCP. No production changes.
+
+
+### M01-I06 — СМЕ: статическая интеграция и CI (2026-12-21)
+
+- COMMON 192 `CTRL_SME_FWD`, 193 `CTRL_SME_BWD`: Switcher 0/1/2, нейтраль 1, самовозврат; Shift/Ctrl + Minus/Equals. Оба профиля: 60 CAB1 + 20 COMMON.
+- `stepSME` отключает legacy keys, использует проверку `hoseCommand`: 0 disconnect, 2 connect, иначе без новой команды; штатный шаг и транспорт VL80SME сохранены.
+- Проверенный SHA `2c4bb1da40120cab65f841266ece2f0abbdcbadf`: [baseline](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50793549678) SUCCESS, 6/6 CTest, RT shadow 14; [control access](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50793549650) SUCCESS, 5859 hose, 100 rod, 117 shutoff, 33173 anglecock assertions. Новый SME routing test статический; эти численные проверки не являются динамическими тестами СМЕ.
+- Статус: STATIC_CI_VERIFIED; динамический тест команд СМЕ, полная сборка RRS, живой TCP/клавиатура и свежесть команд NOT_RUN. Следующий шаг M01-I06.11 — изолированный тест динамики команд СМЕ, затем приёмка M01. Архив R5 не изменять.
