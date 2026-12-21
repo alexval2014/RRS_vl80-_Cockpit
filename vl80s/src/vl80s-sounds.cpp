@@ -3,6 +3,7 @@
 #include    <relay.h>
 #include    <vl80-brake-switch.h>
 #include    <vl80-thermal-relay-trt.h>
+#include    <vl80-protection-unit.h>
 #include    "vl80-phase-splitter.h"
 #include    <motor-compressor-ac.h>
 #include    <motor-fan-ac.h>
@@ -185,6 +186,15 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_BRAKE_SWITCH_TRACTION] = apparatusSound(5, brake_switch != nullptr, brake_switch && brake_switch->isTractionPosition());
     analogSignal[SOUND_TRT153] = apparatusSound(6, trt153 != nullptr, trt153 && trt153->isTripped());
     analogSignal[SOUND_TRT155] = apparatusSound(7, trt155 != nullptr, trt155 && trt155->isTripped());
+
+    analogSignal[SOUND_PROTECTION_RMT] = apparatusSound(8, traction_protection != nullptr, traction_protection && traction_protection->isRMTTrip());
+    analogSignal[SOUND_PROTECTION_RP1] = apparatusSound(9, traction_protection != nullptr, traction_protection && traction_protection->isRPTrip(0));
+    analogSignal[SOUND_PROTECTION_RP2] = apparatusSound(10, traction_protection != nullptr, traction_protection && traction_protection->isRPTrip(1));
+    analogSignal[SOUND_PROTECTION_RP3] = apparatusSound(11, traction_protection != nullptr, traction_protection && traction_protection->isRPTrip(2));
+    analogSignal[SOUND_PROTECTION_RP4] = apparatusSound(12, traction_protection != nullptr, traction_protection && traction_protection->isRPTrip(3));
+    analogSignal[SOUND_PROTECTION_BRD61] = apparatusSound(13, traction_protection != nullptr, traction_protection && traction_protection->isBRDTrip(0));
+    analogSignal[SOUND_PROTECTION_BRD62] = apparatusSound(14, traction_protection != nullptr, traction_protection && traction_protection->isBRDTrip(1));
+    analogSignal[SOUND_PROTECTION_RZ88] = apparatusSound(15, traction_protection != nullptr, traction_protection && traction_protection->isGroundTrip());
 
     // Устройство блокировки тормозов
     analogSignal[SOUND_BRAKE_LOCK_CHANGE_LOCK_POS] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_STATE_CHANGED);
