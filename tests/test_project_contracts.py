@@ -369,5 +369,29 @@ class ProjectContractTests(unittest.TestCase):
                 with self.subTest(shield=shield, wire=wire):
                     self.assertRegex(src, rf"output_wire\[{wire}\]\s*=\s*input_wire\[N014\]\s*\*\s*static_cast<double>\(tumbler\[{button}\]\.getState\(\)\);")
 
+
+    def test_native_sound_first_package(self):
+        # Static publication contract; not an audio playback or SDK build test.
+        import re
+        header = code_only((PROJECT / "vl80s/include/vl80s-signals.h").read_text(encoding="utf-8"))
+        out = code_only((PROJECT / "vl80-equipment/include/vl80-out-signals.h").read_text(encoding="utf-8"))
+        src = code_only((PROJECT / "vl80s/src/vl80s-sounds.cpp").read_text(encoding="utf-8"))
+        names = ("REVERS_HANDLE_INSERTED", "REVERS_HANDLE_REMOVED",
+                 "BRAKE_LOCK_HANDLE_INSERTED", "BRAKE_LOCK_HANDLE_REMOVED",
+                 "EPK_KEY_INSERTED", "EPK_KEY_REMOVED", "LK51", "LK52",
+                 "LK53", "LK54", "CONTACTOR46", "CONTACTOR47", "RELAY_K135")
+        self.assertRegex(out, r"VL80_OUT_SIGNALS_NUM\s*=\s*1400\b")
+        for idx, name in enumerate(names, 1380):
+            with self.subTest(signal=name):
+                self.assertEqual(len(re.findall(r"\b\w+\s*=\s*" + str(idx) + r"\b", header)), 1)
+                self.assertRegex(header, rf"\bSOUND_{name}\s*=\s*{idx}\b")
+                self.assertNotRegex(out, rf"=\s*{idx}\b")
+                self.assertEqual(len(re.findall(rf"analogSignal\[SOUND_{name}\]\s*=", src)), 1)
+        km = code_only((PROJECT / "vl80-equipment/src/km-84.cpp").read_text(encoding="utf-8"))
+        for event, edge in (("HANDLE_INSERTED_SOUND", "ON_SOUND"), ("HANDLE_REMOVED_SOUND", "OFF_SOUND")):
+            for method in ("getSoundState", "getSoundSignal"):
+                self.assertRegex(km, rf"if\s*\(idx == {event}\)\s*return is_revers_handle\.{method}\(Trigger::{edge}\);")
+        self.assertRegex(km, r"if\s*\(revers_pos == REVERS_POS_0\)\s*\{\s*is_revers_handle\.reset\(\);")
+
 if __name__ == "__main__":
     unittest.main()
