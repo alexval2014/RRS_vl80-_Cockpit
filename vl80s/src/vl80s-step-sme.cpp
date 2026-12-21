@@ -1,3 +1,4 @@
+#include <vl80-controls.h>
 #include    <vl80s.h>
 #include    <vl80-sme-signals.h>
 #include    <vl80-sme-transport.h>
@@ -90,8 +91,22 @@ void VL80s::stepSME(double t, double dt)
     updateBrakeSME();
 
     // Управление
-    sme_fwd->setControl(&pressed_keys, &control_signals);
+    // Команда соединителя: 0 разъединить, 1 отпустить, 2 соединить.
+    sme_fwd->setControl(nullptr);
+    switch (hoseCommand(CTRL_SME_FWD))
+    {
+    case 0: sme_fwd->disconnect(); break;
+    case 2: sme_fwd->connect(); break;
+    default: break;
+    }
     sme_fwd->step(t, dt);
-    sme_bwd->setControl(&pressed_keys, &control_signals);
+    // Команда соединителя: 0 разъединить, 1 отпустить, 2 соединить.
+    sme_bwd->setControl(nullptr);
+    switch (hoseCommand(CTRL_SME_BWD))
+    {
+    case 0: sme_bwd->disconnect(); break;
+    case 2: sme_bwd->connect(); break;
+    default: break;
+    }
     sme_bwd->step(t, dt);
 }
