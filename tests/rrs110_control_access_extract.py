@@ -37,3 +37,8 @@ step = pathlib.Path("vl80s/src/vl80s-step-sme.cpp").read_text(encoding="utf-8")
 start = step.index("    sme_fwd->setControl(nullptr);")
 end = step.index("    sme_bwd->step(t, dt);", start) + len("    sme_bwd->step(t, dt);")
 pathlib.Path("tests/generated_sme_routing.inc").write_text(step[start:end], encoding="utf-8")
+
+# Actual early KM84 inhibit routing; actuator boundary is substituted.
+start = p.index("    // КМ-84: запрет СМЕ")
+end = p.index("    // ЭПК-150", start)
+pathlib.Path("tests/generated_km84_routing.inc").write_text(p[start:end], encoding="utf-8")
