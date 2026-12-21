@@ -274,3 +274,6 @@ Verified shield228 actual preStep N014 × button -> N178 whistle, E57 horn, E36 
 
 ## I02 — downstream inventory CI_PENDING
 26dd20f extends existing inventory workflow to scan source/config/resource names for shield228 N178/E57/E36 and horn/whistle/sand aliases. Read-only scan; no production changes. Next inspect workflow log, compare exact R5 and EP1M sources. No claim of exhaustive results before CI.
+
+## I02 — inventory verified / inherited shield225 defect corrected
+26dd20f inventory run 50812857240 and baseline 50812857071 SUCCESS. Sound publication in vl80s-sounds.cpp lines 23/24/81 references horn and sand_system (201/202/241); actual actuator command path still OPEN. Shield225 lines 51–55 drive N178 and E57 from TUMBLER_SVISTOK in both current branch and archive/vl80s-r3-r5. Corrected E57 to TUMBLER_TIFON in c937c23, static regression added, CI_PENDING. This is an inherited VL80S source defect, not an upstream RRS API defect. No changes to R5. Next verify CI, locate actual horn/sand actuator declarations and step path, compare EP1M. Full runtime NOT_RUN.
