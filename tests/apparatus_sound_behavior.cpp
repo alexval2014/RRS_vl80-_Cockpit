@@ -86,6 +86,16 @@ int main()
         sound_state_t::createSoundSignal(true, 0.999f, 1.25f));
     assert(compressor.state == 1 && compressor.volume > 0.99f);
     assert(std::abs(compressor.pitch - 1.25f) < 0.001f);
+    assert(vl80_audio::wheelSlideGain(10, 20, 0.5) == 0.0f);
+    assert(vl80_audio::wheelSlideGain(10, 19.9, 0.5) == 0.0f);
+    assert(vl80_audio::wheelSlideGain(10, 24, 0.5) == 0.0f);
+    assert(vl80_audio::wheelSlideGain(10, 0, 0.5) == 1.0f);
+    assert(vl80_audio::wheelSlideGain(-10, 0, 0.5) == 1.0f);
+    assert(vl80_audio::wheelSlideGain(0, 20, 0.5) == 0.0f);
+    assert(vl80_audio::wheelSlideGain(10, 16, 0.5) > 0.0f);
+    assert(vl80_audio::wheelSlideGain(10, 16, 0.5) ==
+           vl80_audio::wheelSlideGain(-10, -16, 0.5));
+    assert(vl80_audio::wheelSlideGain(10, 0, 0) == 0.0f);
     vl80_audio::WheelClatterBand clatter;
     assert(clatter.observe(0.0) == -1);
     assert(clatter.observe(4.9) == -1);

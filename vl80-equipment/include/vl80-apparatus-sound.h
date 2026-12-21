@@ -93,6 +93,20 @@ inline float brakeFrictionGain(double torque0, double omega0,
     return static_cast<float>(std::fmin(1.0, std::sqrt(power / 100000.0)));
 }
 
+// Audible wheel slide proxy; signed RRS slip = omega * radius - velocity.
+inline float wheelSlideGain(double velocity, double omega, double radius)
+{
+    if (!std::isfinite(velocity) || !std::isfinite(omega) ||
+        !std::isfinite(radius) || radius <= 0.0 || std::abs(velocity) < 0.5)
+        return 0.0f;
+    const double slip = omega * radius - velocity;
+    if (!std::isfinite(slip)) return 0.0f;
+    const double deficit = velocity > 0.0 ? -slip : slip;
+    // Provisional acoustic deadband, not a physical adhesion threshold.
+    const double threshold = std::fmax(0.5, 0.1 * std::abs(velocity));
+    return static_cast<float>(std::fmin(1.0, std::fmax(0.0, (deficit - threshold) / 3.0)));
+}
+
 class WheelClatterBand
 {
 public:

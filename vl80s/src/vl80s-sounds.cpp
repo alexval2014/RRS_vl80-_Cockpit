@@ -510,6 +510,17 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     publishBrakeFriction(TROLLEY_FWD, 0, SOUND_BRAKE_FRICTION_FWD);
     publishBrakeFriction(TROLLEY_BWD, 2, SOUND_BRAKE_FRICTION_BWD);
 
+    // Independent bogie slide audio, using the largest axle speed deficit.
+    auto publishWheelSlide = [this](size_t axle, size_t id)
+    {
+        const float gain = std::max(
+            vl80_audio::wheelSlideGain(velocity, wheel_omega[axle], rk[axle]),
+            vl80_audio::wheelSlideGain(velocity, wheel_omega[axle + 1], rk[axle + 1]));
+        analogSignal[id] = sound_state_t::createSoundSignal(gain > 0.0f, gain, 1.0f);
+    };
+    publishWheelSlide(0, SOUND_WHEEL_SLIDE_FWD);
+    publishWheelSlide(2, SOUND_WHEEL_SLIDE_BWD);
+
     // START/STOP are independent event counters; retain existing LOOP signals.
     auto publishAuxPower = [this](size_t idx, bool available, bool powered,
                                   size_t start_id, size_t stop_id)
