@@ -63,6 +63,16 @@ public:
         return static_cast<float>(tumbler[idx].getState());
     }
 
+    /// Native sound event of the actual control state (ON/OFF).
+    float getTumblerSoundSignal(size_t idx, size_t event) const
+    {
+        if (idx >= tumbler.size())
+            return 0.0f;
+        if (event != Trigger::ON_SOUND && event != Trigger::OFF_SOUND)
+            return 0.0f;
+        return tumbler[idx].getSoundSignal(event);
+    }
+
 private:
     bool external_control = false;
 
