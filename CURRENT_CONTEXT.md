@@ -792,3 +792,8 @@ GitHub Actions 50888575279 on 006d7f3: completed success; explicit sound XML and
 ## M01-I07.16 — KM84 dependency order
 
 Moved N414 calculation before N415/E115 in ControllerKM84::preStep. Same contact matrix, no changes to IDs or mechanical interlocks. Removes previous-invocation dependency on N414. Static source verification only; CI and full SDK pending. Further audit: blocked requests vs forced zero, unreachable revers_pos<0 animation branch (do not change scale without consumer audit), XML brake index bounds and angles, timer/selsyn ownership. Next KM84 mechanical interlock reference and regression. Sound expansion frozen.
+
+
+## DOC-CHM-KM84 — справочник реального ВЛ80С (2026-12-22)
+
+База: HEAD 8529ae0e29230518518dfc4b91e3b52935d21fc0 до документационных коммитов. Полученные от разработчика сведения о распакованном ВЛ80с.chm / VL80S_HTML.rar (698 записей, 487 HTML, ~200 иллюстраций) зарегистрированы как вторичный источник. В docs/LOCOMOTIVE_REFERENCE/control-km84.md добавлена выборка 19 контактных групп из html/kontroller.htm с проводами и сравнением с preStep. Н32 vs N302 на 39–40 — OPEN, не доказанный дефект. M01-I07.16 N414 before N415/E115 уже исправлен в C++, устаревшее замечание удалено. Заводская сверка вариантов, полное чтение CHM, механическая блокировка и runtime OPEN. Следующая техническая работа — KM84 механические блокировки и регрессия, никаких повышений CI/приёмки. Ядро RRS/R5 не изменены.
