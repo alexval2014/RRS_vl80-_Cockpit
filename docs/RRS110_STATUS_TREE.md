@@ -1,5 +1,7 @@
 # Дерево готовности ВЛ80С — RRS 1.10.0
 
+> PRE-01-FIX01: Linux source build 50904892153 FAIL (5 local valve enum references, 1 missing SME header). Fixed in b670298 and b5abd02: PIPE_DRAIN_FLOW_SOUND (local enum value 3), include vl80-sme-signals.h. No physics or signal ID changes. Repeat build pending; runtime/Windows/KLUB ON not verified; acceptance 9/63 unchanged.
+
 ## Активный маршрут предрелиза (2026-12-22)
 
 [PRE-01–06 и приоритеты P0/P1/P2/P3](RRS110_PRERELEASE_RU.md). PRE-01 — контрольная компиляция PENDING, live NOT_RUN; M01-I07.16 standalone regression и legacy inventory SUCCESS на 8529ae0 (50889463101, 50889462912). Второстепенная детализация отложена без изменения фактических статусов. Формальная приёмка 9/63, не процент реализации.
