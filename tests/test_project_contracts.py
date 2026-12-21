@@ -333,5 +333,29 @@ class ProjectContractTests(unittest.TestCase):
                         self.assertEqual(node.findtext("SpringReturnHigh"), "7")
                         self.assertEqual(node.findtext("NumPositions"), "8")
 
+    def test_km84_sme_order_characterization(self):
+        # Characterization of current source ordering, not a dynamic simulation.
+        src = PROJECT / "vl80s/src"
+        cycle = code_only((src / "vl80s.cpp").read_text(encoding="utf-8"))
+        order = [cycle.index(call) for call in (
+            "stepControls(t, dt);", "stepSME(t, dt);",
+            "stepCouplings(t, dt);", "stepPowerControlCircuit(t, dt);")]
+        self.assertEqual(order, sorted(order))
+        controls = code_only((src / "vl80s-step-controls.cpp").read_text(encoding="utf-8"))
+        self.assertIn("km->insertReversHandle(controlBool(CTRL_REVERS_INSERTION));", controls)
+        sme = code_only((src / "vl80s-step-sme.cpp").read_text(encoding="utf-8"))
+        self.assertRegex(sme, r"if\s*\(km->isReversHandle\(\)\)\s*\{\s*sme_fwd->setSignal\(SME_NO_REVERS_HANDLE, 1.0\);")
+        power = code_only((src / "vl80s-step-power-control-circuit.cpp").read_text(encoding="utf-8"))
+        start = power.index("sme_fwd->getSignal(SME_NO_REVERS_HANDLE)")
+        end = power.index("km->step(t, dt);", start)
+        block = power[start:end]
+        self.assertIn("sme_bwd->getSignal(SME_NO_REVERS_HANDLE)", block)
+        reset = [block.index(call) for call in (
+            "km->setBrakeHandlePos(BRAKE_POS_0);",
+            "km->setMainHandlePos(POS_0);",
+            "km->setReversHandlePos(REVERS_POS_0);",
+            "km->insertReversHandle(false);")]
+        self.assertEqual(reset, sorted(reset))
+
 if __name__ == "__main__":
     unittest.main()
