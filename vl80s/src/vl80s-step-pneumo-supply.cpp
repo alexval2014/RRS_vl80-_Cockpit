@@ -103,9 +103,18 @@ void VL80s::stepPneumoSupply(double t, double dt)
     motor_compressor->setPowerVoltage(U_power);
     motor_compressor->step(t, dt);
 
+    // Свисток и тифон: электрические выходы обоих пультов, питание N014.
+    horn->setSvistokOn(shield_228->getOutputVoltage(Shield_228::N178) > 0.0 ||
+                       shield_225->getOutputVoltage(Shield_225::N178) > 0.0);
+    horn->setTifonOn(shield_228->getOutputVoltage(Shield_228::E57) > 0.0 ||
+                     shield_225->getOutputVoltage(Shield_225::E57) > 0.0);
+    horn->setFLpressure(main_reservoir->getPressure());
+    horn->step(t, dt);
+
     // Питательная магистраль
     double FL_flow = 0.0;
     FL_flow += motor_compressor->getFLflow();
+    FL_flow += horn->getFLflow();
     FL_flow += brake_lock->getFLflow();
     FL_flow += epk->getFLflow();
     FL_flow += bc_pressure_relay->getFLflow();
