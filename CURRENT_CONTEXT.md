@@ -657,3 +657,8 @@ DRAFT: docs/sound-drafts/wheel-clatter-sounds.xml, 14 уникальных LOOP 
 ## DOC upkeep — audio signal map
 
 Reviewed 114 individual diffs through `f7be5ccb9e8118b2f348549730193599cb8951e9`. See [thematic history](docs/LOCOMOTIVE_REFERENCE/CHANGE_HISTORY.md) and [sound range map](docs/LOCOMOTIVE_REFERENCE/13-sound.md). Distinguishes active publications, silent reserved KLUB slots, drafts and isolated CI from audible runtime. Current implementation pointer remains SOUND-08A.7a above; no change to production files or acceptance.
+
+
+## SOUND-08A.7b — КБ-1В / П11М
+
+IMPLEMENTED_CI_PENDING: local compressor.h getOmega() returns input shaft speed getY(0)*ip; P11M Unom=50 V, KB-1V ip=6.2. Mirror actual U_aux_compr before motor input, no physics writes. START/LOOP/STOP 1678–1680. Acoustic provisional thresholds U>1 V, omega>5 rad/s, reference 100 rad/s, pitch 0.5–1.5; not claimed nominal RPM. Invalid values silence/reset. Existing tumbler sounds preserved. Tail 1681–2399 (719). Next verify CI and XML/register oil pump + KB-1V; full SDK/listening NOT_RUN, acceptance 9/63. Core/R5 unchanged.

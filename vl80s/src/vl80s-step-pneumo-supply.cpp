@@ -24,6 +24,7 @@ void VL80s::stepPneumoSupply(double t, double dt)
     double U_aux_compr = shield_210->getOutputVoltage(Shield_210::N66) *
                          static_cast<double>(K135->getContactState(K135_ON_AUX_COMPRESSOR));
 
+    aux_compressor_sound_voltage = U_aux_compr; // Read-only audio mirror.
     aux_compr_motor->setAncorVoltage(U_aux_compr);
     aux_compr_motor->setAncorOmega(aux_compr->getOmega());
     aux_compr_motor->step(t, dt);

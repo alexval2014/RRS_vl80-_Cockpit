@@ -484,6 +484,20 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_OIL_PUMP_START] = oil_pump_sound_edges.startSignal();
     analogSignal[SOUND_OIL_PUMP_STOP] = oil_pump_sound_edges.stopSignal();
 
+    // KB-1V: actual supplied voltage and input-shaft speed, not tumbler state.
+    const bool aux_available = aux_compr && aux_compr_motor;
+    const double aux_omega = aux_available ? std::abs(aux_compr->getOmega()) : 0.0;
+    const bool aux_valid = aux_available && std::isfinite(aux_omega) &&
+                           std::isfinite(aux_compressor_sound_voltage);
+    aux_compressor_sound_edges.observe(aux_valid, aux_compressor_sound_voltage > 1.0);
+    analogSignal[SOUND_AUX_COMPR_START] = aux_compressor_sound_edges.startSignal();
+    // Provisional acoustic reference only: no change to physical parameters.
+    constexpr double aux_sound_reference_omega = 100.0;
+    analogSignal[SOUND_AUX_COMPR_LOOP] = sound_state_t::createSoundSignal(
+        aux_valid && aux_omega > 5.0,
+        aux_valid ? static_cast<float>(std::clamp(aux_omega / aux_sound_reference_omega, 0.5, 1.5)) : 1.0f);
+    analogSignal[SOUND_AUX_COMPR_STOP] = aux_compressor_sound_edges.stopSignal();
+
     // START/STOP are independent event counters; retain existing LOOP signals.
     auto publishAuxPower = [this](size_t idx, bool available, bool powered,
                                   size_t start_id, size_t stop_id)
