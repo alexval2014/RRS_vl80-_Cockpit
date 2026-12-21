@@ -33,8 +33,8 @@ class ProjectContractTests(unittest.TestCase):
     def test_common_slot_contract(self):
         for name in ("vl80s", "vl80s-inactive"):
             vehicle, io = load_profile(name)
-            self.assertEqual(self.contract["common_required"], list(range(141, 147)) + [188, 190, 191, 164, 165] + list(range(149, 155)) + [189])
-            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {**{id: 0.0 for id in (*range(141, 147), 188, 190, 191)}, **{id: 1.0 for id in (164, 165, *range(149, 155), 189)}})
+            self.assertEqual(self.contract["common_required"], list(range(141, 147)) + [188, 190, 191, 164, 165] + list(range(149, 155)) + [189, 192, 193])
+            self.assertEqual(check_profile(vehicle, io, self.contract["required"], self.contract["common_required"])["common_inputs"], {**{id: 0.0 for id in (*range(141, 147), 188, 190, 191)}, **{id: 1.0 for id in (164, 165, *range(149, 155), 189, 192, 193)}})
             for id, key in ((141, "KEY_F2"), (142, "KEY_F3"), (143, "KEY_F6"), (144, "KEY_F7"), (145, "KEY_F10"), (146, "KEY_F11"), (188, "KEY_9"), (190, "KEY_Backslash"), (191, "KEY_Period")):
                 with self.subTest(profile=name, control_id=id):
                     cock = next(n for n in io.findall("Control") if n.findtext("ID") == str(id))
