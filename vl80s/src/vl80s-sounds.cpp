@@ -12,6 +12,11 @@
 
 // Сигналы для модели вл60к
 #include    <vl80s-signals.h>
+#include    <shield-225.h>
+#include    <shield-226.h>
+#include    <shield-227.h>
+#include    <shield-228.h>
+#include    <shield-229.h>
 
 //------------------------------------------------------------------------
 //
@@ -51,6 +56,65 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_CONTACTOR46] = excitation_contactor[0] ? excitation_contactor[0]->getSoundSignal(Trigger::CHANGE_SOUND) : 0.0f;
     analogSignal[SOUND_CONTACTOR47] = excitation_contactor[1] ? excitation_contactor[1]->getSoundSignal(Trigger::CHANGE_SOUND) : 0.0f;
     analogSignal[SOUND_RELAY_K135] = K135 ? K135->getSoundSignal(Relay::CHANGE_SOUND) : 0.0f;
+
+    analogSignal[SOUND_S225_LOCO_SIGNALING_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_LOCO_SIGNALING, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_LOCO_SIGNALING_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_LOCO_SIGNALING, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_CHECK_ALSN_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_CHECK_ALSN, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_CHECK_ALSN_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_CHECK_ALSN, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_TAILLIGHT_RIGHT_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_TAILLIGHT_RIGHT, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_TAILLIGHT_RIGHT_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_TAILLIGHT_RIGHT, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_TAILLIGHT_LEFT_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_TAILLIGHT_LEFT, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_TAILLIGHT_LEFT_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_TAILLIGHT_LEFT, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_GAUGES_LIGHT_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_GAUGES_LIGHT, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_GAUGES_LIGHT_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_GAUGES_LIGHT, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_BOGIE_LIGHT_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_BOGIE_LIGHT, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_BOGIE_LIGHT_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_BOGIE_LIGHT, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_CAB_LIGHT_HIGH_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_CAB_LIGHT_HIGH, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_CAB_LIGHT_HIGH_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_CAB_LIGHT_HIGH, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_CAB_LIGHT_LOW_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_CAB_LIGHT_LOW, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_CAB_LIGHT_LOW_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_CAB_LIGHT_LOW, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_CAB_HEAT_2_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_CAB_HEAT_2, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_CAB_HEAT_2_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_CAB_HEAT_2, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_CAB_HEAT_3_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_CAB_HEAT_3, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_CAB_HEAT_3_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_CAB_HEAT_3, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_SVISTOK_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_SVISTOK, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_SVISTOK_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_SVISTOK, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_TIFON_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_TIFON, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_TIFON_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_TIFON, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_DOCS_LIGHT1_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_DOCS_LIGHT1, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_DOCS_LIGHT1_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_DOCS_LIGHT1, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_DOCS_LIGHT2_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_DOCS_LIGHT2, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_DOCS_LIGHT2_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_DOCS_LIGHT2, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_GREEN_LIGHT_ON] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_GREEN_LIGHT, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S225_GREEN_LIGHT_OFF] = shield_225 ? shield_225->getTumblerSoundSignal(Shield_225::TUMBLER_GREEN_LIGHT, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S226_COMPRESSOR_ON] = shield_226 ? shield_226->getTumblerSoundSignal(Shield_226::TUMBLER_COMPRESSOR, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S226_COMPRESSOR_OFF] = shield_226 ? shield_226->getTumblerSoundSignal(Shield_226::TUMBLER_COMPRESSOR, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S226_FAN2_ON] = shield_226 ? shield_226->getTumblerSoundSignal(Shield_226::TUMBLER_FAN2, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S226_FAN2_OFF] = shield_226 ? shield_226->getTumblerSoundSignal(Shield_226::TUMBLER_FAN2, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S226_FAN4_ON] = shield_226 ? shield_226->getTumblerSoundSignal(Shield_226::TUMBLER_FAN4, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S226_FAN4_OFF] = shield_226 ? shield_226->getTumblerSoundSignal(Shield_226::TUMBLER_FAN4, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_WITHOUT_PHASE_SPLITTER_ON] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_WITHOUT_PHASE_SPLITTER, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_WITHOUT_PHASE_SPLITTER_OFF] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_WITHOUT_PHASE_SPLITTER, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_PHASE_SPLITTER_ON] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_PHASE_SPLITTER, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_PHASE_SPLITTER_OFF] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_PHASE_SPLITTER, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_FAN1_ON] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_FAN1, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_FAN1_OFF] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_FAN1, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_FAN3_ON] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_FAN3, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_FAN3_OFF] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_FAN3, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_OILPUMP_ON] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_OILPUMP, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_OILPUMP_OFF] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_OILPUMP, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_LOW_OIL_TEMPERATURE_ON] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_LOW_OIL_TEMPERATURE, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_LOW_OIL_TEMPERATURE_OFF] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_LOW_OIL_TEMPERATURE, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_AUX_COMPRESSOR_ON] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_AUX_COMPRESSOR, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S227_AUX_COMPRESSOR_OFF] = shield_227 ? shield_227->getTumblerSoundSignal(Shield_227::TUMBLER_AUX_COMPRESSOR, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S228_SVISTOK_ON] = shield_228 ? shield_228->getTumblerSoundSignal(Shield_228::TUMBLER_SVISTOK, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S228_SVISTOK_OFF] = shield_228 ? shield_228->getTumblerSoundSignal(Shield_228::TUMBLER_SVISTOK, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S228_TIFON_ON] = shield_228 ? shield_228->getTumblerSoundSignal(Shield_228::TUMBLER_TIFON, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S228_TIFON_OFF] = shield_228 ? shield_228->getTumblerSoundSignal(Shield_228::TUMBLER_TIFON, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S228_SAND_ON] = shield_228 ? shield_228->getTumblerSoundSignal(Shield_228::TUMBLER_SAND, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S228_SAND_OFF] = shield_228 ? shield_228->getTumblerSoundSignal(Shield_228::TUMBLER_SAND, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S229_SAND_ON] = shield_229 ? shield_229->getTumblerSoundSignal(Shield_229::TUMBLER_SAND, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S229_SAND_OFF] = shield_229 ? shield_229->getTumblerSoundSignal(Shield_229::TUMBLER_SAND, Trigger::OFF_SOUND) : 0.0f;
 
     // Устройство блокировки тормозов
     analogSignal[SOUND_BRAKE_LOCK_CHANGE_LOCK_POS] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_STATE_CHANGED);
