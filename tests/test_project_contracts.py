@@ -393,5 +393,28 @@ class ProjectContractTests(unittest.TestCase):
                 self.assertRegex(km, rf"if\s*\(idx == {event}\)\s*return is_revers_handle\.{method}\(Trigger::{edge}\);")
         self.assertRegex(km, r"if\s*\(revers_pos == REVERS_POS_0\)\s*\{\s*is_revers_handle\.reset\(\);")
 
+
+    def test_extended_shield_sound_contract(self):
+        import re
+        header = code_only((PROJECT / "vl80s/include/vl80s-signals.h").read_text(encoding="utf-8"))
+        out = code_only((PROJECT / "vl80-equipment/include/vl80-out-signals.h").read_text(encoding="utf-8"))
+        src = code_only((PROJECT / "vl80s/src/vl80s-sounds.cpp").read_text(encoding="utf-8"))
+        self.assertRegex(out, r"VL80_OUT_SIGNALS_NUM\s*=\s*2400\b")
+        idx = 1400
+        for shield, count in ((225,15),(226,3),(227,7),(228,3),(229,1)):
+            device = code_only((PROJECT / f"vl80-equipment/include/shield-{shield}.h").read_text(encoding="utf-8"))
+            controls = re.findall(r"\b(TUMBLER_\w+)\s*=\s*\d+", device)
+            self.assertEqual(len(controls), count)
+            for control in controls:
+                for edge in ("ON", "OFF"):
+                    name = f"SOUND_S{shield}_{control[8:]}_{edge}"
+                    self.assertRegex(header, rf"\b{name}\s*=\s*{idx}\b")
+                    self.assertEqual(len(re.findall(rf"\b\w+\s*=\s*{idx}\b", header)), 1)
+                    self.assertNotRegex(out, rf"=\s*{idx}\b")
+                    self.assertIn(f"shield_{shield}->getTumblerSoundSignal(Shield_{shield}::{control}, Trigger::{edge}_SOUND)", src)
+                    self.assertEqual(len(re.findall(rf"analogSignal\[{name}\]\s*=", src)), 1)
+                    idx += 1
+        self.assertEqual(idx, 1458)
+
 if __name__ == "__main__":
     unittest.main()
