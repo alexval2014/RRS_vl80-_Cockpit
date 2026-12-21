@@ -2,6 +2,7 @@
 #define		VL80S_H
 
 #include    <vehicle-api.h>
+#include    <train-horn.h>
 #include    <pneumo-brake-lock.h>
 
 // Потом перенести в движок и в vehicle-api.h
@@ -204,6 +205,7 @@ private:
 
     /// Главный резервуар РС1,РС2,РС3
     Reservoir   *main_reservoir = nullptr;
+    TrainHorn *horn = nullptr; // Один комплект на секцию.
 
     /// Концевой кран питательной магистрали спереди КНК1
     PneumoAngleCock *anglecock_fl_fwd = nullptr;
