@@ -35,6 +35,8 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     // Скоростемер
     analogSignal[SOUND_SPEED_METER_SL2M] = speed_meter->getSoundSignal();
 */
+    analogSignal[SOUND_REVERS_HANDLE_INSERTED] = km->getSoundSignal(ControllerKM84::HANDLE_INSERTED_SOUND);
+    analogSignal[SOUND_REVERS_HANDLE_REMOVED] = km->getSoundSignal(ControllerKM84::HANDLE_REMOVED_SOUND);
     // Native handle/key events, following EP1M.
     analogSignal[SOUND_BRAKE_LOCK_HANDLE_INSERTED] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_HANDLE_INSERTED);
     analogSignal[SOUND_BRAKE_LOCK_HANDLE_REMOVED] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_HANDLE_REMOVED);
