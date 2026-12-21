@@ -1,5 +1,5 @@
 name: RRS110 upstream baseline build
-# PRE-01: repeat the pinned source build on the current prerelease candidate.
+# PRE-01-FIX01: repeat pinned source build after valve enum and SME include fixes.
 on:
   workflow_dispatch:
   push:
@@ -35,7 +35,7 @@ jobs:
           set -o pipefail
           mkdir -p "${RUNNER_TEMP}/rrs110-evidence"
           cmake -S . -B "${RUNNER_TEMP}/rrs110-full" -DRRS_SOURCE_DIR="$PWD/upstream-rrs" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DVL80_ENABLE_KLUB=OFF 2>&1 | tee "${RUNNER_TEMP}/rrs110-evidence/configure.log"
-      - name: Compile current candidate without fixes
+      - name: Compile current candidate
         shell: bash
         run: |
           set -o pipefail
