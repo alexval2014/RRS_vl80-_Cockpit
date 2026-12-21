@@ -337,3 +337,8 @@ Base fe9ed7c957a45ca7e82712033337d606281cae67; upstream RRS v1.10.0-devel 894087
 ## M01-I04 — CI PASS (isolated/static scope)
 
 Implementation e113f88c3d4a3b3e7a48cc2b022f37ae9d6c45ae: [control access 50679362560](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362560), job 156381184203, log confirms 5859 hose checks / 128 startup combinations, 100 rod, 117 shutoff and 33173 cock checks with actual pinned upstream Qt container and actuator doubles; [baseline 50679362518](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362518), job 156381183964, 6/6 CTest and extra brake/RT regression SUCCESS; [SME 50679362583](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362583), job 156381184237, 567 SME and 12/207/70/46/14 brake/RT checks PASS. Schema 615, 60 CAB1, 18 COMMON. Full RRS build, real hose/Joint dynamics, TCP/keyboard and transport freshness NOT_RUN. Next: separate geometry API and remaining native control audit. 166/167 deferred per RRS-UP-001, progress 9/63 until 02.3 acceptance. R5/master/WT32 untouched.
+
+
+## M01-I05.2 — temporary geometry staged
+
+Developer approved temporary VL60K body geometry until a VL80S model exists. Source: supplied RRS-1.10.0-beta.7z, cfg/vehicles/vl60k/pneumo-hose-{BP,FL,BC}.xml, directly extracted and inspected. All 22 device field values copied into individual cfg/vehicles/vl80s XMLs; BP 65d835f, FL 8634bb2, BC 2b02645; readback exact. TEMPORARY_VL60_GEOMETRY. Next adapt six loaders and spatial step calls using EP1m orientation, audit individual IL separately (old Length 0.71 m). Preserve topology and pressure calculations. C++ integration, CI and live dynamics NOT_RUN. R5/master/WT32 untouched. Instant only unless developer approves otherwise.
