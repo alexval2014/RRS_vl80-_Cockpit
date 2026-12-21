@@ -333,8 +333,8 @@ class ProjectContractTests(unittest.TestCase):
                         self.assertEqual(node.findtext("SpringReturnHigh"), "7")
                         self.assertEqual(node.findtext("NumPositions"), "8")
 
-    def test_km84_sme_order_characterization(self):
-        # Characterization of current source ordering, not a dynamic simulation.
+    def test_km84_sme_order_contract(self):
+        # Source contract, not a dynamic simulation.
         src = PROJECT / "vl80s/src"
         cycle = code_only((src / "vl80s.cpp").read_text(encoding="utf-8"))
         order = [cycle.index(call) for call in (
@@ -342,7 +342,12 @@ class ProjectContractTests(unittest.TestCase):
             "stepCouplings(t, dt);", "stepPowerControlCircuit(t, dt);")]
         self.assertEqual(order, sorted(order))
         controls = code_only((src / "vl80s-step-controls.cpp").read_text(encoding="utf-8"))
-        self.assertIn("km->insertReversHandle(controlBool(CTRL_REVERS_INSERTION));", controls)
+        guard = controls.index("sme_fwd->getSignal(SME_NO_REVERS_HANDLE)")
+        command = controls.index("km->insertReversHandle(controlBool(CTRL_REVERS_INSERTION));", guard)
+        block = controls[guard:command]
+        self.assertIn("sme_bwd->getSignal(SME_NO_REVERS_HANDLE)", block)
+        self.assertIn("km->insertReversHandle(false);", block)
+        self.assertIn("else", block)
         sme = code_only((src / "vl80s-step-sme.cpp").read_text(encoding="utf-8"))
         self.assertRegex(sme, r"if\s*\(km->isReversHandle\(\)\)\s*\{\s*sme_fwd->setSignal\(SME_NO_REVERS_HANDLE, 1.0\);")
         power = code_only((src / "vl80s-step-power-control-circuit.cpp").read_text(encoding="utf-8"))
