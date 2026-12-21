@@ -513,3 +513,7 @@ Implementation d07aa8c364a8991771f050c85c1ef68ba1865a93: 1386–1389 LK51–54, 
 ## SOUND-02B — KM84 handle audio
 
 Implementation 025b5189634ef04a7f91bb979b22c48c3015195d. IDs 1380/1381 use existing is_revers_handle Trigger ON_SOUND/OFF_SOUND through ControllerKM84 getSoundState/getSoundSignal; original insertReversHandle and interlocks unchanged. NUM_SOUNDS 3->5, old indices preserved. 59 active publishers (46+13). Native Trigger startup/repeat behavior, full compile, CI and WAV bindings NOT_RUN. Next consolidate sound ID register and test native events before further expansion. Formal acceptance 9/63. Core and physics unchanged.
+
+## DOC upkeep — SME, KM84 and native audio
+
+Reviewed 145 individual diffs through `d8830527ec6805d8589db6b920be611e08d8e12d`; [thematic history](docs/LOCOMOTIVE_REFERENCE/CHANGE_HISTORY.md), [SME](docs/LOCOMOTIVE_REFERENCE/08-sme.md), [XML](docs/LOCOMOTIVE_REFERENCE/14-config.md) and [sound](docs/LOCOMOTIVE_REFERENCE/13-sound.md) updated. 80 Controls confirmed in each profile. M01-I06 CI scope remains isolated; source publication of sound IDs is not WAV/runtime acceptance. No production changes.

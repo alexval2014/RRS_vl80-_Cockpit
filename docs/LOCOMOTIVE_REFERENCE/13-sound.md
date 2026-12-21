@@ -31,6 +31,17 @@
 [Подробная дорожная карта](../RRS110_SOUND_DEVELOPMENT_PLAN_RU.md): подтверждено, что оба vehicle XML выбирают `SoundDir=vl60`, локальный `data/sounds/vl80/sounds.xml` пуст. Звуки публикуются через native RRS, но текущие семантические пересечения с ВЛ60 требуют отдельной карты. Этапы: инвентаризация и STD-04c, вставка/извлечение ручек и ключа, все органы управления, фактические реле и контакторы, вспомогательные машины, гибрид ТЭД (ЭП1м + идеи TWS), РТ, разрешённые WAV, пространство, тесты. Профиль ещё не переключён, физика и адресная карта не изменены. Полная сборка/прослушивание NOT_RUN.
 
 
+## Что публикуется сейчас
+
+| SignalID | Источник события |
+|---|---|
+| 201/202/241 | Штатные TrainHorn (свисток/тифон) и SandingSystem. Публикация восстановлена, соответствие текущему ресурсу ВЛ60 проверяется отдельно. |
+| 1380–1381 | Вставка/извлечение реверсивной рукоятки КМ-84. |
+| 1382–1385 | Вставка/извлечение ручки УБТ и ключа ЭПК. |
+| 1386–1392 | Изменение состояния ЛК51–54, контакторов 46/47 и реле К135; не звук по команде включения. |
+
+Это реестр выходов C++, не список уже слышимых звуков. Раздел SOUND-01A.2 ниже описывает снимок **до** назначения 1380–1392. Для нового набора ещё нужны привязки WAV, проверка полного набора потребителей и прослушивание; звуковой движок в этих изменениях не менялся.
+
 ## SOUND-01A.2 — preliminary apparatus register
 
 Candidate CSV: docs/RRS110_SOUND_CANDIDATES.csv (547f8451fcda68ebaeb85e440114627927fb275b). 119 rows: 42 control-state candidates, 6 native contactors, 1 K135 relay, 30 other state candidates, 34 EKG contacts deferred to avoid duplicate audio, 6 handle/key events. These are candidates, not 119 verified independent functions; shield215/216/228/229 and non-OUT devices still require audit. Current declared vector capacity 1400, 974 distinct numeric IDs in two headers including count constants, 426 numerical holes within vector (count constant excluded from hole calculation); 301–399 explicitly reserved, 1380–1399 numerically vacant. Holes are not approved allocations. No new sound IDs assigned, no vector expansion. Next SOUND-01A.3: verify actual XML consumers and native handle/contactors APIs, propose small first allocation within existing capacity. Native engine only; no code or runtime tests in this package. Formal acceptance 9/63 unchanged.
