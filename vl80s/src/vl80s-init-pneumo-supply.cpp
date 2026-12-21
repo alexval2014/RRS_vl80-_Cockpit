@@ -67,6 +67,10 @@ void VL80s::initPneumoSupply(const QString &modules_dir, const QString &custom_c
     horn->read_config("train-horn");
     horn->lockManualControl(true);
 
+    sand_system = new VL80NativeSandingSystem(this);
+    sand_system->read_config("sanding-system");
+    sand_system->setSandLevel(1.0); // Временно полный бункер; масса из штатного конфига.
+
     // Концевые краны питательной магистрали
     anglecock_fl_fwd = new PneumoAngleCock();
     anglecock_fl_fwd->setKeySymbolOpen(KEY_F6);
