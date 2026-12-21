@@ -63,6 +63,10 @@ void VL80s::initPneumoSupply(const QString &modules_dir, const QString &custom_c
     main_reservoir = new Reservoir(main_reservoir_volume);
     main_reservoir->setLeakCoeff(main_reservoir_leak_flow);
 
+    horn = new TrainHorn(this);
+    horn->read_config("train-horn");
+    horn->lockManualControl(true);
+
     // Концевые краны питательной магистрали
     anglecock_fl_fwd = new PneumoAngleCock();
     anglecock_fl_fwd->setKeySymbolOpen(KEY_F6);
