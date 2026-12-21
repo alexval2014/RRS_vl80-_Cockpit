@@ -4,6 +4,7 @@
 #include    <vl80-brake-switch.h>
 #include    <vl80-thermal-relay-trt.h>
 #include    <vl80-protection-unit.h>
+#include    <vl80-oil-pump.h>
 #include    "vl80-phase-splitter.h"
 #include    <motor-compressor-ac.h>
 #include    <motor-fan-ac.h>
@@ -317,5 +318,6 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
 
     analogSignal[SOUND_PHASESPLITTER] =
         phase_splitter->getSoundSignal();
+    analogSignal[SOUND_OIL_PUMP] = oil_pump ? oil_pump->getSoundSignal() : 0.0f;
 
 }
