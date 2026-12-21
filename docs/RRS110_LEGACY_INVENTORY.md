@@ -470,3 +470,7 @@ vl80-equipment/include/vl80-vuv60.h:17: setControl: void setControl(double value
     Q_UNUSED(dt)
 }
 ```
+
+## M01-I07.7 — КМ-84, SOURCE_REVIEWED / PARTIAL
+
+`vl80s-step-controls.cpp:265–269` передаёт 124/128/129/168 в insertReversHandle, setReversHandlePos, setMainHandlePos, setBrakeHandleLevel. `vl80s-step-power-control-circuit.cpp:117–134` сохраняет межсекционную блокировку и отключает legacy. Активный XML: 129 Switcher 0..7, SpringReturnLow=0, High=7, Ctrl+D reset=1; 128 Switcher 0..5 W/S, без явного reset Ctrl+S; 168 Axis 0..1 Speed=0.35 Q/E, без явного reset Ctrl+E. Старый обработчик имеет Ctrl+S и Ctrl+E, таймеры и возврат БВ→0, АП→РП. Эквивалентность штатного обработчика, модификаторов W и повторного применения отклонённых команд OPEN. Не менять физику. Следующий шаг I07.8: проверить pinned upstream Switcher/Axis и оба XML, затем выбрать исправления. Full build/live NOT_RUN.
