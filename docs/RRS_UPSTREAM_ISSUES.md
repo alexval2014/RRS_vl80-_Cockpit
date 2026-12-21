@@ -44,3 +44,8 @@ Per-section TrainHorn (parent this), default train-horn config, lockManualContro
 
 - SOUND-Q04: `third_party/ep1m-klub/ep1m-equipment/src/klub.cpp`, KLUB::step/preStep/onBeepTimer: таймер обрабатывается до проверки питания, в ветке отключения питания явной остановки нет. Вопрос автору: требуется ли сброс таймера и истории событий при выключении? Возможное устаревшее событие, акустическое проявление NOT_RUN; не подтверждённый runtime-дефект.
 - SOUND-Q05: закреплённый RRS `894087875ce9277236f5fa391154b148a6758da1`, automatic-train-stop.h/.cpp: BP_DRAIN_FLOW_SOUND объявлен, но возвращает тишину (TODO). Вопрос автору: планируется ли отдельный звук атмосферного выпуска ЭПК-150? Не подменять расходом из другой магистрали; это незавершённый API, не подтверждённый дефект.
+
+
+## SOUND-08A.9e.2 — VR483 atmospheric exhaust audit
+
+STATIC_AUDITED: pinned AirDist483 preStep computes local Q_kdr_atm, Q_kdr_atm_dop, Q_bc_atm. External AirDistributor API exposes only BP/BC/SR flows. Summing QBP+QBC+QSR+Q[RK]+Q[ZK]+Q[KDR] cancels internal transfers and equals negative total atmospheric exhaust; internal storage flows are private, so external balance alone is insufficient. No synthetic exhaust publication, no new ID. Upstream proposal (not defect): expose actual total atmospheric exhaust or native sound signal in AirDist483; author owns core. Baseline 50884266269 SUCCESS on 90cbbae; control 50884266378 pending at audit. Next 9f inspect physical reversor and remaining actual-state gaps; 9g XML/regression. Tail 1701–2399 (699), full SDK/listening NOT_RUN, acceptance 9/63.
