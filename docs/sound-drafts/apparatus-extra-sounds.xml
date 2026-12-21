@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Черновик для генератора, не штатный sounds.xml. Enabled=0 исключает запись при генерации. -->
+<Config>
+    <!-- CONTACTOR129 -->
+    <Sound>
+        <Enabled>0</Enabled>
+        <SignalID>1695</SignalID>
+        <Filename>contactor-heavy.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <!-- CONTACTOR130 -->
+    <Sound>
+        <Enabled>0</Enabled>
+        <SignalID>1696</SignalID>
+        <Filename>contactor-heavy.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <!-- CONTACTOR133 -->
+    <Sound>
+        <Enabled>0</Enabled>
+        <SignalID>1697</SignalID>
+        <Filename>contactor-heavy.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <!-- RELAY247 -->
+    <Sound>
+        <Enabled>0</Enabled>
+        <SignalID>1698</SignalID>
+        <Filename>relay-click.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <!-- EKG_DRIVE_LOOP -->
+    <Sound>
+        <Enabled>0</Enabled>
+        <SignalID>1699</SignalID>
+        <Filename>ekg-drive-loop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <!-- BC_RELAY_EXHAUST -->
+    <Sound>
+        <Enabled>0</Enabled>
+        <SignalID>1700</SignalID>
+        <Filename>brake-relay-exhaust.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+</Config>
