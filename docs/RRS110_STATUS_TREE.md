@@ -23,7 +23,7 @@
 | Текущий пакет I07 | I07.15 — ранний запрет CI PASS; следующий пакет — потребители ПКЕ-251 |
 | Изолированные проверки оборудования | 39 475 PASS на 855224e |
 | Базовая регрессия | 6/6 CTest на ранее проверенной контрольной точке |
-| Текущий звуковой пакет | SOUND-08A.7c XML DRAFT; oil pump CI PASS; KB-1V CI partial; далее 08A.8a |
+| Текущий звуковой пакет | SOUND-08A.8a IMPLEMENTED_CI_PENDING; brake friction 1681–1682 |
 | Полная сборка / живой запуск | NOT_RUN |
 
 Формальная приёмка плана: 9/63. Это отдельный контрольный показатель, **не процент реализации**.
@@ -316,3 +316,8 @@ IMPLEMENTED_CI_PENDING: local compressor.h getOmega() returns input shaft speed 
 ## SOUND-08A.7c — XML масляного насоса и КБ-1В
 
 DRAFT: docs/sound-drafts/oil-pump-aux-compressor-sounds.xml, 6 unique bindings 1512,1676–1680. 44 draft bindings total; 33 new IDs and 11 legacy IDs. Register appended 5 publications. Oil pump f7be5cc all four CI SUCCESS (SME 50879131102, legacy 50879125758, baseline 50879125760, control 50879125852). KB-1V 3b3104b legacy 50879923345 SUCCESS; SME 50879923398, baseline 50879923391, control 50879923412 IN_PROGRESS at check. Active SoundDir unchanged; provisional gain/position/filenames. Tail 1681–2399 (719). Next SOUND-08A.8a audit actual wheel slip/brake friction and coupling state APIs; no synthetic events from command alone. Full SDK/listening NOT_RUN; acceptance 9/63. Core/R5 unchanged.
+
+
+## SOUND-08A.8a — трение тормозных колодок
+
+IMPLEMENTED_CI_PENDING: native BrakeMech getBrakeTorque(0/1), wheel_omega[0..3], independent bogie LOOP 1681/1682. Acoustic proxy sum abs(M*omega), mute <=100 W, gain sqrt(P/100000) clamped to 1, fixed pitch. Provisional calibration, not measured acoustics. No physics feedback, pure RT without shoe torque silent, stationary wheels silent. Tests zero torque/speed, reverse, saturation. Tail 1683–2399 (717). Next verify native codec parameter order, CI and XML; then wheel slip audit. Full SDK/listening NOT_RUN, acceptance 9/63. Core/R5 unchanged.

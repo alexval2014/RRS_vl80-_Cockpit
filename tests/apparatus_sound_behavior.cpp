@@ -71,6 +71,12 @@ int main()
     machines[0].observe(true, false);
     assert(counter(machines[0].stopSignal()) == 1);
     assert(counter(machines[1].stopSignal()) == 0);
+    assert(vl80_audio::brakeFrictionGain(1000, 0, 1000, 0) == 0.0f);
+    assert(vl80_audio::brakeFrictionGain(0, 20, 0, 20) == 0.0f);
+    assert(vl80_audio::brakeFrictionGain(1000, 10, 1000, 10) > 0.4f);
+    assert(vl80_audio::brakeFrictionGain(1000, -10, 1000, -10) ==
+           vl80_audio::brakeFrictionGain(1000, 10, 1000, 10));
+    assert(vl80_audio::brakeFrictionGain(10000, 20, 10000, 20) == 1.0f);
     vl80_audio::WheelClatterBand clatter;
     assert(clatter.observe(0.0) == -1);
     assert(clatter.observe(4.9) == -1);

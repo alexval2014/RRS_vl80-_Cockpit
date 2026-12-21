@@ -78,6 +78,21 @@ private:
 
 // Exclusive speed-band selection for the independent wheel-clatter layer.
 // No physical state is modified. Invalid speed silences the layer.
+// Acoustic proxy: dissipated shoe friction power, not a physical feedback.
+inline float brakeFrictionGain(double torque0, double omega0,
+                               double torque1, double omega1)
+{
+    if (!std::isfinite(torque0) || !std::isfinite(omega0) ||
+        !std::isfinite(torque1) || !std::isfinite(omega1))
+        return 0.0f;
+    const double power = std::abs(torque0 * omega0) +
+                         std::abs(torque1 * omega1);
+    if (!std::isfinite(power) || power <= 100.0)
+        return 0.0f;
+    // Provisional acoustic reference: 100 kW per bogie.
+    return static_cast<float>(std::fmin(1.0, std::sqrt(power / 100000.0)));
+}
+
 class WheelClatterBand
 {
 public:

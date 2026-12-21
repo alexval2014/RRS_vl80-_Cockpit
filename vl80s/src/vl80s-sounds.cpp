@@ -498,6 +498,18 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
         aux_valid ? static_cast<float>(std::clamp(aux_omega / aux_sound_reference_omega, 0.5, 1.5)) : 1.0f);
     analogSignal[SOUND_AUX_COMPR_STOP] = aux_compressor_sound_edges.stopSignal();
 
+    // Shoe friction is independent of electrical braking and control commands.
+    auto publishBrakeFriction = [this](size_t trolley, size_t axle, size_t id)
+    {
+        const auto *mech = brake_mech[trolley];
+        const float gain = mech ? vl80_audio::brakeFrictionGain(
+            mech->getBrakeTorque(0), wheel_omega[axle],
+            mech->getBrakeTorque(1), wheel_omega[axle + 1]) : 0.0f;
+        analogSignal[id] = sound_state_t::createSoundSignal(gain > 0.0f, 1.0f, gain);
+    };
+    publishBrakeFriction(TROLLEY_FWD, 0, SOUND_BRAKE_FRICTION_FWD);
+    publishBrakeFriction(TROLLEY_BWD, 2, SOUND_BRAKE_FRICTION_BWD);
+
     // START/STOP are independent event counters; retain existing LOOP signals.
     auto publishAuxPower = [this](size_t idx, bool available, bool powered,
                                   size_t start_id, size_t stop_id)
