@@ -799,4 +799,38 @@
     <DecAction>Разъединить или закрепить на подвесе</DecAction>
     <IncAction>Снять с подвеса или соединить</IncAction>
   </Control>
+  <Control>
+    <ID>192</ID>
+    <Name>Соединитель СМЕ передний</Name>
+    <Type>Switcher</Type>
+    <NumPositions>3</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>2</MaxValue>
+    <value>1.0</value>
+    <SpringReturnLow>0</SpringReturnLow>
+    <SpringReturnHigh>2</SpringReturnHigh>
+    <KeyNameInc>KEY_Minus</KeyNameInc>
+    <KeyModIncName>Shift</KeyModIncName>
+    <KeyNameDec>KEY_Minus</KeyNameDec>
+    <KeyModDecName>Ctrl</KeyModDecName>
+    <DecAction>Разъединить СМЕ</DecAction>
+    <IncAction>Соединить СМЕ</IncAction>
+  </Control>
+  <Control>
+    <ID>193</ID>
+    <Name>Соединитель СМЕ задний</Name>
+    <Type>Switcher</Type>
+    <NumPositions>3</NumPositions>
+    <MinValue>0</MinValue>
+    <MaxValue>2</MaxValue>
+    <value>1.0</value>
+    <SpringReturnLow>0</SpringReturnLow>
+    <SpringReturnHigh>2</SpringReturnHigh>
+    <KeyNameInc>KEY_Equals</KeyNameInc>
+    <KeyModIncName>Shift</KeyModIncName>
+    <KeyNameDec>KEY_Equals</KeyNameDec>
+    <KeyModDecName>Ctrl</KeyModDecName>
+    <DecAction>Разъединить СМЕ</DecAction>
+    <IncAction>Соединить СМЕ</IncAction>
+  </Control>
 </Config>
