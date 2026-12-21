@@ -21,6 +21,7 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     // Свисток и тифон
     analogSignal[SOUND_SVISTOK] = horn->getSoundSignal(TrainHorn::SVISTOK_SOUND);
     analogSignal[SOUND_TIFON] = horn->getSoundSignal(TrainHorn::TIFON_SOUND);
+    analogSignal[SOUND_SAND_DELIVERY] = sand_system->getSoundSignal();
     // Реверсор и контроллер
     analogSignal[SOUND_REVERSOR] = km->getSoundSignal(ControllerKM84::REVERS_CHANGE_POS_SOUND);
     analogSignal[SOUND_CONTROLLER] = km->getSoundSignal(ControllerKM84::MAIN_CHANGE_POS_SOUND);
@@ -75,8 +76,7 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     // Трансформатор
     analogSignal[SOUND_TRANSFORMER] = trac_trans->getSoundSignal();
 
-    // Песочница
-    analogSignal[SOUND_SAND_DELIVERY] = sand_system->getSoundSignal();
+    // Песочница публикуется вне блока отключённых старых звуков.
     // Мотор-вентиляторы
     analogSignal[SOUND_FAN6] = motor_fans[MV6]->getSoundSignal();
     analogSignal[SOUND_FAN5] = motor_fans[MV5]->getSoundSignal();
