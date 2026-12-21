@@ -33,3 +33,9 @@
 Use the measurable working dashboard in docs/RRS110_STATUS_TREE.md: registered CAB1/COMMON inputs, implemented and verified technical packages, current package checkpoint, actual test evidence and full-build/live status. Do not present formal 9/63 acceptance or commit count as implementation percentage. Update the dashboard after each technical package; group related implementation, tests and documentation when practical. Keep formal acceptance separate and never invent denominators or test results.
 
 Report four independent metrics: implementation, automated test coverage, documentation coverage, formal acceptance. First three use the same audited function register, not commit counts or registered input counts; until the register is complete report known counts and unknown denominators. Formal acceptance uses the plan gates. Never average these metrics. This refines the migration progress reporting rule above.
+
+
+## Обязательная граница разработки и сопровождение дерева статусов
+
+- Разрешено изменять код, оборудование, конфигурации и данные **локомотива ВЛ80С**. Ядро RRS, SoundManager, сервер TCP и другие общие компоненты симулятора — зона ответственности автора; **не изменять** их без нового прямого разрешения пользователя. Штатные API изучать и использовать, потенциальные проблемы ядра регистрировать в `docs/RRS_UPSTREAM_ISSUES.md` как подтверждённые или гипотетические.
+- В каждом техническом пакете, включая SOUND, M01, KLUB, документацию и тесты, сверяться с `docs/RRS110_STATUS_TREE.md` и обновлять его при изменении фактического состояния; в коммите с завершением этапа синхронизировать также `CURRENT_CONTEXT.md` и `NEXT_TASK.md` (и журнал прогресса при необходимости). Не подменять полную сборку частным CI, не менять формальную приёмку без доказательств, не перезаписывать R5.
