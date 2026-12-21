@@ -129,3 +129,6 @@
 ## Правила обновления
 
 После каждого этапа обновлять дерево вместе с журналом и NEXT_TASK.md. Зелёный статус относится только к доказанному объёму. Не закрывать родительский этап при открытом обязательном критерии. Параллельные STD/KLUB/RT задачи не считать завершёнными по этому дереву.
+
+## I02 — inventory verified / inherited shield225 defect corrected
+26dd20f inventory run 50812857240 and baseline 50812857071 SUCCESS. Sound publication in vl80s-sounds.cpp lines 23/24/81 references horn and sand_system (201/202/241); actual actuator command path still OPEN. Shield225 lines 51–55 drive N178 and E57 from TUMBLER_SVISTOK in both current branch and archive/vl80s-r3-r5. Corrected E57 to TUMBLER_TIFON in c937c23, static regression added, CI_PENDING. This is an inherited VL80S source defect, not an upstream RRS API defect. No changes to R5. Next verify CI, locate actual horn/sand actuator declarations and step path, compare EP1M. Full runtime NOT_RUN.
