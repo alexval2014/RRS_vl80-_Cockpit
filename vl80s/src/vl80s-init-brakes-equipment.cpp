@@ -69,7 +69,7 @@ void VL80s::initBrakesEquipment(const QString &modules_dir, const QString &custo
     hose_bp_fwd->setKeyModifierConnect(MODIFIER_OnlyShift);
     hose_bp_fwd->setKeySymbolDisconnect(KEY_F1);
     hose_bp_fwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
-    hose_bp_fwd->read_config("pneumo-hose-BP");
+    hose_bp_fwd->read_config("pneumo-hose-BP", custom_cfg_dir);
     forward_connectors.push_back(hose_bp_fwd);
 
     hose_bp_bwd = new PneumoHose();
@@ -77,6 +77,6 @@ void VL80s::initBrakesEquipment(const QString &modules_dir, const QString &custo
     hose_bp_bwd->setKeyModifierConnect(MODIFIER_OnlyShift);
     hose_bp_bwd->setKeySymbolDisconnect(KEY_F4);
     hose_bp_bwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
-    hose_bp_bwd->read_config("pneumo-hose-BP");
+    hose_bp_bwd->read_config("pneumo-hose-BP", custom_cfg_dir);
     backward_connectors.push_back(hose_bp_bwd);    
 }
