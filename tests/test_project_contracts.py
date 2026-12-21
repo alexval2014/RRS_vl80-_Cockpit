@@ -429,5 +429,26 @@ class ProjectContractTests(unittest.TestCase):
             self.assertRegex(src, rf"analogSignal\[SOUND_FAN{i}\]\s*=\s*motor_fans\[FAN{i}_IDX\]->getSoundSignal\(\)")
         self.assertRegex(src, r"analogSignal\[SOUND_OIL_PUMP\]\s*=\s*oil_pump \? oil_pump->getSoundSignal\(\) : 0.0f")
 
+
+    def test_ted_native_speed_band_contract(self):
+        header = code_only((PROJECT / "vl80s/include/vl80s-signals.h").read_text(encoding="utf-8"))
+        out = code_only((PROJECT / "vl80-equipment/include/vl80-out-signals.h").read_text(encoding="utf-8"))
+        src = code_only((PROJECT / "vl80s/src/vl80s-sounds.cpp").read_text(encoding="utf-8"))
+        bands = [(4,6)] + [(v,v+2) for v in range(6,140,2)]
+        self.assertIn("for (auto *ted : traction_motor)", src)
+        self.assertIn("ted && qAbs(ted->getAncorCurrent()) >= 100.0", src)
+        for idx,(lo,hi) in enumerate(bands,1513):
+            name = f"SOUND_TED_{lo}_{hi}"
+            self.assertRegex(header, rf"\b{name}\s*=\s*{idx}\b")
+            self.assertEqual(len(re.findall(rf"\b\w+\s*=\s*{idx}\b", header)),1)
+            self.assertNotRegex(out, rf"=\s*{idx}\b")
+            self.assertEqual(len(re.findall(rf"analogSignal\[{name}\]\s*=",src)),1)
+            if lo == 4:
+                self.assertRegex(src, rf"analogSignal\[{name}\].*Vkmh > 0.5.*Vkmh <=\s*6.*is_motors_On")
+            elif lo == 138:
+                self.assertRegex(src, rf"analogSignal\[{name}\].*Vkmh > 138.*is_motors_On")
+            else:
+                self.assertRegex(src, rf"analogSignal\[{name}\].*Vkmh > {lo}\).*Vkmh <=\s*{hi}\).*is_motors_On")
+
 if __name__ == "__main__":
     unittest.main()
