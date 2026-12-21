@@ -198,6 +198,11 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_PROTECTION_RTV1] = apparatusSound(20, true, rtv1_trip);
     analogSignal[SOUND_PROTECTION_RTV2] = apparatusSound(21, true, rtv2_trip);
 
+    // Shadow KLUB must not issue misleading audible warnings.
+    // Do not expose accumulated events before authority/lifecycle validation.
+    analogSignal[SOUND_KLUB_ON] = 0.0f;
+    analogSignal[SOUND_KLUB_BUTTONS] = 0.0f;
+
     // Native pneumatic events and actual atmospheric flow.
     analogSignal[SOUND_ANGLECOCK_FL_FWD_OPEN_SOUND] = anglecock_fl_fwd ? anglecock_fl_fwd->getSoundSignal(PneumoAngleCock::OPEN_SOUND) : 0.0f;
     analogSignal[SOUND_ANGLECOCK_FL_FWD_CLOSE_SOUND] = anglecock_fl_fwd ? anglecock_fl_fwd->getSoundSignal(PneumoAngleCock::CLOSE_SOUND) : 0.0f;

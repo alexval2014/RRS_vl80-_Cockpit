@@ -472,6 +472,10 @@ enum
     SOUND_PROTECTION_RTV1 = 1642,
     SOUND_PROTECTION_RTV2 = 1643,
 
+    // SOUND-07D: reserved until KLUB safety authority is validated.
+    SOUND_KLUB_ON = 1644,
+    SOUND_KLUB_BUTTONS = 1645,
+
     SIGNALS_NUM_TOTAL = VL80_OUT_SIGNALS_NUM
 };
 
