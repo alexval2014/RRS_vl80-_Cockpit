@@ -23,7 +23,7 @@
 | Текущий пакет I07 | I07.15 — ранний запрет CI PASS; следующий пакет — потребители ПКЕ-251 |
 | Изолированные проверки оборудования | 39 475 PASS на 855224e |
 | Базовая регрессия | 6/6 CTest на ранее проверенной контрольной точке |
-| Текущий звуковой пакет | SOUND-08A.9a STATIC_AUDITED; 35 existing apparatus publications; next 08A.9b |
+| Текущий звуковой пакет | SOUND-08A.9b IMPLEMENTED_CI_PENDING; cooling contacts 1695–1698 |
 | Полная сборка / живой запуск | NOT_RUN |
 
 Формальная приёмка плана: 9/63. Это отдельный контрольный показатель, **не процент реализации**.
@@ -356,3 +356,8 @@ ISOLATED_CI_VERIFIED: technical 4124fba all four SUCCESS: SME 50882661431, legac
 ## SOUND-08A.9a — аудит электрических аппаратов
 
 STATIC_AUDITED: 35 existing publications across LK51–54 (4), excitation 46–47 (2), contactors 31–34 (4), K135 (1), brake switch (2), TRT153/155 (2), RMT (1), RP1–4 (4), BRD61/62 (2), RZ88 (1), RPT1–4 (4), RTV1/2 (2), VZ104 (3), KEP6 (3). Native Trigger/Relay/valve or actual-state mirrors. EKG one/auto, reversor, pantograph and GV also already published; no duplicate implementation. This is source coverage, not WAV/runtime acceptance. Next SOUND-08A.9b inspect remaining actual apparatus state fields and native API; compare EP1M/VL60 semantics before assigning IDs. Draft bindings 58 = 49 new IDs 1646–1694 + 9 existing (corrects earlier 47/11 count). Tail 1695–2399 (705). No code changes, core/R5 unchanged; full SDK/listening NOT_RUN, acceptance 9/63.
+
+
+## SOUND-08A.9b — контакторы охлаждения
+
+IMPLEMENTED_CI_PENDING: actual VL80TransformerCoolingControl getters 129/130/133/247 -> independent native Trigger mirrors 22–25, IDs 1695–1698. Existing 22 mirrors preserved, test arrays expanded to 26. No command-derived synthetic relay states, no motor audio replacement. Tail 1699–2399 (701). Next verify CI and audit EKG/reversor. Full SDK/listening NOT_RUN, core/R5 unchanged, acceptance 9/63.

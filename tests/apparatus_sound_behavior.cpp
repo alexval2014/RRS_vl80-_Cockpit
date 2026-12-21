@@ -6,8 +6,8 @@
 
 int main()
 {
-    std::array<Trigger, 22> edges;
-    std::array<bool, 22> initialized{};
+    std::array<Trigger, 26> edges;
+    std::array<bool, 26> initialized{};
     auto observe = [&](size_t i, bool available, bool state) {
         return vl80_audio::observeApparatus(edges[i], initialized[i], available, state);
     };
@@ -146,5 +146,5 @@ int main()
     assert(counter(horn.stopSignal()) == 1);
     assert(sound_state_t{}.soundFromSignal(horn.stopSignal()).volume < 0.4f);
     std::cout << "SOUND-08A.4a: six independent auxiliary transition detectors PASS\\n";
-    std::cout << "SOUND-07C: native Trigger, 22 mirrors, startup/hold/counter/wrap/reconnect/independence PASS\n";
+    std::cout << "SOUND-07C: native Trigger, 26 mirrors, startup/hold/counter/wrap/reconnect/independence PASS\n";
 }

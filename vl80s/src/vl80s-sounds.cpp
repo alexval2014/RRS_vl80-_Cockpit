@@ -9,6 +9,7 @@
 #include    <vl80-thermal-relay-trt.h>
 #include    <vl80-protection-unit.h>
 #include    <vl80-oil-pump.h>
+#include    <vl80-transformer-cooling-control.h>
 #include    "vl80-phase-splitter.h"
 #include    <motor-compressor-ac.h>
 #include    <motor-fan-ac.h>
@@ -210,6 +211,11 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_PROTECTION_RPT4] = apparatusSound(19, true, rpt_trip[3]);
     analogSignal[SOUND_PROTECTION_RTV1] = apparatusSound(20, true, rtv1_trip);
     analogSignal[SOUND_PROTECTION_RTV2] = apparatusSound(21, true, rtv2_trip);
+    // Actual cooling circuit contacts, independent of motor audio.
+    analogSignal[SOUND_CONTACTOR129] = apparatusSound(22, transformer_cooling_control != nullptr, transformer_cooling_control && transformer_cooling_control->isContactor129Closed());
+    analogSignal[SOUND_CONTACTOR130] = apparatusSound(23, transformer_cooling_control != nullptr, transformer_cooling_control && transformer_cooling_control->isContactor130Closed());
+    analogSignal[SOUND_CONTACTOR133] = apparatusSound(24, transformer_cooling_control != nullptr, transformer_cooling_control && transformer_cooling_control->isContactor133Closed());
+    analogSignal[SOUND_RELAY247] = apparatusSound(25, transformer_cooling_control != nullptr, transformer_cooling_control && transformer_cooling_control->isRelay247Energized());
 
     // Shadow KLUB must not issue misleading audible warnings.
     // Do not expose accumulated events before authority/lifecycle validation.

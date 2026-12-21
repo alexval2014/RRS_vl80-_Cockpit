@@ -556,8 +556,8 @@ private:
         low_speed_contactor = {false, false, false, false};
 
     // Audio-only mirrors: initialize silently, never drive power circuits.
-    std::array<Trigger, 22> apparatus_sound_edges;
-    std::array<bool, 22> apparatus_sound_initialized{};
+    std::array<Trigger, 26> apparatus_sound_edges;
+    std::array<bool, 26> apparatus_sound_initialized{};
     // Per-section audio-only START/STOP counters, independent of physics.
     std::array<vl80_audio::AuxiliaryPowerSound, 6> auxiliary_power_sound{};
     std::array<vl80_audio::AuxiliaryPowerSound, 2> horn_sound_edges{};
