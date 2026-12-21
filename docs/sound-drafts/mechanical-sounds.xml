@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DRAFT: inactive bank; gain and positions provisional. -->
+<Config>
+    <Sound>
+        <SignalID>1681</SignalID>
+        <Filename>brake-friction.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1682</SignalID>
+        <Filename>brake-friction.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1683</SignalID>
+        <Filename>wheel-slide.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1684</SignalID>
+        <Filename>wheel-slide.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1685</SignalID>
+        <Filename>wheel-spin.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1686</SignalID>
+        <Filename>wheel-spin.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1687</SignalID>
+        <Filename>coupling-connect.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1688</SignalID>
+        <Filename>coupling-disconnect.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1689</SignalID>
+        <Filename>coupling-tension.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1690</SignalID>
+        <Filename>coupling-compression.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1691</SignalID>
+        <Filename>coupling-connect.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1692</SignalID>
+        <Filename>coupling-disconnect.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1693</SignalID>
+        <Filename>coupling-tension.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1694</SignalID>
+        <Filename>coupling-compression.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+</Config>

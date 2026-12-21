@@ -23,7 +23,7 @@
 | Текущий пакет I07 | I07.15 — ранний запрет CI PASS; следующий пакет — потребители ПКЕ-251 |
 | Изолированные проверки оборудования | 39 475 PASS на 855224e |
 | Базовая регрессия | 6/6 CTest на ранее проверенной контрольной точке |
-| Текущий звуковой пакет | SOUND-08A.8d IMPLEMENTED_CI_PENDING; SA3 1687–1694; next regression |
+| Текущий звуковой пакет | SOUND-08A.8e STATIC_DRAFT_VERIFIED; 58 bindings; CI partial |
 | Полная сборка / живой запуск | NOT_RUN |
 
 Формальная приёмка плана: 9/63. Это отдельный контрольный показатель, **не процент реализации**.
@@ -341,3 +341,8 @@ IMPLEMENTED_CI_PENDING: wheelSpinGain uses actual Q_a[axle+1] from traction moto
 ## SOUND-08A.8d — СА-3
 
 IMPLEMENTED_CI_PENDING: pinned Coupling isCoupled/getCurrentForce/getCurrentShift; JointCouplingSA3 signed shift positive tension, negative compression. Local CouplingSound per end, events connect/disconnect/tension/compression IDs 1687–1694. Initial sync silent, force entry >10 kN, release <5 kN, gain abs(force)/100 kN capped .999; provisional acoustic calibration. Suppress load event on connection transition; uncoupled compression possible. Both vehicles may publish same joint event; spatial duplicate mitigation OPEN, no core changes. Tests initial sync, sustained load, reversal, coupling, loss availability. Tail 1695–2399 (705). Next CI, XML/register, mechanical regression. Full SDK/listening NOT_RUN, acceptance 9/63, R5 unchanged.
+
+
+## SOUND-08A.8e — механические XML-привязки
+
+STATIC_DRAFT_VERIFIED: 14 unique header IDs 1681–1694, 6 LOOP + 8 event bindings; all five draft XML files contain 58 distinct IDs (47 new, 11 existing). Register +14. CI 4124fba SME 50882661431 and legacy 50882661408 SUCCESS; baseline 50882661421 and control 50882661394 IN_PROGRESS at check. Active bank unchanged. Next SOUND-08A.8e.2 verify completed CI, inspect actual wheel/radius indexing and codec saturation, resolve failures before further features. Full SDK/listening NOT_RUN; provisional positions/gain, duplicate joint events OPEN. Tail 1695–2399 (705), acceptance 9/63. Core/R5 unchanged.
