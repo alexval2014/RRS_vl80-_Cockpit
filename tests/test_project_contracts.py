@@ -502,8 +502,8 @@ class ProjectContractTests(unittest.TestCase):
         owner = code_only((PROJECT / "vl80s/include/vl80s.h").read_text(encoding="utf-8"))
         states = [(f"RPT{i+1}", f"rpt_trip[{i}]") for i in range(4)]
         states += [("RTV1", "rtv1_trip"), ("RTV2", "rtv2_trip")]
-        self.assertIn("std::array<Trigger, 22> apparatus_sound_edges", owner)
-        self.assertIn("std::array<bool, 22> apparatus_sound_initialized", owner)
+        self.assertIn("std::array<Trigger, 26> apparatus_sound_edges", owner)
+        self.assertIn("std::array<bool, 26> apparatus_sound_initialized", owner)
         self.assertIn("vl80_audio::observeApparatus(apparatus_sound_edges[idx]", src)
         for offset, (relay, state) in enumerate(states):
             name = f"SOUND_PROTECTION_{relay}"
@@ -514,7 +514,19 @@ class ProjectContractTests(unittest.TestCase):
             self.assertEqual(len(re.findall(rf"analogSignal\[{name}\]\s*=", src)), 1)
             self.assertIn(f"analogSignal[{name}] = apparatusSound({16+offset}, true, {state});", src)
         slots = re.findall(r"=\s*apparatusSound\((\d+),", src)
-        self.assertEqual(sorted(map(int, slots)), list(range(22)))
+        self.assertEqual(sorted(map(int, slots)), list(range(26)))
+        cooling = [("CONTACTOR129", "isContactor129Closed"),
+                   ("CONTACTOR130", "isContactor130Closed"),
+                   ("CONTACTOR133", "isContactor133Closed"),
+                   ("RELAY247", "isRelay247Energized")]
+        for offset, (key, getter) in enumerate(cooling):
+            name = f"SOUND_{key}"
+            idx = 1695 + offset
+            self.assertRegex(header, rf"\b{name}\s*=\s*{idx}\b")
+            self.assertEqual(len(re.findall(rf"\b\w+\s*=\s*{idx}\b", header)), 1)
+            self.assertNotRegex(out, rf"=\s*{idx}\b")
+            self.assertEqual(len(re.findall(rf"analogSignal\[{name}\]\s*=", src)), 1)
+            self.assertIn(f"analogSignal[{name}] = apparatusSound({22+offset}, transformer_cooling_control != nullptr, transformer_cooling_control && transformer_cooling_control->{getter}());", src)
 
 if __name__ == "__main__":
     unittest.main()
