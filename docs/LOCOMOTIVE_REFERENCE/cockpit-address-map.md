@@ -126,3 +126,8 @@ PASS: совпадение всех ID с заголовками; XML ID/type/va
 Switcher: 0 разъединение/закрепление, 1 нейтраль, 2 снять с подвеса/соединить. XML `value=1.0`, пружинный возврат; это команды, не обратная связь. Схема 615: 60 CAB1 + 18 COMMON в обоих профилях. См. [пневматические соединения](pneumo-intersection.md).
 
 **CI PASS M01-I04:** [control access 50679362560](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362560) — 5859 hose assertions / 128 initial combinations with actual upstream container and actuator doubles; [baseline 50679362518](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362518) — 6/6 CTest; [SME 50679362583](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362583) — SUCCESS. Полная сборка и реальные Joint/TCP/пневматика NOT_RUN.
+
+
+## STD-04b2h — реестр ресурсов ВЛ60
+
+Опубликованы 323 привязки XML из локального архива ресурсов: 29 ранее проверенных по закреплённой ревизии совпали по ID, 284 ARCHIVE_READ, 10 UNBOUND (-1). Обратный реестр: 313 привязок, 229 различных неотрицательных ID. Источник архива не подтверждён полностью по SHA; перенос выполнен по сортированному списку путей, полное побайтовое сравнение с upstream OPEN. Реестры: docs/RRS_STD_04B_RESOURCE_INVENTORY.csv (0f92761), docs/RRS_STD_04B_REVERSE_BINDINGS.csv (03289c2). Это аудит ресурсов ВЛ60, не новая адресация ВЛ80С. Код, ресурсы, R5 не изменены. Следующий этап STD-04b3 — звуковые привязки; runtime NOT_RUN.
