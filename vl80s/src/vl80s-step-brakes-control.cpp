@@ -109,15 +109,19 @@ void VL80s::stepBrakesControl(double t, double dt)
     // Рукава магистрали тормозных цилиндров
     hose_bc_fwd->setPressure(anglecock_bc_fwd->getPressureToHose());
     hose_bc_fwd->setFlowCoeff(anglecock_bc_fwd->getFlowCoeff());
-    hose_bc_fwd->setCoord(train_coord + dir * (length / 2.0 - anglecock_bc_fwd->getShiftCoord()));
-    hose_bc_fwd->setShiftSide(anglecock_bc_fwd->getShiftSide());
+    hose_bc_fwd->setVehiclePosition(profile_point_data.position,
+                                    profile_point_data.right,
+                                    profile_point_data.orth,
+                                    profile_point_data.up);
     applyHoseControl(CTRL_HOSE_BC_FWD, hose_bc_fwd);
     hose_bc_fwd->step(t, dt);
 
     hose_bc_bwd->setPressure(anglecock_bc_bwd->getPressureToHose());
     hose_bc_bwd->setFlowCoeff(anglecock_bc_bwd->getFlowCoeff());
-    hose_bc_bwd->setCoord(train_coord - dir * (length / 2.0 - anglecock_bc_bwd->getShiftCoord()));
-    hose_bc_bwd->setShiftSide(anglecock_bc_bwd->getShiftSide());
+    hose_bc_bwd->setVehiclePosition(profile_point_data.position,
+                                    -profile_point_data.right,
+                                    -profile_point_data.orth,
+                                    profile_point_data.up);
     applyHoseControl(CTRL_HOSE_BC_BWD, hose_bc_bwd);
     hose_bc_bwd->step(t, dt);
 }
