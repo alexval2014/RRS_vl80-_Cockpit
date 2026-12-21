@@ -97,3 +97,8 @@ flowchart LR
 ## 7. Статус и ближайшие действия
 
 SOUND-01A NEXT, 01B–10 OPEN. Подтверждена только исходная статическая оценка, без изменения C++, XML, WAV или физики. I02 и STD-04c сохраняют свои незакрытые обязательства. Сначала получить актуальный реестр и сверить фактический SDK/ресурсный архив beta (если доступен), затем предложить точную карту ID и тестовый шаблон. Мелкие однотипные интеграции выполнять экономно на Instant после подтверждения шаблона; сложные границы SDK, архитектура и алгоритм ТЭД — Medium.
+
+
+## SOUND-01A.1 — legacy sound inventory (2026-12-21)
+
+[Реестр](RRS110_SOUND_LEGACY_REGISTER.csv), commit 0957dec50e6e23fda4822dcbf9064ae45ab29847: 92 declared sound IDs, 46 active writers, 4 forced zero, 42 without active writer; no duplicate IDs in this enum. Lexical extraction excludes comments. VL60 binding CSV: active 297–299 unbound; 201/202/203/205/221 semantic mismatches. Binding semantics and live audio not verified. Native SoundManager unchanged; prioritize existing EP1M algorithms, STANDARD TED first; extended smoothing/crossfade deferred to separate optional task. Next SOUND-01A.2 inventory future apparatus and allocate collision-free IDs after capacity audit. No production changes, no new formal acceptance.
