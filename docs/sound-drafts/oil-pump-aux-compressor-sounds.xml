@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DRAFT: inactive bank; positions and gain provisional. -->
+<Config>
+    <Sound>
+        <SignalID>1676</SignalID>
+        <Filename>oil-pump-start.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1512</SignalID>
+        <Filename>oil-pump-loop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1677</SignalID>
+        <Filename>oil-pump-stop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1678</SignalID>
+        <Filename>KB-1V-start.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1679</SignalID>
+        <Filename>KB-1V-loop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1680</SignalID>
+        <Filename>KB-1V-stop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+</Config>

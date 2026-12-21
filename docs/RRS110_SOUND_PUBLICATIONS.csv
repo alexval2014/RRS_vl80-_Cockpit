@@ -338,3 +338,8 @@ SignalID,SoundKey,Publication,ProposedFilename,Expression
 "1673","SOUND_CLATTER_110_120","SOURCE_PRESENT","Perestuk/110-120.wav","sound_state_t::createSoundSignal(clatter == 11)"
 "1674","SOUND_CLATTER_120_130","SOURCE_PRESENT","Perestuk/120-130.wav","sound_state_t::createSoundSignal(clatter == 12)"
 "1675","SOUND_CLATTER_130_140","SOURCE_PRESENT","Perestuk/130-140.wav","sound_state_t::createSoundSignal(clatter == 13)"
+"1676","SOUND_OIL_PUMP_START","SOURCE_PRESENT","oil-pump-start.wav","oil_pump_sound_edges.startSignal()"
+"1677","SOUND_OIL_PUMP_STOP","SOURCE_PRESENT","oil-pump-stop.wav","oil_pump_sound_edges.stopSignal()"
+"1678","SOUND_AUX_COMPR_START","SOURCE_PRESENT","KB-1V-start.wav","aux_compressor_sound_edges.startSignal()"
+"1679","SOUND_AUX_COMPR_LOOP","SOURCE_PRESENT","KB-1V-loop.wav","sound_state_t::createSoundSignal(aux_valid && aux_omega > 5.0, pitch)"
+"1680","SOUND_AUX_COMPR_STOP","SOURCE_PRESENT","KB-1V-stop.wav","aux_compressor_sound_edges.stopSignal()"
