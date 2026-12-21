@@ -218,6 +218,10 @@ double ControllerKM84::getBrakeTLevel() const
 //------------------------------------------------------------------------------
 sound_state_t ControllerKM84::getSoundState(size_t idx) const
 {
+    if (idx == HANDLE_INSERTED_SOUND)
+        return is_revers_handle.getSoundState(Trigger::ON_SOUND);
+    if (idx == HANDLE_REMOVED_SOUND)
+        return is_revers_handle.getSoundState(Trigger::OFF_SOUND);
     if (idx < sounds.size())
     {
         return sounds[idx];
@@ -231,6 +235,10 @@ sound_state_t ControllerKM84::getSoundState(size_t idx) const
 //------------------------------------------------------------------------------
 float ControllerKM84::getSoundSignal(size_t idx) const
 {
+    if (idx == HANDLE_INSERTED_SOUND)
+        return is_revers_handle.getSoundSignal(Trigger::ON_SOUND);
+    if (idx == HANDLE_REMOVED_SOUND)
+        return is_revers_handle.getSoundSignal(Trigger::OFF_SOUND);
     if (idx < sounds.size())
     {
         return sounds[idx].createSoundSignal();
