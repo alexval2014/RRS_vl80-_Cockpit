@@ -111,10 +111,17 @@ void VL80s::stepPneumoSupply(double t, double dt)
     horn->setFLpressure(main_reservoir->getPressure());
     horn->step(t, dt);
 
+    // Песочницы: штатная модель RRS, команда от электрических цепей секции.
+    sand_system->setSandDeliveryOn(shield_228->getOutputVoltage(Shield_228::E36) > 0.0 ||
+                                   shield_229->getOutputVoltage(Shield_229::E36) > 0.0);
+    sand_system->setFLpressure(main_reservoir->getPressure());
+    sand_system->step(t, dt);
+
     // Питательная магистраль
     double FL_flow = 0.0;
     FL_flow += motor_compressor->getFLflow();
     FL_flow += horn->getFLflow();
+    FL_flow += sand_system->getFLflow();
     FL_flow += brake_lock->getFLflow();
     FL_flow += epk->getFLflow();
     FL_flow += bc_pressure_relay->getFLflow();
