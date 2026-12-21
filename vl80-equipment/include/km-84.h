@@ -191,10 +191,12 @@ public:
 
     enum
     {
-        NUM_SOUNDS = 3,
+        NUM_SOUNDS = 5,
         REVERS_CHANGE_POS_SOUND = 0,
         MAIN_CHANGE_POS_SOUND = 1,
-        BRAKE_CHANGE_POS_SOUND = 2
+        BRAKE_CHANGE_POS_SOUND = 2,
+        HANDLE_INSERTED_SOUND = 3,
+        HANDLE_REMOVED_SOUND = 4
     };
 
     sound_state_t getSoundState(size_t idx = REVERS_CHANGE_POS_SOUND) const override;
