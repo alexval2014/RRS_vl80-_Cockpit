@@ -28,3 +28,7 @@ Verified fork alexval2014/RRS_ep1m_Cockpit, branch devel-for-1.10.0, pinned HEAD
 ## RRS-UP-002 — EP1m SDK version declaration
 
 Status: AUTHOR_QUESTION, not confirmed defect. [Root CMakeLists.txt](https://github.com/alexval2014/RRS_ep1m_Cockpit/blob/471ff31e087970f61b6f76b828763c627ea53248/CMakeLists.txt) sets RRS_VERSION 1.9.0 even on devel-for-1.10.0; ep1m/CMakeLists.txt uses find_package(RRS ${RRS_VERSION} REQUIRED). Ask author whether this is intentional package compatibility or a stale version declaration. Actual package resolution/build NOT_RUN.
+
+
+### RRS-UP-003 — duplicate ExistingSideAngle read
+Status: SOURCE_MISMATCH / minor redundancy, not confirmed functional bug. Pinned RRS 894087875ce9277236f5fa391154b148a6758da1, simulator/device/src/pneumo-hose.cpp, PneumoHose::load_config: two consecutive identical reads and assignments of ExistingSideAngle. No local workaround required; ask author whether duplication is intentional or a missing different field. Runtime NOT_RUN.
