@@ -1,6 +1,8 @@
 #include    "vl80s.h"
 #include    <vl80-line-contactor.h>
 #include    <relay.h>
+#include    <vl80-brake-switch.h>
+#include    <vl80-thermal-relay-trt.h>
 #include    "vl80-phase-splitter.h"
 #include    <motor-compressor-ac.h>
 #include    <motor-fan-ac.h>
@@ -156,6 +158,33 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_S216_VA35_OFF] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA35, Trigger::OFF_SOUND) : 0.0f;
     analogSignal[SOUND_S216_VA36_ON] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA36, Trigger::ON_SOUND) : 0.0f;
     analogSignal[SOUND_S216_VA36_OFF] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA36, Trigger::OFF_SOUND) : 0.0f;
+
+    // Observe actual apparatus states; first observation is silent.
+    auto apparatusSound = [this](size_t idx, bool available, bool state) -> float
+    {
+        if (!available)
+        {
+            apparatus_sound_initialized[idx] = false;
+            return 0.0f;
+        }
+        auto &edge = apparatus_sound_edges[idx];
+        if (!apparatus_sound_initialized[idx])
+        {
+            edge.setInitState(state);
+            apparatus_sound_initialized[idx] = true;
+            return 0.0f;
+        }
+        state ? edge.set() : edge.reset();
+        return edge.getSoundSignal(Trigger::CHANGE_SOUND);
+    };
+    analogSignal[SOUND_CONTACTOR31] = apparatusSound(0, true, low_speed_contactor[0]);
+    analogSignal[SOUND_CONTACTOR32] = apparatusSound(1, true, low_speed_contactor[1]);
+    analogSignal[SOUND_CONTACTOR33] = apparatusSound(2, true, low_speed_contactor[2]);
+    analogSignal[SOUND_CONTACTOR34] = apparatusSound(3, true, low_speed_contactor[3]);
+    analogSignal[SOUND_BRAKE_SWITCH_BRAKE] = apparatusSound(4, brake_switch != nullptr, brake_switch && brake_switch->isBrakePosition());
+    analogSignal[SOUND_BRAKE_SWITCH_TRACTION] = apparatusSound(5, brake_switch != nullptr, brake_switch && brake_switch->isTractionPosition());
+    analogSignal[SOUND_TRT153] = apparatusSound(6, trt153 != nullptr, trt153 && trt153->isTripped());
+    analogSignal[SOUND_TRT155] = apparatusSound(7, trt155 != nullptr, trt155 && trt155->isTripped());
 
     // Устройство блокировки тормозов
     analogSignal[SOUND_BRAKE_LOCK_CHANGE_LOCK_POS] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_STATE_CHANGED);
