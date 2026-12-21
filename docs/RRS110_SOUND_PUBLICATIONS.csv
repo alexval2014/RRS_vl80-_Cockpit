@@ -320,3 +320,7 @@ SignalID,SoundKey,Publication,ProposedFilename,Expression
 "1655","SOUND_COMPR_STOP","SOURCE_PRESENT","MK-stop.wav","auxiliary_power_sound[4].stopSignal()"
 "1656","SOUND_PHASESPLITTER_START","SOURCE_PRESENT","FR-start.wav","auxiliary_power_sound[5].startSignal()"
 "1657","SOUND_PHASESPLITTER_STOP","SOURCE_PRESENT","FR-stop.wav","auxiliary_power_sound[5].stopSignal()"
+"1658","SOUND_SVISTOK_START","SOURCE_PRESENT","svistok_start.wav","horn_sound_edges[0].startSignal()"
+"1659","SOUND_SVISTOK_STOP","SOURCE_PRESENT","svistok_stop.wav","horn_sound_edges[0].stopSignal()"
+"1660","SOUND_TIFON_START","SOURCE_PRESENT","tifon_start.wav","horn_sound_edges[1].startSignal()"
+"1661","SOUND_TIFON_STOP","SOURCE_PRESENT","tifon_stop.wav","horn_sound_edges[1].stopSignal()"

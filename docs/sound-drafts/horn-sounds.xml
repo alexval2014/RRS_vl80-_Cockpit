@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DRAFT: inactive bank; positions and gain provisional. -->
+<Config>
+    <Sound>
+        <SignalID>1658</SignalID>
+        <Filename>svistok_start.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>201</SignalID>
+        <Filename>svistok_loop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1659</SignalID>
+        <Filename>svistok_stop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1660</SignalID>
+        <Filename>tifon_start.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>202</SignalID>
+        <Filename>tifon_loop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1661</SignalID>
+        <Filename>tifon_stop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+</Config>
