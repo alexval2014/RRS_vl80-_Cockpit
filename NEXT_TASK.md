@@ -364,3 +364,8 @@ CI VERIFIED (static contracts and isolated controls only), tested commit `cf46be
 ### M01-I06.16 — динамическая проверка СМЕ (2026-12-21)
 
 SHA `295c390d872096696f3a6eb3b628b8970a92221a`: [control access](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50795693709) SUCCESS, 166 SME assertions / 9 command combinations; 5859 hose, 100 rod, 117 shutoff, 33173 anglecock; [baseline](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50795693969) SUCCESS, 6/6 CTest. Реальные методы VL80SME и маршрутизация извлекаются из исходников, контейнер upstream RRS, граница LegacyKeyDevice/Device подменена. Проверены удержание, нейтраль, независимость, невалидные значения, конфликт, ready, число слотов и независимое подтверждение. M01-I06 ISOLATED_CI_VERIFIED. Полная сборка, реальный Device/Joint, TCP/клавиатура и свежесть команд NOT_RUN. Следующий шаг — сверка критериев приёмки M01/02.3, без автоматического закрытия открытых проверок. R5 неизменяем.
+
+
+### M01-I07.4 — инвентаризация legacy (2026-12-21)
+
+[CI 50799198104](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50799198104) SUCCESS, SHA c7c5c4f7d340904399a835b2f2a4621c292fac13. В vl80s/src 42 совпадения setControl: 39 nullptr, 3 VUV60 (vl80s-step-rheostatic-brake.cpp:295,514,547). Старых двухаргументных вызовов в полученном перечне не обнаружено. Сканер построчный, не AST; отдельная проверка многострочного вызова VUV60 и классификация vl80-equipment необходимы. Полная сборка и live NOT_RUN. Производственный код не изменён.
