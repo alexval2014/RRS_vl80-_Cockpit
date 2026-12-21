@@ -450,5 +450,27 @@ class ProjectContractTests(unittest.TestCase):
             else:
                 self.assertRegex(src, rf"analogSignal\[{name}\].*Vkmh > {lo}\).*Vkmh <=\s*{hi}\).*is_motors_On")
 
+
+    def test_pneumatic_sound_contract(self):
+        header = code_only((PROJECT / "vl80s/include/vl80s-signals.h").read_text(encoding="utf-8"))
+        out = code_only((PROJECT / "vl80-equipment/include/vl80-out-signals.h").read_text(encoding="utf-8"))
+        src = code_only((PROJECT / "vl80s/src/vl80s-sounds.cpp").read_text(encoding="utf-8"))
+        entries = []
+        for p in ("fl_fwd","fl_bwd","bp_fwd","bp_bwd","il_bwd","bc_fwd","bc_bwd"):
+            entries += [(f"anglecock_{p}", "PneumoAngleCock", e) for e in ("OPEN_SOUND","CLOSE_SOUND","DRAIN_FLOW_SOUND")]
+            entries += [(f"hose_{p}", "PneumoHose", e) for e in ("CONNECT_SOUND","DISCONNECT_SOUND","PIPE_DRAIN_FLOW_SOUND")]
+        for p in ("vz104","kep6"):
+            entries += [(f"valve_{p}", "PneumoElectroValve", e) for e in ("OPEN_SOUND","CLOSE_SOUND","DRAIN_FLOW_SOUND")]
+        for p in ("pant","ad_bp","ad_il"):
+            entries += [(f"shutoff_{p}", "PneumoShutoffValve", e) for e in ("OPEN_SOUND","CLOSE_SOUND","DRAIN_FLOW_SOUND")]
+        self.assertEqual(len(entries),57)
+        for idx,(ptr,cls,event) in enumerate(entries,1581):
+            name = f"SOUND_{ptr.upper()}_{event}"
+            self.assertRegex(header, rf"\b{name}\s*=\s*{idx}\b")
+            self.assertEqual(len(re.findall(rf"\b\w+\s*=\s*{idx}\b",header)),1)
+            self.assertNotRegex(out, rf"=\s*{idx}\b")
+            self.assertEqual(len(re.findall(rf"analogSignal\[{name}\]\s*=",src)),1)
+            self.assertIn(f"{ptr} ? {ptr}->getSoundSignal({cls}::{event}) : 0.0f",src)
+
 if __name__ == "__main__":
     unittest.main()
