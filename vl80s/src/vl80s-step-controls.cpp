@@ -261,12 +261,25 @@ void VL80s::stepControls(const double &t, const double &dt)
         Shield_227::TUMBLER_LOW_OIL_TEMPERATURE,
         controlBool(CTRL_S227_LOW_OIL_TEMPERATURE));
 
-    // КМ-84: реальные блокировки выполняют методы самого ControllerKM84.
-    km->insertReversHandle(controlBool(CTRL_REVERS_INSERTION));
-    km->setReversHandlePos(static_cast<int>(std::lround(std::clamp(controlValue(CTRL_REVERS_POSITION, 1.0f), 0.0f, 5.0f))));
-    km->setMainHandlePos(static_cast<int>(std::lround(std::clamp(controlValue(CTRL_KM_MAIN_POSITION, 1.0f), 0.0f, 7.0f))));
-
-    km->setBrakeHandleLevel(controlValue(CTRL_KM_BRAKE_SHAFT));
+    // КМ-84: запрет СМЕ имеет приоритет до публикации состояния в stepSME.
+    if ((sme_fwd->getSignal(SME_NO_REVERS_HANDLE) == 1.0) ||
+        (sme_bwd->getSignal(SME_NO_REVERS_HANDLE) == 1.0))
+    {
+        if (km->isReversHandle())
+        {
+            km->setBrakeHandlePos(BRAKE_POS_0);
+            km->setMainHandlePos(POS_0);
+            km->setReversHandlePos(REVERS_POS_0);
+            km->insertReversHandle(false);
+        }
+    }
+    else
+    {
+        km->insertReversHandle(controlBool(CTRL_REVERS_INSERTION));
+        km->setReversHandlePos(static_cast<int>(std::lround(std::clamp(controlValue(CTRL_REVERS_POSITION, 1.0f), 0.0f, 5.0f))));
+        km->setMainHandlePos(static_cast<int>(std::lround(std::clamp(controlValue(CTRL_KM_MAIN_POSITION, 1.0f), 0.0f, 7.0f))));
+        km->setBrakeHandleLevel(controlValue(CTRL_KM_BRAKE_SHAFT));
+    }
 
     // ЭПК-150 и рукоятки бдительности
     epk->insertKey(controlBool(CTRL_EPK_INSERTION));
