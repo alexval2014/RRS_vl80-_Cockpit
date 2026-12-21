@@ -53,6 +53,16 @@ public:
     void setExternalControl(bool enabled) { external_control = enabled; }
     void setButtonState(size_t idx, bool pressed);
 
+    /// Native sound event of the actual control state (ON/OFF).
+    float getTumblerSoundSignal(size_t idx, size_t event) const
+    {
+        if (idx >= tumbler.size())
+            return 0.0f;
+        if (event != Trigger::ON_SOUND && event != Trigger::OFF_SOUND)
+            return 0.0f;
+        return tumbler[idx].getSoundSignal(event);
+    }
+
 private:
     bool external_control = false;
 
