@@ -269,20 +269,20 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_HOSE_BC_BWD_PIPE_DRAIN_FLOW_SOUND] = hose_bc_bwd ? hose_bc_bwd->getSoundSignal(PneumoHose::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
     analogSignal[SOUND_VALVE_VZ104_OPEN_SOUND] = valve_vz104 ? valve_vz104->getSoundSignal(PneumoElectroValve::OPEN_SOUND) : 0.0f;
     analogSignal[SOUND_VALVE_VZ104_CLOSE_SOUND] = valve_vz104 ? valve_vz104->getSoundSignal(PneumoElectroValve::CLOSE_SOUND) : 0.0f;
-    analogSignal[SOUND_VALVE_VZ104_DRAIN_FLOW_SOUND] = valve_vz104 ? valve_vz104->getSoundSignal(PneumoElectroValve::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_VALVE_VZ104_DRAIN_FLOW_SOUND] = valve_vz104 ? valve_vz104->getSoundSignal(PneumoElectroValve::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
     analogSignal[SOUND_VALVE_KEP6_OPEN_SOUND] = valve_kep6 ? valve_kep6->getSoundSignal(PneumoElectroValve::OPEN_SOUND) : 0.0f;
     analogSignal[SOUND_VALVE_KEP6_CLOSE_SOUND] = valve_kep6 ? valve_kep6->getSoundSignal(PneumoElectroValve::CLOSE_SOUND) : 0.0f;
-    analogSignal[SOUND_VALVE_KEP6_DRAIN_FLOW_SOUND] = valve_kep6 ? valve_kep6->getSoundSignal(PneumoElectroValve::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_VALVE_KEP6_DRAIN_FLOW_SOUND] = valve_kep6 ? valve_kep6->getSoundSignal(PneumoElectroValve::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
 
     analogSignal[SOUND_SHUTOFF_PANT_OPEN_SOUND] = shutoff_pant ? shutoff_pant->getSoundSignal(PneumoShutoffValve::OPEN_SOUND) : 0.0f;
     analogSignal[SOUND_SHUTOFF_PANT_CLOSE_SOUND] = shutoff_pant ? shutoff_pant->getSoundSignal(PneumoShutoffValve::CLOSE_SOUND) : 0.0f;
-    analogSignal[SOUND_SHUTOFF_PANT_DRAIN_FLOW_SOUND] = shutoff_pant ? shutoff_pant->getSoundSignal(PneumoShutoffValve::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_SHUTOFF_PANT_DRAIN_FLOW_SOUND] = shutoff_pant ? shutoff_pant->getSoundSignal(PneumoShutoffValve::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
     analogSignal[SOUND_SHUTOFF_AD_BP_OPEN_SOUND] = shutoff_ad_bp ? shutoff_ad_bp->getSoundSignal(PneumoShutoffValve::OPEN_SOUND) : 0.0f;
     analogSignal[SOUND_SHUTOFF_AD_BP_CLOSE_SOUND] = shutoff_ad_bp ? shutoff_ad_bp->getSoundSignal(PneumoShutoffValve::CLOSE_SOUND) : 0.0f;
-    analogSignal[SOUND_SHUTOFF_AD_BP_DRAIN_FLOW_SOUND] = shutoff_ad_bp ? shutoff_ad_bp->getSoundSignal(PneumoShutoffValve::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_SHUTOFF_AD_BP_DRAIN_FLOW_SOUND] = shutoff_ad_bp ? shutoff_ad_bp->getSoundSignal(PneumoShutoffValve::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
     analogSignal[SOUND_SHUTOFF_AD_IL_OPEN_SOUND] = shutoff_ad_il ? shutoff_ad_il->getSoundSignal(PneumoShutoffValve::OPEN_SOUND) : 0.0f;
     analogSignal[SOUND_SHUTOFF_AD_IL_CLOSE_SOUND] = shutoff_ad_il ? shutoff_ad_il->getSoundSignal(PneumoShutoffValve::CLOSE_SOUND) : 0.0f;
-    analogSignal[SOUND_SHUTOFF_AD_IL_DRAIN_FLOW_SOUND] = shutoff_ad_il ? shutoff_ad_il->getSoundSignal(PneumoShutoffValve::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_SHUTOFF_AD_IL_DRAIN_FLOW_SOUND] = shutoff_ad_il ? shutoff_ad_il->getSoundSignal(PneumoShutoffValve::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
 
     // Устройство блокировки тормозов
     analogSignal[SOUND_BRAKE_LOCK_CHANGE_LOCK_POS] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_STATE_CHANGED);
