@@ -1,5 +1,7 @@
 # KLUB-05.6d4c3b — результат CI и интеграция замещения
 
+> PRE-01-FIX01: Linux source build 50904892153 FAIL (5 local valve enum references, 1 missing SME header). Fixed in b670298 and b5abd02: PIPE_DRAIN_FLOW_SOUND (local enum value 3), include vl80-sme-signals.h. No physics or signal ID changes. Repeat build pending; runtime/Windows/KLUB ON not verified; acceptance 9/63 unchanged.
+
 ## АКТУАЛЬНО: PRE-01 — сборка предрелизного кандидата (2026-12-22)
 
 См. [план предрелиза](docs/RRS110_PRERELEASE_RU.md). Проверить результат контрольного Linux source build текущего кандидата со штатным pinned RRS 1.10.0-devel, собрать актуальные ошибки и устранять только блокеры компиляции/запуска/базового управления. Затем Windows SDK и режим КЛУБ ON, испытания в симуляторе. M01-I07.16 standalone CI SUCCESS (50889463101 на 8529ae0); детальная механическая сверка КМ-84, прочие P2/P3 — backlog. Старые очереди ниже сохранены, но не являются действующим NEXT. Не менять R5/master/ядро/WT32. Результат новой полной сборки PENDING.
