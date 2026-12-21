@@ -419,3 +419,8 @@ Per-section TrainHorn (parent this), default train-horn config, lockManualContro
 ## SOUND — дорожная карта (2026-12-21)
 
 [План звуковой системы](docs/RRS110_SOUND_DEVELOPMENT_PLAN_RU.md): SOUND-01A/STD-04c NEXT, 01B–10 OPEN. Сохранять 615, 60 CAB1 + 20 COMMON, существующие OUT и физику. На базе `6a598455494845937610c97415e2c86c2640f6c1` оба vehicle XML используют vl60; собственный sounds.xml пуст. Проверены порядок volume/pitch и счётчики RRS, архитектура событий ЭП1м и идеи TWS. Предложение по отдельной области звуков >=1400 не утверждено до аудита и проверки beta. I02 сохраняется отдельной задачей, базовый CI для 149ec51 SUCCESS (50814837989), inventory SUCCESS (50814841030); routing/build/live/audio не подтверждены. Никаких новых технических статусов приёмки. Сначала реестр и карта, затем нативные события, органы управления, реле/контакторы, вспомогательные машины, гибридный ТЭД, WAV/геометрия и живой тест.
+
+
+## SOUND-01A.1 — legacy sound inventory (2026-12-21)
+
+[Реестр](docs/RRS110_SOUND_LEGACY_REGISTER.csv), commit 0957dec50e6e23fda4822dcbf9064ae45ab29847: 92 declared sound IDs, 46 active writers, 4 forced zero, 42 without active writer; no duplicate IDs in this enum. Lexical extraction excludes comments. VL60 binding CSV: active 297–299 unbound; 201/202/203/205/221 semantic mismatches. Binding semantics and live audio not verified. Native SoundManager unchanged; prioritize existing EP1M algorithms, STANDARD TED first; extended smoothing/crossfade deferred to separate optional task. Next SOUND-01A.2 inventory future apparatus and allocate collision-free IDs after capacity audit. No production changes, no new formal acceptance.
