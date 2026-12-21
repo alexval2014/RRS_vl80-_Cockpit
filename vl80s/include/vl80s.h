@@ -3,6 +3,16 @@
 
 #include    <vehicle-api.h>
 #include    <train-horn.h>
+#include    <sanding-system.h>
+
+// Native command is authoritative; retain the RRS sanding physics.
+class VL80NativeSandingSystem : public SandingSystem
+{
+public:
+    using SandingSystem::SandingSystem;
+protected:
+    void stepKeysControl(double, double) override {}
+};
 #include    <pneumo-brake-lock.h>
 
 // Потом перенести в движок и в vehicle-api.h
@@ -206,6 +216,7 @@ private:
     /// Главный резервуар РС1,РС2,РС3
     Reservoir   *main_reservoir = nullptr;
     TrainHorn *horn = nullptr; // Один комплект на секцию.
+    SandingSystem *sand_system = nullptr;
 
     /// Концевой кран питательной магистрали спереди КНК1
     PneumoAngleCock *anglecock_fl_fwd = nullptr;
