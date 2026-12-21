@@ -382,3 +382,6 @@ CI on e9c30b6: baseline 50801939068 SUCCESS, control access 50801939026 SUCCESS 
 
 ## M01-I07.10 — reset contract tests IMPLEMENTED / CI_PENDING
 Ctrl+E XML commit f7f43a3: baseline 50802681455 SUCCESS, control access 50802681516 SUCCESS. Added test_km84_native_reset_contract in 4751fc5: both profiles, unique IDs 128/129/168, type, reset key/modifier/value, bounds, ordinary decrement and 129 spring return. New test CI pending; live keyboard and full build NOT_RUN. Next I07.11 verify new CI and continue KM84 physical setter/SME interlock review.
+
+## M01-I07.11 — reset contract CI PASS / KM84 interlocks SOURCE_REVIEWED
+4751fc5: baseline 50803089860 SUCCESS; control access 50803090008 SUCCESS. km-84.cpp setters retain extraction only in neutral, main forced neutral if revers neutral or brake nonzero, revers forced forward if brake nonzero, main nonzero prevents backward departure and forward-to-neutral crossing, brake forced zero unless revers forward and main neutral. Native stepControls reapplies requested values every step; potential delayed acceptance after interlock release remains OPEN, especially SME forced removal. Do not change physical setters or command semantics without behavioral evidence. Next I07.12 inspect native request/observed feedback and SME ordering; full build/live NOT_RUN.
