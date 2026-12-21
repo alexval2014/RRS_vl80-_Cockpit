@@ -71,6 +71,22 @@ int main()
     machines[0].observe(true, false);
     assert(counter(machines[0].stopSignal()) == 1);
     assert(counter(machines[1].stopSignal()) == 0);
+    vl80_audio::WheelClatterBand clatter;
+    assert(clatter.observe(0.0) == -1);
+    assert(clatter.observe(4.9) == -1);
+    assert(clatter.observe(-5.0) == 0);
+    assert(clatter.observe(10.2) == 0);
+    assert(clatter.observe(10.5) == 1);
+    assert(clatter.observe(9.8) == 1);
+    assert(clatter.observe(9.4) == 0);
+    assert(clatter.observe(140.0) == 13);
+    assert(clatter.observe(-160.0) == 13);
+    assert(clatter.observe(0.0) == -1);
+    for (int i = 0; i < 14; ++i)
+    {
+        assert(clatter.observe(0.0) == -1);
+        assert(clatter.observe(i == 0 ? 7.0 : i * 10.0 + 5.0) == i);
+    }
     vl80_audio::AuxiliaryPowerSound horn;
     horn.observe(true, false, 0.0f);
     horn.observe(true, true, 0.5f);

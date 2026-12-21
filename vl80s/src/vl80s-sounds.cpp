@@ -382,6 +382,12 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_100_110] = sound_state_t::createSoundSignal((Vkmh > 100.0) && (Vkmh <= 110.0));
     analogSignal[SOUND_110_X] = sound_state_t::createSoundSignal(Vkmh > 110.0);
 
+    // Independent wheel clatter, including coasting and reverse travel.
+    const int clatter = wheel_clatter_band.observe(Vkmh);
+    for (int i = 0; i < vl80_audio::WheelClatterBand::count; ++i)
+        analogSignal[SOUND_CLATTER_5_10 + i] =
+            sound_state_t::createSoundSignal(clatter == i);
+
     // Токоприёмники
     analogSignal[SOUND_PANT_FWD_UP] = pantograph->getSoundSignal(Pantograph::UP_SOUND);
     analogSignal[SOUND_PANT_FWD_DOWN] = pantograph->getSoundSignal(Pantograph::DOWN_SOUND);

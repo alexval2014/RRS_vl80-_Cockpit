@@ -2,6 +2,7 @@
 #define VL80_APPARATUS_SOUND_H
 
 #include <trigger.h>
+#include <cmath>
 
 namespace vl80_audio
 {
@@ -73,6 +74,32 @@ private:
     bool previous = false;
     sound_state_t start{};
     sound_state_t stop{};
+};
+
+// Exclusive speed-band selection for the independent wheel-clatter layer.
+// No physical state is modified. Invalid speed silences the layer.
+class WheelClatterBand
+{
+public:
+    static constexpr int count = 14;
+    int observe(double kmh)
+    {
+        if (!std::isfinite(kmh)) { band = -1; return band; }
+        kmh = std::abs(kmh);
+        if (kmh < 4.5) { band = -1; return band; }
+        if (band < 0 && kmh < 5.0) return band;
+        int target = 0;
+        while (target < count - 1 && kmh >= 10.0 * (target + 1))
+            ++target;
+        if (band >= 0 && target > band && kmh < 10.0 * (band + 1) + 0.5)
+            return band;
+        if (band > 0 && target < band && kmh >= 10.0 * band - 0.5)
+            return band;
+        band = target;
+        return band;
+    }
+private:
+    int band = -1;
 };
 }
 
