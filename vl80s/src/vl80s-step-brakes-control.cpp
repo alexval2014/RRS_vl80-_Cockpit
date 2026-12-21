@@ -92,8 +92,10 @@ void VL80s::stepBrakesControl(double t, double dt)
     // Рукав импульсной магистрали сзади
     hose_il_bwd->setPressure(anglecock_il_bwd->getPressureToHose());
     hose_il_bwd->setFlowCoeff(anglecock_il_bwd->getFlowCoeff());
-    hose_il_bwd->setCoord(train_coord - dir * (length / 2.0 - anglecock_il_bwd->getShiftCoord()));
-    hose_il_bwd->setShiftSide(anglecock_il_bwd->getShiftSide());
+    hose_il_bwd->setVehiclePosition(profile_point_data.position,
+                                    -profile_point_data.right,
+                                    -profile_point_data.orth,
+                                    profile_point_data.up);
     applyHoseControl(CTRL_HOSE_IL_BWD, hose_il_bwd);
     hose_il_bwd->step(t, dt);
 
