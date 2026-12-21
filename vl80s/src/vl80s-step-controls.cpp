@@ -1,5 +1,6 @@
 #include "vl80s.h"
 #include <vl80-controls.h>
+#include <vl80-sme-signals.h>
 #include <automatic-train-stop.h>
 
 #include <algorithm>
