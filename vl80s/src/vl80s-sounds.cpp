@@ -1,4 +1,6 @@
 #include    "vl80s.h"
+#include    <vl80-line-contactor.h>
+#include    <relay.h>
 #include    "vl80-phase-splitter.h"
 #include    <motor-compressor-ac.h>
 #include    <motor-fan-ac.h>
@@ -38,6 +40,15 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_BRAKE_LOCK_HANDLE_REMOVED] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_HANDLE_REMOVED);
     analogSignal[SOUND_EPK_KEY_INSERTED] = epk->getSoundSignal(AutoTrainStop::KEY_INSERTED);
     analogSignal[SOUND_EPK_KEY_REMOVED] = epk->getSoundSignal(AutoTrainStop::KEY_REMOVED);
+
+    // Actual apparatus state changes, not command signals.
+    analogSignal[SOUND_LK51] = line_contactor[0] ? line_contactor[0]->getSoundSignal(Trigger::CHANGE_SOUND) : 0.0f;
+    analogSignal[SOUND_LK52] = line_contactor[1] ? line_contactor[1]->getSoundSignal(Trigger::CHANGE_SOUND) : 0.0f;
+    analogSignal[SOUND_LK53] = line_contactor[2] ? line_contactor[2]->getSoundSignal(Trigger::CHANGE_SOUND) : 0.0f;
+    analogSignal[SOUND_LK54] = line_contactor[3] ? line_contactor[3]->getSoundSignal(Trigger::CHANGE_SOUND) : 0.0f;
+    analogSignal[SOUND_CONTACTOR46] = excitation_contactor[0] ? excitation_contactor[0]->getSoundSignal(Trigger::CHANGE_SOUND) : 0.0f;
+    analogSignal[SOUND_CONTACTOR47] = excitation_contactor[1] ? excitation_contactor[1]->getSoundSignal(Trigger::CHANGE_SOUND) : 0.0f;
+    analogSignal[SOUND_RELAY_K135] = K135 ? K135->getSoundSignal(Relay::CHANGE_SOUND) : 0.0f;
 
     // Устройство блокировки тормозов
     analogSignal[SOUND_BRAKE_LOCK_CHANGE_LOCK_POS] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_STATE_CHANGED);
