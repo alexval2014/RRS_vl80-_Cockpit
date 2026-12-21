@@ -32,3 +32,6 @@ Status: AUTHOR_QUESTION, not confirmed defect. [Root CMakeLists.txt](https://git
 
 ### RRS-UP-003 — duplicate ExistingSideAngle read
 Status: SOURCE_MISMATCH / minor redundancy, not confirmed functional bug. Pinned RRS 894087875ce9277236f5fa391154b148a6758da1, simulator/device/src/pneumo-hose.cpp, PneumoHose::load_config: two consecutive identical reads and assignments of ExistingSideAngle. No local workaround required; ask author whether duplication is intentional or a missing different field. Runtime NOT_RUN.
+
+## I02 — TrainHorn integration IMPLEMENTED / CI_PENDING
+Per-section TrainHorn (parent this), default train-horn config, lockManualControl(true) as EP1M. Independent N178/E57 from shields225/228 ORed, FL pressure and flow integrated in stepPneumoSupply, sound IDs 201/202 uncommented. SHA 4c522ed. No audio files supplied yet; user will source VL80T ZDS_New recordings. SandingSystem remains pending: pinned core sanding-system.cpp stepKeysControl unconditionally overwrites is_sand from keyboard, Device::step calls it before ODE; EP1M uses external setSandDeliveryOn but no lock in this API. Need verify and use explicit native adapter or upstream fix, not silently bypass physics. 241 remains commented. Full build/live NOT_RUN. Next verify CI and audio resource layout, integrate sand safely.
