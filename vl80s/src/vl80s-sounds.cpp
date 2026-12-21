@@ -494,7 +494,7 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     // Provisional acoustic reference only: no change to physical parameters.
     constexpr double aux_sound_reference_omega = 100.0;
     analogSignal[SOUND_AUX_COMPR_LOOP] = sound_state_t::createSoundSignal(
-        aux_valid && aux_omega > 5.0,
+        aux_valid && aux_omega > 5.0, 0.999f,
         aux_valid ? static_cast<float>(std::clamp(aux_omega / aux_sound_reference_omega, 0.5, 1.5)) : 1.0f);
     analogSignal[SOUND_AUX_COMPR_STOP] = aux_compressor_sound_edges.stopSignal();
 
@@ -505,7 +505,7 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
         const float gain = mech ? vl80_audio::brakeFrictionGain(
             mech->getBrakeTorque(0), wheel_omega[axle],
             mech->getBrakeTorque(1), wheel_omega[axle + 1]) : 0.0f;
-        analogSignal[id] = sound_state_t::createSoundSignal(gain > 0.0f, 1.0f, gain);
+        analogSignal[id] = sound_state_t::createSoundSignal(gain > 0.0f, gain, 1.0f);
     };
     publishBrakeFriction(TROLLEY_FWD, 0, SOUND_BRAKE_FRICTION_FWD);
     publishBrakeFriction(TROLLEY_BWD, 2, SOUND_BRAKE_FRICTION_BWD);

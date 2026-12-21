@@ -77,6 +77,15 @@ int main()
     assert(vl80_audio::brakeFrictionGain(1000, -10, 1000, -10) ==
            vl80_audio::brakeFrictionGain(1000, 10, 1000, 10));
     assert(vl80_audio::brakeFrictionGain(10000, 20, 10000, 20) == 1.0f);
+    // Native codec contract: state, volume, pitch.
+    const auto friction = sound_state_t{}.soundFromSignal(
+        sound_state_t::createSoundSignal(true, 0.25f, 1.0f));
+    assert(friction.state == 1 && std::abs(friction.volume - 0.25f) < 0.001f);
+    assert(std::abs(friction.pitch - 1.0f) < 0.001f);
+    const auto compressor = sound_state_t{}.soundFromSignal(
+        sound_state_t::createSoundSignal(true, 0.999f, 1.25f));
+    assert(compressor.state == 1 && compressor.volume > 0.99f);
+    assert(std::abs(compressor.pitch - 1.25f) < 0.001f);
     vl80_audio::WheelClatterBand clatter;
     assert(clatter.observe(0.0) == -1);
     assert(clatter.observe(4.9) == -1);
