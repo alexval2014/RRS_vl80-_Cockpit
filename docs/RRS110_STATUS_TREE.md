@@ -145,3 +145,8 @@ Per-section TrainHorn (parent this), default train-horn config, lockManualContro
 ## SOUND — отдельная программа, не принятый этап миграции
 
 [Дорожная карта](RRS110_SOUND_DEVELOPMENT_PLAN_RU.md). 🟡 SOUND-01A/STD-04c NEXT (частичная исходная оценка), 🔴 SOUND-01B–10 OPEN. Реализация/тестирование/документация по полному реестру звуков — знаменатель пока неизвестен; не менять общие показатели 9/63 или статус родительских этапов 04.11/05.2/09.9. Профили сейчас SoundDir=vl60, локальный XML пуст; собственный пакет не подключён. I02 baseline и inventory на 149ec51 SUCCESS, полная сборка/живое воспроизведение NOT_RUN.
+
+
+## SOUND-01A.1 — legacy sound inventory (2026-12-21)
+
+[Реестр](RRS110_SOUND_LEGACY_REGISTER.csv), commit 0957dec50e6e23fda4822dcbf9064ae45ab29847: 92 declared sound IDs, 46 active writers, 4 forced zero, 42 without active writer; no duplicate IDs in this enum. Lexical extraction excludes comments. VL60 binding CSV: active 297–299 unbound; 201/202/203/205/221 semantic mismatches. Binding semantics and live audio not verified. Native SoundManager unchanged; prioritize existing EP1M algorithms, STANDARD TED first; extended smoothing/crossfade deferred to separate optional task. Next SOUND-01A.2 inventory future apparatus and allocate collision-free IDs after capacity audit. No production changes, no new formal acceptance.
