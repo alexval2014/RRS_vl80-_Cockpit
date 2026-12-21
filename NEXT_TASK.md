@@ -346,3 +346,8 @@ Developer approved temporary VL60K body geometry until a VL80S model exists. Sou
 
 ## M01-I05.7 — spatial API source audit
 Seven hoses now use setVehiclePosition; rear right/orth negated, up unchanged. Local BP/FL/BC loaders use custom_cfg_dir (6116ae2, c0692bd, 6c4e4e5); spatial calls cf53b11, 459e9dc, e771adc, a2a507b. IL provisional XML 5052034: root -0.3 10.18 0.66 m, middle 0.553 m, head 0.157 m; longitudinal/height and angles provisional, total 0.710 m retained. Pinned PneumoHose and Device declarations checked, load_config supports geometry fields. Duplicate ExistingSideAngle read recorded RRS-UP-003. Order/LinesNum base loader, Joint compatibility, animation, CI/full build/live dynamics still OPEN. Next inspect base loader and joint contract. R5/master/WT32 untouched.
+
+
+### M01-I05.15 — hose geometry CI checkpoint
+
+CI VERIFIED (static contracts and isolated controls only), tested commit `cf46be248df0327bd0379de17d2c842633917c73`. Baseline run [50757778134](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50757778134), job 156629443682: 6/6 CTest, project contracts PASS (individual geometry test name not printed). Control access run [50757778177](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50757778177), job 156629444569: 5859 hose, 100 rod, 117 shutoff, 33173 anglecock assertions (39249 total), 273 combinations. Seven spatial calls and four local XML configs implemented. TEMPORARY_VL60_GEOMETRY remains provisional; exact beta resource comparison, Joint module compatibility, full RRS build, live dynamics and animation NOT_RUN/OPEN. No acceptance of full 02.3 implied. Next: review remaining native control migration against current branch plan; preserve parallel STD work and R5.
