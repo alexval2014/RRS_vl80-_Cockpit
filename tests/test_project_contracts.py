@@ -362,5 +362,12 @@ class ProjectContractTests(unittest.TestCase):
             "km->insertReversHandle(false);")]
         self.assertEqual(reset, sorted(reset))
 
+    def test_horn_whistle_independent_wires(self):
+        for shield in (225, 228):
+            src = code_only((PROJECT / f"vl80-equipment/src/shield-{shield}.cpp").read_text(encoding="utf-8"))
+            for wire, button in (("N178", "TUMBLER_SVISTOK"), ("E57", "TUMBLER_TIFON")):
+                with self.subTest(shield=shield, wire=wire):
+                    self.assertRegex(src, rf"output_wire\[{wire}\]\s*=\s*input_wire\[N014\]\s*\*\s*static_cast<double>\(tumbler\[{button}\]\.getState\(\)\);")
+
 if __name__ == "__main__":
     unittest.main()
