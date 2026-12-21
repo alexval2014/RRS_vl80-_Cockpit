@@ -111,6 +111,8 @@ enum VL80ControlID : std::uint16_t
     CTRL_HOSE_IL_BWD = 189, ///< Рукав ИМ назад; Switcher; 0..2; COMMON (VL80_SPECIFIC)
     CTRL_SHUTOFF_PANT = 190, ///< Разобщительный кран токоприёмников; Toggle; 0/1; COMMON
     CTRL_SHUTOFF_AD_PAIR = 191, ///< КН8/КН20 вместе; Toggle; 0/1; COMMON
+    CTRL_SME_FWD = 192, ///< Передний соединитель СМЕ; Switcher; 0..2; COMMON
+    CTRL_SME_BWD = 193, ///< Задний соединитель СМЕ; Switcher; 0..2; COMMON
 };
 
 static constexpr std::uint16_t VL80_CTRL_COMMON_FIRST = 100;
