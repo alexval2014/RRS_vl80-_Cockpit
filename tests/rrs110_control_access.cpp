@@ -85,7 +85,27 @@ struct LegacyKeyDevice {
 #include "generated_sme_header.inc"
 #include "generated_sme_connector.inc"
 
+// Boundary double records commands, not KM84 mechanical dynamics.
+constexpr int BRAKE_POS_0 = 0, POS_0 = 1, REVERS_POS_0 = 1;
+struct KM84Boundary {
+    bool inserted = false;
+    int revers = 1, main = 1;
+    double brake = 0;
+    unsigned insert_requests = 0;
+    bool isReversHandle() const { return inserted; }
+    void insertReversHandle(bool v) { if (v) ++insert_requests; inserted = v; }
+    void setReversHandlePos(int v) { revers = v; }
+    void setMainHandlePos(int v) { main = v; }
+    void setBrakeHandlePos(int v) { brake = v; }
+    void setBrakeHandleLevel(double v) { brake = v; }
+};
 struct VL80s {
+    KM84Boundary km_boundary{};
+    KM84Boundary *km = &km_boundary;
+    void stepKM84Test() {
+#include "generated_km84_routing.inc"
+    }
+
     VL80SME front{}, rear{};
     VL80SME *sme_fwd = &front, *sme_bwd = &rear;
     void stepSMETest(double t, double dt) {
@@ -539,7 +559,38 @@ void testSMECommands() {
     std::cout << "PASS: " << checks << " SME connector assertions, 9 command combinations\n";
 }
 
+void testKM84Inhibit() {
+    unsigned checks = 0;
+    auto check = [&](bool ok) {
+        ++checks;
+        if (!ok) throw std::runtime_error("KM84 early SME inhibit mismatch");
+    };
+    for (int mask = 0; mask < 4; ++mask) {
+        VL80s m;
+        m.vc_inputs.setCabinesNumber(2);
+        for (int id : {124,128,129,168})
+            m.vc_inputs.addInput(0,id,vehicle_control_signal_t{});
+        m.vc_inputs.setValue(0,124,1.f);
+        m.vc_inputs.setValue(0,128,2.f);
+        m.vc_inputs.setValue(0,129,3.f);
+        m.vc_inputs.setValue(0,168,.5f);
+        m.front.is_linked = m.rear.is_linked = true;
+        m.front.input_signals[SME_NO_REVERS_HANDLE] = mask & 1 ? 1 : 0;
+        m.rear.input_signals[SME_NO_REVERS_HANDLE] = mask & 2 ? 1 : 0;
+        m.km_boundary.inserted = true;
+        for (int tick = 0; tick < 3; ++tick) {
+            m.stepKM84Test();
+            check(m.km_boundary.inserted == (mask == 0));
+            check(m.km_boundary.insert_requests == (mask == 0 ? unsigned(tick+1) : 0u));
+            check(m.km_boundary.revers == (mask == 0 ? 2 : 1));
+            check(m.km_boundary.main == (mask == 0 ? 3 : 1));
+            check(m.km_boundary.brake == (mask == 0 ? .5 : 0));
+        }
+    }
+    std::cout << "PASS: " << checks << " KM84 inhibit assertions\\n";
+}
 int main() {
+    testKM84Inhibit();
     testSMECommands();
     testHoses();
     testOperatingRods();
