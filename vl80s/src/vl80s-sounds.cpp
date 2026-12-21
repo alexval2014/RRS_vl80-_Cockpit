@@ -32,6 +32,8 @@
 //------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------
+#include <pneumo-relay.h>
+
 void VL80s::stepSoundSignalsOutput(double t, double dt)
 {
     (void) t;
@@ -297,6 +299,11 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_LOCO_CRANE_CHANGE_POS] = loco_crane->getSoundSignal(LocoCrane::CHANGE_POS_SOUND);
     analogSignal[SOUND_LOCO_CRANE_BC_FILL_FLOW] = loco_crane->getSoundSignal(LocoCrane::BC_FILL_FLOW_SOUND);
     analogSignal[SOUND_LOCO_CRANE_BC_DRAIN_FLOW] = loco_crane->getSoundSignal(LocoCrane::BC_DRAIN_FLOW_SOUND);
+    // Recover atmospheric exhaust from the native relay flow balance.
+    const float relay_exhaust = bc_pressure_relay ? vl80_audio::relayExhaustGain(
+        bc_pressure_relay->getFLflow(), bc_pressure_relay->getPipeFlow()) : 0.0f;
+    analogSignal[SOUND_BC_RELAY_EXHAUST] = sound_state_t::createSoundSignal(
+        relay_exhaust > 0.0f, relay_exhaust, 1.0f);
 
     // Звуки в движении
     double Vkmh = abs(velocity) * Physics::kmh;

@@ -157,6 +157,16 @@ private:
     sound_state_t connect{}, disconnect{}, tension{}, compression{};
 };
 
+// PneumoRelay mass balance: QPIPE = Qfill - Qatm, QFL = -Qfill.
+inline float relayExhaustGain(double fl, double pipe)
+{
+    if (!std::isfinite(fl) || !std::isfinite(pipe)) return 0.0f;
+    const double exhaust = -fl - pipe;
+    if (!std::isfinite(exhaust) || exhaust <= 1e-6) return 0.0f;
+    // Provisional acoustic reference in native flow units.
+    return static_cast<float>(std::fmin(0.999, std::sqrt(exhaust / 0.005)));
+}
+
 class WheelClatterBand
 {
 public:

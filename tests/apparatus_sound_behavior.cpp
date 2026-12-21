@@ -121,6 +121,11 @@ int main()
     assert(eventCount(sa3.connectSignal()) == 1 && eventCount(sa3.compressionSignal()) == 1);
     sa3.observe(false, false, 0, 0);
     assert(eventCount(sa3.connectSignal()) == 0);
+    assert(vl80_audio::relayExhaustGain(-0.003, 0.003) == 0.0f);
+    assert(vl80_audio::relayExhaustGain(0.003, -0.003) == 0.0f);
+    assert(vl80_audio::relayExhaustGain(0, 0) == 0.0f);
+    assert(vl80_audio::relayExhaustGain(0, -0.001) > 0.0f);
+    assert(vl80_audio::relayExhaustGain(0, -0.01) > 0.99f);
     vl80_audio::WheelClatterBand clatter;
     assert(clatter.observe(0.0) == -1);
     assert(clatter.observe(4.9) == -1);
