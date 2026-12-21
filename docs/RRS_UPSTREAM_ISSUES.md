@@ -35,3 +35,9 @@ Status: SOURCE_MISMATCH / minor redundancy, not confirmed functional bug. Pinned
 
 ## I02 — TrainHorn integration IMPLEMENTED / CI_PENDING
 Per-section TrainHorn (parent this), default train-horn config, lockManualControl(true) as EP1M. Independent N178/E57 from shields225/228 ORed, FL pressure and flow integrated in stepPneumoSupply, sound IDs 201/202 uncommented. SHA 4c522ed. No audio files supplied yet; user will source VL80T ZDS_New recordings. SandingSystem remains pending: pinned core sanding-system.cpp stepKeysControl unconditionally overwrites is_sand from keyboard, Device::step calls it before ODE; EP1M uses external setSandDeliveryOn but no lock in this API. Need verify and use explicit native adapter or upstream fix, not silently bypass physics. 241 remains commented. Full build/live NOT_RUN. Next verify CI and audio resource layout, integrate sand safely.
+
+## SOUND — открытые вопросы автору (не подтверждённые дефекты)
+
+- SOUND-Q01: допустимый размер и частота analogSignal в фактической beta/release; штатные клиенты/сжатие/ограничения. [STD-04a](RRS_STD_04A_SDK_CAPACITY_RU.md) показывает динамический vector в проверенной ревизии, но реальный транспорт не измерен. 2400 — кандидат, не утверждённая ёмкость.
+- SOUND-Q02: ожидаемое поведение Trigger/счётчика повторов 1→2→3→1 при старте, быстром переключении, пропуске пакета и новом подключении viewer; не считать статическую возможность потери события доказанным дефектом. См. sound-signal.h, trigger.cpp и SoundManager::setSoundState в закреплённом RRS.
+- SOUND-Q03: готовность клик-зон вставки/извлечения рукояток и ключей в 1.10.0, ожидаемая пространственная схема и ограничения числа источников OpenAL; проверить на beta и релизе.

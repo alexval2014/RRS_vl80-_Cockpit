@@ -141,3 +141,7 @@ Per-section TrainHorn (parent this), default train-horn config, lockManualContro
 
 ## I02 — EP1M sanding port, IMPLEMENTED / CI_PENDING
 149ec51: per-section SandingSystem, default config, provisional full bunker, E36 shield228/229 OR, FL pressure/flow, sound 241 restored. Thin subclass overrides only stepKeysControl to prevent pinned RRS keyboard overwrite; physical ODE unchanged. EP1M friction and payload integration not yet ported pending verification of VL80S psi lifecycle and payload configuration; no claim of adhesion support. Full build/live/audio NOT_RUN. Audio assets to be supplied later from ZDS_New. Next verify CI, add routing regression, integrate friction and mass safely.
+
+## SOUND — отдельная программа, не принятый этап миграции
+
+[Дорожная карта](RRS110_SOUND_DEVELOPMENT_PLAN_RU.md). 🟡 SOUND-01A/STD-04c NEXT (частичная исходная оценка), 🔴 SOUND-01B–10 OPEN. Реализация/тестирование/документация по полному реестру звуков — знаменатель пока неизвестен; не менять общие показатели 9/63 или статус родительских этапов 04.11/05.2/09.9. Профили сейчас SoundDir=vl60, локальный XML пуст; собственный пакет не подключён. I02 baseline и inventory на 149ec51 SUCCESS, полная сборка/живое воспроизведение NOT_RUN.
