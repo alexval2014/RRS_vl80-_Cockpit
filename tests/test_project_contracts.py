@@ -416,5 +416,18 @@ class ProjectContractTests(unittest.TestCase):
                     idx += 1
         self.assertEqual(idx, 1458)
 
+
+    def test_auxiliary_sound_contract(self):
+        init = code_only((PROJECT / "vl80s/src/vl80s-init-aux-machines.cpp").read_text(encoding="utf-8"))
+        src = code_only((PROJECT / "vl80s/src/vl80s-sounds.cpp").read_text(encoding="utf-8"))
+        cfg = ET.parse(PROJECT / "cfg/vehicles/vl80s/motor-fan-vl80s.xml").getroot()
+        self.assertEqual(cfg.findtext("Device/RegulateSoundByOnOff"), "0")
+        self.assertEqual(cfg.findtext("Device/RegulateSoundByPitch"), "1")
+        self.assertIn("fan->RegulateSoundByOnOff(false)", init)
+        self.assertIn("fan->RegulateSoundByPitch(true)", init)
+        for i in range(1, 5):
+            self.assertRegex(src, rf"analogSignal\[SOUND_FAN{i}\]\s*=\s*motor_fans\[FAN{i}_IDX\]->getSoundSignal\(\)")
+        self.assertRegex(src, r"analogSignal\[SOUND_OIL_PUMP\]\s*=\s*oil_pump \? oil_pump->getSoundSignal\(\) : 0.0f")
+
 if __name__ == "__main__":
     unittest.main()
