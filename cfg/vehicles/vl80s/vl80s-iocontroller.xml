@@ -303,6 +303,9 @@
     <MinValue>0</MinValue>
     <MaxValue>5</MaxValue>
     <PositionsNames>ППН,0,ППВ,ОП1,ОП2,ОП3</PositionsNames>
+    <ResetKey>KEY_S</ResetKey>
+    <ResetModkey>Ctrl</ResetModkey>
+    <PositionForReset>1</PositionForReset>
     <ObjectNameCab1>Cab1_revers_axis</ObjectNameCab1>
   </Control>
   <Control>
