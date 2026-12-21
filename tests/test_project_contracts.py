@@ -284,5 +284,27 @@ class ProjectContractTests(unittest.TestCase):
                     self.assertRegex(step, rf'{hose}->setVehiclePosition\(\s*profile_point_data.position,\s*{sign}profile_point_data.right,\s*{sign}profile_point_data.orth,\s*profile_point_data.up\s*\)')
 
 
+    def test_sme_native_routing(self):
+        for profile in ("vl80s", "vl80s-inactive"):
+            _, io = load_profile(profile)
+            for id, key in ((192, "KEY_Minus"), (193, "KEY_Equals")):
+                node = next(n for n in io.findall("Control") if n.findtext("ID") == str(id))
+                for field, value in (("Type", "Switcher"), ("NumPositions", "3"),
+                                     ("MinValue", "0"), ("MaxValue", "2"), ("value", "1.0"),
+                                     ("SpringReturnLow", "0"), ("SpringReturnHigh", "2"),
+                                     ("KeyNameInc", key), ("KeyNameDec", key),
+                                     ("KeyModIncName", "Shift"), ("KeyModDecName", "Ctrl")):
+                    self.assertEqual(node.findtext(field), value)
+                self.assertIsNone(node.find("value1"))
+        step = code_only((PROJECT / "vl80s/src/vl80s-step-sme.cpp").read_text(encoding="utf-8"))
+        for end in ("fwd", "bwd"):
+            obj = "sme_" + end
+            self.assertIn(f"{obj}->setControl(nullptr);", step)
+            self.assertIn(f"switch (hoseCommand(CTRL_SME_{end.upper()}))", step)
+            self.assertIn(f"case 0: {obj}->disconnect(); break;", step)
+            self.assertIn(f"case 2: {obj}->connect(); break;", step)
+            self.assertNotIn(f"{obj}->setControl(&pressed_keys", step)
+            self.assertLess(step.index(f"{obj}->setControl(nullptr);"), step.index(f"{obj}->step(t, dt);"))
+
 if __name__ == "__main__":
     unittest.main()
