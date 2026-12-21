@@ -64,7 +64,34 @@ struct Coupling {
     void setCouplingOperatingState(double s) { state = s; stepped = false; }
     void step(double, double) { stepped = true; }
 };
+
+#include <QObject>
+#include <QString>
+#include <vector>
+#include <algorithm>
+#include <vl80-sme-signals.h>
+// Only the Device boundary is substituted; connector methods are production code.
+using state_vector_t = std::vector<double>;
+struct LegacyKeyDevice {
+    explicit LegacyKeyDevice(QObject*) {}
+    QString name;
+    std::vector<double> input_signals, output_signals;
+    bool is_linked = false, legacy = true;
+    void setControl(std::nullptr_t) { legacy = false; }
+    bool getKeyState(int) const { return legacy; }
+    bool isShift() const { return true; }
+    bool isControl() const { return false; }
+};
+#include "generated_sme_header.inc"
+#include "generated_sme_connector.inc"
+
 struct VL80s {
+    VL80SME front{}, rear{};
+    VL80SME *sme_fwd = &front, *sme_bwd = &rear;
+    void stepSMETest(double t, double dt) {
+#include "generated_sme_routing.inc"
+    }
+
     static constexpr int COMMON = 1;
     // Явная карта: 188 не является следующим ID после 146.
     static constexpr std::array<int, 7> cock_ids = {141, 142, 143, 144, 145, 146, 188};
@@ -470,7 +497,50 @@ void testHoses() {
     for (const auto &hose : m.hoses) check(hose.command == 1);
     std::cout << "PASS: " << checks << " hose assertions, 128 startup combinations\n";
 }
+
+void testSMECommands() {
+    unsigned checks = 0;
+    auto check = [&](bool ok) {
+        ++checks;
+        if (!ok) throw std::runtime_error("SME native command mismatch");
+    };
+    VL80s m;
+    m.vc_inputs.setCabinesNumber(2);
+    for (int id : {192,193}) m.vc_inputs.addInput(1,id,vehicle_control_signal_t{});
+    auto tick = [&](float f, float b, double ef, double eb) {
+        m.vc_inputs.setValue(1,192,f);
+        m.vc_inputs.setValue(1,193,b);
+        m.stepSMETest(0,.01);
+        check(m.front.output_signals[SME_OUTPUT_REF_STATE] == ef);
+        check(m.rear.output_signals[SME_OUTPUT_REF_STATE] == eb);
+        check(!m.front.legacy && !m.rear.legacy);
+        check(!m.front.isConnected() && !m.rear.isConnected());
+    };
+    for (int f : {0,1,2}) for (int b : {0,1,2}) {
+        tick(f,b,f-1,b-1);
+        tick(f,b,f-1,b-1);
+        tick(1,1,0,0);
+    }
+    for (float v : {-1.f,.5f,1.5f,3.f,std::numeric_limits<float>::quiet_NaN(),std::numeric_limits<float>::infinity()}) {
+        tick(v,2,0,1);
+        tick(0,v,-1,0);
+    }
+    m.vc_inputs.addInput(0,192,vehicle_control_signal_t{});
+    tick(2,2,0,1);
+    m.native_controls_ready = false;
+    tick(2,0,0,0);
+    m.native_controls_ready = true;
+    m.vc_inputs.setCabinesNumber(3);
+    m.stepSMETest(0,.01);
+    check(m.front.output_signals[0] == 0 && m.rear.output_signals[0] == 0);
+    m.front.is_linked = true;
+    m.front.input_signals[SME_INPUT_IS_CONNECTED] = 1;
+    check(m.front.isConnected() && !m.rear.isConnected());
+    std::cout << "PASS: " << checks << " SME connector assertions, 9 command combinations\n";
+}
+
 int main() {
+    testSMECommands();
     testHoses();
     testOperatingRods();
     testShutoffs();
