@@ -31,3 +31,5 @@
 
 ## Migration progress reporting
 Use the measurable working dashboard in docs/RRS110_STATUS_TREE.md: registered CAB1/COMMON inputs, implemented and verified technical packages, current package checkpoint, actual test evidence and full-build/live status. Do not present formal 9/63 acceptance or commit count as implementation percentage. Update the dashboard after each technical package; group related implementation, tests and documentation when practical. Keep formal acceptance separate and never invent denominators or test results.
+
+Report four independent metrics: implementation, automated test coverage, documentation coverage, formal acceptance. First three use the same audited function register, not commit counts or registered input counts; until the register is complete report known counts and unknown denominators. Formal acceptance uses the plan gates. Never average these metrics. This refines the migration progress reporting rule above.
