@@ -50,6 +50,15 @@
 - В 07D два ID КЛУБ остались беззвучными. В 08A добавлены события питания машин/пневмосигналов, независимый перестук и переходы питания маслонасоса. Три XML — черновики, действующий банк не переключён.
 - [8fe11bf](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/8fe11bf8b0318aea8fc4be2aeebaa3229abed8ff) закрепил границу работ внутри локомотива и обязательное ведение [дерева статусов](../RRS110_STATUS_TREE.md); ядро RRS и общий SoundManager не входят в область работ. WAV подбираются отдельно и не блокируют реализацию.
 
+## Предрелиз: сборка, КМ-84 и заморозка звуков
+
+Проверен [диапазон](https://github.com/alexval2014/RRS_vl80-_Cockpit/compare/f7be5ccb9e8118b2f348549730193599cb8951e9...29d9c0b087e23728b67ff4f31d83354a255c71d4) из 41 коммита: отдельно сверены diff по первой родительской цепочке. Новый проверенный HEAD: [29d9c0b](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/29d9c0b087e23728b67ff4f31d83354a255c71d4), полный SHA `29d9c0b087e23728b67ff4f31d83354a255c71d4`.
+
+- Активный приоритет — рабочий [предрелиз](../RRS110_PRERELEASE_RU.md), P0/P1. [b670298](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/b67029895c93efd7f13cd82bc0b4467d121ca389) исправил enum звука выпуска в пяти вызовах, [b5abd02](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/b5abd0298362506b4b64194a19416a7790df155e) подключил заголовок СМЕ. [CI 50905761129](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50905761129) подтвердил Linux configure и compile с КЛУБ OFF; загрузка локомотива в симуляторе остаётся PRE-02.
+- [КМ-84](control-km84.md): [8529ae0](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/8529ae0e29230518518dfc4b91e3b52935d21fc0) вычисляет N414 до N415/E115; контакты не изменены. Распакованный CHM зарегистрирован как [вторичный источник](real-vl80s-sources.md); Н32/Н302 остаётся вопросом.
+- [Звуки](13-sound.md): в исходниках появились ID 1678–1700, после чего расширение остановлено ([2b462bf](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/2b462bf13308244ada373e79ac25269c85cb8fb5)). Черновой XML фильтруется офлайн, штатный SoundManager и активный банк не менялись; standalone CI утилит не означает готовность WAV или акустики.
+- [f34dffb](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/f34dffb6d5f7987bbca997aa3a25d11ee2d8d36e) закрепил Instant по умолчанию и запрет повышения без явного согласия владельца.
+
 ## Покрытие истории и следующий проход
 
 - От [M01-I04 до снимка](https://github.com/alexval2014/RRS_vl80-_Cockpit/compare/e113f88c3d4a3b3e7a48cc2b022f37ae9d6c45ae...7ccf58265ebe2ccbf14821ec79c2ff32fe30504b): 80 коммитов по GitHub. Сверен суммарный diff, текущее состояние страниц и обе изменённые строки публикации legacy 193. Разбор каждого родительского diff диапазона остаётся открытым.

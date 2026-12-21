@@ -37,6 +37,17 @@
 
 [Вспомогательные машины](../sound-drafts/auxiliary-sounds.xml), [свисток/тифон](../sound-drafts/horn-sounds.xml) и [перестук](../sound-drafts/wheel-clatter-sounds.xml): 38 записей в трёх **черновых** XML, не активный банк. Позиции и громкость не откалиброваны. Подбор WAV не блокирует код; рабочий `SoundDir` и общий SoundManager не менять. Сборка полного SDK и прослушивание не подтверждены.
 
+## Дополнение к карте: 1678–1700 и заморозка расширения
+
+| SignalID | Назначение в исходниках |
+|---|---|
+| 1678–1680 | START/LOOP/STOP вспомогательного компрессора КБ‑1В ([3b3104b](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/3b3104b0ff2365c4a1272e03724d1928e66d5f36)). |
+| 1681–1686 | Трение тормозов, юз и боксование, по отдельному выходу на тележку ([06e0043](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/06e0043b93b11e90ea434c4c60cfb4b9887209ce), [74cbbf0](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/74cbbf059bdca88a95c1e327034aafe3977ba7e9), [025f80a](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/025f80af3e3d1e1cb8485cd0a9650958fd93255e)). |
+| 1687–1694 | Сцепление, расцепление, растяжение и сжатие СА‑3 по концам секции ([4124fba](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/4124fba11a1d7dbfce9c2266b961ac1b8c581454)). |
+| 1695–1700 | Контакторы 129/130/133, реле 247, привод ЭКГ и атмосферный выпуск РД ([32246ee](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/32246ee327bde0ed065e90ef28f29609fc8249c7), [ed75a44](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/ed75a4483df34579658ede4f8545fb5c3d8c1f2b), [72730a7](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/72730a7f7f7aeace3f06f2044f551d5e3c867141)). В черновом XML эти шесть привязок отключены. |
+
+Резерв после 1700 не заполнять без отдельного разрешения. `Enabled` в авторском XML обрабатывается [офлайн-фильтром](../../tools/generate_sound_xml.py), а не штатным SoundManager. Сырой черновик не развёртывать. [CI утилит](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50888575279) зелёный, но активный банк, RAM/CPU и прослушивание ещё не проверены. См. [протокол измерения](../SOUND_RESOURCE_TEST_RU.md).
+
 ## Что брать из ВЛ60 и ЭП1м
 
 | Источник | Инвентаризация | Применение |

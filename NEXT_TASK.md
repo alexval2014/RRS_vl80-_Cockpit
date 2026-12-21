@@ -1,10 +1,10 @@
 # KLUB-05.6d4c3b — результат CI и интеграция замещения
 
-> PRE-01-FIX01: Linux source build 50904892153 FAIL (5 local valve enum references, 1 missing SME header). Fixed in b670298 and b5abd02: PIPE_DRAIN_FLOW_SOUND (local enum value 3), include vl80-sme-signals.h. No physics or signal ID changes. Repeat build pending; runtime/Windows/KLUB ON not verified; acceptance 9/63 unchanged.
+> PRE-01-FIX01: [CI 50905761129](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50905761129) — configure и compile PASS на `29d9c0b087e23728b67ff4f31d83354a255c71d4`, Linux, закреплённый RRS v1.10.0-devel, КЛУБ OFF. Предыдущий FAIL 50904892153 устранён заменой enum выпуска клапанов и подключением заголовка СМЕ. Windows SDK, КЛУБ ON и запуск в симуляторе не проверены в этом прогоне; формальная приёмка не повышена.
 
 ## АКТУАЛЬНО: PRE-01 — сборка предрелизного кандидата (2026-12-22)
 
-См. [план предрелиза](docs/RRS110_PRERELEASE_RU.md). Проверить результат контрольного Linux source build текущего кандидата со штатным pinned RRS 1.10.0-devel, собрать актуальные ошибки и устранять только блокеры компиляции/запуска/базового управления. Затем Windows SDK и режим КЛУБ ON, испытания в симуляторе. M01-I07.16 standalone CI SUCCESS (50889463101 на 8529ae0); детальная механическая сверка КМ-84, прочие P2/P3 — backlog. Старые очереди ниже сохранены, но не являются действующим NEXT. Не менять R5/master/ядро/WT32. Результат новой полной сборки PENDING.
+См. [план предрелиза](docs/RRS110_PRERELEASE_RU.md). Linux-ветка PRE-01 подтверждена [CI 50905761129](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50905761129); далее подготовить запуск PRE-02 на проверяемом пакете и отдельно сверить совместимость Windows SDK и сборку КЛУБ ON. В PRE-02 зафиксировать SHA, комплект ресурсов и загрузку двух секций и кабин без падения. Не открывать P2/P3 вместо блокеров предрелиза. Старые очереди ниже сохранены как история. Не менять R5/master/ядро/WT32.
 
 **Latest:** M01-I04 CI PASS; audit geometry API and remaining native inputs; see final entry. 166/167 deferred (RRS-UP-001).
 
