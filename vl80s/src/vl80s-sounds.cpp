@@ -33,6 +33,12 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     // Скоростемер
     analogSignal[SOUND_SPEED_METER_SL2M] = speed_meter->getSoundSignal();
 */
+    // Native handle/key events, following EP1M.
+    analogSignal[SOUND_BRAKE_LOCK_HANDLE_INSERTED] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_HANDLE_INSERTED);
+    analogSignal[SOUND_BRAKE_LOCK_HANDLE_REMOVED] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_HANDLE_REMOVED);
+    analogSignal[SOUND_EPK_KEY_INSERTED] = epk->getSoundSignal(AutoTrainStop::KEY_INSERTED);
+    analogSignal[SOUND_EPK_KEY_REMOVED] = epk->getSoundSignal(AutoTrainStop::KEY_REMOVED);
+
     // Устройство блокировки тормозов
     analogSignal[SOUND_BRAKE_LOCK_CHANGE_LOCK_POS] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_STATE_CHANGED);
     analogSignal[SOUND_BRAKE_LOCK_CHANGE_COMB_POS] = brake_lock->getSoundSignal(PneumoBrakeLock::CHANGE_COMB_POS_SOUND);
