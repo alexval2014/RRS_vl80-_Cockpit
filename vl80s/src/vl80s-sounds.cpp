@@ -1,4 +1,7 @@
 #include    "vl80s.h"
+#include    <pneumo-anglecock.h>
+#include    <pneumo-hose.h>
+#include    <pneumo-electro-valve.h>
 #include    <vl80-line-contactor.h>
 #include    <relay.h>
 #include    <vl80-brake-switch.h>
@@ -196,6 +199,56 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_PROTECTION_BRD61] = apparatusSound(13, traction_protection != nullptr, traction_protection && traction_protection->isBRDTrip(0));
     analogSignal[SOUND_PROTECTION_BRD62] = apparatusSound(14, traction_protection != nullptr, traction_protection && traction_protection->isBRDTrip(1));
     analogSignal[SOUND_PROTECTION_RZ88] = apparatusSound(15, traction_protection != nullptr, traction_protection && traction_protection->isGroundTrip());
+
+    // Native pneumatic events and actual atmospheric flow.
+    analogSignal[SOUND_ANGLECOCK_FL_FWD_OPEN_SOUND] = anglecock_fl_fwd ? anglecock_fl_fwd->getSoundSignal(PneumoAngleCock::OPEN_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_FL_FWD_CLOSE_SOUND] = anglecock_fl_fwd ? anglecock_fl_fwd->getSoundSignal(PneumoAngleCock::CLOSE_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_FL_FWD_DRAIN_FLOW_SOUND] = anglecock_fl_fwd ? anglecock_fl_fwd->getSoundSignal(PneumoAngleCock::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_FL_FWD_CONNECT_SOUND] = hose_fl_fwd ? hose_fl_fwd->getSoundSignal(PneumoHose::CONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_FL_FWD_DISCONNECT_SOUND] = hose_fl_fwd ? hose_fl_fwd->getSoundSignal(PneumoHose::DISCONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_FL_FWD_PIPE_DRAIN_FLOW_SOUND] = hose_fl_fwd ? hose_fl_fwd->getSoundSignal(PneumoHose::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_FL_BWD_OPEN_SOUND] = anglecock_fl_bwd ? anglecock_fl_bwd->getSoundSignal(PneumoAngleCock::OPEN_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_FL_BWD_CLOSE_SOUND] = anglecock_fl_bwd ? anglecock_fl_bwd->getSoundSignal(PneumoAngleCock::CLOSE_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_FL_BWD_DRAIN_FLOW_SOUND] = anglecock_fl_bwd ? anglecock_fl_bwd->getSoundSignal(PneumoAngleCock::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_FL_BWD_CONNECT_SOUND] = hose_fl_bwd ? hose_fl_bwd->getSoundSignal(PneumoHose::CONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_FL_BWD_DISCONNECT_SOUND] = hose_fl_bwd ? hose_fl_bwd->getSoundSignal(PneumoHose::DISCONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_FL_BWD_PIPE_DRAIN_FLOW_SOUND] = hose_fl_bwd ? hose_fl_bwd->getSoundSignal(PneumoHose::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_BP_FWD_OPEN_SOUND] = anglecock_bp_fwd ? anglecock_bp_fwd->getSoundSignal(PneumoAngleCock::OPEN_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_BP_FWD_CLOSE_SOUND] = anglecock_bp_fwd ? anglecock_bp_fwd->getSoundSignal(PneumoAngleCock::CLOSE_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_BP_FWD_DRAIN_FLOW_SOUND] = anglecock_bp_fwd ? anglecock_bp_fwd->getSoundSignal(PneumoAngleCock::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_BP_FWD_CONNECT_SOUND] = hose_bp_fwd ? hose_bp_fwd->getSoundSignal(PneumoHose::CONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_BP_FWD_DISCONNECT_SOUND] = hose_bp_fwd ? hose_bp_fwd->getSoundSignal(PneumoHose::DISCONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_BP_FWD_PIPE_DRAIN_FLOW_SOUND] = hose_bp_fwd ? hose_bp_fwd->getSoundSignal(PneumoHose::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_BP_BWD_OPEN_SOUND] = anglecock_bp_bwd ? anglecock_bp_bwd->getSoundSignal(PneumoAngleCock::OPEN_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_BP_BWD_CLOSE_SOUND] = anglecock_bp_bwd ? anglecock_bp_bwd->getSoundSignal(PneumoAngleCock::CLOSE_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_BP_BWD_DRAIN_FLOW_SOUND] = anglecock_bp_bwd ? anglecock_bp_bwd->getSoundSignal(PneumoAngleCock::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_BP_BWD_CONNECT_SOUND] = hose_bp_bwd ? hose_bp_bwd->getSoundSignal(PneumoHose::CONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_BP_BWD_DISCONNECT_SOUND] = hose_bp_bwd ? hose_bp_bwd->getSoundSignal(PneumoHose::DISCONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_BP_BWD_PIPE_DRAIN_FLOW_SOUND] = hose_bp_bwd ? hose_bp_bwd->getSoundSignal(PneumoHose::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_IL_BWD_OPEN_SOUND] = anglecock_il_bwd ? anglecock_il_bwd->getSoundSignal(PneumoAngleCock::OPEN_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_IL_BWD_CLOSE_SOUND] = anglecock_il_bwd ? anglecock_il_bwd->getSoundSignal(PneumoAngleCock::CLOSE_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_IL_BWD_DRAIN_FLOW_SOUND] = anglecock_il_bwd ? anglecock_il_bwd->getSoundSignal(PneumoAngleCock::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_IL_BWD_CONNECT_SOUND] = hose_il_bwd ? hose_il_bwd->getSoundSignal(PneumoHose::CONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_IL_BWD_DISCONNECT_SOUND] = hose_il_bwd ? hose_il_bwd->getSoundSignal(PneumoHose::DISCONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_IL_BWD_PIPE_DRAIN_FLOW_SOUND] = hose_il_bwd ? hose_il_bwd->getSoundSignal(PneumoHose::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_BC_FWD_OPEN_SOUND] = anglecock_bc_fwd ? anglecock_bc_fwd->getSoundSignal(PneumoAngleCock::OPEN_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_BC_FWD_CLOSE_SOUND] = anglecock_bc_fwd ? anglecock_bc_fwd->getSoundSignal(PneumoAngleCock::CLOSE_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_BC_FWD_DRAIN_FLOW_SOUND] = anglecock_bc_fwd ? anglecock_bc_fwd->getSoundSignal(PneumoAngleCock::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_BC_FWD_CONNECT_SOUND] = hose_bc_fwd ? hose_bc_fwd->getSoundSignal(PneumoHose::CONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_BC_FWD_DISCONNECT_SOUND] = hose_bc_fwd ? hose_bc_fwd->getSoundSignal(PneumoHose::DISCONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_BC_FWD_PIPE_DRAIN_FLOW_SOUND] = hose_bc_fwd ? hose_bc_fwd->getSoundSignal(PneumoHose::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_BC_BWD_OPEN_SOUND] = anglecock_bc_bwd ? anglecock_bc_bwd->getSoundSignal(PneumoAngleCock::OPEN_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_BC_BWD_CLOSE_SOUND] = anglecock_bc_bwd ? anglecock_bc_bwd->getSoundSignal(PneumoAngleCock::CLOSE_SOUND) : 0.0f;
+    analogSignal[SOUND_ANGLECOCK_BC_BWD_DRAIN_FLOW_SOUND] = anglecock_bc_bwd ? anglecock_bc_bwd->getSoundSignal(PneumoAngleCock::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_BC_BWD_CONNECT_SOUND] = hose_bc_bwd ? hose_bc_bwd->getSoundSignal(PneumoHose::CONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_BC_BWD_DISCONNECT_SOUND] = hose_bc_bwd ? hose_bc_bwd->getSoundSignal(PneumoHose::DISCONNECT_SOUND) : 0.0f;
+    analogSignal[SOUND_HOSE_BC_BWD_PIPE_DRAIN_FLOW_SOUND] = hose_bc_bwd ? hose_bc_bwd->getSoundSignal(PneumoHose::PIPE_DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_VALVE_VZ104_OPEN_SOUND] = valve_vz104 ? valve_vz104->getSoundSignal(PneumoElectroValve::OPEN_SOUND) : 0.0f;
+    analogSignal[SOUND_VALVE_VZ104_CLOSE_SOUND] = valve_vz104 ? valve_vz104->getSoundSignal(PneumoElectroValve::CLOSE_SOUND) : 0.0f;
+    analogSignal[SOUND_VALVE_VZ104_DRAIN_FLOW_SOUND] = valve_vz104 ? valve_vz104->getSoundSignal(PneumoElectroValve::DRAIN_FLOW_SOUND) : 0.0f;
+    analogSignal[SOUND_VALVE_KEP6_OPEN_SOUND] = valve_kep6 ? valve_kep6->getSoundSignal(PneumoElectroValve::OPEN_SOUND) : 0.0f;
+    analogSignal[SOUND_VALVE_KEP6_CLOSE_SOUND] = valve_kep6 ? valve_kep6->getSoundSignal(PneumoElectroValve::CLOSE_SOUND) : 0.0f;
+    analogSignal[SOUND_VALVE_KEP6_DRAIN_FLOW_SOUND] = valve_kep6 ? valve_kep6->getSoundSignal(PneumoElectroValve::DRAIN_FLOW_SOUND) : 0.0f;
 
     // Устройство блокировки тормозов
     analogSignal[SOUND_BRAKE_LOCK_CHANGE_LOCK_POS] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_STATE_CHANGED);
