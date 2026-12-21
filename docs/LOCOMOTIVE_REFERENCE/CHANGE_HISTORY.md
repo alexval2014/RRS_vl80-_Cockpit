@@ -42,6 +42,14 @@
 | Щиток 225: выход тифона теперь зависит от своей кнопки ([c937c23](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/c937c238247e799cc3db9b2c90e5606b109144e9)); штатные TrainHorn и SandingSystem подключены к электрическим выходам и ПМ ([faf6683](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/faf6683dc1f7b6dc8604aef47ca477fa48c832d9), [99db33d](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/99db33d6d83497ec267f77ab3bbec2bfcf1e18ee)). Публикуются legacy 201/202/241. | [Звуки](13-sound.md). Публикация сигнала не подтверждает правильный звук в текущем профиле ВЛ60. |
 | SOUND-02A/04A/02B: 13 новых источников 1380–1392 ([dd670f2](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/dd670f2008d368be59a996a708f9d20a228d7fb9), [d07aa8c](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/d07aa8c364a8991771f050c85c1ef68ba1865a93), [025b518](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/025b5189634ef04a7f91bb979b22c48c3015195d)); ёмкость вектора не менялась. | [Сводка ID и границ проверки](13-sound.md). WAV, полная сборка для нового набора и прослушивание не подтверждены. |
 
+## SOUND-03C–08A: расширение адресов и события оборудования
+
+Проверен [диапазон](https://github.com/alexval2014/RRS_vl80-_Cockpit/compare/d8830527ec6805d8589db6b920be611e08d8e12d...f7be5ccb9e8118b2f348549730193599cb8951e9) из 114 коммитов: отдельные diff сверены по первой родительской цепочке, длина и начальная точка совпали со счётом GitHub. Новый проверенный HEAD: [f7be5cc](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/f7be5ccb9e8118b2f348549730193599cb8951e9), полный SHA `f7be5ccb9e8118b2f348549730193599cb8951e9`.
+
+- Ёмкость массива локомотива увеличена до 2400 ([cde8049](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/cde80494d7de27116603100758cf593746fb3288)); в этой серии появились звуки щитков, аппаратов, защит, ТЭД и пневматики. [Карта диапазонов](13-sound.md) отделяет действующие публикации от резерва.
+- В 07D два ID КЛУБ остались беззвучными. В 08A добавлены события питания машин/пневмосигналов, независимый перестук и переходы питания маслонасоса. Три XML — черновики, действующий банк не переключён.
+- [8fe11bf](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/8fe11bf8b0318aea8fc4be2aeebaa3229abed8ff) закрепил границу работ внутри локомотива и обязательное ведение [дерева статусов](../RRS110_STATUS_TREE.md); ядро RRS и общий SoundManager не входят в область работ. WAV подбираются отдельно и не блокируют реализацию.
+
 ## Покрытие истории и следующий проход
 
 - От [M01-I04 до снимка](https://github.com/alexval2014/RRS_vl80-_Cockpit/compare/e113f88c3d4a3b3e7a48cc2b022f37ae9d6c45ae...7ccf58265ebe2ccbf14821ec79c2ff32fe30504b): 80 коммитов по GitHub. Сверен суммарный diff, текущее состояние страниц и обе изменённые строки публикации legacy 193. Разбор каждого родительского diff диапазона остаётся открытым.

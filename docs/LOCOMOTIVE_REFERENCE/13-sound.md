@@ -16,6 +16,27 @@
 
 Источники: [звуковой шаг](../../vl80s/src/vl80s-sounds.cpp), [вызов в жизненном цикле](../../vl80s/src/vl80s.cpp), [символы](../../vl80s/include/vl80s-signals.h). Статус: `SOURCE_REVIEWED` для источников сигналов, `NOT_RUN` для воспроизведения.
 
+## Карта звуковых диапазонов после расширения до 2400
+
+Снимок исходников [f7be5cc](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/f7be5ccb9e8118b2f348549730193599cb8951e9). Таблица группирует назначения, а не утверждает, что все звуки слышны. Имена отдельных выходов см. в [реестре публикаций](../RRS110_SOUND_PUBLICATIONS.csv) и [заголовке](../../vl80s/include/vl80s-signals.h).
+
+| SignalID | Назначение | Источник доказательства |
+|---|---|---|
+| 1400–1457 / 1458–1495 | События органов щитков 225–229 / 38 событий автоматов щитков 215–216. | [9bdec93](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/9bdec9371c6fd30c2069ab6670ec71a155a372d9) / [05a93a0](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/05a93a0226560c669b99268720bb47eb040d57f8) |
+| 1496–1503 / 1504–1511 | Изменение фактических состояний вспомогательных аппаратов / защёлок тяговых защит. | [721051f](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/721051f3a650b4f5c727d1980798d2c6066868aa) / [0b6a9a0](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/0b6a9a082d0747d4ed5aa34485e309245aa41818) |
+| 1512 / 1513–1580 | Штатный LOOP маслонасоса / 68 диапазонов ТЭД по подходу ЭП1м, адаптированному к четырём двигателям ВЛ80С. | [ddc71c8](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/ddc71c86db84bb148477bfa226313d90ae06b8fd) / [309e6e6](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/309e6e6147cdcdc8724ad8af0af2d727f299c51e) |
+| 1581–1637 | 57 штатных пневматических каналов: концевые краны, рукава, клапаны и три разобщительных крана. | [6d4ebe4](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/6d4ebe49d409a4cb54d93c027dd0a2cfa05f5550), [b5eaf87](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/b5eaf871250525547e067cfc2ff0bbc4f8ff3f34), тест [1983045](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/19830452619977f713f71eb2d2c967d18d3131ba) |
+| 1638–1643 | Переходы местных защёлок РПТ1–4 и РТВ1–2. Не повторяют общий или удалённый сигнал защиты. | [50c51ee](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/50c51ee46e09502ae5a4e9b78d818846f38fb4e0) |
+| 1644–1645 | КЛУБ: **резерв, выходы принудительно нулевые**, не действующие звуки. | [77edf90](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/77edf90f0dc73a8d266fbc6acd69b6b8c7d9fa43) |
+| 1646–1657 / 1658–1661 | START/STOP МВ1–4, МК, ФР / свистка и тифона; ранее существовавшие LOOP сохранены. | [5f1f1a3](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/5f1f1a33b646899ac4cfed42d8ab435bf241fcb2) / [5b98238](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/5b982380ce61c3449fe3f69a9b02ce80c31fc7e7) |
+| 1662–1675 | Отдельный слой перестука колёс: один активный диапазон с гистерезисом; не имитация реальных стыков. | [927dd3e](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/927dd3ead1693eb3a39ee256d5f400c0bddaf94a) |
+| 1676–1677 | Маслонасос START/STOP по `isPowered()`, отдельно от скоростного LOOP 1512. | [f7be5cc](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/f7be5ccb9e8118b2f348549730193599cb8951e9); отдельная приёмка этого изменения не подтверждена |
+| 1678–2399 | Хвостовой резерв на этом снимке. | [Заголовок сигналов](../../vl80s/include/vl80s-signals.h) |
+
+Проверены четыре задания CI для снимка перестука [927dd3e](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/927dd3ead1693eb3a39ee256d5f400c0bddaf94a): [baseline](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50878655598), [control access](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50878655575), [SME](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50878655589), [inventory](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50878655631). Эти результаты не распространяются автоматически на более поздние события насоса.
+
+[Вспомогательные машины](../sound-drafts/auxiliary-sounds.xml), [свисток/тифон](../sound-drafts/horn-sounds.xml) и [перестук](../sound-drafts/wheel-clatter-sounds.xml): 38 записей в трёх **черновых** XML, не активный банк. Позиции и громкость не откалиброваны. Подбор WAV не блокирует код; рабочий `SoundDir` и общий SoundManager не менять. Сборка полного SDK и прослушивание не подтверждены.
+
 ## Что брать из ВЛ60 и ЭП1м
 
 | Источник | Инвентаризация | Применение |

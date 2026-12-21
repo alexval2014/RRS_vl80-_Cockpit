@@ -653,3 +653,7 @@ DRAFT: docs/sound-drafts/wheel-clatter-sounds.xml, 14 уникальных LOOP 
 ## SOUND-08A.7a — аудит аппаратов и масляный насос
 
 927dd3e: baseline 50878655598, control 50878655575, SME 50878655589, legacy 50878655631 SUCCESS. Краны 395 (6), 254 (3), блокировка (5), токоприёмник и ГВ уже публикуют native sounds; не дублировать. VL80OilPump: публичный isPowered, native LOOP по omega > 0.20 omega_nom, pitch по speed_ratio. Добавлены START/STOP 1676/1677 через проверенный локальный детектор, LOOP сохранён. IMPLEMENTED_CI_PENDING. Хвост 1678–2399 (722). Вспомогательный компрессор: обнаружены aux_compr и aux_compr_motor, но точный upstream compressor.h по первому пути не найден (404); далее уточнить API и фактическую скорость/питание, не использовать тумблер как звук мотора. Полный SDK/прослушивание NOT_RUN; приёмка 9/63. Ядро/R5 не изменены.
+
+## DOC upkeep — audio signal map
+
+Reviewed 114 individual diffs through `f7be5ccb9e8118b2f348549730193599cb8951e9`. See [thematic history](docs/LOCOMOTIVE_REFERENCE/CHANGE_HISTORY.md) and [sound range map](docs/LOCOMOTIVE_REFERENCE/13-sound.md). Distinguishes active publications, silent reserved KLUB slots, drafts and isolated CI from audible runtime. Current implementation pointer remains SOUND-08A.7a above; no change to production files or acceptance.
