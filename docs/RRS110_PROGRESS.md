@@ -262,3 +262,6 @@ vl80s.cpp:128,130,132,134 orders stepControls → stepSME → stepCouplings → 
 
 ## M01-I07.13 — characterization test IMPLEMENTED / CI_PENDING
 80d89b9 adds test_km84_sme_order_characterization to tests/test_project_contracts.py: checks actual source ordering, unconditional insertion request, SME publication and later forced reset sequence. Static characterization only, not isolated dynamic reproduction. Next I07.14 verify CI and add executable production-fragment sequence test before changing routing. No production changes.
+
+## M01-I07.14 — early SME inhibit IMPLEMENTED / CI_PENDING
+80d89b9 characterization CI baseline 50806423823 and control access 50806423812 SUCCESS. ff14590 applies same existing raw getSignal ==1.0 peer inhibit before KM84 native commands, forces original neutral/removal sequence when inserted, skips native commands while inhibited. Late guard retained. 2b1c74d updates static contract; 4461d33 and 855224e extract and execute actual early routing against KM84 boundary double and production SME connector, four peer combinations, three ticks each, 60 planned assertions. CI pending, full dynamics NOT_RUN. Persistent request after inhibit release remains OPEN; no new latch or topology change. Next verify CI and address failures, then consolidate I07 acceptance scope.
