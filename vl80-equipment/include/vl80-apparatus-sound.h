@@ -28,6 +28,46 @@ inline float observeApparatus(Trigger &edge, bool &initialized,
     state ? edge.set() : edge.reset();
     return edge.getSoundSignal(Trigger::CHANGE_SOUND);
 }
+
+// Independent native event counters for power-on and power-off.
+// The counters persist between samples so the sound manager can observe them.
+class AuxiliaryPowerSound
+{
+public:
+    void observe(bool available, bool powered)
+    {
+        if (!available)
+        {
+            initialized = false;
+            start = sound_state_t{};
+            stop = sound_state_t{};
+            return;
+        }
+        if (!initialized)
+        {
+            previous = powered;
+            initialized = true;
+            return;
+        }
+        if (powered != previous)
+        {
+            if (powered)
+                start.play();
+            else
+                stop.play();
+            previous = powered;
+        }
+    }
+
+    float startSignal() const { return start.createSoundSignal(); }
+    float stopSignal() const { return stop.createSoundSignal(); }
+
+private:
+    bool initialized = false;
+    bool previous = false;
+    sound_state_t start{};
+    sound_state_t stop{};
+};
 }
 
 #endif // VL80_APPARATUS_SOUND_H

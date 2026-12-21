@@ -39,5 +39,38 @@ int main()
     const float prior = observe(21, true, true);
     observe(0, true, true);
     assert(observe(21, true, true) == prior);
+    // Separate START and STOP counters, no false event on initialization.
+    std::array<vl80_audio::AuxiliaryPowerSound, 6> machines;
+    for (auto &machine : machines)
+    {
+        machine.observe(true, true);
+        assert(counter(machine.startSignal()) == 0);
+        assert(counter(machine.stopSignal()) == 0);
+        for (char expected : {1, 2, 3, 1})
+        {
+            machine.observe(true, false);
+            assert(counter(machine.stopSignal()) == expected);
+            const float stopped = machine.stopSignal();
+            machine.observe(true, false);
+            assert(machine.stopSignal() == stopped);
+            machine.observe(true, true);
+            assert(counter(machine.startSignal()) == expected);
+            assert(machine.stopSignal() == stopped);
+            const float started = machine.startSignal();
+            machine.observe(true, true);
+            assert(machine.startSignal() == started);
+        }
+        machine.observe(false, false);
+        assert(counter(machine.startSignal()) == 0);
+        assert(counter(machine.stopSignal()) == 0);
+        machine.observe(true, false);
+        assert(counter(machine.stopSignal()) == 0);
+        machine.observe(true, true);
+        assert(counter(machine.startSignal()) == 1);
+    }
+    machines[0].observe(true, false);
+    assert(counter(machines[0].stopSignal()) == 1);
+    assert(counter(machines[1].stopSignal()) == 0);
+    std::cout << "SOUND-08A.4a: six independent auxiliary transition detectors PASS\\n";
     std::cout << "SOUND-07C: native Trigger, 22 mirrors, startup/hold/counter/wrap/reconnect/independence PASS\n";
 }
