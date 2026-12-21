@@ -520,3 +520,8 @@ CI предыдущего SOUND-06A: baseline 50838521134, control 50838521224 S
 ## SOUND-07D.4 — reserved KLUB audio channels
 
 Static audit: EPK 297–299, 1384–1385 already published; upstream BP_DRAIN_FLOW_SOUND returns silence. KLUB ON_SOUND and BUTTON_SOUND exist; shadow calculation has no safety authority. Reserve 1644/1645 and publish explicit silence in all builds until authority and event lifecycle are validated. These are reserved silent slots, not active sound sources; 337 active discovered publications unchanged, tail reserve 1646–2399 (754). Upstream beep timer may continue after power loss; runtime unverified. Next SOUND-07D.5 static regression; full build/audio NOT_RUN.
+
+
+## SOUND-07D — итог / следующий этап
+
+Статус: STATIC_AUDIT_AND_CI_VERIFIED (резервирование, не активация КЛУБ). Технический коммит `77edf90f0dc73a8d266fbc6acd69b6b8c7d9fa43`: baseline 50851181162, control access 50851181091, legacy inventory 50851181137 — SUCCESS. ID 1644/1645 уникальны в vl80s-signals.h и безусловно обнуляются. 337 действующих публикаций, 2 зарезервированных, хвост 1646–2399 (754), массив 2400. ЭПК 297–299/1384–1385 сохранены. Полная сборка SDK, прослушивание и активация КЛУБ NOT_RUN; формальная приёмка не изменена (9/63). Далее SOUND-08A: инвентаризация WAV/XML, карта SignalID → ресурс → источник/лицензия → режим/позиция; не переключать SoundDir до готовности минимального банка. Работать в Instant небольшими пакетами. Архив R5 и ядро не менять.
