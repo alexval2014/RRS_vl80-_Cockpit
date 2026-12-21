@@ -266,6 +266,11 @@ void ControllerKM84::step(double t, double dt)
 //------------------------------------------------------------------------------
 void ControllerKM84::preStep(state_vector_t &Y, double t)
 {
+    // Сначала питающий контакт реверсивного вала: N415/E115 используют N414.
+    output_wire[N414] =
+        input_wire[N05] *
+        static_cast<double>(revers_shaft_state[K_13_14][revers_pos]);
+
     // Цепи главного вала
     output_wire[N2] =
         input_wire[N1] *
@@ -338,9 +343,6 @@ void ControllerKM84::preStep(state_vector_t &Y, double t)
         input_wire[N03] *
         static_cast<double>(revers_shaft_state[K_5_6][revers_pos]);
 
-    output_wire[N414] =
-        input_wire[N05] *
-        static_cast<double>(revers_shaft_state[K_13_14][revers_pos]);
 
     output_wire[E119] =
         input_wire[N05] *

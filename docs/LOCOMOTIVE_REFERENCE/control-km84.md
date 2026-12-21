@@ -86,3 +86,8 @@ XML: 0/20/40/60 градусов, максимум 270, скорость 33.3 г
 - getMainHandlePos: БВ=-1, 0=-0.5, АВ=0, РВ=0.2, ФВ=0.4, ФП=0.6, РП=0.8, АП=1. Не путать с индексами.
 - XML BrakePos индекс не проверяется; диапазон углов и знаменатель клавиатурного сектора не валидируются.
 - Контакты 53–54,7–8,37–38 не используются в preStep. Заводская сверка и runtime OPEN.
+
+
+## M01-I07.16 — KM84 dependency order
+
+Moved N414 calculation before N415/E115 in ControllerKM84::preStep. Same contact matrix, no changes to IDs or mechanical interlocks. Removes previous-invocation dependency on N414. Static source verification only; CI and full SDK pending. Further audit: blocked requests vs forced zero, unreachable revers_pos<0 animation branch (do not change scale without consumer audit), XML brake index bounds and angles, timer/selsyn ownership. Next KM84 mechanical interlock reference and regression. Sound expansion frozen.
