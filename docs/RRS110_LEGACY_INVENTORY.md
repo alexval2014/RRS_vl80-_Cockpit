@@ -64,3 +64,409 @@ vl80-equipment/include/shield-229.h:62: stepKeysControl: void stepKeysControl(do
 vl80-equipment/include/vl80-sme-connector.h:51: stepKeysControl: void stepKeysControl(double t, double dt);
 vl80-equipment/include/vl80-vuv60.h:17: setControl: void setControl(double value)
 ```
+
+## M01-I07.6 — тела обработчиков
+
+Снимок исходников рабочей ветки. Наличие тела не доказывает вызов в runtime.
+
+### km-84
+```cpp
+::stepKeysControl(double t, double dt)
+{
+    if (pressed_keys == nullptr)
+        return;
+
+    // Главная рукоятка на себя
+    if (getKeyState(KEY_A))
+    {
+        if (!main_shaft_timer->isStarted())
+        {
+            main_shaft_dir = 1;
+            main_shaft_timer->start();
+        }
+    }
+    else
+    {
+        if (main_shaft_dir > 0)
+            main_shaft_timer->stop();
+
+        // Самовозврат из положения АП
+        if (main_pos == POS_AP)
+        {
+            setMainHandlePos(POS_RP);
+        }
+    }
+
+    // Главная рукоятка от себя
+    if (getKeyState(KEY_D))
+    {
+        // Ctrl - быстрый возврат в нулевую позицию
+        if (isControl())
+        {
+            setMainHandlePos(POS_0);
+        }
+        else
+        {
+            if (!main_shaft_timer->isStarted())
+            {
+                main_shaft_dir = -1;
+                main_shaft_timer->start();
+            }
+        }
+    }
+    else
+    {
+        if (main_shaft_dir < 0)
+            main_shaft_timer->stop();
+
+        // Самовозврат из положения БВ
+        if (main_pos == POS_BV)
+        {
+            setMainHandlePos(POS_0);
+        }
+    }
+
+    // Реверсивка от себя
+    if (getKeyState(KEY_W))
+    {
+        if (isShift() && (!isControl()))
+        {
+            // Shift - вставляем реверсивку
+            insertReversHandle(true);
+        }
+        else
+        {
+            if (isControl())
+            {
+                // Ctrl - извлекаем реверсивку
+                insertReversHandle(false);
+            }
+            else
+            {
+                if (is_revers_handle.getState())
+                {
+                    if (!revers_shaft_timer->isStarted())
+                    {
+                        revers_shaft_dir = 1;
+                        revers_shaft_timer->start();
+                    }
+                }
+                else
+                {
+                    revers_shaft_timer->stop();
+                }
+            }
+        }
+    }
+    else
+    {
+        if (revers_shaft_dir > 0)
+            revers_shaft_timer->stop();
+    }
+
+    // Реверсивка на себя
+    if (getKeyState(KEY_S) && is_revers_handle.getState())
+    {
+        // Ctrl - быстрый возврат в нулевую позицию
+        if (isControl())
+        {
+            setReversHandlePos(REVERS_POS_0);
+        }
+        else
+        {
+            if (!revers_shaft_timer->isStarted())
+            {
+                revers_shaft_dir = -1;
+                revers_shaft_timer->start();
+            }
+        }
+    }
+    else
+    {
+        if (revers_shaft_dir < 0)
+            revers_shaft_timer->stop();
+    }
+
+    // Тормозная рукоятка на себя
+    if (getKeyState(KEY_Q))
+    {
+        if (!brake_shaft_timer->isStarted())
+        {
+            brake_shaft_dir = 1;
+            brake_shaft_timer->start();
+        }
+    }
+    else
+    {
+        if (brake_shaft_dir > 0)
+            brake_shaft_timer->stop();
+    }
+
+    // Тормозная рукоятка от себя
+    if (getKeyState(KEY_E))
+    {
+        // Ctrl - быстрый возврат в нулевую позицию
+        if (isControl())
+        {
+            setBrakeHandlePos(BRAKE_POS_0);
+        }
+        else
+        {
+            if (!brake_shaft_timer->isStarted())
+            {
+                brake_shaft_dir = -1;
+                brake_shaft_timer->start();
+            }
+        }
+    }
+    else
+    {
+        if (brake_shaft_dir < 0)
+            brake_shaft_timer->stop();
+    }    
+}
+```
+
+### shield-223
+```cpp
+::stepKeysControl(double t, double dt)
+{
+    if (external_control) return;
+    if (pressed_keys == nullptr)
+        return;
+
+    // Выключение ГВ
+    if (getKeyState(KEY_P))
+    {
+        if (isShift())
+        {
+            tumbler[TUMBLER_GV_OFF].set();
+        }
+        else
+        {
+            tumbler[TUMBLER_GV_OFF].reset();
+        }
+    }
+
+    // Включение ГВ и возврат защиты реле
+    if (getKeyState(KEY_K))
+    {
+        tumbler[TUMBLER_GV_ON].set();
+    }
+    else
+    {
+        tumbler[TUMBLER_GV_ON].reset();
+    }
+
+    // Токоприемники
+    if (getKeyState(KEY_U))
+    {
+        if (isShift())
+        {
+            tumbler[TUMBLER_PANTS].set();
+        }
+        else
+        {
+            tumbler[TUMBLER_PANTS].reset();
+        }
+    }
+
+    // Токоприемник передний
+    if (getKeyState(KEY_I))
+    {
+        if (isShift())
+        {
+            tumbler[TUMBLER_PANT_FWD].set();
+        }
+        else
+        {
+            tumbler[TUMBLER_PANT_FWD].reset();
+        }
+    }
+
+    // Токоприемник задний
+    if (getKeyState(KEY_O))
+    {
+        if (isShift())
+        {
+            tumbler[TUMBLER_PANT_BWD].set();
+        }
+        else
+        {
+            tumbler[TUMBLER_PANT_BWD].reset();
+        }
+    }
+
+    // Цепи управления
+    if (getKeyState(KEY_J))
+    {
+        if (isShift())
+        {
+            tumbler[TUMBLER_CTRL_CIRCUIT].set();
+        }
+        else
+        {
+            tumbler[TUMBLER_CTRL_CIRCUIT].reset();
+        }
+    }
+}
+```
+
+### shield-224
+```cpp
+::stepKeysControl(double t, double dt)
+{
+    if (external_control) return;
+    if (pressed_keys == nullptr)
+        return;
+
+    // Вспомогательные машины
+    if (getKeyState(KEY_T))
+    {
+        if (isShift())
+        {
+            tumbler[TUMBLER_AUX_MASHINES].set();
+        }
+        else
+        {
+            tumbler[TUMBLER_AUX_MASHINES].reset();
+        }
+    }
+
+    // Фазоращепитель (НЕ ФИКСИРУЕТСЯ!!! С ВОЗВРАТОМ!!!)
+    if (getKeyState(KEY_F) && isShift())
+    {
+        tumbler[TUMBLER_PHASE_SPLITTER].set();
+    }
+    else
+    {
+        tumbler[TUMBLER_PHASE_SPLITTER].reset();
+    }
+
+    // Компрессоры
+    if (getKeyState(KEY_5))
+    {
+        if (isShift())
+        {
+            tumbler[TUMBLER_COMPRESSORS].set();
+        }
+        else
+        {
+            tumbler[TUMBLER_COMPRESSORS].reset();
+        }
+    }
+
+    // Вентилятор 1 (НЕ ФИКСИРУЕТСЯ!!! С ВОЗВРАТОМ!!!)
+    if (getKeyState(KEY_1) && isShift())
+    {
+        tumbler[TUMBLER_FAN1].set();
+    }
+    else
+    {
+        tumbler[TUMBLER_FAN1].reset();
+    }
+
+    // Вентилятор 2 (НЕ ФИКСИРУЕТСЯ!!! С ВОЗВРАТОМ!!!)
+    if (getKeyState(KEY_2) && isShift())
+    {
+        tumbler[TUMBLER_FAN2].set();
+    }
+    else
+    {
+        tumbler[TUMBLER_FAN2].reset();
+    }
+
+    // Вентилятор 3 (НЕ ФИКСИРУЕТСЯ!!! С ВОЗВРАТОМ!!!)
+    if (getKeyState(KEY_3) && isShift())
+    {
+        tumbler[TUMBLER_FAN3].set();
+    }
+    else
+    {
+        tumbler[TUMBLER_FAN3].reset();
+    }
+
+    // Вентилятор 4 (НЕ ФИКСИРУЕТСЯ!!! С ВОЗВРАТОМ!!!)
+    if (getKeyState(KEY_4) && isShift())
+    {
+        tumbler[TUMBLER_FAN4].set();
+    }
+    else
+    {
+        tumbler[TUMBLER_FAN4].reset();
+    }
+
+    // Сигнализация
+    if (getKeyState(KEY_6))
+    {
+        if (isShift())
+        {
+            tumbler[TUMBLER_SIGNAL_LIGHTS].set();
+        }
+        else
+        {
+            tumbler[TUMBLER_SIGNAL_LIGHTS].reset();
+        }
+    }
+
+    // Автоматическая подсыпка песка
+    if (getKeyState(KEY_7))
+    {
+        if (isShift())
+        {
+            tumbler[TUMBLER_SAND_AUTO].set();
+        }
+        else
+        {
+            tumbler[TUMBLER_SAND_AUTO].reset();
+        }
+    }
+}
+```
+
+### shield-227
+```cpp
+::stepKeysControl(double t, double dt)
+{
+    if (external_control) return;
+    if (pressed_keys == nullptr)
+        return;
+
+    if (getKeyState(KEY_8))
+    {
+        if (isShift())
+        {
+            tumbler[TUMBLER_AUX_COMPRESSOR].set();
+        }
+        else
+        {
+            tumbler[TUMBLER_AUX_COMPRESSOR].reset();
+        }
+    }
+}
+```
+
+### mode-switch
+```cpp
+::stepKeysControl(double t, double dt)
+{
+
+}
+```
+
+### power-unit
+```cpp
+::stepKeysControl(double t, double dt)
+{
+
+}
+```
+
+### electric-module
+```cpp
+::stepKeysControl(double t, double dt)
+{
+    Q_UNUSED(t)
+    Q_UNUSED(dt)
+}
+```
