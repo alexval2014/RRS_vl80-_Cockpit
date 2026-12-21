@@ -342,3 +342,7 @@ Implementation e113f88c3d4a3b3e7a48cc2b022f37ae9d6c45ae: [control access 5067936
 ## M01-I05.2 — temporary geometry staged
 
 Developer approved temporary VL60K body geometry until a VL80S model exists. Source: supplied RRS-1.10.0-beta.7z, cfg/vehicles/vl60k/pneumo-hose-{BP,FL,BC}.xml, directly extracted and inspected. All 22 device field values copied into individual cfg/vehicles/vl80s XMLs; BP 65d835f, FL 8634bb2, BC 2b02645; readback exact. TEMPORARY_VL60_GEOMETRY. Next adapt six loaders and spatial step calls using EP1m orientation, audit individual IL separately (old Length 0.71 m). Preserve topology and pressure calculations. C++ integration, CI and live dynamics NOT_RUN. R5/master/WT32 untouched. Instant only unless developer approves otherwise.
+
+
+## M01-I05.7 — spatial API source audit
+Seven hoses now use setVehiclePosition; rear right/orth negated, up unchanged. Local BP/FL/BC loaders use custom_cfg_dir (6116ae2, c0692bd, 6c4e4e5); spatial calls cf53b11, 459e9dc, e771adc, a2a507b. IL provisional XML 5052034: root -0.3 10.18 0.66 m, middle 0.553 m, head 0.157 m; longitudinal/height and angles provisional, total 0.710 m retained. Pinned PneumoHose and Device declarations checked, load_config supports geometry fields. Duplicate ExistingSideAngle read recorded RRS-UP-003. Order/LinesNum base loader, Joint compatibility, animation, CI/full build/live dynamics still OPEN. Next inspect base loader and joint contract. R5/master/WT32 untouched.
