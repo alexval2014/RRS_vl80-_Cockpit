@@ -81,7 +81,7 @@ void VL80s::initBrakesControl(const QString &modules_dir, const QString &custom_
     hose_bc_fwd->setKeyModifierConnect(MODIFIER_OnlyShift);
     hose_bc_fwd->setKeySymbolDisconnect(KEY_F9);
     hose_bc_fwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
-    hose_bc_fwd->read_config("pneumo-hose-BC");
+    hose_bc_fwd->read_config("pneumo-hose-BC", custom_cfg_dir);
     forward_connectors.push_back(hose_bc_fwd);
 
     hose_bc_bwd = new PneumoHose();
@@ -89,7 +89,7 @@ void VL80s::initBrakesControl(const QString &modules_dir, const QString &custom_
     hose_bc_bwd->setKeyModifierConnect(MODIFIER_OnlyShift);
     hose_bc_bwd->setKeySymbolDisconnect(KEY_F12);
     hose_bc_bwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
-    hose_bc_bwd->read_config("pneumo-hose-BC");
+    hose_bc_bwd->read_config("pneumo-hose-BC", custom_cfg_dir);
     backward_connectors.push_back(hose_bc_bwd);
 
     // Этап 6.6: координация РТ / пневматики
