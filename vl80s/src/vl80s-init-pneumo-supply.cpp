@@ -84,7 +84,7 @@ void VL80s::initPneumoSupply(const QString &modules_dir, const QString &custom_c
     hose_fl_fwd->setKeyModifierConnect(MODIFIER_OnlyShift);
     hose_fl_fwd->setKeySymbolDisconnect(KEY_F5);
     hose_fl_fwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
-    hose_fl_fwd->read_config("pneumo-hose-FL");
+    hose_fl_fwd->read_config("pneumo-hose-FL", custom_cfg_dir);
     forward_connectors.push_back(hose_fl_fwd);
 
     hose_fl_bwd = new PneumoHose();
@@ -92,6 +92,6 @@ void VL80s::initPneumoSupply(const QString &modules_dir, const QString &custom_c
     hose_fl_bwd->setKeyModifierConnect(MODIFIER_OnlyShift);
     hose_fl_bwd->setKeySymbolDisconnect(KEY_F8);
     hose_fl_bwd->setKeyModifierDisconnect(MODIFIER_OnlyControl);
-    hose_fl_bwd->read_config("pneumo-hose-FL");
+    hose_fl_bwd->read_config("pneumo-hose-FL", custom_cfg_dir);
     backward_connectors.push_back(hose_fl_bwd);
 }
