@@ -257,5 +257,32 @@ class ProjectContractTests(unittest.TestCase):
             self.assertIn(generated, source)
 
 
+    def test_hose_spatial_geometry_contract(self):
+        for line, file, ends in (
+            ("bp", "brakes-equipment", ("fwd", "bwd")),
+            ("fl", "pneumo-supply", ("fwd", "bwd")),
+            ("bc", "brakes-control", ("fwd", "bwd")),
+            ("il", "brakes-control", ("bwd",)),
+        ):
+            with self.subTest(line=line):
+                cfg = ET.parse(PROJECT / f"cfg/vehicles/vl80s/pneumo-hose-{line.upper()}.xml").getroot().find("Device")
+                self.assertEqual(cfg.findtext("Order"), "6")
+                self.assertEqual(cfg.findtext("LinesNum"), "0")
+                self.assertEqual(len([float(v) for v in cfg.findtext("RootPosition").split()]), 3)
+                middle, head = (float(cfg.findtext(k)) for k in ("MiddleLength", "HeadLength"))
+                self.assertGreater(middle, 0)
+                self.assertGreater(head, 0)
+                if line == "il":
+                    self.assertAlmostEqual(middle + head, 0.710)
+                init = code_only((PROJECT / f"vl80s/src/vl80s-init-{file}.cpp").read_text(encoding="utf-8"))
+                step = code_only((PROJECT / f"vl80s/src/vl80s-step-{file}.cpp").read_text(encoding="utf-8"))
+                for end in ends:
+                    hose = f"hose_{line}_{end}"
+                    sign = "-" if end == "bwd" else ""
+                    self.assertRegex(init, rf'{hose}->read_config\("pneumo-hose-{line.upper()}",\s*custom_cfg_dir\)')
+                    self.assertNotRegex(step, rf'{hose}->(?:setCoord|setShiftSide)\(')
+                    self.assertRegex(step, rf'{hose}->setVehiclePosition\(\s*profile_point_data.position,\s*{sign}profile_point_data.right,\s*{sign}profile_point_data.orth,\s*profile_point_data.up\s*\)')
+
+
 if __name__ == "__main__":
     unittest.main()
