@@ -338,6 +338,9 @@
     <Speed>0.35</Speed>
     <KeyNameInc>KEY_Q</KeyNameInc>
     <KeyNameDec>KEY_E</KeyNameDec>
+    <ResetKey>KEY_E</ResetKey>
+    <ResetModkey>Ctrl</ResetModkey>
+    <PositionForReset>0</PositionForReset>
   </Control>
   <Control>
     <ID>130</ID>
