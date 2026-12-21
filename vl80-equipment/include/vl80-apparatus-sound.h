@@ -34,7 +34,7 @@ inline float observeApparatus(Trigger &edge, bool &initialized,
 class AuxiliaryPowerSound
 {
 public:
-    void observe(bool available, bool powered)
+    void observe(bool available, bool powered, float volume = 1.0f)
     {
         if (!available)
         {
@@ -52,9 +52,15 @@ public:
         if (powered != previous)
         {
             if (powered)
+            {
+                start.volume = volume;
                 start.play();
+            }
             else
+            {
+                stop.volume = volume;
                 stop.play();
+            }
             previous = powered;
         }
     }

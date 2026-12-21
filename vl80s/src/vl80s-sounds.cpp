@@ -38,6 +38,19 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     // Свисток и тифон
     analogSignal[SOUND_SVISTOK] = horn->getSoundSignal(TrainHorn::SVISTOK_SOUND);
     analogSignal[SOUND_TIFON] = horn->getSoundSignal(TrainHorn::TIFON_SOUND);
+    // Native horn state and pressure-derived volume; no pneumatic changes.
+    auto publishHornEdge = [this](size_t index, size_t native_id,
+                                  size_t start_id, size_t stop_id)
+    {
+        const auto state = horn->getSoundState(native_id);
+        auto &edge = horn_sound_edges[index];
+        edge.observe(true, state.state != 0 && state.volume > 0.0f,
+                     state.volume);
+        analogSignal[start_id] = edge.startSignal();
+        analogSignal[stop_id] = edge.stopSignal();
+    };
+    publishHornEdge(0, TrainHorn::SVISTOK_SOUND, SOUND_SVISTOK_START, SOUND_SVISTOK_STOP);
+    publishHornEdge(1, TrainHorn::TIFON_SOUND, SOUND_TIFON_START, SOUND_TIFON_STOP);
     analogSignal[SOUND_SAND_DELIVERY] = sand_system->getSoundSignal();
     // Реверсор и контроллер
     analogSignal[SOUND_REVERSOR] = km->getSoundSignal(ControllerKM84::REVERS_CHANGE_POS_SOUND);

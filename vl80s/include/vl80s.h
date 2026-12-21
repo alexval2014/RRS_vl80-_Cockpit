@@ -560,6 +560,7 @@ private:
     std::array<bool, 22> apparatus_sound_initialized{};
     // Per-section audio-only START/STOP counters, independent of physics.
     std::array<vl80_audio::AuxiliaryPowerSound, 6> auxiliary_power_sound{};
+    std::array<vl80_audio::AuxiliaryPowerSound, 2> horn_sound_edges{};
 
     int brake_force_selector_pos = 0;
 

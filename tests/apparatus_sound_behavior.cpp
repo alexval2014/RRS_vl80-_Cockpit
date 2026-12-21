@@ -71,6 +71,14 @@ int main()
     machines[0].observe(true, false);
     assert(counter(machines[0].stopSignal()) == 1);
     assert(counter(machines[1].stopSignal()) == 0);
+    vl80_audio::AuxiliaryPowerSound horn;
+    horn.observe(true, false, 0.0f);
+    horn.observe(true, true, 0.5f);
+    assert(counter(horn.startSignal()) == 1);
+    assert(sound_state_t{}.soundFromSignal(horn.startSignal()).volume > 0.4f);
+    horn.observe(true, false, 0.25f);
+    assert(counter(horn.stopSignal()) == 1);
+    assert(sound_state_t{}.soundFromSignal(horn.stopSignal()).volume < 0.4f);
     std::cout << "SOUND-08A.4a: six independent auxiliary transition detectors PASS\\n";
     std::cout << "SOUND-07C: native Trigger, 22 mirrors, startup/hold/counter/wrap/reconnect/independence PASS\n";
 }
