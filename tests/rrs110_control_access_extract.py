@@ -25,3 +25,15 @@ pathlib.Path("tests/generated_anglecock_init.inc").write_text(init[start:end], e
 coupling = pathlib.Path("vl80s/src/vl80s-step-couplings.cpp").read_text(encoding="utf-8")
 start = coupling.index("void VL80s::stepCouplings(")
 pathlib.Path("tests/generated_coupling_step.inc").write_text(coupling[start:], encoding="utf-8")
+
+# Compile actual SME connector methods with a minimal Device boundary.
+sme = pathlib.Path("vl80-equipment/src/vl80-sme-connector.cpp").read_text(encoding="utf-8")
+start = sme.index("VL80SME::VL80SME(")
+pathlib.Path("tests/generated_sme_connector.inc").write_text(sme[start:], encoding="utf-8")
+header = pathlib.Path("vl80-equipment/include/vl80-sme-connector.h").read_text(encoding="utf-8")
+assert header.count('#include    "legacy-key-device.h"') == 1
+pathlib.Path("tests/generated_sme_header.inc").write_text(header.replace('#include    "legacy-key-device.h"', ''), encoding="utf-8")
+step = pathlib.Path("vl80s/src/vl80s-step-sme.cpp").read_text(encoding="utf-8")
+start = step.index("    sme_fwd->setControl(nullptr);")
+end = step.index("    sme_bwd->step(t, dt);", start) + len("    sme_bwd->step(t, dt);")
+pathlib.Path("tests/generated_sme_routing.inc").write_text(step[start:end], encoding="utf-8")
