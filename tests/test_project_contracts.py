@@ -306,5 +306,32 @@ class ProjectContractTests(unittest.TestCase):
             self.assertNotIn(f"{obj}->setControl(&pressed_keys", step)
             self.assertLess(step.index(f"{obj}->setControl(nullptr);"), step.index(f"{obj}->step(t, dt);"))
 
+    def test_km84_native_reset_contract(self):
+        # XML contract only: actual Viewer key processing is a separate live test.
+        for profile in ("vl80s", "vl80s-inactive"):
+            _, io = load_profile(profile)
+            for control_id, kind, key, reset, maximum in (
+                (128, "Switcher", "KEY_S", "1", "5"),
+                (129, "Switcher", "KEY_D", "1", "7"),
+                (168, "Axis", "KEY_E", "0", "1"),
+            ):
+                with self.subTest(profile=profile, control_id=control_id):
+                    nodes = [n for n in io.findall("Control")
+                             if n.findtext("ID") == str(control_id)]
+                    self.assertEqual(len(nodes), 1)
+                    node = nodes[0]
+                    for field, expected in (
+                        ("Type", kind), ("ResetKey", key),
+                        ("ResetModkey", "Ctrl"), ("PositionForReset", reset),
+                        ("MinValue", "0"), ("MaxValue", maximum),
+                        ("KeyNameDec", key),
+                    ):
+                        self.assertEqual(node.findtext(field), expected)
+                    self.assertFalse(node.findtext("KeyModDecName"))
+                    if control_id == 129:
+                        self.assertEqual(node.findtext("SpringReturnLow"), "0")
+                        self.assertEqual(node.findtext("SpringReturnHigh"), "7")
+                        self.assertEqual(node.findtext("NumPositions"), "8")
+
 if __name__ == "__main__":
     unittest.main()
