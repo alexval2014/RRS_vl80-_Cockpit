@@ -380,7 +380,7 @@ class ProjectContractTests(unittest.TestCase):
                  "BRAKE_LOCK_HANDLE_INSERTED", "BRAKE_LOCK_HANDLE_REMOVED",
                  "EPK_KEY_INSERTED", "EPK_KEY_REMOVED", "LK51", "LK52",
                  "LK53", "LK54", "CONTACTOR46", "CONTACTOR47", "RELAY_K135")
-        self.assertRegex(out, r"VL80_OUT_SIGNALS_NUM\s*=\s*1400\b")
+        self.assertRegex(out, r"VL80_OUT_SIGNALS_NUM\s*=\s*2400\b")
         for idx, name in enumerate(names, 1380):
             with self.subTest(signal=name):
                 self.assertEqual(len(re.findall(r"\b\w+\s*=\s*" + str(idx) + r"\b", header)), 1)
