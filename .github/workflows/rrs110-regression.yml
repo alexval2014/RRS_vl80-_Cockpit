@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/rrs110-regression.yml'
       - 'tests/**'
+      - 'tools/generate_sound_xml.py'
+      - 'tools/audit_sound_bank.py'
       - 'tools/rrs-wire-reference/**'
       - 'tools/rrs-vl80-tcp-probe/**'
       - 'vl80-equipment/**'
@@ -21,6 +23,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Run sound XML and WAV inventory tests
+        run: |
+          python3 tests/test_sound_xml.py
+          python3 tests/test_audit_sound_bank.py
       - name: Install Qt for standalone wire tests
         run: sudo apt-get update && sudo apt-get install -y qt6-base-dev
       - name: Record environment
