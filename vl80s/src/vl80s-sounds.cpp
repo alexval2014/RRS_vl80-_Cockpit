@@ -12,6 +12,8 @@
 
 // Сигналы для модели вл60к
 #include    <vl80s-signals.h>
+#include    <shield-215.h>
+#include    <shield-216.h>
 #include    <shield-225.h>
 #include    <shield-226.h>
 #include    <shield-227.h>
@@ -115,6 +117,45 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_S228_SAND_OFF] = shield_228 ? shield_228->getTumblerSoundSignal(Shield_228::TUMBLER_SAND, Trigger::OFF_SOUND) : 0.0f;
     analogSignal[SOUND_S229_SAND_ON] = shield_229 ? shield_229->getTumblerSoundSignal(Shield_229::TUMBLER_SAND, Trigger::ON_SOUND) : 0.0f;
     analogSignal[SOUND_S229_SAND_OFF] = shield_229 ? shield_229->getTumblerSoundSignal(Shield_229::TUMBLER_SAND, Trigger::OFF_SOUND) : 0.0f;
+
+    analogSignal[SOUND_S215_VA1_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA1, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA1_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA1, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA2_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA2, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA2_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA2, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA3_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA3, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA3_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA3, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA4_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA4, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA4_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA4, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA5_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA5, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA5_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA5, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA6_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA6, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA6_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA6, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA7_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA7, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA7_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA7, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA8_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA8, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA8_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA8, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA9_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA9, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA9_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA9, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA10_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA10, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA10_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA10, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA11_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA11, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA11_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA11, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA12_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA12, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA12_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA12, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA13_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA13, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA13_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA13, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA14_ON] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA14, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S215_VA14_OFF] = shield_215 ? shield_215->getAZVSoundSignal(Shield_215::VA14, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S216_VA32_ON] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA32, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S216_VA32_OFF] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA32, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S216_VA33_ON] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA33, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S216_VA33_OFF] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA33, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S216_VA34_ON] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA34, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S216_VA34_OFF] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA34, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S216_VA35_ON] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA35, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S216_VA35_OFF] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA35, Trigger::OFF_SOUND) : 0.0f;
+    analogSignal[SOUND_S216_VA36_ON] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA36, Trigger::ON_SOUND) : 0.0f;
+    analogSignal[SOUND_S216_VA36_OFF] = shield_216 ? shield_216->getAZVSoundSignal(Shield_216::VA36, Trigger::OFF_SOUND) : 0.0f;
 
     // Устройство блокировки тормозов
     analogSignal[SOUND_BRAKE_LOCK_CHANGE_LOCK_POS] = brake_lock->getSoundSignal(PneumoBrakeLock::LOCK_STATE_CHANGED);
