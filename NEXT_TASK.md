@@ -369,3 +369,7 @@ SHA `295c390d872096696f3a6eb3b628b8970a92221a`: [control access](https://github.
 ### M01-I07.4 — инвентаризация legacy (2026-12-21)
 
 [CI 50799198104](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50799198104) SUCCESS, SHA c7c5c4f7d340904399a835b2f2a4621c292fac13. В vl80s/src 42 совпадения setControl: 39 nullptr, 3 VUV60 (vl80s-step-rheostatic-brake.cpp:295,514,547). Старых двухаргументных вызовов в полученном перечне не обнаружено. Сканер построчный, не AST; отдельная проверка многострочного вызова VUV60 и классификация vl80-equipment необходимы. Полная сборка и live NOT_RUN. Производственный код не изменён.
+
+## M01-I07.7 — КМ-84, SOURCE_REVIEWED / PARTIAL
+
+`vl80s-step-controls.cpp:265–269` передаёт 124/128/129/168 в insertReversHandle, setReversHandlePos, setMainHandlePos, setBrakeHandleLevel. `vl80s-step-power-control-circuit.cpp:117–134` сохраняет межсекционную блокировку и отключает legacy. Активный XML: 129 Switcher 0..7, SpringReturnLow=0, High=7, Ctrl+D reset=1; 128 Switcher 0..5 W/S, без явного reset Ctrl+S; 168 Axis 0..1 Speed=0.35 Q/E, без явного reset Ctrl+E. Старый обработчик имеет Ctrl+S и Ctrl+E, таймеры и возврат БВ→0, АП→РП. Эквивалентность штатного обработчика, модификаторов W и повторного применения отклонённых команд OPEN. Не менять физику. Следующий шаг I07.8: проверить pinned upstream Switcher/Axis и оба XML, затем выбрать исправления. Full build/live NOT_RUN.
