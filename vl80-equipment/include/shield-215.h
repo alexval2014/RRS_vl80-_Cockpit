@@ -105,7 +105,15 @@ public:
         VA14 = 13
     };
 
-private:    
+    /// Sound event of actual breaker state.
+    float getAZVSoundSignal(size_t idx, size_t event) const
+    {
+        if (idx >= azv.size() || (event != Trigger::ON_SOUND && event != Trigger::OFF_SOUND))
+            return 0.0f;
+        return azv[idx].getSoundSignal(event);
+    }
+
+private:
 
     /// Автоматические защитные выключатели
     std::array<Trigger, AZV_NUM> azv;
