@@ -23,7 +23,7 @@
 | Текущий пакет I07 | I07.15 — ранний запрет CI PASS; следующий пакет — потребители ПКЕ-251 |
 | Изолированные проверки оборудования | 39 475 PASS на 855224e |
 | Базовая регрессия | 6/6 CTest на ранее проверенной контрольной точке |
-| Текущий звуковой пакет | SOUND-08A.9b IMPLEMENTED_CI_PENDING; cooling contacts 1695–1698 |
+| Текущий звуковой пакет | SOUND-08A.9c IMPLEMENTED_CI_PENDING; EKG drive 1699 |
 | Полная сборка / живой запуск | NOT_RUN |
 
 Формальная приёмка плана: 9/63. Это отдельный контрольный показатель, **не процент реализации**.
@@ -361,3 +361,8 @@ STATIC_AUDITED: 35 existing publications across LK51–54 (4), excitation 46–4
 ## SOUND-08A.9b — контакторы охлаждения
 
 IMPLEMENTED_CI_PENDING: actual VL80TransformerCoolingControl getters 129/130/133/247 -> independent native Trigger mirrors 22–25, IDs 1695–1698. Existing 22 mirrors preserved, test arrays expanded to 26. No command-derived synthetic relay states, no motor audio replacement. Tail 1699–2399 (701). Next verify CI and audit EKG/reversor. Full SDK/listening NOT_RUN, core/R5 unchanged, acceptance 9/63.
+
+
+## SOUND-08A.9c — привод ЭКГ
+
+IMPLEMENTED_CI_PENDING: existing native ONE/AUTO events on completed mechanical commutation preserved. New ID 1699 LOOP uses local isDriveMoving(): dir != 0, timer started, no stuck fault. Discrete movement proxy, not measured RPM; no physics changes. Reversor KM handle and brake switch publications preserved; physical reversor audit remains open. Tail 1700–2399 (700). Next verify CI and pneumatic coverage. Full SDK/listening NOT_RUN, core/R5 unchanged, acceptance 9/63.

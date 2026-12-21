@@ -84,6 +84,8 @@ public:
 
     void setDriveStuckFault(bool value) { drive_stuck_fault = value; }
     bool isMotionRequested() const { return dir != 0; }
+    // Discrete drive activity, not a measured motor RPM.
+    bool isDriveMoving() const { return dir != 0 && !drive_stuck_fault && comm_timer.isStarted(); }
 
     int getMechanicalPosition() const { return mech_pos; }
     int getElectricalPosition() const;

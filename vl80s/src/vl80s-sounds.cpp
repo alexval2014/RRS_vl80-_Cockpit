@@ -464,6 +464,9 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     analogSignal[SOUND_EKG_AUTO] =
         main_controller->getSoundSignal(
             VL80EKG8Zh::CHANGE_POS_AUTO_SOUND);
+    // Continuous drive audio, independent of completed position events.
+    analogSignal[SOUND_EKG_DRIVE_LOOP] = sound_state_t::createSoundSignal(
+        main_controller && main_controller->isDriveMoving());
 
 
     // Этап 6.2: ФР, МВ1-МВ4 и МК
