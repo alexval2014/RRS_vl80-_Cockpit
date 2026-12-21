@@ -379,3 +379,6 @@ Pinned upstream 894087875ce9277236f5fa391154b148a6758da1: viewer/IO-controller/s
 
 ## M01-I07.9 — Ctrl+S CI PASS / Ctrl+E IMPLEMENTED
 CI on e9c30b6: baseline 50801939068 SUCCESS, control access 50801939026 SUCCESS (workflow conclusions; live keyboard NOT_RUN). Pinned control-handler.cpp isKeyModifier(empty) returns !isAnyModifier; thus Axis ordinary E decrement does not execute while Ctrl held. RangeHandler reset supports Ctrl+E; both XML 168 now ResetKey KEY_E, ResetModkey Ctrl, PositionForReset 0 (c910afc, f7f43a3). Releasing Ctrl before E may resume ordinary decrement, bounded at zero; live behavior OPEN. No physics changes. Next I07.10 add explicit XML reset contract tests and verify CI on final changes.
+
+## M01-I07.10 — reset contract tests IMPLEMENTED / CI_PENDING
+Ctrl+E XML commit f7f43a3: baseline 50802681455 SUCCESS, control access 50802681516 SUCCESS. Added test_km84_native_reset_contract in 4751fc5: both profiles, unique IDs 128/129/168, type, reset key/modifier/value, bounds, ordinary decrement and 129 spring return. New test CI pending; live keyboard and full build NOT_RUN. Next I07.11 verify new CI and continue KM84 physical setter/SME interlock review.
