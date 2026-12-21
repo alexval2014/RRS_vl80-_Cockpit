@@ -1,5 +1,7 @@
 # CURRENT_CONTEXT
 
+> PRE-01-FIX01: Linux source build 50904892153 FAIL (5 local valve enum references, 1 missing SME header). Fixed in b670298 and b5abd02: PIPE_DRAIN_FLOW_SOUND (local enum value 3), include vl80-sme-signals.h. No physics or signal ID changes. Repeat build pending; runtime/Windows/KLUB ON not verified; acceptance 9/63 unchanged.
+
 ## Актуальный указатель — PRE-01 (2026-12-22)
 
 Repository: alexval2014/RRS_vl80-_Cockpit; branch: RRS_vl80_Cockpit; проверенный базовый HEAD: a86ce62f138fc66543fb8da4f35df5d96a505e82. Решение разработчика — сначала рабочий предрелиз, без второстепенной детализации. Активный порядок: [план предрелиза](docs/RRS110_PRERELEASE_RU.md). M01-I07.16: standalone regression и legacy inventory SUCCESS на 8529ae0 (50889463101, 50889462912), full build/live текущей версии ещё NOT_RUN. PRE-01: контрольная сборка с pinned upstream, КЛУБ OFF на первом проходе; результат PENDING. Приоритет P0/P1. Детальный аудит КМ-84 и SOUND expansion отложены; не менять ядро RRS, master, R5, WT32, классическую безопасность. Формальная приёмка 9/63 без изменений. Старый контекст ниже сохраняется как история, а не актуальная очередь.
