@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DRAFT: not active sounds.xml. Positions and gains provisional; FR names proposed. -->
+<Config>
+    <Sound>
+        <SignalID>1646</SignalID>
+        <Filename>MV-start.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>247</SignalID>
+        <Filename>MV-loop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1647</SignalID>
+        <Filename>MV-stop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1648</SignalID>
+        <Filename>MV-start.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>246</SignalID>
+        <Filename>MV-loop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1649</SignalID>
+        <Filename>MV-stop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1650</SignalID>
+        <Filename>MV-start.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>245</SignalID>
+        <Filename>MV-loop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1651</SignalID>
+        <Filename>MV-stop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1652</SignalID>
+        <Filename>MV-start.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>244</SignalID>
+        <Filename>MV-loop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1653</SignalID>
+        <Filename>MV-stop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1654</SignalID>
+        <Filename>MK-start.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>248</SignalID>
+        <Filename>MK-loop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1655</SignalID>
+        <Filename>MK-stop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1656</SignalID>
+        <Filename>FR-start.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>249</SignalID>
+        <Filename>FR-loop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>1</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+    <Sound>
+        <SignalID>1657</SignalID>
+        <Filename>FR-stop.wav</Filename>
+        <InitVolume>1.0</InitVolume>
+        <MaxVolume>1.0</MaxVolume>
+        <InitPitch>1.0</InitPitch>
+        <Loop>0</Loop>
+        <PlayOnStart>0</PlayOnStart>
+        <LocalPosition>0 0 0</LocalPosition>
+    </Sound>
+</Config>
