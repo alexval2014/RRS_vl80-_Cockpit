@@ -52,7 +52,7 @@ void Shield_225::preStep(state_vector_t &Y, double t)
         input_wire[N014] * static_cast<double>(tumbler[TUMBLER_SVISTOK].getState());
 
     output_wire[E57] =
-        input_wire[N014] * static_cast<double>(tumbler[TUMBLER_SVISTOK].getState());
+        input_wire[N014] * static_cast<double>(tumbler[TUMBLER_TIFON].getState());
 
     output_wire[N139] =
         input_wire[N013] * static_cast<double>(tumbler[TUMBLER_DOCS_LIGHT1].getState());
