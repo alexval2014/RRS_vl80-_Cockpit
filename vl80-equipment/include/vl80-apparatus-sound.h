@@ -122,6 +122,41 @@ inline float wheelSpinGain(double velocity, double omega, double radius, double 
     return static_cast<float>(std::fmin(1.0, std::fmax(0.0, (excess - threshold) / 3.0)));
 }
 
+// Read-only SA3 audio observer. Force thresholds are acoustic calibration.
+class CouplingSound {
+public:
+    void observe(bool available, bool coupled, double force, double shift)
+    {
+        if (!available || !std::isfinite(force) || !std::isfinite(shift)) {
+            *this = CouplingSound{};
+            return;
+        }
+        int next = load;
+        if (shift > 0.0 && force > 10000.0) next = 1;
+        else if (shift < 0.0 && force < -10000.0) next = -1;
+        else if (std::abs(force) < 5000.0) next = 0;
+        if (!initialized) {
+            initialized = true; previous = coupled; load = next; return;
+        }
+        if (coupled != previous) {
+            if (coupled) connect.play(); else disconnect.play();
+        } else if (next != load && next != 0) {
+            auto &event = next > 0 ? tension : compression;
+            event.volume = static_cast<float>(std::fmin(0.999, std::abs(force)/100000.0));
+            event.play();
+        }
+        previous = coupled; load = next;
+    }
+    float connectSignal() const { return connect.createSoundSignal(); }
+    float disconnectSignal() const { return disconnect.createSoundSignal(); }
+    float tensionSignal() const { return tension.createSoundSignal(); }
+    float compressionSignal() const { return compression.createSoundSignal(); }
+private:
+    bool initialized = false, previous = false;
+    int load = 0;
+    sound_state_t connect{}, disconnect{}, tension{}, compression{};
+};
+
 class WheelClatterBand
 {
 public:

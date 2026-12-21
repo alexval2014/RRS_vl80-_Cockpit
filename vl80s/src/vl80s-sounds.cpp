@@ -532,6 +532,20 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     publishWheelSpin(0, SOUND_WHEEL_SPIN_FWD);
     publishWheelSpin(2, SOUND_WHEEL_SPIN_BWD);
 
+    auto publishCoupling = [this](size_t index, Coupling *device, size_t base)
+    {
+        auto &audio = coupling_sound[index];
+        audio.observe(device != nullptr, device && device->isCoupled(),
+                      device ? device->getCurrentForce() : 0.0,
+                      device ? device->getCurrentShift() : 0.0);
+        analogSignal[base] = audio.connectSignal();
+        analogSignal[base + 1] = audio.disconnectSignal();
+        analogSignal[base + 2] = audio.tensionSignal();
+        analogSignal[base + 3] = audio.compressionSignal();
+    };
+    publishCoupling(0, coupling_fwd, SOUND_COUPLE_FWD);
+    publishCoupling(1, coupling_bwd, SOUND_COUPLE_BWD);
+
     // START/STOP are independent event counters; retain existing LOOP signals.
     auto publishAuxPower = [this](size_t idx, bool available, bool powered,
                                   size_t start_id, size_t stop_id)

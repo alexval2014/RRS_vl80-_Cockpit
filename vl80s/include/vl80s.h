@@ -562,6 +562,7 @@ private:
     std::array<vl80_audio::AuxiliaryPowerSound, 6> auxiliary_power_sound{};
     std::array<vl80_audio::AuxiliaryPowerSound, 2> horn_sound_edges{};
     vl80_audio::WheelClatterBand wheel_clatter_band;
+    std::array<vl80_audio::CouplingSound, 2> coupling_sound{};
     vl80_audio::AuxiliaryPowerSound oil_pump_sound_edges;
     vl80_audio::AuxiliaryPowerSound aux_compressor_sound_edges;
     double aux_compressor_sound_voltage = 0.0;

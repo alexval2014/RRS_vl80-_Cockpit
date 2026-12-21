@@ -23,7 +23,7 @@
 | Текущий пакет I07 | I07.15 — ранний запрет CI PASS; следующий пакет — потребители ПКЕ-251 |
 | Изолированные проверки оборудования | 39 475 PASS на 855224e |
 | Базовая регрессия | 6/6 CTest на ранее проверенной контрольной точке |
-| Текущий звуковой пакет | SOUND-08A.8c IMPLEMENTED_CI_PENDING; spin 1685–1686; next coupling audit |
+| Текущий звуковой пакет | SOUND-08A.8d IMPLEMENTED_CI_PENDING; SA3 1687–1694; next regression |
 | Полная сборка / живой запуск | NOT_RUN |
 
 Формальная приёмка плана: 9/63. Это отдельный контрольный показатель, **не процент реализации**.
@@ -336,3 +336,8 @@ IMPLEMENTED_CI_PENDING. Pinned Vehicle:: integration slip=w*rk[i]-v, friction re
 ## SOUND-08A.8c — звук боксования
 
 IMPLEMENTED_CI_PENDING: wheelSpinGain uses actual Q_a[axle+1] from traction motor torque, requires torque and omega same sign, signed excess omega*r-v in rotation direction, supports standstill spin. Same provisional acoustic deadband max(0.5 m/s,10% abs(v)), gain clamp((excess-deadband)/3,0,1). Independent bogie max, IDs 1685/1686. Tests rolling, small slip, both directions, standstill, zero/opposing torque, slide. Opposite-direction wheel rotation may overlap slide audio; runtime calibration OPEN. Previous 74cbbf0 baseline and legacy SUCCESS, control pending at check. Tail 1687–2399 (713). Next coupling native API audit, CI and XML/register. Core/R5 unchanged; full SDK/listening NOT_RUN, acceptance 9/63.
+
+
+## SOUND-08A.8d — СА-3
+
+IMPLEMENTED_CI_PENDING: pinned Coupling isCoupled/getCurrentForce/getCurrentShift; JointCouplingSA3 signed shift positive tension, negative compression. Local CouplingSound per end, events connect/disconnect/tension/compression IDs 1687–1694. Initial sync silent, force entry >10 kN, release <5 kN, gain abs(force)/100 kN capped .999; provisional acoustic calibration. Suppress load event on connection transition; uncoupled compression possible. Both vehicles may publish same joint event; spatial duplicate mitigation OPEN, no core changes. Tests initial sync, sustained load, reversal, coupling, loss availability. Tail 1695–2399 (705). Next CI, XML/register, mechanical regression. Full SDK/listening NOT_RUN, acceptance 9/63, R5 unchanged.
