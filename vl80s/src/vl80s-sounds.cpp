@@ -218,7 +218,7 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
 
     // EP1M native speed bands, adapted to four actual VL80S motors.
     bool is_motors_On = false;
-    for (const auto *ted : traction_motor)
+    for (auto *ted : traction_motor)
         if (ted && qAbs(ted->getAncorCurrent()) >= 100.0)
             is_motors_On = true;
     analogSignal[SOUND_TED_4_6] = sound_state_t::createSoundSignal((Vkmh > 0.5) && (Vkmh <=6) && is_motors_On, Vkmh / 4.0, 0.5f + Vkmh / 10.0);
