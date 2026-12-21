@@ -554,6 +554,10 @@ private:
     std::array<bool, NUM_TRACTION_MOTORS>
         low_speed_contactor = {false, false, false, false};
 
+    // Audio-only mirrors: initialize silently, never drive power circuits.
+    std::array<Trigger, 8> apparatus_sound_edges;
+    std::array<bool, 8> apparatus_sound_initialized{};
+
     int brake_force_selector_pos = 0;
 
     bool rheostatic_motor_mode = false;
