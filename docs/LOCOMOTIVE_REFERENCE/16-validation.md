@@ -1,28 +1,22 @@
-# Испытания и сборка
+# Испытания и сборка ВЛ80С
 
-[← Содержание](README.md) · [База знаний](../KNOWLEDGE_CORE/INDEX.md)
+[← Справочник](README.md) · [Тематический журнал](CHANGE_HISTORY.md) · [Тесты в репозитории](../../tests/README.md) · [Журнал миграции](../RRS110_PROGRESS.md)
 
-Статус: INVENTORY. Наличие перечисленных файлов подтверждено на базовом SHA из оглавления; назначение по имени файла предварительное.
+## Что уже подтверждено
 
-## Навигация по исходникам
+| Проверка | Доказательство | Чего она не доказывает |
+|---|---|---|
+| Штатный контейнер входов и COMMON M01-I04 | [CI 50679362560](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362560): 5 859 проверок рукавов / 128 начальных комбинаций; также рычаги и краны. Использован контейнер upstream, исполнительные устройства заменены тестовыми двойниками. | Динамику Joint, поведение реальных рукавов и давление. |
+| Базовые тесты | [CI 50679362518](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362518): 6/6 CTest в автономном наборе. | Полную сборку RRS с ВЛ80С и запуск локомотива. |
+| СМЕ и РТ | [CI 50679362583](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50679362583): изолированные transport/RT проверки. История: [50549613015](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50549613015), [50549874197](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50549874197). | Поведение состава в живом расписании SDK, сроки и динамику замещения. |
+| Карта сигналов и ресурсы | [Пульт](cockpit-address-map.md), [звуки](13-sound.md): сверка источников и табличных снимков. | Корректность каждого звука и анимации в установленной сборке. |
 
-- [.github/workflows/sme-regression.yml](../../.github/workflows/sme-regression.yml)
-- [CMakeLists.txt](../../CMakeLists.txt)
-- [tests/CMakeLists.txt](../../tests/CMakeLists.txt)
-- [tests/README.md](../../tests/README.md)
-- [tests/brake_latch_behavior.cpp](../../tests/brake_latch_behavior.cpp)
-- [tests/native_behavior.cpp](../../tests/native_behavior.cpp)
-- [tests/prepare_native_fragments.py](../../tests/prepare_native_fragments.py)
-- [tests/qt_wire_behavior.cpp](../../tests/qt_wire_behavior.cpp)
-- [tests/run_checks.py](../../tests/run_checks.py)
-- [tests/sme_transport_behavior.cpp](../../tests/sme_transport_behavior.cpp)
-- [tests/source_contract.py](../../tests/source_contract.py)
-- [tests/test_project_contracts.py](../../tests/test_project_contracts.py)
+Привязка первых трёх строк: [реализация M01-I04](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/e113f88c3d4a3b3e7a48cc2b022f37ae9d6c45ae). Не считать предыдущий зелёный запуск проверкой более позднего SHA.
 
-## Карточки оборудования и алгоритмов
+## Что проверять при приёмке
 
-OPEN — заполнить по исходникам и первичным техническим материалам. Не считать наличие файла доказательством реализации или приемки.
+1. Собрать ВЛ80С с согласованным SDK, записать ОС, SHA ядра и локомотива, конфигурацию и журнал сборки. Текущая сквозная приёмка `NOT_RUN` / отложена.
+2. Запустить две секции: клавиатура и штатный TCP, начальные положения COMMON, нейтраль и возврат, реальные Joint и потоки; отдельно потеря и восстановление связи. `NOT_RUN`.
+3. Пройти [сценарии РТ](rt-sequence.md) и проверить в живой сборке анимации, звуки, индикацию и фактические ресурсы. `NOT_RUN`.
 
-[← Содержание](README.md)
-
-[CI 50549613015](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50549613015) — транспорт PASS. [CI 50549874197](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50549874197) — транспорт и защёлка PASS. Полная сборка RRS DEFERRED.
+Точки входа: [корневой CMake](../../CMakeLists.txt), [CMake тестов](../../tests/CMakeLists.txt), [SME workflow](../../.github/workflows/sme-regression.yml).
