@@ -28,3 +28,6 @@
 
 ## Дерево готовности RRS110
 После каждого этапа актуализировать `docs/RRS110_STATUS_TREE.md` вместе с NEXT_TASK.md и журналом доказательств. 🟢 только подтверждённый объём, 🟡 работа/частично, 🔴 не принято, ⚪ отложено. Не повышать статус без доказательств; сохранять параллельные задачи и архив R5.
+
+## Migration progress reporting
+Use the measurable working dashboard in docs/RRS110_STATUS_TREE.md: registered CAB1/COMMON inputs, implemented and verified technical packages, current package checkpoint, actual test evidence and full-build/live status. Do not present formal 9/63 acceptance or commit count as implementation percentage. Update the dashboard after each technical package; group related implementation, tests and documentation when practical. Keep formal acceptance separate and never invent denominators or test results.
