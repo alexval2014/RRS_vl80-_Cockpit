@@ -472,5 +472,28 @@ class ProjectContractTests(unittest.TestCase):
             self.assertEqual(len(re.findall(rf"analogSignal\[{name}\]\s*=",src)),1)
             self.assertIn(f"{ptr} ? {ptr}->getSoundSignal({cls}::{event}) : 0.0f",src)
 
+
+    def test_native_pneumatic_sound_contract(self):
+        header = code_only((PROJECT / "vl80s/include/vl80s-signals.h").read_text(encoding="utf-8"))
+        out = code_only((PROJECT / "vl80-equipment/include/vl80-out-signals.h").read_text(encoding="utf-8"))
+        src = code_only((PROJECT / "vl80s/src/vl80s-sounds.cpp").read_text(encoding="utf-8"))
+        devices = []
+        for end in ("fl_fwd","fl_bwd","bp_fwd","bp_bwd","il_bwd","bc_fwd","bc_bwd"):
+            devices.extend([(f"anglecock_{end}","PneumoAngleCock",("OPEN_SOUND","CLOSE_SOUND","DRAIN_FLOW_SOUND")),
+                            (f"hose_{end}","PneumoHose",("CONNECT_SOUND","DISCONNECT_SOUND","PIPE_DRAIN_FLOW_SOUND"))])
+        for name, cls in (("valve_vz104","PneumoElectroValve"),("valve_kep6","PneumoElectroValve"),("shutoff_pant","PneumoShutoffValve"),("shutoff_ad_bp","PneumoShutoffValve"),("shutoff_ad_il","PneumoShutoffValve")):
+            devices.append((name,cls,("OPEN_SOUND","CLOSE_SOUND","DRAIN_FLOW_SOUND")))
+        idx = 1581
+        for ptr,cls,events in devices:
+            for event in events:
+                name = f"SOUND_{ptr.upper()}_{event}"
+                self.assertRegex(header, rf"\b{name}\s*=\s*{idx}\b")
+                self.assertEqual(len(re.findall(rf"\b\w+\s*=\s*{idx}\b",header)),1)
+                self.assertNotRegex(out,rf"=\s*{idx}\b")
+                self.assertIn(f"analogSignal[{name}] = {ptr} ? {ptr}->getSoundSignal({cls}::{event}) : 0.0f;",src)
+                self.assertEqual(len(re.findall(rf"analogSignal\[{name}\]\s*=",src)),1)
+                idx += 1
+        self.assertEqual(idx,1638)
+
 if __name__ == "__main__":
     unittest.main()
