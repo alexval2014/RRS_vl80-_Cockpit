@@ -2,6 +2,7 @@
 #define     SHIELD_216_H
 
 #include    <electric-module.h>
+#include    <trigger.h>
 
 //------------------------------------------------------------------------------
 //
@@ -53,6 +54,14 @@ public:
         VA35 = 3,
         VA36 = 4
     };
+
+    /// Sound event of actual breaker state.
+    float getAZVSoundSignal(size_t idx, size_t event) const
+    {
+        if (idx >= azv.size() || (event != Trigger::ON_SOUND && event != Trigger::OFF_SOUND))
+            return 0.0f;
+        return azv[idx].getSoundSignal(event);
+    }
 
 private:
 
