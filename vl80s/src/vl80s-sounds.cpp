@@ -521,6 +521,17 @@ void VL80s::stepSoundSignalsOutput(double t, double dt)
     publishWheelSlide(0, SOUND_WHEEL_SLIDE_FWD);
     publishWheelSlide(2, SOUND_WHEEL_SLIDE_BWD);
 
+    // Q_a[0] is body; Q_a[1..4] are axle driving torques.
+    auto publishWheelSpin = [this](size_t axle, size_t id)
+    {
+        const float gain = std::max(
+            vl80_audio::wheelSpinGain(velocity, wheel_omega[axle], rk[axle], Q_a[axle + 1]),
+            vl80_audio::wheelSpinGain(velocity, wheel_omega[axle + 1], rk[axle + 1], Q_a[axle + 2]));
+        analogSignal[id] = sound_state_t::createSoundSignal(gain > 0.0f, gain, 1.0f);
+    };
+    publishWheelSpin(0, SOUND_WHEEL_SPIN_FWD);
+    publishWheelSpin(2, SOUND_WHEEL_SPIN_BWD);
+
     // START/STOP are independent event counters; retain existing LOOP signals.
     auto publishAuxPower = [this](size_t idx, bool available, bool powered,
                                   size_t start_id, size_t stop_id)

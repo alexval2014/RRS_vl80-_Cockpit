@@ -107,6 +107,21 @@ inline float wheelSlideGain(double velocity, double omega, double radius)
     return static_cast<float>(std::fmin(1.0, std::fmax(0.0, (deficit - threshold) / 3.0)));
 }
 
+// Traction slip audio: require actual driving torque in wheel rotation direction.
+inline float wheelSpinGain(double velocity, double omega, double radius, double torque)
+{
+    if (!std::isfinite(velocity) || !std::isfinite(omega) ||
+        !std::isfinite(radius) || !std::isfinite(torque) ||
+        radius <= 0.0 || omega == 0.0 || torque == 0.0 ||
+        ((omega > 0.0) != (torque > 0.0)))
+        return 0.0f;
+    const double slip = omega * radius - velocity;
+    if (!std::isfinite(slip)) return 0.0f;
+    const double excess = omega > 0.0 ? slip : -slip;
+    const double threshold = std::fmax(0.5, 0.1 * std::abs(velocity));
+    return static_cast<float>(std::fmin(1.0, std::fmax(0.0, (excess - threshold) / 3.0)));
+}
+
 class WheelClatterBand
 {
 public:

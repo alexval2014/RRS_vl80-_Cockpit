@@ -96,6 +96,14 @@ int main()
     assert(vl80_audio::wheelSlideGain(10, 16, 0.5) ==
            vl80_audio::wheelSlideGain(-10, -16, 0.5));
     assert(vl80_audio::wheelSlideGain(10, 0, 0) == 0.0f);
+    assert(vl80_audio::wheelSpinGain(10, 20, 0.5, 1000) == 0.0f);
+    assert(vl80_audio::wheelSpinGain(10, 20.1, 0.5, 1000) == 0.0f);
+    assert(vl80_audio::wheelSpinGain(10, 30, 0.5, 1000) == 1.0f);
+    assert(vl80_audio::wheelSpinGain(-10, -30, 0.5, -1000) == 1.0f);
+    assert(vl80_audio::wheelSpinGain(0, 10, 0.5, 1000) == 1.0f);
+    assert(vl80_audio::wheelSpinGain(10, 30, 0.5, -1000) == 0.0f);
+    assert(vl80_audio::wheelSpinGain(10, 30, 0.5, 0) == 0.0f);
+    assert(vl80_audio::wheelSpinGain(10, 10, 0.5, 1000) == 0.0f);
     vl80_audio::WheelClatterBand clatter;
     assert(clatter.observe(0.0) == -1);
     assert(clatter.observe(4.9) == -1);
