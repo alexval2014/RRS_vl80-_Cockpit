@@ -517,3 +517,8 @@ Implementation 025b5189634ef04a7f91bb979b22c48c3015195d. IDs 1380/1381 use exist
 ## DOC upkeep — SME, KM84 and native audio
 
 Reviewed 145 individual diffs through `d8830527ec6805d8589db6b920be611e08d8e12d`; [thematic history](docs/LOCOMOTIVE_REFERENCE/CHANGE_HISTORY.md), [SME](docs/LOCOMOTIVE_REFERENCE/08-sme.md), [XML](docs/LOCOMOTIVE_REFERENCE/14-config.md) and [sound](docs/LOCOMOTIVE_REFERENCE/13-sound.md) updated. 80 Controls confirmed in each profile. M01-I06 CI scope remains isolated; source publication of sound IDs is not WAV/runtime acceptance. No production changes.
+
+
+## SOUND-03A — existing shield audio discovery
+
+Shield_223::stepSoundsSignals and Shield_224::stepSoundsSignals already publish 34 real Trigger ON/OFF channels for 17 controls, plus two forced-zero radio channels. ElectricModule::step invokes the publisher when analogSignal is non-null; actual pointer initialization/live execution still to verify. Prior 59 count covered central publisher only; 93 real source assignments across these three files, not a full project count. Preserve legacy numeric IDs; shield224 legacy FAN6/FAN5/FAN4/FAN3/FAN2/FAN1/COMPRESSOR/PHASESPLITTER actually map SIGNAL_LIGHTS/FAN4/FAN3/FAN2/FAN1/COMPRESSORS/PHASE_SPLITTER/AUX_MASHINES. No new code in this audit. First package control CI 50833582010 SUCCESS; baseline 50833581868 last observed in_progress. Next verify pointer initialization and add missing shield225–229 audio, after capacity audit. Formal 9/63.
