@@ -8,6 +8,17 @@
 
 [Полный реестр ControlID и SignalID](cockpit-address-map.md) · [CSV входов](tables/cockpit-controls.csv) · [CSV выходов](tables/cockpit-signals.csv) · [Интерактивный поиск (скачать HTML)](interactive/cockpit-register.html).
 
+## Нативный тракт входов RRS 1.10.0 — SOURCE_REVIEWED
+
+[Vehicle audit](../RRS110_VEHICLE_API_AUDIT.md) · [IOController audit](../RRS110_IOCONTROLLER_API_AUDIT.md) · [stepControls](../../vl80s/src/vl80s-step-controls.cpp) · [XML](14-config.md).
+
+- У секции одна кабина; Vehicle формирует два слота, CAB1=0 (XML value1) и COMMON=1 (XML value). Не представлять COMMON как вторую кабину.
+- [e5001fe](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/e5001fefcd73a13642f27f7df786249aa6e176ae) заменил старый QMap-путь на vc_inputs: contains отдельно от getValue, отсутствующий ID не равен зарегистрированному нулю. `controlValue` возвращает fallback при неготовом native, отсутствующем ID или NaN/Inf; `controlBool` использует >0.5, не upstream getBool (!=0).
+- [a4d3c3b](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/a4d3c3ba0282ed2953c83909252f67fe204c1084) / [4e22561](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/4e225619ccae5bfd2d2b51c503d39e17012f47a5) добавили и исправили проверку preflight на реальном контейнере; Qt macro slots в тесте переименован, не меняя production. Schema 615 и ровно два слота, отсутствие или дублирование обязательных ID — явный отказ. Значения COMMON должны быть конечными. Init публикует начальные команды после создания оборудования.
+- [1ca0f4e](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/1ca0f4e0459ab96d31e8b2ac92e6d433942e6b88) добавил 133/134/135 (песок, свисток, тифон) в оба профиля как моментные Button с value1=0, Delete/Space/B. [5d00eba](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/5d00eba521db153761692eaf2118e6a0bdd1bdf5) синхронизировал тесты 57→60; [319206c](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/319206c8da8bb572bee37b81c47a232694eb4733) дополнил пути запуска CI. Сегодня оба профиля 60 CAB1 + 20 COMMON; это не прежний список 57. [Щитки и потребители](control-shields-225-229.md).
+
+Проверки фрагментов [50627939495](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50627939495), [50628365244](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50628365244), [50638913565](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50638913565) SUCCESS на разных SHA. Они не подтверждают полный цикл Viewer/мыши/TCP и свежесть команд. TCP-клиенты должны соблюдать [контракт 1.10.0](12-tcp.md), а не кодек R3.
+
 ## Два слоя выходов пульта — SOURCE_REVIEWED (статически)
 
 ![Публикация legacy-сигналов и нормализованных OUT](diagrams/control/cockpit-output.svg)

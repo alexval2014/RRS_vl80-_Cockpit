@@ -21,6 +21,12 @@
 - [vl80s/src/vl80s-step-brakes-control.cpp](../../vl80s/src/vl80s-step-brakes-control.cpp)
 - [vl80s/src/vl80s-step-brakes-equipment.cpp](../../vl80s/src/vl80s-step-brakes-equipment.cpp)
 
+## Владение командами УБТ, 395 и 254
+
+[94e3509](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/94e35090bfd85b501131db44f88a5cae5d8bea00) перевёл эти три устройства на нативный тракт после stepControls, исключив старую двухаргументную передачу клавиш. На текущем HEAD: [stepControls](../../vl80s/src/vl80s-step-controls.cpp), [stepBrakesControl](../../vl80s/src/vl80s-step-brakes-control.cpp). УБТ принимает наличие рукоятки, включение только при вставленной и положение комбинированного крана -1..1; кран 395 — округлённый индекс 0..6; КВТ 254 — абсолютное значение -0.03..1, при отрицательном значении выставляется release. Давление/расход и шаг аппаратов остаются в штатной пневматике, `setControl(nullptr)` отключает второй источник клавиш. Нельзя считать управляющий индекс фактическим положением.
+
+Схема 0/неактивный native для этих тормозных органов приводит к явному runtime_error «VL80 brake controls require native schema 615», а не к незаметной работе с отключёнными кранами. Базовые тесты [50628736680](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50628736680) SUCCESS на [94e3509](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/94e35090bfd85b501131db44f88a5cae5d8bea00); полная динамика и клавиатура NOT_RUN.
+
 ## Карточки оборудования и алгоритмов
 
 Указанные ниже карточки SOURCE_REVIEWED; проверка интегральной динамики RRS, версии SDK и заводская сверка OPEN.

@@ -2,7 +2,7 @@
 
 [← Содержание](README.md) · [База знаний](../KNOWLEDGE_CORE/INDEX.md)
 
-Статус: INVENTORY. Наличие перечисленных файлов подтверждено на базовом SHA из оглавления; назначение по имени файла предварительное.
+Состояние архитектуры уточнено по исходникам HEAD `97968f4bacf01b04c6f80924078f5717c0605bcd`. Это статическая карта, не доказательство работы установленной сборки.
 
 ## Навигация по исходникам
 
@@ -21,7 +21,7 @@
 
 ### Модель секции — SOURCE_REVIEWED
 
-Класс VL80s наследует Vehicle. Один экземпляр — одна секция и одна кабина; analogSignal расширяется до SIGNALS_NUM_TOTAL, массив клавиш имеет одну кабину. GET_MODULE(VL80s) экспортирует модуль. Источник: [vl80s.cpp](../../vl80s/src/vl80s.cpp).
+Класс VL80s наследует Vehicle. Один экземпляр — одна секция и одна кабина; analogSignal расширяется до SIGNALS_NUM_TOTAL (текущая ёмкость 2400). Нативные слоты формирует Vehicle::initControlInputs по CabinesNum=1: CAB1=0 и COMMON=1. Свой контейнер клавиатуры не создаётся после [a00388a](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/a00388a27a67929804f0c17b14ebe387cb1bf699). GET_MODULE(VL80s) экспортирует модуль. Источник: [vl80s.cpp](../../vl80s/src/vl80s.cpp).
 
 ### Порядок инициализации
 
@@ -46,9 +46,21 @@ flowchart TD
 
 preStep вызывает preStepCouplings. Это локальный порядок вызовов, не доказательство глобального порядка планировщика RRS. СМЕ публикуется до обновления цепей управления и безопасности; актуальность разрешений на том же шаге требует отдельной проверки.
 
-### Сборка
+### Сборка и границы API
 
-CMake >= 3.23, C++17, PIC, AUTOMOC, Qt6 Core/Xml/Network. RRS_SOURCE_DIR выбирает исходное дерево RRS вместо установленного SDK 1.9.4. VL80_ENABLE_KLUB по умолчанию OFF; ON добавляет Gui/Widgets/OpenGL и display. КЛУБ работает в тени. Точные совместимые ревизии и полная сборка OPEN.
+Корневой [CMake](../../CMakeLists.txt): минимум 3.23, C++17, PIC, AUTOMOC, Qt6 Core/Xml/Network; совместимость Qt <6.5 через compat/qt64. `RRS_SOURCE_DIR` выбирает исходное дерево. Целевая ветка только RRS 1.10.0-devel, закреплённый SHA 894087875ce9277236f5fa391154b148a6758da1; число 1.9.4 в CMake и find_package — метаданные, не разрешение брать старый SDK. EP1m 471ff31e087970f61b6f76b828763c627ea53248 — пример интеграции, не донор физики. См. [SDK-аудит](../RRS110_SDK_AUDIT.md).
+
+`VL80_ENABLE_KLUB` OFF по умолчанию, ON добавляет Gui/Widgets/OpenGL/display; полномочия классической безопасности сохраняются. PRE-01 Linux Release / OFF [50905761129](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50905761129) PASS; Windows SDK, КЛУБ ON и live остаются открыты. [Границы испытаний](16-validation.md).
+
+| Что менялось в RRS | Где найти зафиксированный аудит |
+|---|---|
+| Vehicle: контейнер, слоты, отсутствующие ID, initClientInputSignal | [01.1 Vehicle](../RRS110_VEHICLE_API_AUDIT.md), [пульт](11-cockpit.md) |
+| Viewer IOController и XML: Toggle/Button/Switcher/Axis | [01.2 IO](../RRS110_IOCONTROLLER_API_AUDIT.md) |
+| Device/Timer, фабрики, Joint, колёса, пространственная геометрия | [01.3 Device](../RRS110_DEVICE_API_AUDIT.md), [пневматика](pneumo-intersection.md) |
+| ALSН, EPK, SpeedMap, порядок Device callbacks, электрические классы | [01.4 Electrical](../RRS110_ELECTRICAL_API_AUDIT.md) |
+| Модули, зависимости, SDK export и установка | [01.5 CMake](../RRS110_CMAKE_AUDIT.md) |
+
+На закреплённой ревизии Device сохраняет одноаргументный setControl и свой указатель pressed_keys; удаление старых полей Vehicle не означает отмену Device клавиатуры везде. Миграция 02.3 отключала legacy только после проверки маршрута команды или пустого обработчика. В source mode network собирается из исходников; в [аудите](../RRS110_CMAKE_AUDIT.md) у network не найден export SDK. Текущий корневой CMake всё ещё требует network и добавляет TCP probe, изоляция probe для установленного SDK — не выполненное автоматически решение.
 
 ### Связанные разделы
 

@@ -13,6 +13,18 @@
 
 Привязка первых трёх строк: [реализация M01-I04](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/e113f88c3d4a3b3e7a48cc2b022f37ae9d6c45ae). Не считать предыдущий зелёный запуск проверкой более позднего SHA.
 
+## Историческая база миграции: чего не повторять
+
+| Рубеж | Доказательство | Граница |
+|---|---|---|
+| 00.3 — исходный standalone | [50624890393](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50624890393) SUCCESS, SHA [ecebd1f](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/ecebd1fcccce0180de555de0259f3be0e3cba3c9): 5/5 CTest и 5 автономных C++ проверок | Не полный RRS; RT characterization сохранял известный старый дефект. [Отчёт](../RRS110_REGRESSION_BASELINE.md). |
+| 00.4 — исходная сборка | [50625122095](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50625122095) FAIL на [99d8dd9](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/99d8dd9db51c2b970c7df1e2eca1731d2c84c410): configure PASS, 48 compiler diagnostics | Старые API Vehicle/Device и геометрии, не текущий результат. [Диагностика](../RRS110_UPSTREAM_BUILD_BASELINE.md). |
+| 02.1 — native accessor | [50627939495](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50627939495), [50627939447](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50627939447) SUCCESS на [e5001fe](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/e5001fefcd73a13642f27f7df786249aa6e176ae) | Фрагменты с настоящим upstream контейнером и тестовые двойники; не lifecycle Vehicle. |
+| 02.2 — preflight | [50628142765](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50628142765) FAIL из-за Qt slots macro; [50628365244](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50628365244), [50628365245](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50628365245) SUCCESS на [4e22561](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/4e225619ccae5bfd2d2b51c503d39e17012f47a5) | Исправлен тест, не production, два XML профиля. |
+| I01 — 60 CAB1 | [50637185810](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50637185810) FAIL при устаревшем 57; [50638456813](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50638456813) SUCCESS на [5d00eba](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/5d00eba521db153761692eaf2118e6a0bdd1bdf5), [50638913565](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50638913565) SUCCESS на [319206c](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/319206c8da8bb572bee37b81c47a232694eb4733) | Изменялись тестовый контракт/фильтр workflow, не физика. Это два SHA, не один общий run. |
+
+Поштучная сверка: [история RRS110-00/01/02 → I01](CHANGE_HISTORY.md#историческая-сверка-rrs110-000102--i01-23122026). Не принимать старую ошибку сборки за текущее состояние; PRE-01 ниже более поздний рубеж.
+
 ## Предрелизная проверка
 
 [PRE-01: контрольная Linux-сборка](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50905761129) прошла с КЛУБ OFF. Артефакт содержит журналы, а не установочный пакет. Для следующего шага см. [чек-лист PRE-02](../RRS110_PRERELEASE_RU.md#pre-02--минимальная-проверка-загрузки); запуск ещё не подтверждён.
