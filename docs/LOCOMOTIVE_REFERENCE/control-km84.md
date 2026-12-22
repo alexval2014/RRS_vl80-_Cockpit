@@ -81,16 +81,19 @@ XML: 0/20/40/60 градусов, максимум 270, скорость 33.3 г
 ## OPEN / статические замечания
 
 - N04 не подводится в stepPowerControlCircuit, N306 принудительно 0. Проверить использование электрических выходов и независимый нормализованный тракт команд СМЕ.
-- **M01-I07.16 (исправлено по исходнику):** N414 теперь рассчитывается до N415/E115 внутри `preStep`; историческая зависимость от результата предыдущего вызова устранена. Динамическая регрессия и полная сборка остаются OPEN.
+- **M01-I07.16 (исправлено по исходнику):** N414 теперь рассчитывается до N415/E115 внутри `preStep`; историческая зависимость от результата предыдущего вызова устранена. Отдельная динамическая проверка именно этого порядка и запуск в симуляторе не подтверждены; границы CI и полной сборки указаны ниже.
 - getReversHandlePos: условие revers_pos<0 недостижимо для enum 0..5; фактическая анимация ППН=-0.25, 0=0, ППВ=0.25, ОП1=0.5, ОП2=0.75, ОП3=1. Сверить с донорской кабиной.
 - getMainHandlePos: БВ=-1, 0=-0.5, АВ=0, РВ=0.2, ФВ=0.4, ФП=0.6, РП=0.8, АП=1. Не путать с индексами.
 - XML BrakePos индекс не проверяется; диапазон углов и знаменатель клавиатурного сектора не валидируются.
 - Контакты 53–54,7–8,37–38 не используются в preStep. Заводская сверка и runtime OPEN.
 
 
-## M01-I07.16 — KM84 dependency order
+## M01-I07.16 — порядок N414 и границы проверки
 
-Moved N414 calculation before N415/E115 in ControllerKM84::preStep. Same contact matrix, no changes to IDs or mechanical interlocks. Removes previous-invocation dependency on N414. Static source verification only; CI and full SDK pending. Further audit: blocked requests vs forced zero, unreachable revers_pos<0 animation branch (do not change scale without consumer audit), XML brake index bounds and angles, timer/selsyn ownership. Next KM84 mechanical interlock reference and regression. Sound expansion frozen.
+- **SOURCE_REVIEWED:** [8529ae0](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/8529ae0e29230518518dfc4b91e3b52935d21fc0) перенёс расчёт N414 перед N415/E115 в ControllerKM84::preStep; матрица контактов, ID и механические блокировки не менялись.
+- **CI_PASS, общее standalone-покрытие:** [50889463101](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50889463101), [job 157081632416](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50889463101/job/157081632416) — 6/6 CTest, на 8529ae0. Отдельный динамический тест именно последовательности N414/N415/E115 журнал не подтверждает. [50889462912](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50889462912) — инвентаризация, не испытание механики.
+- **PRE-01:** [50905761129](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50905761129), [job 157137421413](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50905761129/job/157137421413) — Linux Release configure/compile PASS на 29d9c0b087e23728b67ff4f31d83354a255c71d4, КЛУБ OFF, BUILD_TESTING OFF; артефакт — логи. Не переносить статус на Windows SDK/КЛУБ ON/PRE-02 live.
+- Механические блокировки, отказ команды против принудительного нуля, XML углы и индексы, таймер/сельсин, заводская сверка и отдельное динамическое испытание остаются OPEN. Приоритет — [рабочий предрелиз](../RRS110_PRERELEASE_RU.md), а не второстепенная детализация. Историческая запись без изменений в [журнале КМ-84](history/km84.md).
 
 ## Справочник ВЛ80С (CHM): назначение контактов и проводов
 

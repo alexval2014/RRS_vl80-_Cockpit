@@ -446,4 +446,6 @@ GitHub Actions 50888575279 on 006d7f3: completed success; explicit sound XML and
 
 ## M01-I07.16 — KM84 dependency order
 
+> Историческая запись до завершения CI и PRE-01. Актуальные границы доказательств: [карточка КМ-84](LOCOMOTIVE_REFERENCE/control-km84.md#m01-i0716--порядок-n414-и-границы-проверки). Старый следующий шаг не отменяет приоритет предрелиза.
+
 Moved N414 calculation before N415/E115 in ControllerKM84::preStep. Same contact matrix, no changes to IDs or mechanical interlocks. Removes previous-invocation dependency on N414. Static source verification only; CI and full SDK pending. Further audit: blocked requests vs forced zero, unreachable revers_pos<0 animation branch (do not change scale without consumer audit), XML brake index bounds and angles, timer/selsyn ownership. Next KM84 mechanical interlock reference and regression. Sound expansion frozen.
