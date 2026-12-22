@@ -59,3 +59,8 @@ Pinned SoundManager loadSounds does not read Enabled. It iterates Sound nodes, r
 ## SOUND-OPT-01b — upstream resource lifetime questions (static)
 
 Pinned RRS 8940878: ASound copy constructor copies buffer_ and wavData_ pointers; destructor calls deleteWAVEDataContainers, alDeleteSources and alDeleteBuffers. SoundManager stores raw ASound pointers and its destructor only destroys context and closes device. Questions for author: ownership of shared buffers, release of ASound/log objects and behavior on repeated vehicle loading; not confirmed runtime leaks. MaxSources default 65535, clamped 1..1000000, passed as ALC_MONO_SOURCES request, not measured capacity. Context attribute list has two elements with no explicit terminating zero: ask author to verify API contract. Do not edit core. Runtime tests pending. Next SOUND-OPT-01c offline bank inventory and measurement procedure; no new channels.
+
+## RRS-UP-004 — инверсия флага разрешения сжатия TCP
+
+- Статус: SOURCE_REVIEWED / AUTHOR_QUESTION, runtime NOT_RUN. [Сервер](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/network/src/tcp-server.cpp#L399-L418) читает compression_allowed, default 1, передаёт условие == 0 в [serialize](https://github.com/maisvendoo/RRS/blob/894087875ce9277236f5fa391154b148a6758da1/network/src/network-data-types.cpp#L23-L52); фактический статический смысл 1 — без сжатия, 0 — разрешение попытки LZ4. Такое же условие было в R3.
+- Вопрос автору: это штатная кодировка запроса или инверсия? Не править ядро. Зафиксирован точный контракт текущего SHA в [сетевой спецификации](Сетевой-протокол-взаимодействия.md). Отдельно выявлено несовпадение локальных R3-инструментов с Type 30 1.10.0; это не дефект ядра.
