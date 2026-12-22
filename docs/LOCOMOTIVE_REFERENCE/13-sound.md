@@ -278,3 +278,14 @@ Pinned SoundManager loadSounds does not read Enabled. It iterates Sound nodes, r
 ## SOUND-08A.9g.2 — offline XML filter
 
 IMPLEMENTED_TEST_PENDING: tools/generate_sound_xml.py source destination filters Enabled=0, strips Enabled=1, defaults absent to 1, rejects invalid/duplicate flags, atomically writes distinct output. Python 3.9+ standard library. Tests: python tests/test_sound_xml.py. No active bank change, no new IDs, no RRS core changes. Next run tests and resource audit. Do not deploy incomplete draft. Freeze remains active.
+
+## История технических решений
+
+- [Звуки: инвентаризация, адреса и штатные источники — этапы, результаты и прежние задачи](history/sound-inventory.md)
+- [Звуки: управление и релейные аппараты — этапы, результаты и прежние задачи](history/sound-control.md)
+- [Звуки: вспомогательные машины, ТЭД, пневматика и защиты — этапы, результаты и прежние задачи](history/sound-equipment.md)
+- [Звуки: START/STOP, перестук, маслонасос и механика — этапы, результаты и прежние задачи](history/sound-events.md)
+- [Звуки: электрические аппараты и пневматика SOUND-08A.9 — этапы, результаты и прежние задачи](history/sound-electrical.md)
+- [Звуки: отключение, фильтр, ресурсы, тесты и заморозка — этапы, результаты и прежние задачи](history/sound-opt.md)
+
+Исторические статусы относятся к своим SHA. Для следующего шага сверяйтесь с [CURRENT_CONTEXT](../../CURRENT_CONTEXT.md), не восстанавливайте старую очередь целиком.
