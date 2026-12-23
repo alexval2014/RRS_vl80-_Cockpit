@@ -43,3 +43,12 @@
 - [Контрольные точки предрелиза и старые очереди — этапы, результаты и прежние задачи](history/prerelease.md)
 
 Исторические статусы относятся к своим SHA. Для следующего шага сверяйтесь с [CURRENT_CONTEXT](../../CURRENT_CONTEXT.md), не восстанавливайте старую очередь целиком.
+
+## Исторические CI транспорта и защёлки РТ
+
+| SHA | Подтверждённый job | Результат |
+|---|---|---|
+| [96be893](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/96be893d8280f93e2f8cfa73ee9513b2d77452e7) | [50549613015 / 155975520024](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50549613015/job/155975520024) | SUCCESS, SME transport PASS: 567 checks |
+| [1884e81](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/1884e81cc73ce4c324ec61571fdcd62265b753cc) | [50549874197 / 155976349811](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50549874197/job/155976349811) | SUCCESS, SME transport 567 / Brake latch 12 checks |
+
+Логи обоих jobs сверены. Транспорт использует общий шаблон с тестовыми endpoints и синхронной линейной цепочкой, latch — общий производственный переход без Qt/RRS. Это не испытания actual Vehicle/Joint, давления или КЛУБ ON. [Последующие тесты РТ](rt-preparation.md).
