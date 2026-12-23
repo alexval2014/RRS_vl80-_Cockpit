@@ -6,6 +6,7 @@
 
 | Тема | История | Основные главы |
 | --- | --- | --- |
+| R1–R4: ранние контрольные точки, восстановленные журналы | [Проверка архивов](recovery-r1-r4.md) | [01-architecture.md](../01-architecture.md), [16-validation.md](../16-validation.md) |
 | Архитектура и ранняя инвентаризация | [2 записей](overview.md) | [01-architecture.md](../01-architecture.md) |
 | Электрические аппараты и силовые цепи | [8 записей](electrical.md) | [02-electrical.md](../02-electrical.md) |
 | Цепи управления и щитки | [6 записей](control.md) | [03-control.md](../03-control.md) |

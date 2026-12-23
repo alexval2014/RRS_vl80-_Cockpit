@@ -52,3 +52,5 @@
 | [1884e81](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/1884e81cc73ce4c324ec61571fdcd62265b753cc) | [50549874197 / 155976349811](https://github.com/alexval2014/RRS_vl80-_Cockpit/actions/runs/50549874197/job/155976349811) | SUCCESS, SME transport 567 / Brake latch 12 checks |
 
 Логи обоих jobs сверены. Транспорт использует общий шаблон с тестовыми endpoints и синхронной линейной цепочкой, latch — общий производственный переход без Qt/RRS. Это не испытания actual Vehicle/Joint, давления или КЛУБ ON. [Последующие тесты РТ](rt-preparation.md).
+
+[Историческая матрица R1–R4 — 15/37 Python, 665 C++ проверок](history/recovery-r1-r4.md). Историческая проверка не расширяет текущую приёмку.
