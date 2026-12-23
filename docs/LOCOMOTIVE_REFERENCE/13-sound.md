@@ -289,3 +289,7 @@ IMPLEMENTED_TEST_PENDING: tools/generate_sound_xml.py source destination filters
 - [Звуки: отключение, фильтр, ресурсы, тесты и заморозка — этапы, результаты и прежние задачи](history/sound-opt.md)
 
 Исторические статусы относятся к своим SHA. Для следующего шага сверяйтесь с [CURRENT_CONTEXT](../../CURRENT_CONTEXT.md), не восстанавливайте старую очередь целиком.
+
+## Источник четырёх WAV КЛУБ (исторический импорт)
+
+[74d47f3](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/74d47f3de04b142ea46216194be289d7b4a83d80): проверены Git blob SHA-1 и длина `epk.wav` (1 587 026 Б), `epk_vkl.wav` (13 154 Б), `klub_On.wav` (52 060 Б), `klub_buttons.wav` (7 976 Б) на SHA добавления, исходном ЭП1м cb0c151 и рабочем 64060ff. [Манифест](../../third_party/ep1m-klub/IMPORT.md) · [ресурсный импорт](10-klub.md). Все четыре совпадают, но находятся в донорском каталоге; SoundDir по-прежнему vl60, 1644/1645 остаются нулевым резервом. Не назначать donor SignalID или WAV в действующий банк автоматически. CI, установка, прослушивание и право использования отдельно.

@@ -101,3 +101,9 @@ BP/FL/BC используют временные значения ВЛ60К из 
 - [Инвентаризация адресов, XML и ресурсов STD — этапы, результаты и прежние задачи](history/addresses.md)
 
 Исторические статусы относятся к своим SHA. Для следующего шага сверяйтесь с [CURRENT_CONTEXT](../../CURRENT_CONTEXT.md), не восстанавливайте старую очередь целиком.
+
+## KLUB-02 — границы импорта ресурсов
+
+[Импорт 61/61](10-klub.md#исходный-импорт-klub-021025-проверенное-происхождение) сверён с upstream. Файлы `CLUB-U/main.xml`, две шкалы и два animation XML лежат в оригинальном каталоге [third_party/ep1m-klub](../../third_party/ep1m-klub/IMPORT.md). Animation XML у ЭП1м указывают ModuleConfigDir=vehicles, ModuleConfigSubDir=ep1m, SignalID=144/145.
+
+На рабочем 64060ff [CMake](../../vl80-klub/CMakeLists.txt) при KLUB ON собирает `club-u-display` с AUTORCC и устанавливает модуль в modules/vl80; корневой CMake устанавливает локальный cfg, не копирует автоматически donor cfg/data. Два текущих профиля [активный](../../cfg/vehicles/vl80s/vl80s.xml) и [неактивный](../../cfg/vehicles/vl80s/vl80s-inactive.xml) имеют `SafetyEquipment=CLASSIC`, SoundDir=vl60, AnimationsConfigDir=vl60k. По проверенным путям `cfg/vehicles/vl80s/CLUB-U/main.xml` и `data/animations/vl80s/CAB{1,2}_KLUB_U.xml` GitHub вернул 404. Это отсутствие именно этих целевых файлов на SHA, не утверждение об установленном комплекте у владельца. Полный адаптированный дисплей, resource install и живой запуск OPEN; наличие исходного qrc/картинок и компиляция библиотеки недостаточны.
