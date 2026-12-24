@@ -34,3 +34,5 @@
 ## Граница полномочий классической безопасности
 
 [f06a91f](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/f06a91ffe6a507bb39fed3735a737dee787f3c11) вынес `safetyEPKPowered()` и `safetyTractionAllowed()`. На текущем исходнике первый возвращает выход УКБМ (`safety_device->getEPKstate()`), второй после [a352a05](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/a352a05647e43d176864ac7492f5fdca8df62cc6) требует `traction_cmd_valid && traction_cmd_enable && (!km->isReversHandle() || epk->isKeyOn())`. Это именно разрешение тяги через валидную СМЕ, не автоматическое разрешение по состоянию дисплея КЛУБ. Роль ведомой не подразумевает открытый в её кабине второй ключ. Отдельная логика РТ описана в [СМЕ](08-sme.md) и [замещении](brake-interaction.md). Контракт проверен по [исходнику](../../vl80s/src/vl80s-step-safety-devices.cpp) рабочего HEAD 64060ff. Интегральный тест ЭПК/КЛУБ/СМЕ не проводился.
+
+[Историческая сверка R5: щитки и шаги управления](history/recovery-r5-control-pneumo.md): старый прямой выход ЭПК и текущий KLUB shadow сравнены по исходнику; приёмка не менялась.

@@ -7,6 +7,7 @@
 | Тема | История | Основные главы |
 | --- | --- | --- |
 | R1–R4: ранние контрольные точки, восстановленные журналы | [Проверка архивов](recovery-r1-r4.md) | [01-architecture.md](../01-architecture.md), [16-validation.md](../16-validation.md) |
+| R5: щитки, управление, пневматика и базовые устройства | [30 коммитов / 29 путей](recovery-r5-control-pneumo.md) | [03-control.md](../03-control.md), [05-pneumatics.md](../05-pneumatics.md), [06-brakes.md](../06-brakes.md) |
 | R5: выходы, СМЕ и панели | [30 коммитов / 35 путей / 406 OUT](recovery-r5-signals.md) | [08-sme.md](../08-sme.md), [11-cockpit.md](../11-cockpit.md) |
 | R5: ранние устройства и тестовый контур | [30 коммитов / 31 файл](recovery-r5-equipment.md) | [03-control.md](../03-control.md), [04-traction.md](../04-traction.md), [16-validation.md](../16-validation.md) |
 | R5: перенос исходников, инженерной памяти и WT32 исторических документов | [Проверка 30 коммитов](recovery-r5-import.md) | [01-architecture.md](../01-architecture.md), [11-cockpit.md](../11-cockpit.md), [12-tcp.md](../12-tcp.md) |

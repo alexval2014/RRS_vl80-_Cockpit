@@ -89,3 +89,5 @@
 - compat/qt64/QtTypes — обёртка qglobal.h для Qt6.4; scripts/install.sh использует RRS_DEV_ROOT и cp ресурсов, не доказательство корректного пакета. Не запускались. [API 1.10](../01-architecture.md).
 
 Следующий исторический остаток [eef0b5e](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/eef0b5e62b4d199fb63264f1977b8258f0218cca) включительно (щитки XML и далее). Рабочая ветка [64060ff](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/64060ffc3f1180cd02525522b329ea6f6d5f441a), техническая база 29d9c0b и 9/63 приёмки неизменны. PRE-01 Linux Release KLUB OFF подтверждён только configure/compile; KLUB ON/Windows/PRE-02 остаются NOT_RUN. Никаких новых испытаний.
+
+[Далее: сверка щитков, управления и пневматики](recovery-r5-control-pneumo.md).
