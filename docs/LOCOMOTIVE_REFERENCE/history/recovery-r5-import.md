@@ -52,3 +52,5 @@
 - [Реестр источников](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/c48e4848bd65a3ca816b5a65acc2968a1bacfe3a/docs/KNOWLEDGE_CORE/RRS_SOURCE_REGISTER.md) разделяет материалы Library, upstream октябрьской ревизии и штатный 1.10; не дублировать отчёты, не подменять текущую нормативную документацию историей. 
 
 Следующий исторический остаток — [4d5245e](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/4d5245eb80a49000e1a15dd84f2940411bbfc6ee) включительно (ранние восстановления оборудования и далее). Отдельно следить за рабочим HEAD; не изменять archive, master, WT32, код и XML. Ни один старый тест не повторялся; PRE-02 и приёмка 9/63 без увеличения.
+
+Продолжение исторического аудита: [ранние аппараты и тестовый контур](recovery-r5-equipment.md) — предыдущие 30 коммитов проверены, следующая граница [7a37f2f](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/7a37f2faa80f7e36bb2577068e0ff7ee4febfe46) включительно.
