@@ -297,3 +297,5 @@ IMPLEMENTED_TEST_PENDING: tools/generate_sound_xml.py source destination filters
 ## SOURCE_REVIEWED — девять щитков, 130 событий органов управления
 
 На 64060ff проверены 130/130 уникальных Sound ID публикаций 223/224 и 215/216/225–229. 34 legacy (251–289 с пропусками), 96 через accessor (1400–1495), 65 XML-органов, один объявленный reserve6 щитка 223 отсутствует в XML. [Сверка writers, ID и различий header R5](history/recovery-r5-shield-headers.md#текущие-заголовкисигналы-на-64060ff-source_reviewed). Это события Trigger, не подтверждение акустической работы, наличия WAV или состояния аппарата под напряжением. SoundDir vl60 неизменён; freeze и runtime NOT_RUN.
+
+[Происхождение legacy writers 223/224](history/pre-r5-aux-compressor.md#model-текущие-цепи-и-наследие): события ON/OFF и анимация перенесены в щитки в 291a06c; нулевые RADIO, сдвинутые имена MV и GV обусловлены старой картой ВЛ60К. Не расширение реальных МВ или новый sound ID. Не прослушивались.
