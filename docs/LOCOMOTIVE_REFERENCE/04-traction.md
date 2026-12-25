@@ -62,3 +62,5 @@
 [Историческая сверка R5: щитки и шаги управления](history/recovery-r5-control-pneumo.md): R5-RSCH-001/002 сверены с существующими карточками, старую очередь не возобновлять.
 
 [История thermal XML R5](history/recovery-r5-config.md#конфиги-аппаратуры-model): совпадение четырёх тепловых XML, model/calibration отдельно от паспортных полей; runtime OPEN.
+
+[Конфигурации ТЭД, ФР, МВ и маслонасоса R5](history/recovery-r5-build-equipment-config.md#неизменившиеся-xml--model-не-паспорт): точное совпадение XML с текущим SHA; детальные и lump thermal не суммировать.
