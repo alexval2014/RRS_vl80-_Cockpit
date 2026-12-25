@@ -60,3 +60,5 @@
 [Сверка output и stepThermal в R5](history/recovery-r5-signals.md#выходы-независимая-статическая-сверка-406-каналов): неизменённые файлы 50 NB418 выходов и thermal integration; старый узел ted_thermal не второй тепловой интегратор.
 
 [Историческая сверка R5: щитки и шаги управления](history/recovery-r5-control-pneumo.md): R5-RSCH-001/002 сверены с существующими карточками, старую очередь не возобновлять.
+
+[История thermal XML R5](history/recovery-r5-config.md#конфиги-аппаратуры-model): совпадение четырёх тепловых XML, model/calibration отдельно от паспортных полей; runtime OPEN.

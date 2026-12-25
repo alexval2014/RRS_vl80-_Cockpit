@@ -11,13 +11,16 @@ DOC-01b5a — SOURCE_REVIEWED. База 0c590eb02430382917aab8132ff9c322437ebf36
 Это схематическое изображение порогов, а не временная осциллограмма. Точное граничное поведение `Hysteresis` ещё OPEN. [Интерактивный расчёт утечки](interactive/pneumatics.html).
 
 ## Объёмы на секцию
-| Резервуар | м³ | k утечки |
-|---|---:|---:|
-| Главный |.9|1e-6|
-| Запасной |.055|1e-6|
-| Токоприёмника |.032|1e-6|
-| Управления/ГВ |.150|1e-6|
-Значения заголовка, не паспортная верификация. Reservoir: dp/dt=(Q-k*p)/V; давление MPa, согласованная размерность Q MPa*m³/s, не объём свободного воздуха. При Q=0 аналитически p=p0*exp(-k*t/V); для ГР постоянная времени 900000 с. В ODE нет явного ограничения p>=0.
+| Резервуар | Header default, м³ | Оба штатных XML, м³ | k утечки |
+|---|---:|---:|---:|
+| Главный |.9|.9|1e-6|
+| Запасной |.055|.055|1e-6|
+| Токоприёмника (после редуктора) |.032|**.150**|1e-6|
+| Управления/ГВ (перед редуктором) |.150|**.032**|1e-6|
+
+**MODEL — уточнение по рабочему 64060ff:** [активный XML](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/cfg/vehicles/vl80s/vl80s.xml) и [неактивный XML](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/cfg/vehicles/vl80s/vl80s-inactive.xml) переопределяют header defaults; [loadConfig](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/vl80s/src/vl80s.cpp) читает значения напрямую, [initPneumoSupply](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/vl80s/src/vl80s-init-pneumo-supply.cpp) конструирует соответствующие Reservoir. При штатном чтении ожидается 32 л до редуктора и 150 л после, [initBrakeDevices](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/vl80s/src/vl80s-init-brake-devices.cpp) задаёт pFL до и min(.5,pFL) после. Так записано уже в R5. Реальная аппаратная схема и установленные объёмы — [отдельный справочник](../DOT_VL80_REFERENCE/10-PNEUMATIC_SUPPLY.md). Проверка runtime load NOT_RUN; это исправление описания, не правка или доказанный дефект модели.
+
+ Reservoir: dp/dt=(Q-k*p)/V; давление MPa, согласованная размерность Q MPa*m³/s, не объём свободного воздуха. При Q=0 аналитически p=p0*exp(-k*t/V); для ГР постоянная времени 900000 с. В ODE нет явного ограничения p>=0.
 ## Регулятор
 Min_pressure=.75, Max_pressure=.9 MPa, Order=0; Hysteresis(min,max,true), getState инвертирует состояние гистерезиса. Точные сравнения на границах проверить в Hysteresis. Команда МК = valid && master && compressor && местный тумблер 226 && regulator. Ubus предыдущего кадра. QMK=.02*max(0,.0077*omega-pGR). 
 ## Баланс
