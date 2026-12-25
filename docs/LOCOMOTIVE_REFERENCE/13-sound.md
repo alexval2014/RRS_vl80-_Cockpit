@@ -293,3 +293,7 @@ IMPLEMENTED_TEST_PENDING: tools/generate_sound_xml.py source destination filters
 ## Источник четырёх WAV КЛУБ (исторический импорт)
 
 [74d47f3](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/74d47f3de04b142ea46216194be289d7b4a83d80): проверены Git blob SHA-1 и длина `epk.wav` (1 587 026 Б), `epk_vkl.wav` (13 154 Б), `klub_On.wav` (52 060 Б), `klub_buttons.wav` (7 976 Б) на SHA добавления, исходном ЭП1м cb0c151 и рабочем 64060ff. [Манифест](../../third_party/ep1m-klub/IMPORT.md) · [ресурсный импорт](10-klub.md). Все четыре совпадают, но находятся в донорском каталоге; SoundDir по-прежнему vl60, 1644/1645 остаются нулевым резервом. Не назначать donor SignalID или WAV в действующий банк автоматически. CI, установка, прослушивание и право использования отдельно.
+
+## SOURCE_REVIEWED — девять щитков, 130 событий органов управления
+
+На 64060ff проверены 130/130 уникальных Sound ID публикаций 223/224 и 215/216/225–229. 34 legacy (251–289 с пропусками), 96 через accessor (1400–1495), 65 XML-органов, один объявленный reserve6 щитка 223 отсутствует в XML. [Сверка writers, ID и различий header R5](history/recovery-r5-shield-headers.md#текущие-заголовкисигналы-на-64060ff-source_reviewed). Это события Trigger, не подтверждение акустической работы, наличия WAV или состояния аппарата под напряжением. SoundDir vl60 неизменён; freeze и runtime NOT_RUN.

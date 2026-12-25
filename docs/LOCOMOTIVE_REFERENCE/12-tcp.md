@@ -68,3 +68,5 @@
 
 
 [Раннее восстановление R5 и инженерной памяти](history/recovery-r5-import.md): сохранённые документы WT32/SessionCore, 75 исторических ControlID и октябрьский Type30 отделены от текущего контракта; 10 recovery cases не подтверждают новый runtime, копии R3 отличаются лишь финальным LF.
+
+[Точная проверка feedback.h R5](history/recovery-r5-shield-headers.md#старый-tcp-probe-feedbackh): байты архивной и текущей копий совпадают; header 8 Б, count 1..65536, 8 Б/float Qt DoublePrecision, проверка expected vehicle, длины и finite. Это прежний диагностический клиент, не приёмка TCP 1.10.0.

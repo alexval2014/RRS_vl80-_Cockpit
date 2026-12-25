@@ -1,0 +1,77 @@
+# R5: заголовки щитков, аппаратов и TCP feedback
+
+[История](../CHANGE_HISTORY.md) · [Управление](../03-control.md) · [Звуки](../13-sound.md) · [TCP](../12-tcp.md) · [Предыдущие интерфейсы](recovery-r5-device-interfaces.md)
+
+25.12.2026. Сверка исторического восстановления, **не новая реализация**. Диапазон [b79d1f5…45ccca9](https://github.com/alexval2014/RRS_vl80-_Cockpit/compare/b79d1f5a84320c234b574f769bcef77edacdc68a...45ccca9631041177e70ed4622784a2d275d9c772), начало exclusive, конец inclusive. +30/−0, 30 отдельные patch, 28 итоговых файлов. Индивидуально +1852/−1, итогово +1851/−0. 30/30 одношаговых compare подтвердили имена и статистику; все 30 patch воспроизведены и совпали с прочитанным текстом на каждом SHA. Изменения 225/227 после первичного добавления проверены отдельно. 
+
+28/28 итоговых текстов и blob совпали с `recovered/R5/project/...` на [3fd9946](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/3fd994637f3cdc89d1a61c10c7f81eb0bbfd0350), каноническими корневыми путями [0b95a6b](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/0b95a6b90cb94826afc4a2aa78415a3bf621b1fa) и SHA/размером в [FILE_REGISTER.tsv](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/docs/KNOWLEDGE_CORE/FILE_REGISTER.tsv). 21/28 совпадает с текущим рабочим HEAD `64060ffc3f1180cd02525522b329ea6f6d5f441a`; 7 изменённых заголовков щитков. Это не сравнение исходного ZIP байт в байт. Архив и рабочая ветка не изменялись.
+
+| Восстановленный путь (ссылка на архивный SHA) | UTF-8 байт | Git blob SHA-1 | Текущий |
+|---|---:|---|---|
+| [vl80-equipment/include/shield-215.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/45ccca9631041177e70ed4622784a2d275d9c772/recovered/R5/project/vl80-equipment/include/shield-215.h) | 2974 | `06d6aa9054c12b1680b355b239be71cd5c127a5e` | изменён |
+| [vl80-equipment/include/shield-210.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/f98baea378c06ec2eea1a227bc61e35acc511784/recovered/R5/project/vl80-equipment/include/shield-210.h) | 3624 | `3a49d9827359232f60b5f7e5431167edeccafbe9` | точный |
+| [vl80-equipment/include/shield-216.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/f608df70fb3ddd51457fa40dd1ef28a4315f2a1a/recovered/R5/project/vl80-equipment/include/shield-216.h) | 1597 | `a06630a76284180731ca73855ff9081b6665ab57` | изменён |
+| [vl80-equipment/include/shield-229.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/6920cd2bd149e7886bdb15606e568629642d453d/recovered/R5/project/vl80-equipment/include/shield-229.h) | 1384 | `d1748d71e7c7b60c363b4974e05bec9d33a4280b` | изменён |
+| [vl80-equipment/include/shield-228.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/93a9a90551b6ca5955598042bab49c6a0d4517e4/recovered/R5/project/vl80-equipment/include/shield-228.h) | 1477 | `00d843f68c0d31b5ef34ede5794dfb900c41abd3` | изменён |
+| [vl80-equipment/include/shield-227.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/5fa17b727e236ef577c3d20e7f7f154d6ca40640/recovered/R5/project/vl80-equipment/include/shield-227.h) | 2796 | `b41b3ff98a84f956597183c8af509753cd9da341` | изменён |
+| [vl80-equipment/include/shield-226.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/57132a38d0b44924ccbe5472bad1d464baad7f4d/recovered/R5/project/vl80-equipment/include/shield-226.h) | 1944 | `aa5a25de28a8ed4a9168e62717edf87e205e3935` | изменён |
+| [vl80-equipment/include/shield-224.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/ad5845cf1f134ecc3c86bae11f3d7b2be31ddd82/recovered/R5/project/vl80-equipment/include/shield-224.h) | 3005 | `acb2a523040edd652af23f3024be148db15916e6` | точный |
+| [vl80-equipment/include/shield-223.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/a37fede502375ae5d5702077f5a17925d3139c4e/recovered/R5/project/vl80-equipment/include/shield-223.h) | 3015 | `cb4d7f0b1f52559616447884fe510e277a615761` | точный |
+| [vl80-equipment/include/shield-225.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/bb38811effefb7890bddecfbf0c5d490e1913222/recovered/R5/project/vl80-equipment/include/shield-225.h) | 3297 | `ce4bba1216a5979dd006048d693eb9258f90ad89` | изменён |
+| [vl80-equipment/include/vl80-transition-reactor.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/02ed1742ff2214d7bb2c7558c2ed42bcee83a0f3/recovered/R5/project/vl80-equipment/include/vl80-transition-reactor.h) | 1776 | `63c0fee66f94a677972d879d4e9b5a8daf587d1e` | точный |
+| [vl80-equipment/include/vl80-smoothing-reactor.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/54423218a39e09e4a8476e8c13567f20df2b5f38/recovered/R5/project/vl80-equipment/include/vl80-smoothing-reactor.h) | 1707 | `657b84176d07bb3b18692edf6fe21e64c940a4ee` | точный |
+| [vl80-equipment/include/pressure-contact-sensor.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/9a7ce7b6ffedbb2f30e2061b4373ed28976de49c/recovered/R5/project/vl80-equipment/include/pressure-contact-sensor.h) | 1449 | `f029797e2a16f3c494ed077c486edd6530da55b0` | точный |
+| [vl80-equipment/include/mode-switch.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/9000375662f9ba51ec5bf3550d87ca797ec2237a/recovered/R5/project/vl80-equipment/include/mode-switch.h) | 1376 | `b4b3c8f12843574e14e9e7cd36cb86480e971057` | точный |
+| [vl80-equipment/include/vl80-rectifier.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/3ce4caf8eeba45c314deeefc57e5cefe7fb5dedd/recovered/R5/project/vl80-equipment/include/vl80-rectifier.h) | 1228 | `c50cbf195dc1fbf14ef11f9829024633263001f2` | точный |
+| [vl80-equipment/include/selsyn.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/f51ac9b4b99ce1666a958a1c73e8576d11e1b108/recovered/R5/project/vl80-equipment/include/selsyn.h) | 842 | `b12158571a404b9179a3f295af2557c063053f97` | точный |
+| [vl80-equipment/include/vl80-sme-connector.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/8e5581247bfbbaffd14cfc80b0d758db573f66c2/recovered/R5/project/vl80-equipment/include/vl80-sme-connector.h) | 1463 | `b3ef175882634eeaf2c4db0c1245a411e2b0407b` | точный |
+| [vl80-equipment/include/power-unit.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/bc8bad337b983a880725f21395005baa256b65c8/recovered/R5/project/vl80-equipment/include/power-unit.h) | 1331 | `29578aa710bb7633d35dbd8bc9d7fb83d6942ffd` | точный |
+| [vl80-equipment/include/legacy-key-device.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/37f02773a084ac0733946d7b2b4a41c5e8064f60/recovered/R5/project/vl80-equipment/include/legacy-key-device.h) | 1019 | `e6917f5497de4a91b32dd98cc7f631a3fb7af2db` | точный |
+| [vl80-equipment/include/panel-9.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/4cef0fb9673adf668c9196685a58da0543581dc6/recovered/R5/project/vl80-equipment/include/panel-9.h) | 1236 | `c0bd931a3476e4082d6db4ce156acfb00ecf61fb` | точный |
+| [vl80-equipment/include/panel-8.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/7854756bca2d08d962f79e916949db4b56281d8c/recovered/R5/project/vl80-equipment/include/panel-8.h) | 993 | `ae285b33dc81fa31122b54a8e8f0bf92dfaad77b` | точный |
+| [vl80-equipment/include/panel-7.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/2d91b740b2244256b7bfbc837c6471791d597917/recovered/R5/project/vl80-equipment/include/panel-7.h) | 993 | `39d2890143b2860da0ff6e2de5d9323af6ca24f6` | точный |
+| [vl80-equipment/include/panel-6.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/bc69149d38728d689a747ec1668271de02894a86/recovered/R5/project/vl80-equipment/include/panel-6.h) | 993 | `95b91955b5284ed2bab3d1e49518a4a21993d19d` | точный |
+| [vl80-equipment/include/panel-5.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/96b41729f03a587f02d84f7816728e2a7542f936/recovered/R5/project/vl80-equipment/include/panel-5.h) | 993 | `75edd4dd8175b2d0a1f6be55fa2faf060bf36d15` | точный |
+| [vl80-equipment/include/panel-4.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/e980de652046741139c86ca192624b43ec705179/recovered/R5/project/vl80-equipment/include/panel-4.h) | 993 | `01b6f85e0ae3604e3a929f7500e22b2223e8bc85` | точный |
+| [vl80-equipment/include/panel-3.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/55ba251a13e7be1cb03851c09338c0c801d19498/recovered/R5/project/vl80-equipment/include/panel-3.h) | 993 | `9c933ac041968114a205c156badad313e773726c` | точный |
+| [vl80-equipment/include/panel-2.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/8a545f0eec7f75c9b6bc4b332a6bc794771834f0/recovered/R5/project/vl80-equipment/include/panel-2.h) | 993 | `0d265b811caf599a7befea6774698d8835046717` | точный |
+| [tools/rrs-vl80-tcp-probe/feedback.h](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/b22f22c882394f43fffcc88c0b9e5c93f41d68ce/recovered/R5/project/tools/rrs-vl80-tcp-probe/feedback.h) | 790 | `d3b8a10d0b6720830676a89b9cb1a3e25b0eed9c` | точный |
+
+### Два промежуточных исправления архивной точности
+
+- [57e0cea](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/57e0cea8ed53f5049bc3f11a4f3b6ce280b29d72) первоначальный shield-225.h, [bb38811](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/bb38811effefb7890bddecfbf0c5d490e1913222) вернул одну пустую строку в getTumblerPos. Не изменение функции.
+- [f58d3ce](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/f58d3ce3f6b09b16210ab226d02ee503bdd8246f) первоначальный shield-227.h, [5fa17b7](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/5fa17b727e236ef577c3d20e7f7f154d6ca40640) вернул оригинальный комментарий `#endif // SHIELD_226_H` (в начале фактический guard SHIELD_227_H); это опечатка комментария в архиве, не конфликт guard и не доказательство ошибки компиляции. Не исправлять архив.
+
+## Текущие заголовки/сигналы на 64060ff (SOURCE_REVIEWED)
+
+Ранее сверены [стартовые XML шести щитков](recovery-r5-control-pneumo.md), их индекс Number локален; теперь просмотрены все девять XML щитков 215/216/223–229, соответствующие заголовки и действующие writers. Не смешивать местный индекс, OUT, ControlID и Sound SignalID.
+
+| Щиток | Объявлено в старом и текущем header | Текущий XML records | Текущие выходы звука ON/OFF (два на аппарат) |
+|---|---:|---:|---|
+| 215 | 14 AZV | 14 | 1458–1485 (28) |
+| 216 | 5 AZV | 5 | 1486–1495 (10) |
+| 223 | 9, включая reserve6 | 8 | 251/252/254–259 и 261/262/264–269 (16) |
+| 224 | 9 | 9 | 271–279, 281–289 (18) |
+| 225 | 15 | 15 | 1400–1429 (30) |
+| 226 | 3 | 3 | 1430–1435 (6) |
+| 227 | 7 | 7 | 1436–1449 (14) |
+| 228 | 3 | 3 | 1450–1455 (6) |
+| 229 | 1 | 1 | 1456–1457 (2) |
+| Всего | 66 | 65 | 130 |
+
+Проверены 130/130 имён через [enum](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/vl80s/include/vl80s-signals.h), 130 уникальных числовых Sound ID, только указанный набор writers: [223](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/vl80-equipment/src/shield-223.cpp), [224](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/vl80-equipment/src/shield-224.cpp), [vl80s-sounds.cpp](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/vl80s/src/vl80s-sounds.cpp). 223 RADIO_ON/OFF 253/263 объявлены в enum, но не публикуются функцией щитка 223; резерв6 отсутствует в XML. 224 устаревшие имена (например FAN6 для SIGNAL_LIGHTS) не равны физическим МВ5/6. Это чтение состояния Trigger, а не аудиопоток, не доказательство наличия/качества WAV или воспроизведения. SoundDir в [vl80s.xml](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/cfg/vehicles/vl80s/vl80s.xml) остаётся vl60, freeze сохраняется.
+
+- 215/216 получили getAZVSoundSignal с guard диапазона и только ON/OFF; 225–229 getTumblerSoundSignal с аналогичным guard. 216 и 225 теперь явно include trigger.h. 223/224 сохранили прежний интерфейс и публикацию звука через stepSoundsSignals.
+- 215: 16 slots выхода, 14 именованных индексов (7,12 не именованы), 13 реальных присваиваний в [preStep](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/vl80-equipment/src/shield-215.cpp); 14 автоматов. **VA7** существует как Trigger/XML/звук 1470/1471, но отдельного электрического присваивания этой VA в preStep нет. Не назначать функции недостающим слотам по аналогии. 216 пять выходов/пять VA. Действующие связи в [карточке](../control-breakers.md).
+- 228 теперь имеет setExternalControl, setButtonState; неверный индекс игнорируется, state set/reset напрямую, stepKeysControl в режиме external сразу возвращается. N014 * state -> N178, E57, E36; звуковая кромка Trigger не зависит непосредственно от наличия N014, реальный пневматический поток отдельный. [Карточка](../control-shields-225-229.md) и уже существующий тест M01-I02. Никаких новых испытаний.
+- 210 неизменён: 3 входа N113/SME_E62/E66, 9 выходов включая E61/E65, K имеет 3 контакта. В header параметры r=.03, K_rect=.18, T_rect=.1, K_u=1, U_ref=60 — default кода, не паспортные номиналы и не все XML. См. [цепи](../03-control.md). 226/227 объявления обоих external_control и механического lock ФР сохранены, фактическое исполнение по cpp, не утверждение о реальной аппаратуре.
+- ModeSwitch header/CPP сохранены: объявлены 20+20 слотов, E110/E131/E13, N68 и две PneumoElectroValve, но init/preStep/ode/load/keys пусты. Не утверждать реализацию дистанционного ПР одним классом; функциональный тракт описан отдельно. PowerUnit: E15→N43 через S19→N44 через S20, заголовок ошибочно двумя комментариями указывает 19, **код** содержит отдельные Trigger S19/20 и конфиги, собственное движение пневмоаппаратов не моделируется этой функцией. Panel_9: E37/E16/E13 и N125/N68, K248 два контакта; панели 2–8 в header 20+20, объявление не гарантия задействованных цепей; [сведения о реализации](../control-relay-panels.md).
+- PressContactSensor defaults p_min=p_max=0, is_normal_off=true, state=!is_normal_off; настройки/гистерезис отдельно в CPP/XML. LegacyKeyDevice использует pressed_keys с проверкой nullptr и обе стороны Shift/Ctrl/Alt. VL80SME header: connect/disconnect/isConnected/setSignal/getSignal, это не сама модель пар/session/маршрутов. См. [СМЕ](../08-sme.md), предыдущий архивный аудит. Selsyn и три header ВУ/ПРА/РС неизменны, данные о формулах уже [здесь](recovery-r5-control-pneumo.md); не повторять старую очередь и не приравнивать default к реальным аппаратам.
+
+## Старый TCP probe: feedback.h
+
+[Текущий неизменённый файл](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/64060ffc3f1180cd02525522b329ea6f6d5f441a/tools/rrs-vl80-tcp-probe/feedback.h) и архивный blob 790 Б. QDataStream default DoublePrecision: заголовок 8 Б (signed vehicle, unsigned count), expected vehicle, count 1..65536, длина ровно 8+8*count, каждый float после чтения finite, статус QDataStream::Ok; при отказе result не присваивается, при успехе перемещается QVector. Это проверка старого диагностического Qt probe, не подтверждение текущего Type30/40/42, нативной схемы 615 или реальной TCP-сессии. [TCP](../12-tcp.md). Никаких новых тестов.
+
+## Контрольная точка
+
+Следующий исторический остаток — [b79d1f5](https://github.com/alexval2014/RRS_vl80-_Cockpit/commit/b79d1f5a84320c234b574f769bcef77edacdc68a) включительно (vl80-iocontroller.h). Техническая точка 29d9c0b, рабочий 64060ff, PRE-01 Linux Release KLUB OFF configure/compile PASS, Windows/КЛУБ ON/PRE-02 NOT_RUN, формальная приёмка 9/63 неизменны. Все изменения — Markdown исследовательской ветки. Никаких предложений менять код автоматически.
