@@ -66,3 +66,5 @@
 
 ## Новый P0-кандидат CTRL-216-01 (26.12)
 [Отдельная статическая находка](control-breakers.md#ctrl-216-01--выход-за-границы-output_wire): конструктор Shield_216 не делегирует sizes в ElectricModule, output_wire size1 и четыре OOB writes при preStep. PRE-01 compile PASS не опровергает. Предложен minimal fix и smoke/sanitizer test, NOT_IMPLEMENTED/NOT_RUN; приёмка 9/63 сохраняется.
+
+[Начальная история и аудит покрытия 940 коммитов](history/pre-r5-root-and-coverage.md): 940 достижимых коммитов на рабочем 64060ff покрыты по журналу; повторный compare 32 диапазонов без пропусков. Это завершение документационного аудита, не принятие всех функций. PRE-02 NOT_RUN, 9/63 и ограничения П11М/CTRL-216-01 остаются.

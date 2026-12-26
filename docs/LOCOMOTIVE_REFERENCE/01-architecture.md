@@ -90,3 +90,5 @@ preStep вызывает preStepCouplings. Это локальный поряд�
 [Ранние устройства R5 и тестовый контур](history/recovery-r5-equipment.md): 31/31 архивный blob совпал с каноническим восстановлением; 23/31 с текущим. Исторический состав не является новой сборкой.
 
 [Сверка CMake и архивной сборки R5](history/recovery-r5-build-equipment-config.md#сборка-исторический-результат-не-текущий-блокер): 4/5 CMake-файлов неизменны, vl80s получил условный KLUB; древний exit127 — отсутствие cmake, не ошибка компиляции.
+
+[Начальная история и аудит покрытия 940 коммитов](history/pre-r5-root-and-coverage.md): начальный scaffold RRS1.6.0/CMake3.29; текущая конфигурация CMake3.23, package1.9.4 и RRS1.10.0-devel source. Скрипт install.sh требует RRS_DEV_ROOT; старый hardcoded путь не использовать. Runtime отдельно.

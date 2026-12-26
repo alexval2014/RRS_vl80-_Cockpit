@@ -34,3 +34,5 @@
 | Контрольные точки предрелиза и старые очереди | [8 записей](prerelease.md) | [16-validation.md](../16-validation.md) |
 
 Полные исходные снимки: [CURRENT_CONTEXT](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/527435281828d234d024c6a6ec363eb44d2e1683/CURRENT_CONTEXT.md), [NEXT_TASK](https://github.com/alexval2014/RRS_vl80-_Cockpit/blob/527435281828d234d024c6a6ec363eb44d2e1683/NEXT_TASK.md). Перенос не меняет реализацию и приёмку.
+
+[Начальный проект, КМ-84 и закрытие истории 940 коммитов](pre-r5-root-and-coverage.md) · [Контакты и питание до R5](pre-r5-brakes-control-origin.md) · [Щитки и КМ до R5](pre-r5-supply-km84.md). Исторический backlog закрыт, приёмка отдельно.

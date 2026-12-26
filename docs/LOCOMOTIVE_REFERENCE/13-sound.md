@@ -301,3 +301,5 @@ IMPLEMENTED_TEST_PENDING: tools/generate_sound_xml.py source destination filters
 [Происхождение legacy writers 223/224](history/pre-r5-aux-compressor.md#model-текущие-цепи-и-наследие): события ON/OFF и анимация перенесены в щитки в 291a06c; нулевые RADIO, сдвинутые имена MV и GV обусловлены старой картой ВЛ60К. Не расширение реальных МВ или новый sound ID. Не прослушивались.
 
 [Историческое происхождение питания, тормозов и сигналов](history/pre-r5-brakes-control-origin.md) — 26 ранних фактических звуковых writers (не закомментированные строки), 12 старых скоростных полос сохраняют границы, не прослушивались.
+
+[Начальная история и аудит покрытия 940 коммитов](history/pre-r5-root-and-coverage.md): исходный пустой data/sounds/vl80/sounds.xml по-прежнему тот же blob, но текущий SoundDir=vl60, не активный звук. WAV и реальное прослушивание OPEN.
