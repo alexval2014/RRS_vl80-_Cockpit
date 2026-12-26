@@ -63,3 +63,6 @@
 [Первый build attempt R5 и сохранённые свидетельства R3/R4](history/recovery-r5-build-equipment-config.md): exit127 launcher, CMake отсутствовал; build/CTest NOT_RUN, не современный блокер. Исторический profile 57/57 чисел присутствует в обоих текущих 80-ID XML, тесты не повторялись.
 
 [Восстановленные R3/R4/R5 отчёты и конфигурации](history/recovery-r5-pantograph-origin.md#исторические-отчёты-и-ограничения): исходные отчёты не новая приёмка, 9/63 неизменны.
+
+## Новый P0-кандидат CTRL-216-01 (26.12)
+[Отдельная статическая находка](control-breakers.md#ctrl-216-01--выход-за-границы-output_wire): конструктор Shield_216 не делегирует sizes в ElectricModule, output_wire size1 и четыре OOB writes при preStep. PRE-01 compile PASS не опровергает. Предложен minimal fix и smoke/sanitizer test, NOT_IMPLEMENTED/NOT_RUN; приёмка 9/63 сохраняется.
